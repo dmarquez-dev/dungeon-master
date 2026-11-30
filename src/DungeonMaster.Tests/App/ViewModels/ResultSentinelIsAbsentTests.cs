@@ -65,21 +65,14 @@ public class ResultSentinelIsAbsentTests
 	///		<c>Value</c> against <c>Guid.Empty</c> or <c>default</c>.
 	/// </summary>
 	/// <remarks>
-	///		The read is guarded against vacuity: <see cref="RepoPaths"/> does not throw when a path
-	///		resolves to nothing, so the count of sources actually read is asserted before anything
-	///		is asserted about their contents.
+	///		The read is guarded against vacuity by <see cref="RepoPaths.ReadAppSourceFile(string)"/>
+	///		itself: it throws when a named file is missing, empty or whitespace-only, so every one of
+	///		the four has been read and holds text before anything is asserted about its contents.
 	/// </remarks>
 	[Fact]
 	public void NoDungeonDetailViewModelComparesAResultValueAgainstGuidEmptyOrDefault()
 	{
 		var sources = DetailViewModelSources();
-
-		// The composition root and its three children must all have been read before their contents
-		// are judged. RepoPaths does not throw when a path resolves to nothing, so a vacuous scan
-		// has to fail against the fact that depended on it — here, and not silently pass.
-		sources
-			.Should()
-			.HaveCount(4);
 
 		var findings = sources
 			.SelectMany(source =>
@@ -188,9 +181,8 @@ public class ResultSentinelIsAbsentTests
 	private static IReadOnlyList<(string Name, string Text)> DetailViewModelSources() =>
 		DetailViewModelFileNames
 			.Select(name =>
-				(Name: name, Text: File.ReadAllText(
+				(Name: name, Text: RepoPaths.ReadAppSourceFile(
 					Path.Combine(
-						RepoPaths.AppRoot,
 						"ViewModels",
 						name))))
 			.ToList();

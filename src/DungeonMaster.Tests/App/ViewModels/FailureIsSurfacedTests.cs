@@ -66,7 +66,7 @@ public class FailureIsSurfacedTests
 
 		foreach (var source in DetailViewModelSources())
 		{
-			var lines = File.ReadAllLines(source.Path);
+			var lines = SplitLines(source.Text);
 
 			// The dispatch count is read from the file, never hard-coded, so this fact measures the
 			// files it is given rather than a number that was true when it was written.
@@ -207,14 +207,33 @@ public class FailureIsSurfacedTests
 			.BeEmpty("ErrorMessage is assigned either null or ResultMessage.ForFailure(result), never a hand-built string");
 	}
 
-	private static IReadOnlyList<(string Name, string Path)> DetailViewModelSources() =>
+	// Each named file is read through RepoPaths.ReadAppSourceFile, which throws when the file is
+	// missing, empty or whitespace-only, so the pinned dispatch total below is never judged against
+	// a file that was not there to be counted.
+	private static IReadOnlyList<(string Name, string Text)> DetailViewModelSources() =>
 		DetailViewModelFileNames
 			.Select(name =>
-				(Name: name, Path: Path.Combine(
-					RepoPaths.AppRoot,
-					"ViewModels",
-					name)))
+				(Name: name, Text: RepoPaths.ReadAppSourceFile(
+					Path.Combine(
+						"ViewModels",
+						name))))
 			.ToList();
+
+	// Splits text into lines exactly as File.ReadAllLines does: on CRLF, LF or a lone CR, with no
+	// terminator on any line and no empty line after a final terminator.
+	private static IReadOnlyList<string> SplitLines(string text)
+	{
+		var lines = new List<string>();
+
+		using var reader = new StringReader(text);
+
+		while (reader.ReadLine() is { } line)
+		{
+			lines.Add(line);
+		}
+
+		return lines;
+	}
 
 	private static int Occurrences(
 		string text,
@@ -235,16 +254,18 @@ public class FailureIsSurfacedTests
 		return count;
 	}
 
+	// RepoPaths.ReadAppSources throws when the glob matches nothing or a matched file is empty or
+	// whitespace-only, so neither fact fed by this can pass over a scan that read nothing.
 	private static IReadOnlyList<(string Name, string Text)> ViewModelSources()
 	{
 		var separator = Path.DirectorySeparatorChar;
 
 		return RepoPaths
-			.AppSourceFiles("*ViewModel.cs")
-			.Where(path =>
-				path.Contains($"{separator}ViewModels{separator}", StringComparison.Ordinal))
-			.Select(path =>
-				(Name: Path.GetFileName(path), Text: File.ReadAllText(path)))
+			.ReadAppSources("*ViewModel.cs")
+			.Where(source =>
+				source.Path.Contains($"{separator}ViewModels{separator}", StringComparison.Ordinal))
+			.Select(source =>
+				(Name: Path.GetFileName(source.Path), source.Text))
 			.ToList();
 	}
 
