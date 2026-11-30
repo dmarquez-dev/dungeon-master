@@ -82,6 +82,36 @@ public class ApplicationServiceRegistrationTests
 	}
 
 	/// <summary>
+	///		Verifies that the self-check drives the marker check through its problem list: run over a scan list holding only a type that implements two request markers, it throws with the exact marker violation reported for that type in the message, a string the handler-count message for the same type does not contain.
+	/// </summary>
+	[Fact]
+	public void ValidateHandlerRegistrations_WithATwoMarkerTypeInTheScanList_ThrowsWithItsMarkerViolation()
+	{
+		// Arrange
+		using var provider = new ServiceCollection().BuildServiceProvider();
+
+		var expected = ApplicationServiceCollectionExtensions.MarkerViolationFor(
+			typeof(TwoMarkerRequest));
+
+		// Act
+		var act = () =>
+			ApplicationServiceCollectionExtensions.ValidateHandlerRegistrations(
+				provider,
+				[typeof(TwoMarkerRequest)]);
+
+		// Assert
+		expected.Should().NotBeNull();
+
+		act
+			.Should()
+			.Throw<InvalidOperationException>()
+			.Which
+			.Message
+			.Should()
+			.Contain(expected!);
+	}
+
+	/// <summary>
 	///		Verifies that the marker branch stays silent for a type carrying exactly one marker.
 	/// </summary>
 	[Fact]
