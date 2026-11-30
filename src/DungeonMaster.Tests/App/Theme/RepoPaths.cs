@@ -74,6 +74,141 @@ public static class RepoPaths
 	}
 
 	/// <summary>
+	///		Reads every file under the application project matching the supplied pattern: the same
+	///		population, in the same order, that <see cref="AppSourceFiles"/> returns for it.
+	/// </summary>
+	/// <param name="searchPattern">
+	///		The file glob to match, for example "*ViewModel.cs".
+	/// </param>
+	/// <returns>
+	///		One element per matched file, holding its absolute path and its full text. Never empty.
+	/// </returns>
+	/// <exception cref="InvalidOperationException">
+	///		The pattern matched no file, or a matched file is empty or holds only whitespace.
+	/// </exception>
+	/// <remarks>
+	///		Unlike <see cref="AppSourceFiles"/>, this guards against a vacuous scan itself: a call
+	///		that returns has read at least one file, and every file it returns holds text. A fact
+	///		built on it therefore needs no count or non-emptiness guard of its own.
+	/// </remarks>
+	public static IReadOnlyList<(string Path, string Text)> ReadAppSources(string searchPattern) =>
+		ReadAppSources(
+			AppRoot,
+			searchPattern);
+
+	/// <summary>
+	///		Reads one named file under the application project, for a fact that must fail loudly if
+	///		that file is renamed, removed or emptied rather than quietly scan whatever it finds.
+	/// </summary>
+	/// <param name="relativePath">
+	///		The file's path relative to the application project directory, for example
+	///		<c>Path.Combine("ViewModels", "MapCanvasViewModel.cs")</c>.
+	/// </param>
+	/// <returns>
+	///		The file's full text, which is never empty or whitespace-only.
+	/// </returns>
+	/// <exception cref="InvalidOperationException">
+	///		The file does not exist, or it is empty or holds only whitespace.
+	/// </exception>
+	public static string ReadAppSourceFile(string relativePath) =>
+		ReadAppSourceFile(
+			AppRoot,
+			relativePath);
+
+	/// <summary>
+	///		The glob reader's decision procedure, taking the directory to scan in place of
+	///		<see cref="AppRoot"/> so that it can be exercised against a constructed layout.
+	/// </summary>
+	/// <param name="appRoot">
+	///		The directory to scan recursively. In production this is <see cref="AppRoot"/>.
+	/// </param>
+	/// <param name="searchPattern">
+	///		The file glob to match.
+	/// </param>
+	/// <exception cref="InvalidOperationException">
+	///		The pattern matched no file under <paramref name="appRoot"/>, or a matched file is empty
+	///		or holds only whitespace.
+	/// </exception>
+	internal static IReadOnlyList<(string Path, string Text)> ReadAppSources(
+		string appRoot,
+		string searchPattern)
+	{
+		var paths = SourceFilesUnder(
+			appRoot,
+			searchPattern);
+
+		if (paths.Count == 0)
+		{
+			throw new InvalidOperationException(
+				$"The pattern '{searchPattern}' matched no file under '{appRoot}' (build output "
+				+ "directories excluded). A scan over nothing passes vacuously, so it fails here instead.");
+		}
+
+		var sources = paths
+			.Select(path =>
+				(Path: path, Text: File.ReadAllText(path)))
+			.ToList();
+
+		var emptyPaths = sources
+			.Where(source =>
+				string.IsNullOrWhiteSpace(source.Text))
+			.Select(source =>
+				$"'{source.Path}'")
+			.ToList();
+
+		if (emptyPaths.Count > 0)
+		{
+			throw new InvalidOperationException(
+				$"The pattern '{searchPattern}' matched file(s) that are empty or hold only whitespace: "
+				+ string.Join(", ", emptyPaths)
+				+ ". A scan over an empty file passes vacuously, so it fails here instead.");
+		}
+
+		return sources;
+	}
+
+	/// <summary>
+	///		The named-file reader's decision procedure, taking the directory to read from in place
+	///		of <see cref="AppRoot"/> so that it can be exercised against a constructed layout.
+	/// </summary>
+	/// <param name="appRoot">
+	///		The directory <paramref name="relativePath"/> is resolved against. In production this is
+	///		<see cref="AppRoot"/>.
+	/// </param>
+	/// <param name="relativePath">
+	///		The file's path relative to <paramref name="appRoot"/>.
+	/// </param>
+	/// <exception cref="InvalidOperationException">
+	///		The file does not exist, or it is empty or holds only whitespace.
+	/// </exception>
+	internal static string ReadAppSourceFile(
+		string appRoot,
+		string relativePath)
+	{
+		var path = Path.Combine(
+			appRoot,
+			relativePath);
+
+		if (!File.Exists(path))
+		{
+			throw new InvalidOperationException(
+				$"The application source file '{path}' does not exist. A fact that names a file must "
+				+ "fail when that file is renamed or removed, not quietly scan nothing.");
+		}
+
+		var text = File.ReadAllText(path);
+
+		if (string.IsNullOrWhiteSpace(text))
+		{
+			throw new InvalidOperationException(
+				$"The application source file '{path}' is empty or holds only whitespace. A scan over "
+				+ "an empty file passes vacuously, so it fails here instead.");
+		}
+
+		return text;
+	}
+
+	/// <summary>
 	///		The walk's decision procedure, lifted clear of the real filesystem so that it can be
 	///		exercised against a constructed layout. Walks upward from <paramref name="startDirectory"/>
 	///		and returns the first ancestor that satisfies BOTH conditions; an ancestor satisfying only
@@ -134,4 +269,30 @@ public static class RepoPaths
 			root,
 			"src",
 			"DungeonMaster.App");
+
+	/// <summary>
+	///		The glob readers' enumeration: every match under <paramref name="appRoot"/>, recursively,
+	///		excluding build output directories, in ordinal path order. It applies the same rule as
+	///		<see cref="AppSourceFiles"/>, parameterised on the directory scanned.
+	/// </summary>
+	private static IReadOnlyList<string> SourceFilesUnder(
+		string appRoot,
+		string searchPattern)
+	{
+		var separator = Path.DirectorySeparatorChar;
+
+		return Directory
+			.EnumerateFiles(
+				appRoot,
+				searchPattern,
+				SearchOption.AllDirectories)
+			.Where(path =>
+				!path.Contains($"{separator}obj{separator}")
+				&& !path.Contains($"{separator}bin{separator}"))
+			.OrderBy(
+				path =>
+					path,
+				StringComparer.Ordinal)
+			.ToList();
+	}
 }

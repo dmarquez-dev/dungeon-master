@@ -1,0 +1,88 @@
+{
+  "session": "20261130-2035-source-scan-readers",
+  "updatedAt": "2026-11-30T22:42:12Z",
+  "worktree": "C:/dm-wt/20261130-2035-source-scan-readers",
+  "branch": "test/source-scan-readers",
+  "verification": [
+    {
+      "command": "dotnet build src/DungeonMaster.sln",
+      "runnable": true,
+      "probe": "Build succeeded. 0 Warning(s) 0 Error(s) Time Elapsed 00:00:40.27"
+    },
+    {
+      "command": "dotnet test src/DungeonMaster.sln --no-build",
+      "runnable": true,
+      "probe": "Passed! - Failed: 0, Passed: 217 (App.UnitTests); Passed! - Failed: 0, Passed: 1028 (DungeonMaster.Tests); Passed! - Failed: 0, Passed: 149 (App.Tests); exit=0"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T1",
+      "status": "done",
+      "startRef": "381749d86c5195b0f0b52782b48d2bcd949d2789",
+      "model": "opus",
+      "revisionRounds": 0,
+      "commit": "dcbcfb0c69074b422d73d19f2d5a32146fc606a2"
+    },
+    {
+      "id": "T2",
+      "status": "done",
+      "startRef": "dcbcfb0c69074b422d73d19f2d5a32146fc606a2",
+      "model": "opus",
+      "revisionRounds": 0,
+      "commit": "82418f1c2efd0b5063bda62e3712354c934b0f0c"
+    }
+  ],
+  "escalations": [
+    {
+      "id": "E1",
+      "taskId": "T1",
+      "question": "Criterion 17's parenthetical says EveryDungeonDetailViewModelDispatchBranchesOnItsResult goes red under D1 'via its pinned total, 14 at base, which falls to 13'; criteria 4 and 7 route that fact through the named-file member, which throws on the empty file first (inject-D1.log:48-50), so the pin is never reached. The required red set of exactly four is met. Does the parenthetical bind the route, and what happens to it?",
+      "reason": "ambiguous",
+      "options": [
+        {
+          "summary": "Amend criterion 17's parenthetical to name the route the siblings force (the named-file member's whitespace throw) and record it met on the existing inject-D1.log",
+          "rationale": "Red set is exactly the required one; the false route claim predates Gate 2 D1/D2; fixing it keeps the frozen manifest from carrying a false claim",
+          "evidence": {
+            "kind": "repo",
+            "sources": [
+              "manifest.json tasks[0].acceptance[3] and [6]",
+              "T1 scratch inject-D1.log:48-50"
+            ]
+          }
+        },
+        {
+          "summary": "Rule the parenthetical explanatory and record criterion 17 met with no amendment",
+          "rationale": "Cheapest; the red set is satisfied, but the manifest keeps a claim shown false",
+          "evidence": {
+            "kind": "judgment"
+          }
+        },
+        {
+          "summary": "Keep the pin route as a requirement: add a data case blanking one dispatcher.SendAsync line in DungeonHeaderViewModel.cs so the total drops 14 to 13 and the pin goes red",
+          "rationale": "Restores a demonstration that the 14 pin can fail, which no current case gives (advisory A2); costs new scope and another T1 run",
+          "evidence": {
+            "kind": "judgment"
+          }
+        }
+      ],
+      "resolved": true,
+      "answer": "Amend the wording: correct criterion 17's parenthetical to name the named-file member's null-or-whitespace throw as the route, record it as A1, and mark criterion 17 met on the existing inject-D1.log; no code change."
+    }
+  ],
+  "amendments": [
+    {
+      "id": "A1",
+      "escalation": "E1",
+      "artifact": "manifest.json",
+      "before": "T1 criterion 17: '(the last via its pinned total, 14 at base, which falls to 13: DungeonHeaderViewModel.cs holds 1 of the 14 ...'",
+      "after": "T1 criterion 17: '(the last through the named-file member's null-or-whitespace check ... before the dispatch-total pin is reached, because criteria 4 and 7 route that fact through the member [amended A1, E1]; at base, reading with File.ReadAllLines, the same truncation reaches the pinned total instead, 14 falling to 13: ...'",
+      "inFlight": []
+    }
+  ],
+  "metrics": {
+    "userInteractions": 4,
+    "escalationsRaised": 1,
+    "reviewRounds": 0
+  }
+}

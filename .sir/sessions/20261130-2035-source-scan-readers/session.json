@@ -1,0 +1,53 @@
+{
+  "id": "20261130-2035-source-scan-readers",
+  "name": "source-scan-readers",
+  "scope": "standard",
+  "status": "WRAPPED",
+  "started": "2026-11-30T20:35:23Z",
+  "ended": "2026-11-30T22:48:08Z",
+  "parent": null,
+  "children": [],
+  "integration": "pr",
+  "branchType": "test",
+  "runs": [
+    {
+      "phase": "discuss",
+      "cc": "f6b3f479-4e94-45ee-abff-331d568b5193",
+      "sir": "1.0.56",
+      "started": "2026-11-30T20:35:23Z",
+      "ended": "2026-11-30T20:41:06Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "spec",
+      "cc": "c555b618-15ea-47dc-8c0c-350d6ce14b1a",
+      "sir": "1.0.56",
+      "started": "2026-11-30T20:42:23Z",
+      "ended": "2026-11-30T21:02:06Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "implement",
+      "cc": "badb4db1-3603-42da-8d04-aedeeb74c6bf",
+      "sir": "1.0.56",
+      "started": "2026-11-30T21:03:40Z",
+      "ended": "2026-11-30T22:38:35Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "review",
+      "cc": "7c1e8f54-ff9e-4310-8268-c0b12894179f",
+      "sir": "1.0.56",
+      "started": "2026-11-30T22:39:51Z",
+      "ended": "2026-11-30T22:48:08Z",
+      "outcome": "complete"
+    }
+  ],
+  "metrics": {
+    "userInteractions": 4,
+    "escalationsRaised": 1,
+    "reviewRounds": 0
+  },
+  "pushed": true,
+  "brief": "Close two source-scan test rows of .sir/backlog.md. Give RepoPaths (DungeonMaster.Tests) a new reader, ReadAppSources(searchPattern), that throws InvalidOperationException on an empty glob or a zero-byte or whitespace-only file, leaving AppSourceFiles and its other callers unchanged; route ResultSentinelIsAbsentTests (dropping its non-failing HaveCount(4) guard and unchecked read) and the two glob-fed FailureIsSurfacedTests facts through it. Add a source scan in DungeonMaster.Tests, modelled on ConfigureAwaitDisciplineTests and scoped to DungeonMaster.App, that fails when a PlaceVertex( call is not followed by .EnsurePlacementOutcome() or when no call is found, with must-fail and must-pass fixtures and no analyser project. Every demonstration injects into code or data under test and is reverted byte-identically. No production file changes; Gate 3 removes the two backlog rows."
+}
