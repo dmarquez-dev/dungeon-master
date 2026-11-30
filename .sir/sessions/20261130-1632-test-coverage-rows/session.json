@@ -1,0 +1,53 @@
+{
+  "id": "20261130-1632-test-coverage-rows",
+  "name": "test-coverage-rows",
+  "scope": "standard",
+  "status": "WRAPPED",
+  "started": "2026-11-30T16:32:56Z",
+  "ended": "2026-11-30T20:23:12Z",
+  "parent": null,
+  "children": [],
+  "integration": "pr",
+  "branchType": "test",
+  "pushed": true,
+  "brief": "Close five in-process test-coverage rows from .sir/backlog.md's 'Test coverage and test strength' heading, each re-measured open at 6008052. New tests: (1) ValidateHandlerRegistrations reports a two-marker type through its problem list, via a minimal internal overload that takes the scanned type list (the only production change, behaviour unchanged); (2) a source scan over tracked src C# files that fails on DateTime.Now and reports a must-fail fixture; (3) one fact comparing ObjectCatalogueScope.ShippedPackKinds against the shipped pack.json; (4) the latest EF migration's TargetModel entity-type names equal the live model's by CLR name; (5) FloorSidebarItem.ContainsKeyboardFocus sees a focused descendant at depth, focus set through the public IsFocusedPropertyKey. Every new test is shown red by a defect injected into the code or data under test and green after the revert; the solution builds clean and every suite passes; Gate 3 removes the five rows.",
+  "runs": [
+    {
+      "phase": "discuss",
+      "cc": "1a191757-a05b-48cd-85ce-dcc9776cc6a8",
+      "sir": "1.0.55",
+      "started": "2026-11-30T16:32:56Z",
+      "ended": "2026-11-30T16:36:39Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "spec",
+      "cc": "746db290-d233-4d94-8341-f4746e45857a",
+      "sir": "1.0.55",
+      "started": "2026-11-30T16:38:21Z",
+      "ended": "2026-11-30T18:48:18Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "implement",
+      "cc": "8e3962ae-d2c4-45d1-9fd8-913d2eddd100",
+      "sir": "1.0.55",
+      "started": "2026-11-30T18:54:33Z",
+      "ended": "2026-11-30T19:51:17Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "review",
+      "cc": "93453180-41cb-429c-a277-3a566295503b",
+      "sir": "1.0.55",
+      "started": "2026-11-30T19:57:06Z",
+      "ended": "2026-11-30T20:22:57Z",
+      "outcome": "complete"
+    }
+  ],
+  "metrics": {
+    "userInteractions": 3,
+    "escalationsRaised": 0,
+    "reviewRounds": 0
+  }
+}

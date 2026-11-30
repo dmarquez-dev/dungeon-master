@@ -92,11 +92,34 @@ public static class ApplicationServiceCollectionExtensions
 	/// </exception>
 	public static void ValidateHandlerRegistrations(IServiceProvider serviceProvider)
 	{
+		ValidateHandlerRegistrations(
+			serviceProvider,
+			ScannedTypes);
+	}
+
+	/// <summary>
+	///		Asserts that every type in the given list that implements a request marker implements exactly one and has exactly one registered handler.
+	///		Exposed so that a test can run the self-check over a list of its own choosing.
+	/// </summary>
+	/// <param name="serviceProvider">
+	///		A built provider whose registrations are to be checked.
+	/// </param>
+	/// <param name="scannedTypes">
+	///		The types to check, in the order their problems are reported.
+	/// </param>
+	/// <exception cref="InvalidOperationException">
+	///		Thrown when any request type in the list implements more than one request marker, or has no handler, or has more than one. The message names every offending type.
+	/// </exception>
+	internal static void ValidateHandlerRegistrations(
+		IServiceProvider serviceProvider,
+		IReadOnlyList<Type> scannedTypes)
+	{
 		ArgumentNullException.ThrowIfNull(serviceProvider);
+		ArgumentNullException.ThrowIfNull(scannedTypes);
 
 		var problems = new List<string>();
 
-		foreach (var requestType in ScannedTypes)
+		foreach (var requestType in scannedTypes)
 		{
 			var markers = MarkersImplementedBy(requestType);
 

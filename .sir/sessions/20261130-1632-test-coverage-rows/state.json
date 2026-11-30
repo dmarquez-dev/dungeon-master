@@ -1,0 +1,31 @@
+{
+  "session": "20261130-1632-test-coverage-rows",
+  "updatedAt": "2026-11-30T20:00:02Z",
+  "worktree": "C:/dm-wt/20261130-1632-test-coverage-rows",
+  "branch": "test/test-coverage-rows",
+  "verification": [
+    {
+      "command": "dotnet build C:/dm-wt/20261130-1632-test-coverage-rows/src/DungeonMaster.sln",
+      "runnable": true,
+      "probe": "Build succeeded. 0 Warning(s) 0 Error(s), exit=0"
+    },
+    {
+      "command": "dotnet test C:/dm-wt/20261130-1632-test-coverage-rows/src/DungeonMaster.sln --no-build",
+      "runnable": true,
+      "probe": "Passed! Failed: 0, Passed: 217 (DungeonMaster.App.UnitTests.dll); Passed! Failed: 0, Passed: 1023 (DungeonMaster.Tests.dll); Passed! Failed: 0, Passed: 146 (DungeonMaster.App.Tests.dll); exit=0"
+    }
+  ],
+  "tasks": [
+    { "id": "T1", "status": "done", "revisionRounds": 0, "startRef": "6008052abd050f88b9acf2f1a3906c402bab222a", "commit": "de12e7afd37a940514f67247762787446bc34f99", "model": "opus" },
+    { "id": "T2", "status": "done", "revisionRounds": 0, "startRef": "de12e7afd37a940514f67247762787446bc34f99", "commit": "c09ef904dccbecece7f0f2df3deaca46f138b709", "model": "opus" },
+    { "id": "T3", "status": "done", "revisionRounds": 0, "startRef": "c09ef904dccbecece7f0f2df3deaca46f138b709", "commit": "f4d9546c696c204e56e06525f80a40df4034f0f8", "model": "opus" },
+    { "id": "T4", "status": "done", "revisionRounds": 0, "startRef": "f4d9546c696c204e56e06525f80a40df4034f0f8", "commit": "9c05b42681fa4c3f98446c6facd4e11b86f9e383", "model": "opus" },
+    { "id": "T5", "status": "done", "revisionRounds": 0, "startRef": "9c05b42681fa4c3f98446c6facd4e11b86f9e383", "commit": "89c50212cce021e333e8e1e368f701c586f6cbf9", "model": "opus" },
+    { "id": "T6", "status": "done", "revisionRounds": 0, "startRef": "89c50212cce021e333e8e1e368f701c586f6cbf9", "commit": "fc35fcb64e4eee4bfd45e715869464960160c99d", "model": "opus" }
+  ],
+  "metrics": {
+    "userInteractions": 3,
+    "escalationsRaised": 0,
+    "reviewRounds": 0
+  }
+}
