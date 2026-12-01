@@ -1,0 +1,53 @@
+{
+  "id": "20261130-2333-theme-scanner-rows",
+  "name": "theme-scanner-rows",
+  "scope": "standard",
+  "status": "WRAPPED",
+  "started": "2026-11-30T23:33:49Z",
+  "ended": "2026-12-01T16:39:47Z",
+  "parent": null,
+  "children": [],
+  "integration": "pr",
+  "branchType": "test",
+  "runs": [
+    {
+      "phase": "discuss",
+      "cc": "1f0013ec-d695-4ee4-90e5-379028ad713b",
+      "sir": "1.0.58",
+      "started": "2026-11-30T23:33:49Z",
+      "ended": "2026-11-30T23:36:09Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "spec",
+      "cc": "e37df1b0-e689-49d4-aa22-1990ef3db383",
+      "sir": "1.0.58",
+      "started": "2026-11-30T23:37:25Z",
+      "ended": "2026-12-01T15:41:14Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "implement",
+      "cc": "41242f87-030f-463a-992c-12b633b95f1b",
+      "sir": "1.0.58",
+      "started": "2026-12-01T15:44:11Z",
+      "ended": "2026-12-01T16:02:31Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "review",
+      "cc": "163e1d3c-d9dd-4d8f-82fd-29109185d44a",
+      "sir": "1.0.58",
+      "started": "2026-12-01T16:22:00Z",
+      "ended": "2026-12-01T16:39:47Z",
+      "outcome": "complete"
+    }
+  ],
+  "metrics": {
+    "userInteractions": 3,
+    "escalationsRaised": 0,
+    "reviewRounds": 0
+  },
+  "brief": "Close two test-only backlog rows in src/DungeonMaster.Tests/App/Theme at base 695bab2. Row 76: the ThemeHygieneTests typography probe (PropertyOffences, shared by the FontSize and FontFamily facts and the allow-list self-check through XamlPropertyOffenders) reads a property attribute and a Setter whose Value is an attribute, but not a Setter whose value is a <Setter.Value> child element; extend it to that form, with a synthetic positive control (a literal in the child element is reported) and a negative control (a StaticResource markup extension in the child element is not). Row 78: RepoPaths.SourceFilesUnder, which ReadAppSources enumerates through, copies the body of the public AppSourceFiles and nothing compares them; add a test in RepoPathsSourceReaderTests asserting ReadAppSources(p) paths equal AppSourceFiles(p) in order for *.cs and *ViewModel.cs, demonstrated red by dropping the bin exclusion and the ordinal ordering from SourceFilesUnder and green after a byte-identical revert. RepoPaths.cs and every production file stay byte-identical; no human checks. Gate 3 removes backlog lines 76 and 78. Branch test/theme-scanner-rows, PR mode.",
+  "pushed": true
+}

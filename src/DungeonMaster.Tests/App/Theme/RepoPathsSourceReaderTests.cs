@@ -7,9 +7,15 @@ namespace DungeonMaster.Tests.App.Theme;
 ///		against vacuity: the glob reader <see cref="RepoPaths.ReadAppSources(string)"/> and the
 ///		named-file reader <see cref="RepoPaths.ReadAppSourceFile(string)"/>.
 ///		<para>
-///		Every layout is CONSTRUCTED in a temporary directory and handed to the internal overloads
-///		that take the directory in place of <see cref="RepoPaths.AppRoot"/>, so the empty glob, the
-///		empty file and the missing file can be built at all; the real checkout holds none of them.
+///		The vacuity cases use layouts CONSTRUCTED in a temporary directory and handed to the
+///		internal overloads that take the directory in place of <see cref="RepoPaths.AppRoot"/>, so
+///		the empty glob, the empty file and the missing file can be built at all; the real checkout
+///		holds none of them.
+///		</para>
+///		<para>
+///		The one equality Theory reads the REAL application tree instead, through the public
+///		<see cref="RepoPaths.ReadAppSources(string)"/>, and holds its paths to the ones
+///		<see cref="RepoPaths.AppSourceFiles(string)"/> returns for the same pattern, in the same order.
 ///		</para>
 /// </summary>
 public sealed class RepoPathsSourceReaderTests : IDisposable
@@ -175,6 +181,24 @@ public sealed class RepoPathsSourceReaderTests : IDisposable
 				],
 				"the reader returns exactly the non-empty matches outside obj and bin, each with its "
 				+ "absolute path and its full text, in ordinal path order");
+	}
+
+	[Theory]
+	[InlineData("*.cs")]
+	[InlineData("*ViewModel.cs")]
+	public void ReadAppSourcesReturnsThePathsAppSourceFilesReturnsInTheSameOrder(string searchPattern)
+	{
+		var paths = RepoPaths
+			.ReadAppSources(searchPattern)
+			.Select(source =>
+				source.Path);
+
+		paths
+			.Should()
+			.Equal(
+				RepoPaths.AppSourceFiles(searchPattern),
+				"the glob reader documents that it reads the same population, in the same order, that "
+				+ "AppSourceFiles returns for the same pattern");
 	}
 
 	[Fact]

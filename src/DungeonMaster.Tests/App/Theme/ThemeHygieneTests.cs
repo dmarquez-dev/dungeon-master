@@ -32,8 +32,8 @@ public class ThemeHygieneTests
 	///		comparison cannot make that mistake in the first place.
 	///		</para>
 	///		<para>
-	///		It is matched in two forms: as an attribute name, and as the <c>Property</c> of a <c>Setter</c> whose <c>Value</c> is bare.
-	///		Both forms use the same <see cref="IsProperty"/> comparison, so <c>IconFontSize</c> is outside the reach of either.
+	///		It is matched in three forms: as an attribute name, as the <c>Property</c> of a <c>Setter</c> whose <c>Value</c> attribute is bare, and as the <c>Property</c> of a <c>Setter</c> whose <c>&lt;Setter.Value&gt;</c> element's text is bare.
+	///		All three forms use the same <see cref="IsProperty"/> comparison, so <c>IconFontSize</c> is outside the reach of each.
 	///		</para>
 	/// </summary>
 	private const string FontSizeProperty = "FontSize";
@@ -41,12 +41,12 @@ public class ThemeHygieneTests
 	/// <summary>
 	///		The XAML property whose bare font-family name this ratchet forbids. See
 	///		<see cref="FontSizeProperty"/> for why this is a name rather than a pattern.
-	///		It is matched in the same two forms, as an attribute name and as a <c>Setter</c>'s <c>Property</c>.
+	///		It is matched in the same three forms: as an attribute name, and as a <c>Setter</c>'s <c>Property</c> with its value in the <c>Value</c> attribute or in a <c>&lt;Setter.Value&gt;</c> element.
 	/// </summary>
 	private const string FontFamilyProperty = "FontFamily";
 
 	/// <summary>
-	///		The local name of the style element whose <c>Property</c> and <c>Value</c> attributes set a property indirectly.
+	///		The local name of the style element whose <c>Property</c> attribute, with its <c>Value</c> attribute or <c>&lt;Setter.Value&gt;</c> element, sets a property indirectly.
 	/// </summary>
 	private const string SetterElement = "Setter";
 
@@ -59,6 +59,11 @@ public class ThemeHygieneTests
 	///		The <c>Setter</c> attribute that carries the value being set.
 	/// </summary>
 	private const string SetterValueAttribute = "Value";
+
+	/// <summary>
+	///		The local name of the <c>Setter</c> child element whose text carries the value being set, the element form of <see cref="SetterValueAttribute"/>.
+	/// </summary>
+	private const string SetterValueElement = "Setter.Value";
 
 	// The C# forms of the two typography literals. (?<![A-Za-z]) keeps IconFontSize out, and
 	// =(?!>) keeps expression-bodied members out. Both patterns match an assignment only —
@@ -155,7 +160,7 @@ public class ThemeHygieneTests
 	/// <summary>
 	///		Asserts that numeric font sizes appear only in the theme dictionaries, in markup and
 	///		in code-behind alike.
-	///		In markup it reads both the attribute form and the <c>Setter</c> form.
+	///		In markup it reads three forms: the attribute form, the <c>Setter</c> <c>Value</c> attribute form and the <c>&lt;Setter.Value&gt;</c> element form.
 	/// </summary>
 	[Fact]
 	public void NoBareFontSizesOutsideTheThemeDictionaries()
@@ -172,7 +177,7 @@ public class ThemeHygieneTests
 	/// <summary>
 	///		Asserts that font family names appear only in the theme dictionaries, in markup and
 	///		in code-behind alike.
-	///		In markup it reads both the attribute form and the <c>Setter</c> form.
+	///		In markup it reads three forms: the attribute form, the <c>Setter</c> <c>Value</c> attribute form and the <c>&lt;Setter.Value&gt;</c> element form.
 	/// </summary>
 	[Fact]
 	public void NoBareFontFamiliesOutsideTheThemeDictionaries()
@@ -243,8 +248,76 @@ public class ThemeHygieneTests
 	}
 
 	/// <summary>
+	///		Asserts that the probe the two typography facts call reports a bare FontSize Setter and a bare FontFamily Setter written in the <c>&lt;Setter.Value&gt;</c> element form, each with its file, the Setter's line and the trimmed text.
+	///		The document is synthetic because no application file carries a <c>Setter.Value</c> element, so nothing else shows that the probe reaches the element form.
+	/// </summary>
+	[Fact]
+	public void ElementFormBareFontSizeAndFontFamilySettersAreReportedByTheTypographyProbe()
+	{
+		// Arrange
+		var document = SyntheticDocument(
+			"<Setter Property=\"FontSize\"><Setter.Value><x:Double>14</x:Double></Setter.Value></Setter>",
+			"<Setter Property=\"FontFamily\"><Setter.Value><x:String>EBGaramondRegular</x:String></Setter.Value></Setter>");
+		var relative = NativeRelativePath(document);
+
+		// Act
+		var fontSizes = XamlPropertyOffenders(
+				[document],
+				FontSizeProperty,
+				IsBareFontSize)
+			.ToList();
+
+		var fontFamilies = XamlPropertyOffenders(
+				[document],
+				FontFamilyProperty,
+				IsBareFontFamily)
+			.ToList();
+
+		// Assert
+		using (new AssertionScope())
+		{
+			fontSizes.Should().Equal($"{relative}:4 -> Setter Property=\"FontSize\" Setter.Value=\"14\"");
+			fontFamilies.Should().Equal($"{relative}:5 -> Setter Property=\"FontFamily\" Setter.Value=\"EBGaramondRegular\"");
+		}
+	}
+
+	/// <summary>
+	///		Asserts that the probe the two typography facts call reports neither a FontSize nor a FontFamily Setter whose <c>&lt;Setter.Value&gt;</c> element holds a <c>StaticResource</c> token reference.
+	///		The FontFamily row is the discriminating one: a reader that took the nested element's attribute values as the value would read <c>DmFontBody</c>, which the FontFamily predicate calls bare.
+	/// </summary>
+	[Fact]
+	public void ElementFormTokenSettersAreNotReportedByTheTypographyProbe()
+	{
+		// Arrange
+		var document = SyntheticDocument(
+			"<Setter Property=\"FontSize\"><Setter.Value><StaticResource Key=\"DmFontSizeBody\" /></Setter.Value></Setter>",
+			"<Setter Property=\"FontFamily\"><Setter.Value><StaticResource Key=\"DmFontBody\" /></Setter.Value></Setter>");
+
+		// Act
+		var fontSizes = XamlPropertyOffenders(
+				[document],
+				FontSizeProperty,
+				IsBareFontSize)
+			.ToList();
+
+		var fontFamilies = XamlPropertyOffenders(
+				[document],
+				FontFamilyProperty,
+				IsBareFontFamily)
+			.ToList();
+
+		// Assert
+		using (new AssertionScope())
+		{
+			fontSizes.Should().BeEmpty();
+			fontFamilies.Should().BeEmpty();
+		}
+	}
+
+	/// <summary>
 	///		Asserts that the allow-list self-check counts a bare Setter as an offence, so an entry whose only offence is a bare Setter is not reported stale.
-	///		The token-valued row is the near miss that keeps the two bare rows from passing on something else in the synthetic document.
+	///		Setters are written in both the <c>Value</c> attribute form and the <c>&lt;Setter.Value&gt;</c> element form.
+	///		The token-valued rows are the near misses that keep the bare rows from passing on something else in the synthetic document.
 	/// </summary>
 	/// <param name="setter">
 	///		The one Setter the synthetic document carries.
@@ -256,6 +329,9 @@ public class ThemeHygieneTests
 	[InlineData("<Setter Property=\"FontSize\" Value=\"14\" />", true)]
 	[InlineData("<Setter Property=\"FontFamily\" Value=\"EBGaramondRegular\" />", true)]
 	[InlineData("<Setter Property=\"FontSize\" Value=\"{StaticResource DmFontSizeBody}\" />", false)]
+	[InlineData("<Setter Property=\"FontSize\"><Setter.Value><x:Double>14</x:Double></Setter.Value></Setter>", true)]
+	[InlineData("<Setter Property=\"FontFamily\"><Setter.Value><x:String>EBGaramondRegular</x:String></Setter.Value></Setter>", true)]
+	[InlineData("<Setter Property=\"FontFamily\"><Setter.Value><StaticResource Key=\"DmFontBody\" /></Setter.Value></Setter>", false)]
 	public void ADocumentWhoseOnlyTypographyIsASetterStillOffendsOnlyWhenTheSetterValueIsBare(
 		string setter,
 		bool expected)
@@ -462,7 +538,7 @@ public class ThemeHygieneTests
 	/// <summary>
 	///		Reports, for every document given, each place an element sets the named property to a value the predicate calls bare, with the file, the line and the offending text.
 	///		This is the one probe the typography facts and their synthetic controls share, so a control cannot stay green while the facts' reach shrinks.
-	///		See <see cref="PropertyOffences"/> for the two forms it reads.
+	///		See <see cref="PropertyOffences"/> for the three forms it reads, the <c>&lt;Setter.Value&gt;</c> element form among them.
 	/// </summary>
 	/// <param name="documents">
 	///		The parsed documents to read.
@@ -499,8 +575,10 @@ public class ThemeHygieneTests
 
 	/// <summary>
 	///		Every place one element sets the named property to a value the predicate calls bare, with the line it is on and the text to report.
-	///		Two forms are read: an attribute whose name is the property, and a <c>Setter</c> whose <c>Property</c> names the property and whose <c>Value</c> is bare.
-	///		Both forms use the <see cref="IsProperty"/> comparison, which is exact where a text pattern was approximate, so IconFontSize and a nameof(FontSize) in prose are outside its reach without a lookbehind.
+	///		Three forms are read: an attribute whose name is the property; a <c>Setter</c> whose <c>Property</c> names the property and whose <c>Value</c> attribute is bare; and a <c>Setter</c> whose <c>Property</c> names the property and whose <c>&lt;Setter.Value&gt;</c> element's text, trimmed, is bare, reported on the Setter's line.
+	///		The two Setter forms are read independently, so a Setter carrying both yields an offence for each bare one, the attribute form first.
+	///		A value held only in a nested element's attributes, such as a <c>StaticResource</c> inside <c>&lt;Setter.Value&gt;</c>, is not read.
+	///		All three forms use the <see cref="IsProperty"/> comparison, which is exact where a text pattern was approximate, so IconFontSize and a nameof(FontSize) in prose are outside its reach without a lookbehind.
 	///		The probe and the allow-list self-check both call this, so the two cannot disagree about what offends.
 	/// </summary>
 	/// <param name="element">
@@ -538,22 +616,50 @@ public class ThemeHygieneTests
 		}
 
 		var setterProperty = element.Attribute(SetterPropertyAttribute);
-		var setterValue = element.Attribute(SetterValueAttribute);
 
 		if (setterProperty is null
-			|| setterValue is null
 			|| !IsProperty(
 				setterProperty.Value,
-				property)
-			|| !isBare(setterValue.Value))
+				property))
 		{
 			yield break;
 		}
 
-		yield return (
-			LineOf(element),
-			$"{SetterElement} {SetterPropertyAttribute}=\"{setterProperty.Value}\" "
-				+ $"{SetterValueAttribute}=\"{setterValue.Value}\"");
+		// The attribute form and the element form are read independently: a Setter carrying both
+		// is invalid XAML but parseable XML, and each bare one is reported, the attribute form first.
+		var setterValue = element.Attribute(SetterValueAttribute);
+
+		if (setterValue is not null
+			&& isBare(setterValue.Value))
+		{
+			yield return (
+				LineOf(element),
+				$"{SetterElement} {SetterPropertyAttribute}=\"{setterProperty.Value}\" "
+					+ $"{SetterValueAttribute}=\"{setterValue.Value}\"");
+		}
+
+		// Compared on the local name for the same reason as the Setter itself. The value is the
+		// element's text, so a value held only in a nested element's attributes, such as
+		// <StaticResource Key="..." />, reads as empty and is bare to neither predicate.
+		foreach (var valueElement in element.Elements())
+		{
+			if (valueElement.Name.LocalName != SetterValueElement)
+			{
+				continue;
+			}
+
+			var value = valueElement.Value.Trim();
+
+			if (!isBare(value))
+			{
+				continue;
+			}
+
+			yield return (
+				LineOf(element),
+				$"{SetterElement} {SetterPropertyAttribute}=\"{setterProperty.Value}\" "
+					+ $"{SetterValueElement}=\"{value}\"");
+		}
 	}
 
 	/// <summary>
@@ -566,7 +672,7 @@ public class ThemeHygieneTests
 	{
 		var lines = new List<string>
 		{
-			"<ContentPage xmlns=\"http://schemas.microsoft.com/dotnet/2021/maui\">",
+			"<ContentPage xmlns=\"http://schemas.microsoft.com/dotnet/2021/maui\" xmlns:x=\"http://schemas.microsoft.com/winfx/2009/xaml\">",
 			"\t<ContentPage.Resources>",
 			"\t\t<Style TargetType=\"Label\">",
 		};
