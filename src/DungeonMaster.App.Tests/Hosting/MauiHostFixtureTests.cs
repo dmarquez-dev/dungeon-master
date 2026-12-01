@@ -63,27 +63,36 @@ public sealed class MauiHostFixtureTests(MauiHostFixture host, ITestOutputHelper
 	}
 
 	/// <summary>
-	///		The host survives startup only because unhandled exceptions on the WinUI dispatcher are
-	///		marked handled. Whatever the recorder holds is written to the test output, with its type
-	///		and its message, so a later startup regression is diagnosable instead of silent.
+	///		Any exception the fixture recorded as marked handled on the WinUI dispatcher carries a
+	///		type and a message. Whatever the recorder holds is written to the test output, with its
+	///		type and its message, so a startup regression is diagnosable instead of silent.
 	/// </summary>
 	/// <remarks>
 	///		<para>
 	///			The old name - <c>EveryExceptionTheHostMarksHandledIsRecordedWithATypeAndAMessage</c> -
 	///			promised a guarantee this test does not give. Its assertions sit inside a loop over
-	///			<c>HandledExceptions</c>, which is empty in a healthy run, so it executes no assertion
-	///			at all. The name now states only the conditional claim it can establish.
+	///			whatever <c>HandledExceptions</c> holds when this fact runs. The recorder is shared by
+	///			the whole collection and cumulative, so it includes the deliberate raise of
+	///			<see cref="HandledExceptionsRecorderTests.AThrowingDispatcherTimerTickIsRecordedAsHandledAndTheHostStillServesInvoke"/>
+	///			whenever that fact ran earlier in the collection. The order of facts within the
+	///			collection is not fixed, so the recorder can also be empty here, and then the loop
+	///			executes no assertion at all. The name states only the conditional claim it can
+	///			establish.
 	///		</para>
 	///		<para>
-	///			It deliberately does NOT assert the recorder is non-empty. The parallelism spike
-	///			measured (Q5, 3 of 3 runs) that an exception raised from a dispatcher callback
-	///			fail-fasts the whole test host process and never reaches the recorder, so a non-empty
-	///			guard here would be a test that cannot pass. contracts/anti-vacuity.md section 4.2.
+	///			It deliberately does NOT assert the recorder is non-empty. Such a guard would pass
+	///			only when <see cref="HandledExceptionsRecorderTests"/> happened to run earlier in the
+	///			shared collection, so it would depend on another test's leftovers; that fact proves
+	///			the recorder fires instead. The parallelism spike measured (Q5, 3 of 3 runs) that an
+	///			exception raised from a DispatcherQueue-posted callback (<c>Dispatcher.Dispatch</c>)
+	///			fail-fasts the whole test host process and never reaches the recorder; that finding
+	///			is confined to such callbacks, and a <c>Microsoft.UI.Xaml.DispatcherTimer</c>
+	///			<c>Tick</c> raise does reach the recorder. contracts/anti-vacuity.md section 4.2.
 	///		</para>
 	/// </remarks>
 	[Fact(DisplayName =
 		"Any exception the host recorded as handled carries a type and a message "
-		+ "(inert while the recorder is empty, which is the healthy state)")]
+		+ "(inert while the recorder is empty)")]
 	public void AnyExceptionTheHostRecordedAsHandledCarriesATypeAndAMessage()
 	{
 		var handled = host.HandledExceptions;

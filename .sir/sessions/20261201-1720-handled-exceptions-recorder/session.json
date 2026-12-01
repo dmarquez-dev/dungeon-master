@@ -1,0 +1,53 @@
+{
+  "id": "20261201-1720-handled-exceptions-recorder",
+  "name": "handled-exceptions-recorder",
+  "scope": "standard",
+  "status": "WRAPPED",
+  "brief": "Prove that MauiHostFixture.HandledExceptions records an exception raised on the WinUI dispatcher. The spec-phase probe found the one surviving raise path: a Microsoft.UI.Xaml.DispatcherTimer Tick handler that throws is recorded and the host stays up, while Dispatcher.Dispatch and async void raises fail-fast the test host. T1 adds HandledExceptionsRecorderTests with one bounded-wait fact (grows by one, exact type and marker, host still serves Invoke). It demonstrates that deleting the Enqueue turns the fact red with the host up, and that deleting args.Handled = true crashes the host. It also rewrites the fixture's HandledExceptions remark: nothing was raised on 2026-09-01, so the mask is load-bearing only once something reaches the handler. T2 corrects MauiHostFixtureTests' type-and-message fact so its name and remarks no longer call an empty recorder healthy or a non-empty guard impossible; its body stays the same. The orchestrator removes the 2026-09-01-teardown-and-lifetime backlog row at Gate 3.",
+  "started": "2026-12-01T17:20:27Z",
+  "ended": "2026-12-01T18:39:32Z",
+  "parent": null,
+  "children": [],
+  "integration": "pr",
+  "branchType": "test",
+  "runs": [
+    {
+      "phase": "discuss",
+      "cc": "a8b84674-f43a-4b9e-a18a-499d37b49fa5",
+      "sir": "1.0.59",
+      "started": "2026-12-01T17:20:27Z",
+      "ended": "2026-12-01T17:23:23Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "spec",
+      "cc": "24d3ea25-0756-4b53-bdc4-6ca8663f666c",
+      "sir": "1.0.59",
+      "started": "2026-12-01T17:24:59Z",
+      "ended": "2026-12-01T17:51:51Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "implement",
+      "cc": "a1b53646-7815-4a14-8551-8af6578061e6",
+      "sir": "1.0.59",
+      "started": "2026-12-01T17:56:14Z",
+      "ended": "2026-12-01T18:19:10Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "review",
+      "cc": "e945cc97-7a0e-410a-85d1-6e0a62bb4844",
+      "sir": "1.0.59",
+      "started": "2026-12-01T18:28:51Z",
+      "ended": "2026-12-01T18:39:32Z",
+      "outcome": "complete"
+    }
+  ],
+  "metrics": {
+    "userInteractions": 3,
+    "escalationsRaised": 0,
+    "reviewRounds": 1
+  },
+  "pushed": true
+}
