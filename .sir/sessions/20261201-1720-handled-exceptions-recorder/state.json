@@ -1,0 +1,41 @@
+{
+  "session": "20261201-1720-handled-exceptions-recorder",
+  "updatedAt": "2026-12-01T18:36:51Z",
+  "worktree": "C:/dm-wt/20261201-1720-handled-exceptions-recorder",
+  "branch": "test/handled-exceptions-recorder",
+  "verification": [
+    {
+      "command": "dotnet build src/DungeonMaster.sln",
+      "runnable": true,
+      "probe": "Build succeeded.    0 Warning(s)    0 Error(s)    Time Elapsed 00:00:45.17"
+    },
+    {
+      "command": "dotnet test src/DungeonMaster.sln --no-build",
+      "runnable": true,
+      "probe": "Passed!  - Failed: 0, Passed: 217 (App.UnitTests); Failed: 0, Passed: 1047 (Tests); Failed: 0, Passed: 149 (App.Tests)"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T1",
+      "status": "done",
+      "startRef": "3719f6f080817d7a9cce887eaed99626229893a3",
+      "model": "opus",
+      "revisionRounds": 1,
+      "commit": "bc761a3"
+    },
+    {
+      "id": "T2",
+      "status": "done",
+      "startRef": "3683dcbce704df82bb45302a247251c836e7fcbf",
+      "model": "opus",
+      "revisionRounds": 0,
+      "commit": "2730bcf"
+    }
+  ],
+  "metrics": {
+    "userInteractions": 3,
+    "escalationsRaised": 0,
+    "reviewRounds": 1
+  }
+}
