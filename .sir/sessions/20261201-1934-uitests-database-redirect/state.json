@@ -1,0 +1,99 @@
+{
+  "session": "20261201-1934-uitests-database-redirect",
+  "updatedAt": "2026-12-01T22:00:02Z",
+  "worktree": "C:/dm-wt/20261201-1934-uitests-database-redirect",
+  "branch": "test/uitests-database-redirect",
+  "verification": [
+    {
+      "command": "dotnet build src/DungeonMaster.sln",
+      "runnable": true,
+      "probe": "Build succeeded.    0 Warning(s)    0 Error(s)    Time Elapsed 00:00:33.70"
+    },
+    {
+      "command": "dotnet test src/DungeonMaster.sln --no-build",
+      "runnable": true,
+      "probe": "Passed!  - Failed: 0, Passed: 217 (App.UnitTests); Failed: 0, Passed: 1047 (Tests); Failed: 0, Passed: 150 (App.Tests); exit=0"
+    },
+    {
+      "command": "dotnet build src/DungeonMaster.App.UiTests/DungeonMaster.App.UiTests.csproj -v m",
+      "runnable": true,
+      "probe": "Build succeeded.    0 Warning(s)    0 Error(s)    Time Elapsed 00:00:04.74"
+    },
+    {
+      "command": "dotnet test src/DungeonMaster.App.UiTests/DungeonMaster.App.UiTests.csproj",
+      "runnable": false,
+      "probe": "re-probed at d89264b (Gate 3): curl -s -m 3 http://127.0.0.1:4723/status exit=7 (no Appium server listening); the suite needs one"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T1",
+      "status": "done",
+      "startRef": "df6074bafaf1d8f05935ee1db58e999ff8bb1695",
+      "model": "opus",
+      "revisionRounds": 0,
+      "commit": "be32694ed68c1ab90909895c12a619a11f1ca241"
+    },
+    {
+      "id": "T2",
+      "status": "done",
+      "startRef": "be32694ed68c1ab90909895c12a619a11f1ca241",
+      "model": "opus",
+      "revisionRounds": 0,
+      "commit": "d89264b2f78779d441bca7ed9525596dbc36bb6d"
+    }
+  ],
+  "metrics": {
+    "userInteractions": 4,
+    "escalationsRaised": 1,
+    "reviewRounds": 0
+  },
+  "escalations": [
+    {
+      "id": "E1",
+      "taskId": "T2",
+      "question": "B5 and B19 require the F2 and F3 runs to print \"Failed 0\", but with --logger \"console;verbosity=detailed\" an all-pass run prints Test Run Successful. / Total tests: N / Passed: N and no Failed line, so the letter cannot hold (T1 A2 has the same wording). How should the criteria read?",
+      "reason": "ambiguous",
+      "options": [
+        {
+          "summary": "Amend B5, B19 and A2: pass evidence is \"Test Run Successful.\" plus Passed: N equal to Total tests: N, with no line containing \"Failed\"; mark met on the existing logs",
+          "rationale": "Matches what the logger prints; red runs print Failed: 1, so the absent line discriminates",
+          "evidence": {
+            "kind": "repo",
+            "sources": [
+              "T2-review/f2.log",
+              "T2-review/f3.log",
+              "T2/f2-E1.log:75"
+            ]
+          }
+        },
+        {
+          "summary": "No amendment; rule at Gate 3 that \"Failed 0\" means a run whose summary carries no failure",
+          "rationale": "Avoids editing frozen text, but the wording stays unmeetable for later readers",
+          "evidence": {
+            "kind": "judgment"
+          }
+        },
+        {
+          "summary": "Amend F2 and F3 to add a logger that prints a Failed count, or drop the detailed logger",
+          "rationale": "Keeps the wording, but the detailed logger is needed to list cases and every demonstration would have to be re-run",
+          "evidence": {
+            "kind": "judgment"
+          }
+        }
+      ],
+      "resolved": true,
+      "answer": "User chose to amend the wording: B5, B19 and T1 A2 take \"Test Run Successful.\" plus Passed: N equal to Total tests: N with no line containing \"Failed\" as the pass evidence, and are marked met on the existing logs; no re-run, no revision round."
+    }
+  ],
+  "amendments": [
+    {
+      "id": "A1",
+      "escalation": "E1",
+      "artifact": "manifest.json",
+      "before": "T1 A2, T2 B5 and T2 B19: the filtered run (F1, F2, F3) lists every test case \"with Failed 0 and a stated total\" (B5: \"prints Failed 0 with a stated total\")",
+      "after": "the filtered run lists every test case and ends \"Test Run Successful.\" with Passed: N equal to Total tests: N and no line containing \"Failed\" (amended by E1)",
+      "inFlight": []
+    }
+  ]
+}

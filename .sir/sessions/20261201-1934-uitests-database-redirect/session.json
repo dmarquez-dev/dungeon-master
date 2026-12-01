@@ -1,0 +1,53 @@
+{
+  "id": "20261201-1934-uitests-database-redirect",
+  "name": "uitests-database-redirect",
+  "scope": "standard",
+  "status": "WRAPPED",
+  "brief": "Stop the out-of-process Appium suite (src/DungeonMaster.App.UiTests) from migrating and writing the user's real database under LocalApplicationData. T1 adds a pure DatabasePathSelection.Select(override, Environment.GetCommandLineArgs(), localAppDataFolder) in DungeonMaster.App, wires it into MauiProgram.CreateMauiApp, rewrites the DatabasePathOverride documentation, and unit-tests every rule in App.UnitTests: a --database-path <fully qualified path> launch switch selects the database; no switch gives today's default; a malformed switch fails startup rather than falling back; a non-blank in-process override still wins and suppresses argument parsing. T2 makes AppSession.Open pass a per-session database under %TEMP%\\DungeonMaster.App.UiTests\\<guid>\\ through the appium:appArguments capability, report it in Describe() and Capabilities, and delete it with its SQLite side files on Dispose, with server-free tests and a README update. Closes backlog row .sir/backlog.md:25; a Gate 3 human check confirms the real database is untouched by an Appium run.",
+  "started": "2026-12-01T19:34:06Z",
+  "ended": "2026-12-01T22:00:02Z",
+  "parent": null,
+  "children": [],
+  "integration": "pr",
+  "branchType": "test",
+  "runs": [
+    {
+      "phase": "discuss",
+      "cc": "a45ea6df-a6e4-428c-a476-22e8e6d4e59c",
+      "sir": "1.0.60",
+      "started": "2026-12-01T19:34:06Z",
+      "ended": "2026-12-01T19:37:18Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "spec",
+      "cc": "a7f56d00-7c02-495a-afdb-8dbeba131721",
+      "sir": "1.0.60",
+      "started": "2026-12-01T19:44:21Z",
+      "ended": "2026-12-01T20:11:26Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "implement",
+      "cc": "d8fd06f3-caf5-4c5d-a2ce-662ec7f26f3a",
+      "sir": "1.0.60",
+      "started": "2026-12-01T20:14:26Z",
+      "ended": "2026-12-01T20:49:50Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "review",
+      "cc": "85f0e891-8b57-400a-9db6-995588f636e1",
+      "sir": "1.0.60",
+      "started": "2026-12-01T20:54:10Z",
+      "ended": "2026-12-01T22:00:02Z",
+      "outcome": "complete"
+    }
+  ],
+  "metrics": {
+    "userInteractions": 4,
+    "escalationsRaised": 1,
+    "reviewRounds": 0
+  },
+  "pushed": true
+}

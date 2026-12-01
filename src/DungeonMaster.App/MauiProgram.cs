@@ -16,17 +16,22 @@ namespace DungeonMaster.App;
 public static class MauiProgram
 {
 	/// <summary>
-	///		Overrides the SQLite file the application migrates and opens. Set before the WinUI
-	///		application starts; read once, inside <see cref="CreateMauiApp"/>. Null, empty or
-	///		whitespace leaves the default location under
-	///		<see cref="Environment.SpecialFolder.LocalApplicationData"/> untouched.
+	///		Overrides, in process, the SQLite file the application migrates and opens. Set before the
+	///		WinUI application starts; read once, inside <see cref="CreateMauiApp"/>. Null, empty or
+	///		whitespace defers to the <see cref="DatabasePathSelection.SwitchName"/> launch switch,
+	///		and the default location under <see cref="Environment.SpecialFolder.LocalApplicationData"/>
+	///		applies only when that switch is absent.
 	/// </summary>
 	/// <remarks>
 	///		A process-wide static rather than a parameter because the only call site is
 	///		<c>MauiWinUIApplication.CreateMauiApp()</c>, which takes none. Single-writer: the test
 	///		host fixture sets it before <c>Application.Start</c> and nothing writes it afterwards.
-	///		It is a declared configuration value, not one inferred from an environment name or an
-	///		environment variable.
+	///		When it is set it wins and the command line is not read, so the test host's own
+	///		arguments cannot redirect the database. The out-of-process route is the launch switch
+	///		<c>--database-path</c>, followed by a fully qualified path, which a process starting the
+	///		application (the UI test harness) passes on its command line; see
+	///		<see cref="DatabasePathSelection"/>. Either route is a declared configuration value, not
+	///		one inferred from an environment name or an environment variable.
 	/// </remarks>
 	public static string? DatabasePathOverride { get; set; }
 
@@ -116,14 +121,12 @@ public static class MauiProgram
 
 		// DatabasePathOverride is read exactly once, here, where the connection string is built.
 		// Setting it after CreateMauiApp has returned has no effect.
-		var databasePathOverride = DatabasePathOverride;
-
-		var dbPath = string.IsNullOrWhiteSpace(databasePathOverride)
-			? Path.Combine(
-				Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-				"DungeonMaster",
-				"dungeon-master.db")
-			: databasePathOverride;
+		// A malformed launch switch throws from the selection and fails startup: the catch below
+		// covers only the file-system and migration steps and deliberately does not reach it.
+		var dbPath = DatabasePathSelection.Select(
+			DatabasePathOverride,
+			Environment.GetCommandLineArgs(),
+			Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData));
 
 		var dbFolder = Path.GetDirectoryName(dbPath);
 		var connectionString = $"Data Source={dbPath}";
