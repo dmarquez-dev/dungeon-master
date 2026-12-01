@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
+using System.IO;
 using System.Linq;
 using System.Threading;
 using OpenQA.Selenium;
@@ -29,23 +30,174 @@ internal sealed class AppSession : IDisposable
 	/// <summary>How long a lookup waits for an element to appear before failing.</summary>
 	internal static readonly TimeSpan ElementTimeout = TimeSpan.FromSeconds(15);
 
+	/// <summary>
+	/// The launch switch whose following argument is the database file the app opens.
+	/// </summary>
+	/// <remarks>
+	/// This mirrors <c>DatabasePathSelection.SwitchName</c> in <c>DungeonMaster.App</c>, the
+	/// declaration the app parses. This project has no reference to the app's assembly, so the value
+	/// is restated here once. <c>AppSessionSwitchParityTests</c> in <c>DungeonMaster.App.UnitTests</c>
+	/// reads this declaration from source and fails when the two differ, so a rename of the app's
+	/// switch cannot silently send Appium runs back to the real database.
+	/// </remarks>
+	internal const string DatabasePathSwitch = "--database-path";
+
+	/// <summary>
+	/// The directory every session's database directory is created under: a folder named for this
+	/// project inside the system temp directory.
+	/// </summary>
+	internal static readonly string SessionDatabaseRoot = Path.Combine(Path.GetTempPath(), "DungeonMaster.App.UiTests");
+
+	/// <summary>The SQLite side files that sit beside a database, by the suffix appended to its path.</summary>
+	private static readonly string[] SideFileSuffixes = ["-journal", "-wal", "-shm"];
+
 	private readonly WindowsDriver _driver;
 	private bool _disposed;
 
-	private AppSession(WindowsDriver driver) => _driver = driver;
+	private AppSession(WindowsDriver driver, string databasePath)
+	{
+		_driver = driver;
+		DatabasePath = databasePath;
+	}
 
 	/// <summary>The session id the server issued. Non-null once the session is open.</summary>
 	internal string SessionId =>
 		_driver.SessionId?.ToString() ?? throw new InvalidOperationException("The driver has no session id.");
 
+	/// <summary>
+	/// The database file this session's app was launched against, through <see cref="DatabasePathSwitch"/>.
+	/// </summary>
+	internal string DatabasePath { get; }
+
 	/// <summary>The capabilities this session was opened with, for the run's own evidence.</summary>
-	internal static IReadOnlyDictionary<string, object> Capabilities(string appExecutablePath) =>
+	internal static IReadOnlyDictionary<string, object> Capabilities(string appExecutablePath, string databasePath) =>
 		new Dictionary<string, object>(StringComparer.Ordinal)
 		{
 			["platformName"] = "Windows",
 			["appium:automationName"] = "Windows",
 			["appium:app"] = appExecutablePath,
+			["appium:appArguments"] = DatabaseArguments(databasePath),
 		};
+
+	/// <summary>
+	/// A new database path for one session: <c>dungeon-master.db</c> in a directory of its own under
+	/// <see cref="SessionDatabaseRoot"/>. Creates nothing on disk.
+	/// </summary>
+	internal static string CreateDatabasePath() =>
+		Path.Combine(SessionDatabaseRoot, Guid.NewGuid().ToString("N"), "dungeon-master.db");
+
+	/// <summary>
+	/// The app's launch arguments that select <paramref name="databasePath"/>: the switch, one space,
+	/// then the path in double quotes.
+	/// </summary>
+	/// <remarks>
+	/// The two refused shapes are the ones the Windows argument-splitting rules would change inside
+	/// a quoted value: a <c>"</c> ends the quote, and a backslash before the closing quote escapes
+	/// it. A Windows path cannot contain <c>"</c>, and a path to a file never ends in a backslash.
+	/// </remarks>
+	/// <exception cref="ArgumentException">
+	/// <paramref name="databasePath"/> is null, empty or whitespace, contains <c>"</c>, or ends with a
+	/// backslash.
+	/// </exception>
+	internal static string DatabaseArguments(string databasePath)
+	{
+		if (string.IsNullOrWhiteSpace(databasePath)
+			|| databasePath.Contains('"', StringComparison.Ordinal)
+			|| databasePath.EndsWith('\\'))
+		{
+			throw new ArgumentException(
+				$"The database path '{databasePath}' cannot be passed as a quoted launch argument: it is blank, contains a double quote, or ends with a backslash.",
+				nameof(databasePath));
+		}
+
+		return DatabasePathSwitch + " \"" + databasePath + "\"";
+	}
+
+	/// <summary>
+	/// Deletes a session database and its SQLite side files, then its directory if that is left empty.
+	/// </summary>
+	/// <remarks>
+	/// <para>
+	/// Only a path whose directory's parent is <see cref="SessionDatabaseRoot"/> is accepted, so this
+	/// cannot be pointed at the real database. Exactly four files are deleted: the database and its
+	/// <c>-journal</c>, <c>-wal</c> and <c>-shm</c> files. No other file is touched, and the
+	/// directory is removed only when nothing else is in it.
+	/// </para>
+	/// <para>
+	/// A file the app still holds open is retried through <see cref="WaitUntil"/>, bounded by
+	/// <see cref="ConditionTimeout"/>.
+	/// </para>
+	/// </remarks>
+	/// <returns>Whether all four named files are absent on return.</returns>
+	/// <exception cref="ArgumentException">
+	/// <paramref name="databasePath"/> is null, empty or whitespace, or its directory's parent is not
+	/// <see cref="SessionDatabaseRoot"/>. Nothing is deleted.
+	/// </exception>
+	internal static bool DeleteSessionDatabase(string databasePath)
+	{
+		if (string.IsNullOrWhiteSpace(databasePath))
+		{
+			throw new ArgumentException("A session database path must not be blank.", nameof(databasePath));
+		}
+
+		var fullPath = Path.GetFullPath(databasePath);
+		var directory = Path.GetDirectoryName(fullPath);
+		var parent = directory is null ? null : Path.GetDirectoryName(directory);
+		var root = Path.TrimEndingDirectorySeparator(Path.GetFullPath(SessionDatabaseRoot));
+
+		if (parent is null
+			|| !string.Equals(Path.TrimEndingDirectorySeparator(Path.GetFullPath(parent)), root, StringComparison.OrdinalIgnoreCase))
+		{
+			throw new ArgumentException(
+				$"Refusing to delete '{databasePath}': its directory's parent is not the session database root '{root}'.",
+				nameof(databasePath));
+		}
+
+		string[] files = [fullPath, .. SideFileSuffixes.Select(suffix => fullPath + suffix)];
+
+		var allAbsent = WaitUntil(() => files.Select(TryDeleteFile).ToArray().All(absent => absent));
+
+		if (Directory.Exists(directory) && !Directory.EnumerateFileSystemEntries(directory).Any())
+		{
+			try
+			{
+				Directory.Delete(directory, recursive: false);
+			}
+			catch (IOException)
+			{
+				// Ignorable: something appeared in the directory between the check and the delete. It
+				// is left under the system temp directory, and no file it holds was one this method named.
+			}
+		}
+
+		return allAbsent;
+	}
+
+	/// <summary>Deletes one file if it exists; returns whether it is absent afterwards.</summary>
+	private static bool TryDeleteFile(string path)
+	{
+		if (!File.Exists(path))
+		{
+			return true;
+		}
+
+		try
+		{
+			File.Delete(path);
+		}
+		catch (IOException)
+		{
+			// Retried: the app may not have released the file yet. WaitUntil re-attempts it.
+			return false;
+		}
+		catch (UnauthorizedAccessException)
+		{
+			// Retried for the same reason: Windows reports a file pending release this way too.
+			return false;
+		}
+
+		return !File.Exists(path);
+	}
 
 	/// <summary>
 	/// Launches the app under Appium and returns the open session.
@@ -55,19 +207,27 @@ internal sealed class AppSession : IDisposable
 	/// documents in its own README: <c>platformName</c> <c>windows</c>, <c>appium:automationName</c>
 	/// <c>windows</c>, and <c>appium:app</c> set to the full path of a classic app. No AUMID form is
 	/// used, because the app has no package identity.
+	/// <para>
+	/// The app is launched against a database of this session's own, through
+	/// <c>appium:appArguments</c>, which the same README documents as a single string. The real
+	/// local database is never opened.
+	/// </para>
 	/// </remarks>
 	internal static AppSession Open()
 	{
+		var databasePath = CreateDatabasePath();
+
 		var options = new AppiumOptions
 		{
 			PlatformName = "Windows",
 			AutomationName = "Windows",
 			App = UiTestEnvironment.AppExecutablePath,
 		};
+		options.AddAdditionalAppiumOption("appium:appArguments", DatabaseArguments(databasePath));
 
 		var driver = new WindowsDriver(UiTestEnvironment.ServerUri, options, TimeSpan.FromMinutes(3));
 		driver.Manage().Timeouts().ImplicitWait = ElementTimeout;
-		return new AppSession(driver);
+		return new AppSession(driver, databasePath);
 	}
 
 	/// <summary>
@@ -208,9 +368,12 @@ internal sealed class AppSession : IDisposable
 	/// <summary>A one-line description of this session, for console evidence.</summary>
 	internal string Describe() => string.Create(
 		CultureInfo.InvariantCulture,
-		$"session={SessionId} app={UiTestEnvironment.AppExecutablePath} server={UiTestEnvironment.ServerUri}");
+		$"session={SessionId} app={UiTestEnvironment.AppExecutablePath} server={UiTestEnvironment.ServerUri} database={DatabasePath}");
 
-	/// <summary>Ends the session, which closes the application window it launched.</summary>
+	/// <summary>
+	/// Ends the session, which closes the application window it launched, then deletes the
+	/// session's database.
+	/// </summary>
 	public void Dispose()
 	{
 		if (_disposed)
@@ -225,7 +388,17 @@ internal sealed class AppSession : IDisposable
 		}
 		finally
 		{
-			_driver.Dispose();
+			try
+			{
+				_driver.Dispose();
+			}
+			finally
+			{
+				// A false result is deliberately not thrown. Throwing from Dispose would replace the
+				// test's own failure, and the leftover sits under the system temp directory, at the
+				// path this session's Describe() line names.
+				_ = DeleteSessionDatabase(DatabasePath);
+			}
 		}
 	}
 }

@@ -62,6 +62,13 @@ dotnet test src/DungeonMaster.App.UiTests/DungeonMaster.App.UiTests.csproj --log
 located, the click, the resulting popup title) is what makes a passing run readable as something
 other than a green tick.
 
+The facts about each session's own database (how its path is chosen and quoted, and what `Dispose`
+deletes) need no Appium server and no built app. Run them alone with:
+
+```
+dotnet test src/DungeonMaster.App.UiTests/DungeonMaster.App.UiTests.csproj --no-build --filter "FullyQualifiedName~DungeonMaster.App.UiTests.AppSessionDatabaseTests" --logger "console;verbosity=detailed"
+```
+
 Stop the server when finished. Each test quits its own driver, which normally closes the app window
 it launched. That is not a guarantee: after a run in which a test FAILED, one
 `DungeonMaster.App.exe` was measured still running with the driver already quit (2026-09-04). Check
@@ -166,10 +173,14 @@ and edits no `.xaml` file.**
   the desktop's foreground keyboard focus is shared, so two collections at once would have one
   test's `Tab` land in another test's window.
 
-- The app under test uses the **real** local database under
-  `%LOCALAPPDATA%\DungeonMaster\dungeon-master.db`. These tests only read it: the create popup is
-  opened and never confirmed, so no dungeon is written. A test that confirms a create would need a
-  database seam the app does not currently expose to an out-of-process runner.
+- The app under test never opens the real local database under
+  `%LOCALAPPDATA%\DungeonMaster\dungeon-master.db`. Each session launches the app with
+  `--database-path` pointing at a file of its own,
+  `<system temp>\DungeonMaster.App.UiTests\<guid>\dungeon-master.db`, passed through the
+  `appium:appArguments` capability. The session prints that path in its `Describe()` line, and on
+  `Dispose` deletes it with its SQLite `-journal`, `-wal` and `-shm` side files, then the directory
+  if nothing else is in it. A file the app still holds open is left in place rather than failing
+  the test, at the path the `Describe()` line named.
 - The project targets plain `net10.0`. The `System.Drawing.Common` platform annotations that
   `Appium.WebDriver` drags in produce no `CA1416` here, measured on 2026-09-04: nothing in this
   project touches a `System.Drawing` type. If a future test does, move the project to
