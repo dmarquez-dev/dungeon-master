@@ -1,0 +1,43 @@
+{
+  "session": "20261130-2333-theme-scanner-rows",
+  "updatedAt": "2026-12-01T16:39:47Z",
+  "worktree": "C:/dm-wt/20261130-2333-theme-scanner-rows",
+  "branch": "test/theme-scanner-rows",
+  "verification": [
+    {
+      "command": "dotnet build src/DungeonMaster.sln",
+      "runnable": true,
+      "probe": "Build succeeded. 0 Warning(s) 0 Error(s) Time Elapsed 00:00:30.40"
+    },
+    {
+      "command": "dotnet test src/DungeonMaster.sln --no-build",
+      "runnable": true,
+      "probe": "Passed! - Failed: 0, Passed: 217 (App.UnitTests); Passed! - Failed: 0, Passed: 1040 (DungeonMaster.Tests); Passed! - Failed: 0, Passed: 149 (App.Tests); exit=0"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T1",
+      "status": "done",
+      "startRef": "695bab24ddbbe0d23691fbdd8a6c7ba09a137f43",
+      "model": "opus",
+      "revisionRounds": 0,
+      "commit": "1b10c8bb7d0e5138b1b45f55b13a14f5d5591e12"
+    },
+    {
+      "id": "T2",
+      "status": "done",
+      "startRef": "1b10c8bb7d0e5138b1b45f55b13a14f5d5591e12",
+      "model": "opus",
+      "revisionRounds": 0,
+      "commit": "c50d12d122a4ca420cc425638ca8a9fb51283da7"
+    }
+  ],
+  "escalations": [],
+  "amendments": [],
+  "metrics": {
+    "userInteractions": 3,
+    "escalationsRaised": 0,
+    "reviewRounds": 0
+  }
+}
