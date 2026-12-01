@@ -129,11 +129,20 @@ public sealed class MauiHostFixture : IDisposable
 	///			identified there).
 	///		</para>
 	///		<para>
-	///			Measured on 2026-09-01 in this configuration: nothing was raised. This collection was
-	///			empty after a full run, and removing <c>args.Handled = true</c> altogether left all
-	///			four host tests passing. The mask is retained as a safety net rather than as
-	///			something observed to be load-bearing, and every exception it swallows lands here so
-	///			the mask can never be blanket: a startup regression is readable instead of silent.
+	///			Measured on 2026-09-01 in this configuration: nothing was raised on the dispatcher, so
+	///			this collection was empty after a full run and the <c>args.Handled = true</c> mask
+	///			was never exercised in that run. That is why removing the mask then left all four
+	///			host tests passing. The mask is load-bearing once an exception reaches the
+	///			<c>UnhandledException</c> handler: measured on 2026-12-01, with
+	///			<c>args.Handled = true</c> removed, the raise in
+	///			<see cref="HandledExceptionsRecorderTests.AThrowingDispatcherTimerTickIsRecordedAsHandledAndTheHostStillServesInvoke"/>
+	///			crashes the test host. An exception raised from a DispatcherQueue-posted callback,
+	///			such as <c>Dispatcher.Dispatch</c> or an <c>async void</c> continuation, fail-fasts the
+	///			process and never reaches the handler at all (spike-parallelism-report.md, Q5, for
+	///			<c>Dispatcher.Dispatch</c>; measured on 2026-12-01 for the <c>async void</c> case).
+	///			That fact is the test that proves the recorder fires, and every exception the mask
+	///			swallows lands here so the mask can never be blanket: a startup regression is
+	///			readable instead of silent.
 	///		</para>
 	///		<para>
 	///			This member is an addition to section 1 of contracts/maui-host-fixture.md, made under
