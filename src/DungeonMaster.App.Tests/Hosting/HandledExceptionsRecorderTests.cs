@@ -10,7 +10,8 @@ namespace DungeonMaster.App.Tests.Hosting;
 ///			because that path reaches <c>Application.UnhandledException</c>. A raise from a
 ///			DispatcherQueue-posted callback - <c>Dispatcher.Dispatch</c> or an <c>async void</c>
 ///			continuation - fail-fasts the test host instead and never reaches the recorder
-///			(spike-parallelism-report.md, Q5).
+///			(spike-parallelism-report.md, Q5, for <c>Dispatcher.Dispatch</c>; measured on
+///			2026-12-01 for the <c>async void</c> case).
 ///		</para>
 ///		<para>
 ///			The recorder is shared by the whole collection, so the fact compares counts taken before
