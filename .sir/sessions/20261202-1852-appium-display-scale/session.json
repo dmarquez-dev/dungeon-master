@@ -1,0 +1,53 @@
+{
+  "id": "20261202-1852-appium-display-scale",
+  "name": "appium-display-scale",
+  "scope": "standard",
+  "status": "WRAPPED",
+  "brief": "Make the floor-sidebar Appium size ratchets in src/DungeonMaster.App.UiTests/FloorSidebarAutomationTests.cs compare DIU with DIU. A new DisplayScale type reads GetDpiForWindow on the app window (handle from the window element's NativeWindowHandle), divides by 96, fails loudly on any unreadable value, and converts each pixel measurement to DIU before it meets the 23, 14 and toggle-width thresholds; every measuring fact logs the scale and both units, and a new control fact checks the scale. DisplayScaleTests prove the conversion without Appium, including the backlog row's two failure cases, with injected defects. The class remarks and the UiTests README drop the false claim that a display change cannot redden the tests. No app code changes. The Appium facts run only at Gate 3, by the user. Closes the backlog row 'Make the Appium size ratchets compare like units'.",
+  "started": "2026-12-02T18:52:21Z",
+  "ended": "2026-12-02T20:32:26Z",
+  "pushed": true,
+  "parent": null,
+  "children": [],
+  "integration": "pr",
+  "branchType": "test",
+  "runs": [
+    {
+      "phase": "discuss",
+      "cc": "65693f79-2cfc-44c2-8047-23b3704ecd95",
+      "sir": "1.0.62",
+      "started": "2026-12-02T18:52:21Z",
+      "ended": "2026-12-02T18:57:44Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "spec",
+      "cc": "90ed7b8e-3ec0-4ab3-bf91-5fdceabe5beb",
+      "sir": "1.0.62",
+      "started": "2026-12-02T18:59:19Z",
+      "ended": "2026-12-02T19:24:17Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "implement",
+      "cc": "79f3b660-93bf-4fea-b1f5-bde3f9e973ef",
+      "sir": "1.0.62",
+      "started": "2026-12-02T19:26:27Z",
+      "ended": "2026-12-02T19:50:54Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "review",
+      "cc": "5d4e8a45-afa3-49e7-ba5f-23bdf43836e6",
+      "sir": "1.0.62",
+      "started": "2026-12-02T19:53:50Z",
+      "ended": "2026-12-02T20:32:26Z",
+      "outcome": "complete"
+    }
+  ],
+  "metrics": {
+    "userInteractions": 3,
+    "escalationsRaised": 0,
+    "reviewRounds": 3
+  }
+}

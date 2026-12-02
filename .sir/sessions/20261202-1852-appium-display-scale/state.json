@@ -1,0 +1,51 @@
+{
+  "session": "20261202-1852-appium-display-scale",
+  "updatedAt": "2026-12-02T20:28:21Z",
+  "worktree": "C:/dm-wt/20261202-1852-appium-display-scale",
+  "branch": "test/appium-display-scale",
+  "verification": [
+    {
+      "command": "dotnet build src/DungeonMaster.App.UiTests/DungeonMaster.App.UiTests.csproj -v m",
+      "runnable": true,
+      "probe": "Build succeeded. 0 Warning(s) 0 Error(s)"
+    },
+    {
+      "command": "dotnet test src/DungeonMaster.App.UiTests/DungeonMaster.App.UiTests.csproj --no-build --filter \"FullyQualifiedName~DungeonMaster.App.UiTests.AppSessionDatabaseTests\"",
+      "runnable": true,
+      "probe": "Passed!  - Failed:     0, Passed:    17, Skipped:     0, Total:    17, Duration: 1 s - DungeonMaster.App.UiTests.dll (net10.0)"
+    },
+    {
+      "command": "dotnet test src/DungeonMaster.App.UnitTests/DungeonMaster.App.UnitTests.csproj",
+      "runnable": true,
+      "probe": "Passed!  - Failed:     0, Passed:   238, Skipped:     0, Total:   238, Duration: 877 ms - DungeonMaster.App.UnitTests.dll (net10.0)"
+    },
+    {
+      "command": "dotnet test src/DungeonMaster.App.UiTests/DungeonMaster.App.UiTests.csproj --filter \"FullyQualifiedName~DungeonMaster.App.UiTests.FloorSidebarAutomationTests\"",
+      "runnable": true,
+      "probe": "run by the user at Gate 3 (human check H1, 2026-12-02) against an Appium server on the worktree build at 370bfcc: 10 of 10 passed, scale line dpi=120 factor=1.25, size lines in px = DIU form (user's report)"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T1",
+      "status": "done",
+      "startRef": "f7a9bedbb2044182df774c30d3415bc9f804d269",
+      "revisionRounds": 2,
+      "model": "opus",
+      "commit": "85848b3d043b9373fa014ded6474bb75919220ee"
+    },
+    {
+      "id": "T2",
+      "status": "done",
+      "startRef": "f441e3722bfaaa0fd0d1794283beb2dfb2782265",
+      "revisionRounds": 1,
+      "model": "opus",
+      "commit": "cfd424e5dcefe93daacb8f8d8f6342450527a704"
+    }
+  ],
+  "metrics": {
+    "userInteractions": 3,
+    "escalationsRaised": 0,
+    "reviewRounds": 3
+  }
+}
