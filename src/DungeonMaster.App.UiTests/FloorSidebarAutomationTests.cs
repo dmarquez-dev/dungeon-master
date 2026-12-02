@@ -202,7 +202,7 @@ public sealed class FloorSidebarAutomationTests
 	// ---------------------------------------------------------------- controls
 
 	/// <summary>
-	/// THE APPARATUS CONTROL for all four facts below. If this reddens, nothing else in this
+	/// THE APPARATUS CONTROL for every other fact in this class. If this reddens, nothing else in this
 	/// class means anything: the session did not reach a detail page carrying floors, so every
 	/// other failure here is a broken apparatus rather than a detected defect.
 	/// </summary>
@@ -215,7 +215,7 @@ public sealed class FloorSidebarAutomationTests
 		_output.WriteLine(Line($"{FloorCardId} count = {cards.Count}"));
 
 		cards.Should().NotBeEmpty(
-			because: "every fact in this class reads a floor card's contents, so a detail page with no floors makes them all meaningless");
+			because: "every fact in this class opens its session on a detail page it expects to carry floors, so a detail page with no floors leaves every other result here a broken apparatus rather than a detected defect");
 	}
 
 	/// <summary>
