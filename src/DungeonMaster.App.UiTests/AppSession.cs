@@ -299,12 +299,25 @@ internal sealed class AppSession : IDisposable
 	/// asking whether something is ABSENT would block for the full timeout before answering, and
 	/// the answer would be the same.
 	/// </remarks>
-	internal int CountElements(string automationId)
+	internal int CountElements(string automationId) =>
+		CountMatches(MobileBy.AccessibilityId(automationId));
+
+	/// <summary>
+	///		How many elements currently match <paramref name="xpath"/>, with no waiting at all.
+	/// </summary>
+	/// <remarks>
+	///		The implicit wait is dropped to zero for the duration and restored afterwards, as <see cref="CountElements"/> does.
+	///		A caller waiting for a match re-reads this through <see cref="WaitUntil"/>, so each read answers at once instead of blocking for <see cref="ElementTimeout"/>.
+	/// </remarks>
+	internal int CountElementsByXPath(string xpath) =>
+		CountMatches(By.XPath(xpath));
+
+	private int CountMatches(By by)
 	{
 		_driver.Manage().Timeouts().ImplicitWait = TimeSpan.Zero;
 		try
 		{
-			return _driver.FindElements(MobileBy.AccessibilityId(automationId)).Count;
+			return _driver.FindElements(by).Count;
 		}
 		finally
 		{

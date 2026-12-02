@@ -98,8 +98,20 @@ public sealed class FloorSidebarAutomationTests
 	/// <summary>
 	///		The name the seeding route types into <see cref="CreateDungeonNameEntryId"/>.
 	///		Any non-blank value enables CREATE; this one says where the dungeon came from.
+	///		The route also reads it back from the detail page, through <see cref="LoadedDungeonNameXPath"/>, as its sign that the page has loaded the dungeon.
 	/// </summary>
 	private const string SeededDungeonName = "Floor sidebar test dungeon";
+
+	/// <summary>
+	///		The detail page's dungeon-name label once it reads <see cref="SeededDungeonName"/>: an element of that name sharing a parent with <c>DungeonNotebookButton</c>, its sibling in DungeonDetailPage.xaml.
+	/// </summary>
+	/// <remarks>
+	///		The label binds <c>Dungeon.Name</c>, and the page's view model leaves <c>Dungeon</c> null until a load that found the dungeon completes (<c>Repopulate</c> in DungeonDetailViewModel.cs).
+	///		So the label carries the name only once the page has loaded its dungeon.
+	///		It declares no AutomationId and is not given one, so it is reached structurally, as <see cref="ScrollViewportXPath"/> is, and anchoring on the notebook button keeps an element elsewhere that shows the same name from matching.
+	///		This route has not been run against an Appium server: it rests on the two being siblings in the XAML.
+	/// </remarks>
+	private const string LoadedDungeonNameXPath = $"//*[@AutomationId='DungeonNotebookButton']/../*[@Name='{SeededDungeonName}']";
 
 	/// <summary>The card-body layout of one floor. Contract C2 section 1.</summary>
 	private const string FloorCardId = "FloorCard";
@@ -469,6 +481,9 @@ public sealed class FloorSidebarAutomationTests
 	/// <remarks>
 	///		No file is written from test code and the app's assemblies are not referenced, so the database holds only what the app itself stored.
 	///		CREATE stays disabled while the name is blank, so the route waits for it to report Enabled before clicking it.
+	///		The route clicks <c>AddFloorButton</c> only once the detail page shows the seeded name, which it does only after its first load of the dungeon completes.
+	///		Clicking sooner is not safe: adding a floor reloads the dungeon (<c>AddFloorAsync</c> in FloorListViewModel.cs), nothing orders that reload against the first load, and whichever completes last repopulates the floor list.
+	///		The button is present before that, because it is declared in the page's XAML rather than bound to the load, so its presence is not the signal.
 	///		The seed session ends through <see cref="AppSession.EndKeepingDatabase"/>, which keeps the database for the relaunch.
 	///		If any step fails, the seed session's Dispose deletes the database; if ending the session fails, the database is deleted here.
 	/// </remarks>
@@ -488,6 +503,10 @@ public sealed class FloorSidebarAutomationTests
 			confirm.Click();
 
 			session.FindAllElements(EditDungeonButtonId)[0].Click();
+
+			var loaded = AppSession.WaitUntil(() => session.CountElementsByXPath(LoadedDungeonNameXPath) > 0);
+			loaded.Should().BeTrue(
+				because: $"the detail page shows '{SeededDungeonName}' only once it has loaded the dungeon, and the floor is added only after that load");
 			session.WaitForElement(AddFloorButtonId).Click();
 			_ = session.WaitForElement(FloorCardId);
 		}

@@ -103,8 +103,9 @@ populates a database of its own through the UI, then measures a fresh launch of 
 1. A seed session launches on a new session database and creates a dungeon: it clicks
    `CreateDungeonButton`, types a name into `CreateDungeonNameEntry`, waits for
    `CreateDungeonConfirmButton` to report enabled and clicks it. It then opens that dungeon with
-   `EditDungeonButton`, presses `AddFloorButton`, waits for a `FloorCard`, and ends keeping its
-   database (`AppSession.EndKeepingDatabase`).
+   `EditDungeonButton`, waits until the detail page shows the dungeon's name, presses
+   `AddFloorButton`, waits for a `FloorCard`, and ends keeping its database
+   (`AppSession.EndKeepingDatabase`).
 2. A second session relaunches the app on that same database (`AppSession.Open(string)`), clicks
    `EditDungeonButton`, and waits for a `FloorCard`. This is the session every fact measures, and
    its `Dispose` deletes the database.
@@ -114,10 +115,17 @@ lives in the page's transient view model. A fresh launch shows the floor collaps
 page entry, which is the state every fact starts from. Both sessions print a `Describe()` line, and
 both are written to name the same `database=` path.
 
-**The seeding route has not been run against an Appium server.** The change that added it could
-not run it: this suite is outside `src/DungeonMaster.sln` and no Appium server was available. In
-particular, typing into a MAUI `Entry` through the driver's `SendKeys` is unmeasured in this app.
-The first run with a server is what settles it.
+The seed session waits for the name because the page shows it only once its first load of the
+dungeon has completed. Adding a floor reloads the dungeon, and nothing orders that reload against
+the first load, so a floor added sooner can be missing from the sidebar the seed session waits on.
+
+**The seeding route as it now stands has not been run against an Appium server.** The change that
+added it could not run it: this suite is outside `src/DungeonMaster.sln` and no Appium server was
+available. Its first run with a server failed in the seed session: no `FloorCard` appeared after
+the `AddFloorButton` click. The cause of that failure was not established, and the wait for the
+dungeon's name was added after that run and has not been run itself. In particular, whether typing
+into a MAUI `Entry` through the driver's `SendKeys` stores exactly the typed text is unmeasured in
+this app. The next run with a server is what settles it.
 
 The facts' measurements below were proven on **2026-09-14**, against the route the class used
 before the seeding route replaced it. Each fact names the control that stays green when it
