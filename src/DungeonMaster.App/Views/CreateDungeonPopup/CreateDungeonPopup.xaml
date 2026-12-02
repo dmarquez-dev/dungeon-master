@@ -82,6 +82,7 @@
                         Style="{StaticResource DmBorderParchmentStyle}"
                         Padding="{StaticResource DmPaddingControl}">
                         <Entry
+                            AutomationId="CreateDungeonNameEntry"
                             Style="{StaticResource DmEntryParchment}"
                             Text="{Binding Name, Mode=TwoWay}"
                             Placeholder="Enter dungeon name" />
@@ -124,6 +125,7 @@
                     <Button
                         Grid.Column="1"
                         Text="CREATE"
+                        AutomationId="CreateDungeonConfirmButton"
                         Style="{StaticResource DmConfirmButton}"
                         Command="{Binding CreateCommand, x:DataType={x:Null}}"
                         CharacterSpacing="1">
