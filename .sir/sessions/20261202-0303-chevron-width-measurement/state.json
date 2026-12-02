@@ -1,0 +1,92 @@
+{
+  "session": "20261202-0303-chevron-width-measurement",
+  "updatedAt": "2026-12-02T18:37:53Z",
+  "worktree": "C:/dm-wt/20261202-0303-chevron-width-measurement",
+  "branch": "docs/chevron-width-measurement",
+  "verification": [
+    {
+      "command": "dotnet build src/DungeonMaster.sln",
+      "runnable": true,
+      "probe": "Build succeeded.    0 Warning(s)    0 Error(s)    Time Elapsed 00:00:29.22"
+    },
+    {
+      "command": "dotnet test src/DungeonMaster.sln --no-build",
+      "runnable": true,
+      "probe": "Passed!  - Failed: 0, Passed: 238 (App.UnitTests); Failed: 0, Passed: 1047 (Tests); Failed: 0, Passed: 150 (App.Tests); exit=0"
+    },
+    {
+      "command": "dotnet build src/DungeonMaster.App/DungeonMaster.App.csproj -f net10.0-windows10.0.19041.0 -c Debug",
+      "runnable": true,
+      "probe": "Build succeeded.    0 Warning(s)    0 Error(s)    Time Elapsed 00:00:04.57"
+    },
+    {
+      "command": "dotnet build src/DungeonMaster.App.UiTests/DungeonMaster.App.UiTests.csproj -v m",
+      "runnable": true,
+      "probe": "Build succeeded.    0 Warning(s)    0 Error(s)    Time Elapsed 00:00:01.48"
+    },
+    {
+      "command": "dotnet test src/DungeonMaster.App.UiTests/DungeonMaster.App.UiTests.csproj --no-build --filter \"FullyQualifiedName~DungeonMaster.App.UiTests.FloorSidebarAutomationTests\" --logger \"console;verbosity=detailed\"",
+      "runnable": true,
+      "probe": "Total tests: 9     Passed: 9 (Appium 3.7.0 server started by the spec phase; saved as measurement-run.log)"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T1",
+      "status": "done",
+      "startRef": "3bded2a01ef2a2fddaf52df3363f33b74a2caf15",
+      "model": "opus",
+      "revisionRounds": 0,
+      "commit": "0a7ab7d67b3efc0c88448ec9c2c399648cb1e2c3"
+    },
+    {
+      "id": "T2",
+      "status": "done",
+      "startRef": "0a7ab7d67b3efc0c88448ec9c2c399648cb1e2c3",
+      "model": "opus",
+      "revisionRounds": 0,
+      "commit": "34394537110e9cedc0522372a22f96d4ea8824ad"
+    }
+  ],
+  "escalations": [
+    {
+      "id": "E1",
+      "question": "Who runs the Appium measurement the rewording depends on?",
+      "reason": "ambiguous",
+      "resolved": true,
+      "answer": "The session runs it during spec, before Gate 2, so the criteria quote the measured figure. Done: FloorExpandToggle[0] size = 21x55 at 1.25 scale, recorded in measurement.md.",
+      "options": [
+        {
+          "summary": "The session runs it during spec, before Gate 2",
+          "rationale": "Appium 3.7.0 and windows@6.1.1 are installed here, so the criteria can quote a measured figure instead of a conditional one",
+          "evidence": {
+            "kind": "repo",
+            "sources": [
+              "src/DungeonMaster.App.UiTests/README.md",
+              ".sir/lessons.md"
+            ]
+          }
+        },
+        {
+          "summary": "The user runs it and pastes the size line",
+          "rationale": "Keeps the session off the desktop while the app drives",
+          "evidence": {
+            "kind": "judgment"
+          }
+        },
+        {
+          "summary": "The user runs it at Gate 3, with criteria conditional on the outcome",
+          "rationale": "Defers the measurement to the human check",
+          "evidence": {
+            "kind": "judgment"
+          }
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "userInteractions": 3,
+    "escalationsRaised": 1,
+    "reviewRounds": 0
+  }
+}
