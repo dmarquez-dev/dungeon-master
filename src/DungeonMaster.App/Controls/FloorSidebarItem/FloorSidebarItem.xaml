@@ -126,9 +126,12 @@
 
                      MinimumWidthRequest is 0 on THIS BUTTON ONLY, AT THE USER'S CHOICE: the 44
                      minimum width left visible space around the chevron, both from the card's
-                     left edge and before the floor name. With it zeroed, the width is the glyph
-                     plus the 2 + 2 of horizontal padding, below Microsoft's 23-DIU minimum, which
-                     the user accepted; the card-body tap above remains the larger target for the
+                     left edge and before the floor name. With it zeroed, the width measured
+                     21 pixels at 1.25 display scale on 2026-12-01, which is 16.8 DIU, below
+                     Microsoft's 23-DIU minimum, which the user accepted. That this width is the
+                     glyph plus the 2 + 2 of horizontal padding is predicted, not measured: a pixel
+                     width cannot separate the glyph's advance from the padding or any native
+                     Button chrome. The card-body tap above remains the larger target for the
                      same action. Top and bottom padding stay 4, as DmPaddingCompact has them, and
                      the whole inset comes from DmPaddingIconToggle.
 

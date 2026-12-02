@@ -1,0 +1,53 @@
+{
+  "id": "20261202-0303-chevron-width-measurement",
+  "name": "chevron-width-measurement",
+  "scope": "standard",
+  "status": "WRAPPED",
+  "started": "2026-12-02T03:03:31Z",
+  "ended": "2026-12-02T18:47:12Z",
+  "parent": null,
+  "children": [],
+  "integration": "pr",
+  "branchType": "docs",
+  "runs": [
+    {
+      "phase": "discuss",
+      "cc": "4e1a724e-1fe2-4711-8dc8-0acc88838ed3",
+      "sir": "1.0.62",
+      "started": "2026-12-02T03:03:31Z",
+      "ended": "2026-12-02T03:06:29Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "spec",
+      "cc": "64a6081d-6a8f-4672-9e53-889b34bb091a",
+      "sir": "1.0.62",
+      "started": "2026-12-02T03:07:37Z",
+      "ended": "2026-12-02T18:10:06Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "implement",
+      "cc": "3a13bc6d-5c0f-4e7c-9905-c6063afd6c15",
+      "sir": "1.0.62",
+      "started": "2026-12-02T18:11:52Z",
+      "ended": "2026-12-02T18:30:57Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "review",
+      "cc": "c884ed0c-bd91-4470-873e-9406de10b9f5",
+      "sir": "1.0.62",
+      "started": "2026-12-02T18:34:31Z",
+      "ended": "2026-12-02T18:47:12Z",
+      "outcome": "complete"
+    }
+  ],
+  "metrics": {
+    "userInteractions": 3,
+    "escalationsRaised": 1,
+    "reviewRounds": 0
+  },
+  "brief": "Record the floor expand chevron's measured width in the three places that state its predicted width as fact. The spec phase ran the Appium fact FloorExpandToggleMeasuresAtLeast23HighAndAtMost40Wide before Gate 2 (E1): it passed and logged FloorExpandToggle[0] size = 21x55 in two runs on 2026-12-01, at 1.25 display scale (LOGPIXELSX 120), so 16.8 DIU, inside every prediction and the 40-pixel bound. T1 rewords the UiTests README toggle bullet, the MaximumToggleWidth summary and the width assertion's because-string; T2, after T1, rewords the ExpandToggle comment in FloorSidebarItem.xaml. Each states the measured figure with its scale or labels its figure predicted, and the 1.0-scale 44 is labelled derived, since a pixel total cannot separate glyph, padding and native chrome. Text only: no assertion, bound, const, padding, token or test-name change. Closes the two 20261112-0153-floor-name-tooltip backlog rows; the display-scale row stays open. Gate 3 re-runs the fact as a human check.",
+  "pushed": true
+}

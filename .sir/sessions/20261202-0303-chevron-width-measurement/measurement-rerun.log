@@ -1,0 +1,29 @@
+Test run for C:\dm-wt\20261202-0303-chevron-width-measurement\src\DungeonMaster.App.UiTests\bin\Debug\net10.0\DungeonMaster.App.UiTests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+C:\dm-wt\20261202-0303-chevron-width-measurement\src\DungeonMaster.App.UiTests\bin\Debug\net10.0\DungeonMaster.App.UiTests.dll
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.14)
+[xUnit.net 00:00:00.06]   Discovering: DungeonMaster.App.UiTests
+[xUnit.net 00:00:00.10]   Discovered:  DungeonMaster.App.UiTests
+[xUnit.net 00:00:00.12]   Starting:    DungeonMaster.App.UiTests
+     Warning:
+     The component "Fluent Assertions" is governed by the rules defined in the Xceed License Agreement and
+     the Xceed Fluent Assertions Community License. You may use Fluent Assertions free of charge for
+     non-commercial use only. An active subscription is required to use Fluent Assertions for commercial use.
+     Please contact Xceed Sales mailto:sales@xceed.com to acquire a subscription at a very low cost.
+     A paid commercial license supports the development and continued increasing support of
+     Fluent Assertions users under both commercial and community licenses. Help us
+     keep Fluent Assertions at the forefront of unit testing.
+     For more information, visit https://xceed.com/products/unit-testing/fluent-assertions/
+[xUnit.net 00:00:14.49]   Finished:    DungeonMaster.App.UiTests
+  Passed DungeonMaster.App.UiTests.FloorSidebarAutomationTests.FloorExpandToggleMeasuresAtLeast23HighAndAtMost40Wide [14 s]
+  Standard Output Messages:
+ session=282d9b9a-6c95-42d9-acb0-2ef100bcad74 app=C:\dm-wt\20261202-0303-chevron-width-measurement\src\DungeonMaster.App\bin\Debug\net10.0-windows10.0.19041.0\win-x64\DungeonMaster.App.exe server=http://127.0.0.1:4723/ database=C:\Users\dmarq\AppData\Local\Temp\DungeonMaster.App.UiTests\93471eac923b4a43b36620d3d9d7b429\dungeon-master.db
+ session=f0039a9a-b73b-433c-a5f5-0ed3f4a34803 app=C:\dm-wt\20261202-0303-chevron-width-measurement\src\DungeonMaster.App\bin\Debug\net10.0-windows10.0.19041.0\win-x64\DungeonMaster.App.exe server=http://127.0.0.1:4723/ database=C:\Users\dmarq\AppData\Local\Temp\DungeonMaster.App.UiTests\93471eac923b4a43b36620d3d9d7b429\dungeon-master.db
+ FloorExpandToggle[0] size = 21x55
+
+
+
+Test Run Successful.
+Total tests: 1
+     Passed: 1
+ Total time: 14.8826 Seconds

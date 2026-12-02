@@ -1,0 +1,92 @@
+Test run for C:\dm-wt\20261202-0303-chevron-width-measurement\src\DungeonMaster.App.UiTests\bin\Debug\net10.0\DungeonMaster.App.UiTests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+C:\dm-wt\20261202-0303-chevron-width-measurement\src\DungeonMaster.App.UiTests\bin\Debug\net10.0\DungeonMaster.App.UiTests.dll
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.14)
+[xUnit.net 00:00:00.31]   Discovering: DungeonMaster.App.UiTests
+[xUnit.net 00:00:00.35]   Discovered:  DungeonMaster.App.UiTests
+[xUnit.net 00:00:00.36]   Starting:    DungeonMaster.App.UiTests
+     Warning:
+     The component "Fluent Assertions" is governed by the rules defined in the Xceed License Agreement and
+     the Xceed Fluent Assertions Community License. You may use Fluent Assertions free of charge for
+     non-commercial use only. An active subscription is required to use Fluent Assertions for commercial use.
+     Please contact Xceed Sales mailto:sales@xceed.com to acquire a subscription at a very low cost.
+     A paid commercial license supports the development and continued increasing support of
+     Fluent Assertions users under both commercial and community licenses. Help us
+     keep Fluent Assertions at the forefront of unit testing.
+     For more information, visit https://xceed.com/products/unit-testing/fluent-assertions/
+  Passed DungeonMaster.App.UiTests.FloorSidebarAutomationTests.ControlFloorNotebookButtonMeasuresAtLeast23By23 [16 s]
+  Standard Output Messages:
+ session=bde3c504-482b-473b-94f1-fbda8f0bb5e0 app=C:\dm-wt\20261202-0303-chevron-width-measurement\src\DungeonMaster.App\bin\Debug\net10.0-windows10.0.19041.0\win-x64\DungeonMaster.App.exe server=http://127.0.0.1:4723/ database=C:\Users\dmarq\AppData\Local\Temp\DungeonMaster.App.UiTests\8b5faa952ec54d2e9ed1ce32f2fc0c82\dungeon-master.db
+ session=20d232e1-1f34-4b95-97c5-e1a7c937f730 app=C:\dm-wt\20261202-0303-chevron-width-measurement\src\DungeonMaster.App\bin\Debug\net10.0-windows10.0.19041.0\win-x64\DungeonMaster.App.exe server=http://127.0.0.1:4723/ database=C:\Users\dmarq\AppData\Local\Temp\DungeonMaster.App.UiTests\8b5faa952ec54d2e9ed1ce32f2fc0c82\dungeon-master.db
+ FloorNotebookButton[0] size = 30x55
+
+
+  Passed DungeonMaster.App.UiTests.FloorSidebarAutomationTests.FloorExpandToggleMeasuresAtLeast23HighAndAtMost40Wide [13 s]
+  Standard Output Messages:
+ session=7d1a5378-ee34-4cef-a498-0d20d9811033 app=C:\dm-wt\20261202-0303-chevron-width-measurement\src\DungeonMaster.App\bin\Debug\net10.0-windows10.0.19041.0\win-x64\DungeonMaster.App.exe server=http://127.0.0.1:4723/ database=C:\Users\dmarq\AppData\Local\Temp\DungeonMaster.App.UiTests\c3c51b6a68fa4285a7911e8728734386\dungeon-master.db
+ session=6c7718e7-ea50-4d23-a95d-e3ff31a804d5 app=C:\dm-wt\20261202-0303-chevron-width-measurement\src\DungeonMaster.App\bin\Debug\net10.0-windows10.0.19041.0\win-x64\DungeonMaster.App.exe server=http://127.0.0.1:4723/ database=C:\Users\dmarq\AppData\Local\Temp\DungeonMaster.App.UiTests\c3c51b6a68fa4285a7911e8728734386\dungeon-master.db
+ FloorExpandToggle[0] size = 21x55
+
+
+  Passed DungeonMaster.App.UiTests.FloorSidebarAutomationTests.ControlOneTabPressFromPageEntryMovesFocusOffTheEntryElement [14 s]
+  Standard Output Messages:
+ session=019fe8ff-e7de-4a3b-bed1-95863fa426d3 app=C:\dm-wt\20261202-0303-chevron-width-measurement\src\DungeonMaster.App\bin\Debug\net10.0-windows10.0.19041.0\win-x64\DungeonMaster.App.exe server=http://127.0.0.1:4723/ database=C:\Users\dmarq\AppData\Local\Temp\DungeonMaster.App.UiTests\82efbda7faff4d04a63f9c1353001f27\dungeon-master.db
+ session=a5809bfc-f28e-421c-afe6-de8449b35f20 app=C:\dm-wt\20261202-0303-chevron-width-measurement\src\DungeonMaster.App\bin\Debug\net10.0-windows10.0.19041.0\win-x64\DungeonMaster.App.exe server=http://127.0.0.1:4723/ database=C:\Users\dmarq\AppData\Local\Temp\DungeonMaster.App.UiTests\82efbda7faff4d04a63f9c1353001f27\dungeon-master.db
+ focus at page entry = NavigationViewBackButton
+ focus after one Tab = DungeonNotebookButton
+
+
+  Passed DungeonMaster.App.UiTests.FloorSidebarAutomationTests.ControlFloorDeleteButtonIsPresentWhileTheFloorIsCollapsed [14 s]
+  Standard Output Messages:
+ session=e7a63077-2b3a-4123-8df9-07d43d05096f app=C:\dm-wt\20261202-0303-chevron-width-measurement\src\DungeonMaster.App\bin\Debug\net10.0-windows10.0.19041.0\win-x64\DungeonMaster.App.exe server=http://127.0.0.1:4723/ database=C:\Users\dmarq\AppData\Local\Temp\DungeonMaster.App.UiTests\ff97ae17627c400fa470f21b4a76cb12\dungeon-master.db
+ session=271df11e-8363-40af-9001-83210c4082e2 app=C:\dm-wt\20261202-0303-chevron-width-measurement\src\DungeonMaster.App\bin\Debug\net10.0-windows10.0.19041.0\win-x64\DungeonMaster.App.exe server=http://127.0.0.1:4723/ database=C:\Users\dmarq\AppData\Local\Temp\DungeonMaster.App.UiTests\ff97ae17627c400fa470f21b4a76cb12\dungeon-master.db
+ FloorDeleteButton count while collapsed = 1
+
+
+  Passed DungeonMaster.App.UiTests.FloorSidebarAutomationTests.TabbingFromTheDetailPageEntryReachesFloorExpandToggle [17 s]
+  Standard Output Messages:
+ session=3d255a25-7ef1-4e8c-b5bb-9e329ce8e6cf app=C:\dm-wt\20261202-0303-chevron-width-measurement\src\DungeonMaster.App\bin\Debug\net10.0-windows10.0.19041.0\win-x64\DungeonMaster.App.exe server=http://127.0.0.1:4723/ database=C:\Users\dmarq\AppData\Local\Temp\DungeonMaster.App.UiTests\f487e3a3e965490b8b36120753384c4e\dungeon-master.db
+ session=88f4d8f4-db27-4e90-ab70-ce1517df1e5d app=C:\dm-wt\20261202-0303-chevron-width-measurement\src\DungeonMaster.App\bin\Debug\net10.0-windows10.0.19041.0\win-x64\DungeonMaster.App.exe server=http://127.0.0.1:4723/ database=C:\Users\dmarq\AppData\Local\Temp\DungeonMaster.App.UiTests\f487e3a3e965490b8b36120753384c4e\dungeon-master.db
+ focus at page entry = NavigationViewBackButton
+ Tab 1 -> DungeonNotebookButton
+ Tab 2 -> AddFloorButton
+ Tab 3 -> FloorExpandToggle
+
+
+  Passed DungeonMaster.App.UiTests.FloorSidebarAutomationTests.AddAreaButtonIsAbsentWhileTheFloorIsCollapsedAndPresentAfterTheExpandToggleIsActivated [15 s]
+  Standard Output Messages:
+ session=51d85c8d-6d24-4c6f-a7d8-ba8fb1ce773d app=C:\dm-wt\20261202-0303-chevron-width-measurement\src\DungeonMaster.App\bin\Debug\net10.0-windows10.0.19041.0\win-x64\DungeonMaster.App.exe server=http://127.0.0.1:4723/ database=C:\Users\dmarq\AppData\Local\Temp\DungeonMaster.App.UiTests\7b35f39f92c34b32a20cbf9433049b3b\dungeon-master.db
+ session=3d6620a2-20ed-4e3b-b88b-14abab60c96a app=C:\dm-wt\20261202-0303-chevron-width-measurement\src\DungeonMaster.App\bin\Debug\net10.0-windows10.0.19041.0\win-x64\DungeonMaster.App.exe server=http://127.0.0.1:4723/ database=C:\Users\dmarq\AppData\Local\Temp\DungeonMaster.App.UiTests\7b35f39f92c34b32a20cbf9433049b3b\dungeon-master.db
+ AddAreaButton count while collapsed = 0
+ clicked FloorExpandToggle[0]
+ AddAreaButton count after activation = 1
+
+
+  Passed DungeonMaster.App.UiTests.FloorSidebarAutomationTests.ControlTheSidebarScrollViewportResolvesAsAScrollViewerWiderThanAFloorCard [14 s]
+  Standard Output Messages:
+ session=486f87b5-850d-43a8-a6e4-ad710feb6d53 app=C:\dm-wt\20261202-0303-chevron-width-measurement\src\DungeonMaster.App\bin\Debug\net10.0-windows10.0.19041.0\win-x64\DungeonMaster.App.exe server=http://127.0.0.1:4723/ database=C:\Users\dmarq\AppData\Local\Temp\DungeonMaster.App.UiTests\2cba4244aebb41288bd407402c943a55\dungeon-master.db
+ session=4d19b3fd-dd65-4ecb-956c-841b77cc4e29 app=C:\dm-wt\20261202-0303-chevron-width-measurement\src\DungeonMaster.App\bin\Debug\net10.0-windows10.0.19041.0\win-x64\DungeonMaster.App.exe server=http://127.0.0.1:4723/ database=C:\Users\dmarq\AppData\Local\Temp\DungeonMaster.App.UiTests\2cba4244aebb41288bd407402c943a55\dungeon-master.db
+ viewport ClassName=ScrollViewer width=375; FloorCard[0] width=334
+
+
+  Passed DungeonMaster.App.UiTests.FloorSidebarAutomationTests.ControlASessionOpensAndTheFirstDungeonDetailPageShowsAtLeastOneFloorCard [14 s]
+  Standard Output Messages:
+ session=38f00c60-8452-4e19-b71a-dd226990b21f app=C:\dm-wt\20261202-0303-chevron-width-measurement\src\DungeonMaster.App\bin\Debug\net10.0-windows10.0.19041.0\win-x64\DungeonMaster.App.exe server=http://127.0.0.1:4723/ database=C:\Users\dmarq\AppData\Local\Temp\DungeonMaster.App.UiTests\b6c746615c594c4fac6de747ab0658d6\dungeon-master.db
+ session=6309dd4e-eae5-4dc0-bd52-9ddc230ac938 app=C:\dm-wt\20261202-0303-chevron-width-measurement\src\DungeonMaster.App\bin\Debug\net10.0-windows10.0.19041.0\win-x64\DungeonMaster.App.exe server=http://127.0.0.1:4723/ database=C:\Users\dmarq\AppData\Local\Temp\DungeonMaster.App.UiTests\b6c746615c594c4fac6de747ab0658d6\dungeon-master.db
+ FloorCard count = 1
+
+
+[xUnit.net 00:02:14.94]   Finished:    DungeonMaster.App.UiTests
+  Passed DungeonMaster.App.UiTests.FloorSidebarAutomationTests.FloorDragHandleRightEdgeClearsTheScrollViewportRightEdgeByAtLeast14 [14 s]
+  Standard Output Messages:
+ session=9bac449c-cebd-4a9d-a785-cebeff537be8 app=C:\dm-wt\20261202-0303-chevron-width-measurement\src\DungeonMaster.App\bin\Debug\net10.0-windows10.0.19041.0\win-x64\DungeonMaster.App.exe server=http://127.0.0.1:4723/ database=C:\Users\dmarq\AppData\Local\Temp\DungeonMaster.App.UiTests\e1ee2903953544d5937f812d203ff0c7\dungeon-master.db
+ session=0bc8fdf2-68c8-4b55-84ca-f9b235226042 app=C:\dm-wt\20261202-0303-chevron-width-measurement\src\DungeonMaster.App\bin\Debug\net10.0-windows10.0.19041.0\win-x64\DungeonMaster.App.exe server=http://127.0.0.1:4723/ database=C:\Users\dmarq\AppData\Local\Temp\DungeonMaster.App.UiTests\e1ee2903953544d5937f812d203ff0c7\dungeon-master.db
+ FloorDragHandle[0] right = 1373, viewport right = 1403
+ clearance = 30 (threshold 14)
+
+
+
+Test Run Successful.
+Total tests: 9
+     Passed: 9
+ Total time: 2.2595 Minutes

@@ -154,10 +154,13 @@ public sealed class FloorSidebarAutomationTests
 	/// <summary>
 	/// The widest, in pixels, the expand toggle may measure now that its minimum width is
 	/// overridden. Before the override the implicit Button style's 44-DIU minimum width sized it,
-	/// and it measured 55 pixels at this display's 1.25 scale, 44 at 1.0; both exceed this
-	/// bound, so losing the override reddens the fact at either scale. After it, the width is
-	/// the 14-DIU chevron glyph plus 2 + 2 DIU of padding, at most 18 DIU even if the glyph's
-	/// advance were the full em: 18 pixels at 1.0 and 23 at 1.25, well inside the bound.
+	/// and it measured 55 pixels at this display's 1.25 scale on 2026-09-14, and 44 at 1.0 is
+	/// derived from that minimum, not measured; both exceed this bound, so losing the override
+	/// reddens the fact at either scale. After it, the toggle measured 21 pixels wide at 1.25
+	/// scale on 2026-12-01 (21x55), well inside the bound. The predicted composition is the
+	/// 14-DIU chevron glyph plus 2 + 2 DIU of padding, at most 18 DIU even if the glyph's advance
+	/// were the full em; a pixel width cannot separate the glyph from the padding or native Button
+	/// chrome, so that composition stays predicted.
 	/// </summary>
 	private const int MaximumToggleWidth = 40;
 
@@ -359,7 +362,7 @@ public sealed class FloorSidebarAutomationTests
 		size.Width.Should().BeGreaterThan(0,
 			because: "the chevron must still render as a clickable element, though its width was narrowed below 23 at the user's choice");
 		size.Width.Should().BeLessThanOrEqualTo(MaximumToggleWidth,
-			because: "with the implicit style's minimum width overridden the toggle is the 14-DIU glyph plus 4 DIU of padding, at most 23 pixels at 1.25 scale, while the un-overridden 44-DIU minimum measured 55 pixels there and 44 at 1.0");
+			because: "with the implicit style's minimum width overridden the toggle measured 21 pixels wide at 1.25 scale, against a predicted 14-DIU glyph plus 4 DIU of padding, while the un-overridden 44-DIU minimum measured 55 pixels there (44 at 1.0 is derived, not measured)");
 		size.Height.Should().BeGreaterThanOrEqualTo(MinimumToggleEdge,
 			because: "the implicit Button style's 44 minimum height, which the toggle leaves in place, is what holds the chevron's hit height and the header row's");
 	}
