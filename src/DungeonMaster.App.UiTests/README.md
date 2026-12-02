@@ -136,19 +136,21 @@ run of the whole `FloorSidebarAutomationTests` class, with that wait in place, p
 here. A separate run of the class on 2026-12-01, which also passed 9 of 9, logged the expand
 toggle's size and the tab walk; those are the two measurements the bullets below date to that day.
 Those runs predate the conversion of measurements to DIU, described under Notes, and the scale
-control that came with it. The DIU-converted facts (`ControlFloorNotebookButtonMeasuresAtLeast23By23`,
+control that came with it. On 2026-12-02 the whole class, including the DIU-converted facts
+(`ControlFloorNotebookButtonMeasuresAtLeast23By23`,
 `FloorExpandToggleMeasuresAtLeast23HighAndAtMost32Wide` and
 `FloorDragHandleRightEdgeClearsTheScrollViewportRightEdgeByAtLeast14`) and the scale control
-`ControlTheAppWindowDisplayScaleIsAtLeast1AndAtMost5` have not yet been run against an Appium
-server.
+`ControlTheAppWindowDisplayScaleIsAtLeast1AndAtMost5`, was run against an Appium server and passed
+10 of 10. Each scale line it logged read `dpi=120` and `factor=1.25`, and each size line was in
+the `<int> px = <decimal> DIU` form described under Notes.
 
 The facts' measurements below were proven on **2026-09-14**, against the route the class used
 before the seeding route replaced it, except the tab walk and the expand toggle's narrowed size,
 which were measured on **2026-12-01**. Each fact names the control that stays green when it
-reddens, and the first bullet is the apparatus control all four share:
+reddens, and the first bullet is the apparatus control every fact in the class shares:
 
 - `ControlASessionOpensAndTheFirstDungeonDetailPageShowsAtLeastOneFloorCard` — the apparatus
-  control for all four. If this reddens, the session never reached a page with floors and every
+  control for the whole class. If this reddens, the session never reached a page with floors and every
   other failure in the class is apparatus rather than defect.
 - `ControlTheAppWindowDisplayScaleIsAtLeast1AndAtMost5` — the control for the pixel-to-DIU
   conversion in `ControlFloorNotebookButtonMeasuresAtLeast23By23`,
