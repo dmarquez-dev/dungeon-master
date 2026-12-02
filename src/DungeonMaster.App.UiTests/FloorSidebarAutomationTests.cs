@@ -49,12 +49,14 @@ namespace DungeonMaster.App.UiTests;
 /// </para>
 /// <para>
 /// UNITS. The driver reports rectangles in PHYSICAL PIXELS, not in the device-independent units
-/// the XAML is written in: this display reports 120 LOGPIXELSX, a 1.25 scale, and a 44-DIU button
-/// measured 55 pixels here on 2026-09-14. The thresholds below are DIU figures applied to pixel
-/// measurements ON PURPOSE. At 100% scale the two coincide; at any larger scale the pixel
-/// threshold is the WEAKER claim, so a display change can never redden these tests without the
-/// underlying defect having genuinely returned. A ratchet's claim should be weaker than the
-/// measurement it was cut from.
+/// (DIU) the XAML and the thresholds below are written in: a 44-DIU button measured 55 pixels on
+/// 2026-09-14 on a display at a 1.25 scale. So each measurement that meets a threshold is
+/// converted to DIU, by <see cref="DisplayScale.ToDiu"/>, at the scale GetDpiForWindow reports
+/// for the app's own window, and the threshold and the measurement are then compared in DIU.
+/// Each fact that converts writes the scale it read and both units of every such measurement,
+/// and <see cref="ControlTheAppWindowDisplayScaleIsAtLeast1AndAtMost5"/> is the control for the
+/// conversion. A comparison of one pixel measurement with another, or with zero, holds in either
+/// unit and stays in pixels.
 /// </para>
 /// </remarks>
 public sealed class FloorSidebarAutomationTests
@@ -146,23 +148,26 @@ public sealed class FloorSidebarAutomationTests
 	/// holds the expand toggle's HEIGHT, which the implicit Button style's 44 minimum height
 	/// keeps, and both edges of the notebook control. The toggle's WIDTH is no longer held to it:
 	/// the toggle overrides the style's 44 minimum width with 0 at the user's choice, to remove
-	/// the space around the chevron. Applied to a pixel measurement; see the class remarks on
-	/// units.
+	/// the space around the chevron. Compared with a measurement converted to DIU; see the class
+	/// remarks on units.
 	/// </summary>
-	private const int MinimumToggleEdge = 23;
+	internal const int MinimumToggleEdge = 23;
 
 	/// <summary>
-	/// The widest, in pixels, the expand toggle may measure now that its minimum width is
-	/// overridden. Before the override the implicit Button style's 44-DIU minimum width sized it,
-	/// and it measured 55 pixels at this display's 1.25 scale on 2026-09-14, and 44 at 1.0 is
-	/// derived from that minimum, not measured; both exceed this bound, so losing the override
-	/// reddens the fact at either scale. After it, the toggle measured 21 pixels wide at 1.25
-	/// scale on 2026-12-01 (21x55), well inside the bound. The predicted composition is the
-	/// 14-DIU chevron glyph plus 2 + 2 DIU of padding, at most 18 DIU even if the glyph's advance
-	/// were the full em; a pixel width cannot separate the glyph from the padding or native Button
-	/// chrome, so that composition stays predicted.
+	/// The widest, in device-independent units (DIU), the expand toggle may measure now that its
+	/// minimum width is overridden. It is 32 because that is the 40 pixels the bound allowed when
+	/// it was compared with pixels, at this display's measured 1.25 scale, so on that display the
+	/// move to DIU neither loosened nor tightened it. Before the override the implicit Button
+	/// style's 44-DIU minimum width sized the toggle, and it measured 55 pixels at 1.25 scale on
+	/// 2026-09-14, which is 44 DIU; that exceeds this bound at any scale, so losing the override
+	/// reddens the fact. After it, the toggle measured 21x55 pixels at 1.25 scale on 2026-12-01,
+	/// 16.8 DIU wide, well inside the bound. The predicted composition is the 14-DIU chevron glyph
+	/// plus 2 + 2 DIU of padding, at most 18 DIU even if the glyph's advance were the full em;
+	/// that is 45 pixels at a 2.5 scale, which the old 40-pixel bound refused. A measured width
+	/// cannot separate the glyph from the padding or native Button chrome, so that composition
+	/// stays predicted.
 	/// </summary>
-	private const int MaximumToggleWidth = 40;
+	internal const int MaximumToggleWidth = 32;
 
 	/// <summary>
 	/// How far the drag handle's right edge must sit left of the scroll viewport's right edge,
@@ -171,12 +176,14 @@ public sealed class FloorSidebarAutomationTests
 	/// <remarks>
 	/// 14 is T3's recorded handoff figure and it is DELIBERATELY not the measurement. T3 measured
 	/// the WinUI overlay scrollbar band at 14 DIU wide and the actual clearance after its fix at
-	/// 23 DIU. The durable fact is "the handle clears the gutter", and 23 carries slack a DPI
-	/// change could eat, so asserting 23 would redden on a display change that had not
-	/// reintroduced MASTER-163. Recorded verbatim in this session's observations/T3-sidebar.md,
-	/// section "Handoff to T5".
+	/// 23 DIU. The durable fact is "the handle clears the gutter", not the clearance's exact
+	/// size, so asserting 23 would redden on a layout change that used up the slack without
+	/// reintroducing MASTER-163. The clearance is converted to DIU before the comparison, so a
+	/// display scale change moves it only through whole-pixel rounding of the two edges it is
+	/// measured between. Recorded verbatim in this session's observations/T3-sidebar.md, section
+	/// "Handoff to T5".
 	/// </remarks>
-	private const int MinimumHandleClearance = 14;
+	internal const int MinimumHandleClearance = 14;
 
 	/// <summary>
 	/// How many Tab presses the walk allows before it gives up looking for the expand toggle.
@@ -195,7 +202,7 @@ public sealed class FloorSidebarAutomationTests
 	// ---------------------------------------------------------------- controls
 
 	/// <summary>
-	/// THE APPARATUS CONTROL for all four facts below. If this reddens, nothing else in this
+	/// THE APPARATUS CONTROL for every other fact in this class. If this reddens, nothing else in this
 	/// class means anything: the session did not reach a detail page carrying floors, so every
 	/// other failure here is a broken apparatus rather than a detected defect.
 	/// </summary>
@@ -208,7 +215,27 @@ public sealed class FloorSidebarAutomationTests
 		_output.WriteLine(Line($"{FloorCardId} count = {cards.Count}"));
 
 		cards.Should().NotBeEmpty(
-			because: "every fact in this class reads a floor card's contents, so a detail page with no floors makes them all meaningless");
+			because: "every fact in this class opens its session on a detail page it expects to carry floors, so a detail page with no floors leaves every other result here a broken apparatus rather than a detected defect");
+	}
+
+	/// <summary>
+	/// CONTROL for the pixel-to-DIU conversion in
+	/// <see cref="ControlFloorNotebookButtonMeasuresAtLeast23By23"/>,
+	/// <see cref="FloorExpandToggleMeasuresAtLeast23HighAndAtMost32Wide"/> and
+	/// <see cref="FloorDragHandleRightEdgeClearsTheScrollViewportRightEdgeByAtLeast14"/>. It reads
+	/// the app window's scale exactly as they do and holds its factor between 1.0 and 5.0, a
+	/// display scale of 100% to 500%. If this reddens, the scale was not read, or read a value outside
+	/// that range, and every DIU comparison in those facts means nothing.
+	/// </summary>
+	[Fact]
+	public void ControlTheAppWindowDisplayScaleIsAtLeast1AndAtMost5()
+	{
+		using var session = OpenFirstDungeonDetailPage();
+
+		var scale = ReadDisplayScale(session);
+
+		scale.Factor.Should().BeInRange(1.0, 5.0,
+			because: "the scale is the app window's DPI over 96, and a factor outside 1.0 to 5.0 is not a display scale of 100% to 500%");
 	}
 
 	/// <summary>
@@ -235,23 +262,29 @@ public sealed class FloorSidebarAutomationTests
 	}
 
 	/// <summary>
-	/// CONTROL for <see cref="FloorExpandToggleMeasuresAtLeast23HighAndAtMost40Wide"/>. The
+	/// CONTROL for <see cref="FloorExpandToggleMeasuresAtLeast23HighAndAtMost32Wide"/>. The
 	/// notebook button sits in the same header row and was not touched this session, so it reads
 	/// the same rectangle channel against an unchanged control. If both reddens, the measurement
 	/// channel is broken; if only the toggle reddens, the toggle's own footprint has regressed.
+	/// Its own control, for the conversion of its pixels to DIU, is
+	/// <see cref="ControlTheAppWindowDisplayScaleIsAtLeast1AndAtMost5"/>.
 	/// </summary>
 	[Fact]
 	public void ControlFloorNotebookButtonMeasuresAtLeast23By23()
 	{
 		using var session = OpenFirstDungeonDetailPage();
 
+		var scale = ReadDisplayScale(session);
 		var button = session.FindAllElements(FloorNotebookButtonId)[0];
 		var size = button.Size;
-		_output.WriteLine(Line($"{FloorNotebookButtonId}[0] size = {size.Width}x{size.Height}"));
+		_output.WriteLine(Line(
+			$"{FloorNotebookButtonId}[0] width = {Units(size.Width, scale)}, height = {Units(size.Height, scale)}"));
 
-		size.Width.Should().BeGreaterThanOrEqualTo(MinimumToggleEdge,
+		var width = scale.ToDiu(size.Width);
+		var height = scale.ToDiu(size.Height);
+		width.Should().BeGreaterThanOrEqualTo(MinimumToggleEdge,
 			because: "an untouched header button of the same row must measure through this channel, or the channel is what failed");
-		size.Height.Should().BeGreaterThanOrEqualTo(MinimumToggleEdge,
+		height.Should().BeGreaterThanOrEqualTo(MinimumToggleEdge,
 			because: "an untouched header button of the same row must measure through this channel, or the channel is what failed");
 	}
 
@@ -340,7 +373,8 @@ public sealed class FloorSidebarAutomationTests
 
 	/// <summary>
 	/// Fact (b) of contract C2 section 3's assertable set. Control:
-	/// <see cref="ControlFloorNotebookButtonMeasuresAtLeast23By23"/>.
+	/// <see cref="ControlFloorNotebookButtonMeasuresAtLeast23By23"/>. Control for the conversion
+	/// of its pixels to DIU: <see cref="ControlTheAppWindowDisplayScaleIsAtLeast1AndAtMost5"/>.
 	/// </summary>
 	/// <remarks>
 	/// The implicit Button style gives every Button a 44x44 minimum, and that minimum, not the
@@ -351,25 +385,32 @@ public sealed class FloorSidebarAutomationTests
 	/// height keeps its 23 floor, which the style's untouched 44 minimum height supplies.
 	/// </remarks>
 	[Fact]
-	public void FloorExpandToggleMeasuresAtLeast23HighAndAtMost40Wide()
+	public void FloorExpandToggleMeasuresAtLeast23HighAndAtMost32Wide()
 	{
 		using var session = OpenFirstDungeonDetailPage();
 
+		var scale = ReadDisplayScale(session);
 		var toggle = session.FindAllElements(FloorExpandToggleId)[0];
 		var size = toggle.Size;
-		_output.WriteLine(Line($"{FloorExpandToggleId}[0] size = {size.Width}x{size.Height}"));
+		_output.WriteLine(Line(
+			$"{FloorExpandToggleId}[0] width = {Units(size.Width, scale)}, height = {Units(size.Height, scale)}"));
 
 		size.Width.Should().BeGreaterThan(0,
 			because: "the chevron must still render as a clickable element, though its width was narrowed below 23 at the user's choice");
-		size.Width.Should().BeLessThanOrEqualTo(MaximumToggleWidth,
-			because: "with the implicit style's minimum width overridden the toggle measured 21 pixels wide at 1.25 scale, against a predicted 14-DIU glyph plus 4 DIU of padding, while the un-overridden 44-DIU minimum measured 55 pixels there (44 at 1.0 is derived, not measured)");
-		size.Height.Should().BeGreaterThanOrEqualTo(MinimumToggleEdge,
+
+		var width = scale.ToDiu(size.Width);
+		var height = scale.ToDiu(size.Height);
+		width.Should().BeLessThanOrEqualTo(MaximumToggleWidth,
+			because: "with the implicit style's minimum width overridden the toggle measured 16.8 DIU wide (21 pixels at 1.25 scale), against a predicted 14-DIU glyph plus 4 DIU of padding, while the un-overridden minimum width is 44 DIU (55 pixels at 1.25 scale)");
+		height.Should().BeGreaterThanOrEqualTo(MinimumToggleEdge,
 			because: "the implicit Button style's 44 minimum height, which the toggle leaves in place, is what holds the chevron's hit height and the header row's");
 	}
 
 	/// <summary>
 	/// Fact (c) of contract C2 section 3's assertable set — the MASTER-163 ratchet. Control:
 	/// <see cref="ControlTheSidebarScrollViewportResolvesAsAScrollViewerWiderThanAFloorCard"/>.
+	/// Control for the conversion of its pixels to DIU:
+	/// <see cref="ControlTheAppWindowDisplayScaleIsAtLeast1AndAtMost5"/>.
 	/// </summary>
 	/// <remarks>
 	/// Before T3's fix the handle occupied X 284-291 of a 300-DIU viewport while the overlay band
@@ -382,6 +423,7 @@ public sealed class FloorSidebarAutomationTests
 	{
 		using var session = OpenFirstDungeonDetailPage();
 
+		var scale = ReadDisplayScale(session);
 		var viewport = session.FindByXPath(ScrollViewportXPath);
 		var viewportRight = viewport.Location.X + viewport.Size.Width;
 
@@ -396,9 +438,10 @@ public sealed class FloorSidebarAutomationTests
 		// edge. Cards below the fold are reported at their scrolled positions and are logged
 		// above rather than asserted on, because a clipped rectangle is not a layout fact.
 		var first = handles[0];
-		var clearance = viewportRight - (first.Location.X + first.Size.Width);
-		_output.WriteLine(Line($"clearance = {clearance} (threshold {MinimumHandleClearance})"));
+		var clearancePixels = viewportRight - (first.Location.X + first.Size.Width);
+		_output.WriteLine(Line($"clearance = {Units(clearancePixels, scale)} (threshold {MinimumHandleClearance} DIU)"));
 
+		var clearance = scale.ToDiu(clearancePixels);
 		clearance.Should().BeGreaterThanOrEqualTo(MinimumHandleClearance,
 			because: "the WinUI overlay scrollbar is drawn over the content, so MASTER-163 returns the moment the reserved gutter does not");
 	}
@@ -531,6 +574,32 @@ public sealed class FloorSidebarAutomationTests
 
 		return session.DatabasePath;
 	}
+
+	/// <summary>
+	///		Reads the display scale of the app's window in <paramref name="session"/>, and writes the scale line before the caller writes any size.
+	/// </summary>
+	/// <remarks>
+	///		The handle is the window element's <c>NativeWindowHandle</c> text, read through <see cref="AppSession.ReadAppWindowNativeWindowHandle"/> and parsed by <see cref="DisplayScale.ParseNativeWindowHandle"/>, and the scale is the one <see cref="DisplayScale.ForWindow"/> reads for it.
+	///		Nothing is caught: text that does not parse, a zero handle, or a window with no DPI fails the calling fact, naming the value read, because a substituted scale would compare pixels with DIU again.
+	/// </remarks>
+	private DisplayScale ReadDisplayScale(AppSession session)
+	{
+		var text = session.ReadAppWindowNativeWindowHandle();
+		var handle = DisplayScale.ParseNativeWindowHandle(text);
+		var scale = DisplayScale.ForWindow(handle);
+		_output.WriteLine(Line(
+			$"display scale: source=GetDpiForWindow NativeWindowHandle='{text}' hwnd=0x{(long)handle:X} dpi={scale.Dpi} factor={scale.Factor}"));
+
+		return scale;
+	}
+
+	/// <summary>
+	///		A measurement in both units, as <c>&lt;int&gt; px = &lt;decimal&gt; DIU</c>: the pixels the driver reported, then their conversion at <paramref name="scale"/>.
+	/// </summary>
+	private static string Units(
+		int pixels,
+		DisplayScale scale) =>
+			Line($"{pixels} px = {scale.ToDiu(pixels)} DIU");
 
 	private static string Line(FormattableString message) =>
 		message.ToString(CultureInfo.InvariantCulture);

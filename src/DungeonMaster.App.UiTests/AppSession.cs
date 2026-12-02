@@ -405,6 +405,15 @@ internal sealed class AppSession : IDisposable
 	internal void PressTab() => FindByXPath("/*").SendKeys(Keys.Tab);
 
 	/// <summary>
+	///		The text of the application window element's UIA <c>NativeWindowHandle</c> attribute, as the driver returns it.
+	/// </summary>
+	/// <remarks>
+	///		The element is the one <see cref="PressTab"/> sends keys to, the app's top-level window.
+	///		The text is returned unparsed: <see cref="DisplayScale.ParseNativeWindowHandle"/> reads it, and refuses any value that does not name a window, so the caller can quote exactly what was read.
+	/// </remarks>
+	internal string? ReadAppWindowNativeWindowHandle() => FindByXPath("/*").GetAttribute("NativeWindowHandle");
+
+	/// <summary>
 	/// Re-evaluates <paramref name="condition"/> until it holds or
 	/// <see cref="ConditionTimeout"/> elapses; returns whether it came to hold.
 	/// </summary>
