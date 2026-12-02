@@ -125,10 +125,12 @@ the seed session: no `FloorCard` appeared after the `AddFloorButton` click. The 
 failure was not established. The wait for the dungeon's name was added after that run. A later
 run of the whole `FloorSidebarAutomationTests` class, with that wait in place, passed 9 of 9 on
 2026-12-01. That run is recorded as each fact's pass or fail only; no figure from it is recorded
-here.
+here. A separate run of the class on 2026-12-01, which also passed 9 of 9, logged the expand
+toggle's size and the tab walk; those are the two measurements the bullets below date to that day.
 
 The facts' measurements below were proven on **2026-09-14**, against the route the class used
-before the seeding route replaced it. Each fact names the control that stays green when it
+before the seeding route replaced it, except the tab walk and the expand toggle's narrowed size,
+which were measured on **2026-12-01**. Each fact names the control that stays green when it
 reddens, and the first bullet is the apparatus control all four share:
 
 - `ControlASessionOpensAndTheFirstDungeonDetailPageShowsAtLeastOneFloorCard` — the apparatus
@@ -136,25 +138,27 @@ reddens, and the first bullet is the apparatus control all four share:
   other failure in the class is apparatus rather than defect.
 - `TabbingFromTheDetailPageEntryReachesFloorExpandToggle` — presses `Tab`, reports the focused
   `AutomationId` after each press, and asserts `FloorExpandToggle` appears in the sequence. It
-  does not assert a press number. The expected walk now is `DungeonNotebookButton`,
-  `AddFloorButton`, `FloorExpandToggle`, so it is reached at press 3. That is inferred, not
-  measured. It is the walk measured on 2026-09-14 minus `StartSessionButton`, which is no longer
-  a stop: `DungeonDetailPage.xaml` now declares it `IsEnabled="False"` unconditionally, and
-  "Disabled controls are automatically removed from tab order."
-  (<https://learn.microsoft.com/windows/apps/design/accessibility/keyboard-accessibility>). The
-  count was not re-measured, because this suite is outside `src/DungeonMaster.sln` and no
-  command in the session that made this change ran it. Control:
+  does not assert a press number. The walk measured on 2026-12-01 is `DungeonNotebookButton`,
+  `AddFloorButton`, `FloorExpandToggle`, so it is reached at press 3, from focus at page entry on
+  `NavigationViewBackButton`. That is the walk measured on 2026-09-14 minus `StartSessionButton`,
+  which is no longer a stop: `DungeonDetailPage.xaml` now declares it `IsEnabled="False"`
+  unconditionally, and "Disabled controls are automatically removed from tab order."
+  (<https://learn.microsoft.com/windows/apps/design/accessibility/keyboard-accessibility>).
+  Control:
   `ControlOneTabPressFromPageEntryMovesFocusOffTheEntryElement`, which establishes only that a
   `Tab` reaches the app at all — so a red walk beside a green control means the chevron is
   genuinely out of the tab ring, which is what it was while it was a `Label`.
 - `FloorExpandToggleMeasuresAtLeast23HighAndAtMost40Wide` — the chevron's hit footprint. The
   implicit `Button` style's 44x44 minimum (`DmTouchTargetMinimum`) is what sized the button: it
   measured 55x55 on 2026-09-14, before this change. At the user's choice the toggle overrides
-  that style's minimum width with 0 on this button only, so its width is the glyph plus 4 DIU
-  of padding, below 23; the style's 44 minimum height stays and holds the row. The fact asserts
-  height at least 23 and width at most 40 pixels, a bound the old 55-pixel button fails. The
-  narrowed width's figure has not been recorded: the 2026-12-01 run reports only that this fact
-  passed.
+  that style's minimum width with 0 on this button only; the style's 44 minimum height stays and
+  holds the row. The fact asserts height at least 23 and width at most 40 pixels, a bound the old
+  55-pixel button fails. The separate 2026-12-01 run named above measured the narrowed toggle at
+  21x55 pixels at 1.25 display scale, and a re-run of this fact alone measured 21x55 again; the
+  width is 16.8 DIU, and the height is the 44-DIU minimum height at that scale. The width was
+  predicted to be the glyph plus 4 DIU of padding, below 23; a pixel width cannot separate the
+  glyph's advance from the padding or any native `Button` chrome, so that composition remains
+  predicted.
   Control: `ControlFloorNotebookButtonMeasuresAtLeast23By23`, an untouched button of the same
   header row read through the same rectangle channel.
 - `FloorDragHandleRightEdgeClearsTheScrollViewportRightEdgeByAtLeast14` — the `MASTER-163`
