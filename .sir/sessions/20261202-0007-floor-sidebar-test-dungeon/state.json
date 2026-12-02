@@ -1,0 +1,106 @@
+{
+  "session": "20261202-0007-floor-sidebar-test-dungeon",
+  "updatedAt": "2026-12-02T02:51:41Z",
+  "worktree": "C:/dm-wt/20261202-0007-floor-sidebar-test-dungeon",
+  "branch": "test/floor-sidebar-test-dungeon",
+  "verification": [
+    {
+      "command": "dotnet build src/DungeonMaster.sln",
+      "runnable": true,
+      "probe": "Build succeeded.    0 Warning(s)    0 Error(s)    Time Elapsed 00:00:31.52"
+    },
+    {
+      "command": "dotnet test src/DungeonMaster.sln --no-build",
+      "runnable": true,
+      "probe": "Passed!  - Failed: 0, Passed: 236 (App.UnitTests); Failed: 0, Passed: 1047 (Tests); Failed: 0, Passed: 150 (App.Tests); exit=0"
+    },
+    {
+      "command": "dotnet build src/DungeonMaster.App.UiTests/DungeonMaster.App.UiTests.csproj -v m",
+      "runnable": true,
+      "probe": "Build succeeded.    0 Warning(s)    0 Error(s)    Time Elapsed 00:00:03.26"
+    },
+    {
+      "command": "dotnet test src/DungeonMaster.App.UiTests/DungeonMaster.App.UiTests.csproj --no-build --filter \"FullyQualifiedName~DungeonMaster.App.UiTests.AppSessionDatabaseTests\"",
+      "runnable": true,
+      "probe": "Passed!  - Failed:     0, Passed:    13, Skipped:     0, Total:    13, Duration: 181 ms - DungeonMaster.App.UiTests.dll (net10.0)"
+    },
+    {
+      "command": "dotnet test src/DungeonMaster.App.UiTests/DungeonMaster.App.UiTests.csproj",
+      "runnable": false,
+      "probe": "re-probed at tip 31f567d (Gate 3): curl -s -m 3 http://127.0.0.1:4723/status exit=7 (no Appium server listening); every Appium fact needs one"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T1",
+      "status": "done",
+      "revisionRounds": 0,
+      "startRef": "996513bc43445167e0c72376db63b53c4bb8eecd",
+      "commit": "7a9dbd9a8eeffdaa92e815e784102da86f50e1aa",
+      "model": "opus"
+    },
+    {
+      "id": "T2",
+      "status": "done",
+      "revisionRounds": 2,
+      "startRef": "996513bc43445167e0c72376db63b53c4bb8eecd",
+      "commit": "e43017c79227110b8e554b7e0488fd60e706eaea",
+      "model": "opus",
+      "note": "Round 0 commit 2b9540c. Revision round 1 at Gate 3 (H1 failed at the seed's FloorCard wait; user chose fix now) committed as 656f8cf after the user's re-run passed 9 of 9. Revision round 2 at Gate 3 (docs only, stale 'not run' claims; c16 amended A1 under E1) committed as e43017c."
+    },
+    {
+      "id": "T3",
+      "status": "done",
+      "revisionRounds": 0,
+      "startRef": "2b9540cdeb07dedae21baec3c8d27d71d809dc02",
+      "commit": "31f567d47b0d865dafbe59f2c700b88144921ad3",
+      "model": "opus",
+      "note": "Committed as 639945c; its body said 'The new fact' for two facts, so the message was amended at the readback (amend-message, message only) to 31f567d, tree 8b19623 identical to 639945c's."
+    }
+  ],
+  "metrics": {
+    "userInteractions": 3,
+    "escalationsRaised": 1,
+    "reviewRounds": 2
+  },
+  "escalations": [
+    {
+      "id": "E1",
+      "taskId": "T2",
+      "question": "Amend frozen T2 criterion 16 so the README can record that the Gate 3 re-run of FloorSidebarAutomationTests passed 9 of 9, where c16 forbids any sentence claiming the new setup was observed working?",
+      "reason": "expensive-to-reverse",
+      "resolved": true,
+      "answer": "Amend c16 as proposed (amendment A1), then run T2 revision round 2, docs only, against it. This was the gate's own offer, following the user's fix-now answer on the stale 'not run' claims.",
+      "options": [
+        {
+          "summary": "Amend c16 to record the first failed run and the 9 of 9 re-run, and drop the SendKeys-unmeasured clause",
+          "rationale": "The README would otherwise ship a claim the user's run has falsified",
+          "evidence": {
+            "kind": "repo",
+            "sources": [
+              "src/DungeonMaster.App.UiTests/README.md",
+              "src/DungeonMaster.App.UiTests/FloorSidebarAutomationTests.cs"
+            ]
+          }
+        },
+        {
+          "summary": "Keep c16 and carry the stale wording to the backlog",
+          "rationale": "Leaves the signed criterion untouched",
+          "evidence": {
+            "kind": "judgment"
+          }
+        }
+      ]
+    }
+  ],
+  "amendments": [
+    {
+      "id": "A1",
+      "escalation": "E1",
+      "artifact": "manifest.json",
+      "before": "README honesty about proof. The README states that the seeding route was not run against an Appium server by the change that added it, because the suite is outside `src/DungeonMaster.sln` and no Appium server was available. In particular, typing into a MAUI `Entry` through the driver's `SendKeys` is unmeasured in this app. No sentence the task writes, in any owned file, claims the new setup was observed working.",
+      "after": "README honesty about proof (amended A1, E1, at Gate 3). The README states that the change that added the seeding route could not run it, because the suite is outside `src/DungeonMaster.sln` and no Appium server was available; that its first run with a server failed in the seed session, with the cause not established; and that after the load wait was added, the Gate 3 run of the whole `FloorSidebarAutomationTests` class passed 9 of 9. No sentence the task writes, in any owned file, claims more than that run observed.",
+      "inFlight": []
+    }
+  ]
+}

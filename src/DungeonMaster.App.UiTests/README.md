@@ -97,10 +97,39 @@ The controls exist because a UI experiment in which everything fails cannot tell
 apart from a broken apparatus. Removing the `Click()` reddens the third fact and leaves the first
 two green; that asymmetry is the evidence the click is what the assertion reads.
 
-`FloorSidebarAutomationTests` drives the floor sidebar on `DungeonDetailPage`, reached by clicking
-`EditDungeonButton` on the start route. Its four facts were proven on **2026-09-14**. Each names the
-control that stays green when it reddens, and the first bullet is the apparatus control all four
-share:
+`FloorSidebarAutomationTests` drives the floor sidebar on `DungeonDetailPage`. Each fact first
+populates a database of its own through the UI, then measures a fresh launch of it, in two sessions:
+
+1. A seed session launches on a new session database and creates a dungeon: it clicks
+   `CreateDungeonButton`, types a name into `CreateDungeonNameEntry`, waits for
+   `CreateDungeonConfirmButton` to report enabled and clicks it. It then opens that dungeon with
+   `EditDungeonButton`, waits until the detail page shows the dungeon's name, presses
+   `AddFloorButton`, waits for a `FloorCard`, and ends keeping its database
+   (`AppSession.EndKeepingDatabase`).
+2. A second session relaunches the app on that same database (`AppSession.Open(string)`), clicks
+   `EditDungeonButton`, and waits for a `FloorCard`. This is the session every fact measures, and
+   its `Dispose` deletes the database.
+
+The second launch exists because adding a floor selects it, and so expands it, and that selection
+lives in the page's transient view model. A fresh launch shows the floor collapsed, with focus at
+page entry, which is the state every fact starts from. Both sessions print a `Describe()` line, and
+both are written to name the same `database=` path.
+
+The seed session waits for the name because the page shows it only once its first load of the
+dungeon has completed. Adding a floor reloads the dungeon, and nothing orders that reload against
+the first load, so a floor added sooner can be missing from the sidebar the seed session waits on.
+
+The change that added the seeding route could not run it: this suite is outside
+`src/DungeonMaster.sln` and no Appium server was available. Its first run with a server failed in
+the seed session: no `FloorCard` appeared after the `AddFloorButton` click. The cause of that
+failure was not established. The wait for the dungeon's name was added after that run. A later
+run of the whole `FloorSidebarAutomationTests` class, with that wait in place, passed 9 of 9 on
+2026-12-01. That run is recorded as each fact's pass or fail only; no figure from it is recorded
+here.
+
+The facts' measurements below were proven on **2026-09-14**, against the route the class used
+before the seeding route replaced it. Each fact names the control that stays green when it
+reddens, and the first bullet is the apparatus control all four share:
 
 - `ControlASessionOpensAndTheFirstDungeonDetailPageShowsAtLeastOneFloorCard` — the apparatus
   control for all four. If this reddens, the session never reached a page with floors and every
@@ -124,7 +153,8 @@ share:
   that style's minimum width with 0 on this button only, so its width is the glyph plus 4 DIU
   of padding, below 23; the style's 44 minimum height stays and holds the row. The fact asserts
   height at least 23 and width at most 40 pixels, a bound the old 55-pixel button fails. The
-  narrowed width has not been measured.
+  narrowed width's figure has not been recorded: the 2026-12-01 run reports only that this fact
+  passed.
   Control: `ControlFloorNotebookButtonMeasuresAtLeast23By23`, an untouched button of the same
   header row read through the same rectangle channel.
 - `FloorDragHandleRightEdgeClearsTheScrollViewportRightEdgeByAtLeast14` — the `MASTER-163`
@@ -180,7 +210,10 @@ and edits no `.xaml` file.**
   `appium:appArguments` capability. The session prints that path in its `Describe()` line, and on
   `Dispose` deletes it with its SQLite `-journal`, `-wal` and `-shm` side files, then the directory
   if nothing else is in it. A file the app still holds open is left in place rather than failing
-  the test, at the path the `Describe()` line named.
+  the test, at the path the `Describe()` line named. The one exception is a seed session in
+  `FloorSidebarAutomationTests`, which ends through `EndKeepingDatabase` and deletes nothing: its
+  database passes to the second session the same test opens on it, and that session's `Dispose`
+  deletes it. The file is still the test's own, and no other test reads it.
 - The project targets plain `net10.0`. The `System.Drawing.Common` platform annotations that
   `Appium.WebDriver` drags in produce no `CA1416` here, measured on 2026-09-04: nothing in this
   project touches a `System.Drawing` type. If a future test does, move the project to

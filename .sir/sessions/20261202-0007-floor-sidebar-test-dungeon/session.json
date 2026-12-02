@@ -1,0 +1,53 @@
+{
+  "id": "20261202-0007-floor-sidebar-test-dungeon",
+  "name": "floor-sidebar-test-dungeon",
+  "scope": "standard",
+  "status": "WRAPPED",
+  "started": "2026-12-02T00:07:24Z",
+  "ended": "2026-12-02T02:56:55Z",
+  "brief": "Give the nine floor-sidebar Appium facts in src/DungeonMaster.App.UiTests/FloorSidebarAutomationTests.cs a dungeon with a floor of their own. Since 20261201-1934-uitests-database-redirect every Appium session starts on an empty per-session database, so OpenFirstDungeonDetailPage's EditDungeonButton[0] click fails before any floor card exists. The setup is driven through the UI: CreateDungeonButton, the create popup (whose name Entry and CREATE button gain AutomationIds in DungeonMaster.App), the new dungeon's EditDungeonButton, then AddFloorButton. Adding a floor selects and expands it and moves focus, so the facts that assume a collapsed floor at page entry need either a second launch on the same database or a collapse step; Gate 2 decides which. The UiTests README is brought into line. No user-visible behaviour changes. The Appium suite sits outside the solution, so its proof is a human run at Gate 3; in-solution checks cover the build, the existing tests and any server-free facts. Closes backlog row 2026-12-01 20261201-1934-uitests-database-redirect (line 75 at 996513b).",
+  "parent": null,
+  "children": [],
+  "integration": "pr",
+  "branchType": "test",
+  "runs": [
+    {
+      "phase": "discuss",
+      "cc": "fae472d5-1f3e-4a77-a165-1129dad3c86e",
+      "sir": "1.0.62",
+      "started": "2026-12-02T00:07:24Z",
+      "ended": "2026-12-02T00:16:07Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "spec",
+      "cc": "7489587a-898b-4bc1-9756-29cc7c39a807",
+      "sir": "1.0.62",
+      "started": "2026-12-02T00:17:48Z",
+      "ended": "2026-12-02T00:48:07Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "implement",
+      "cc": "ee3c0364-d664-4623-bc30-0b360000e234",
+      "sir": "1.0.62",
+      "started": "2026-12-02T00:51:09Z",
+      "ended": "2026-12-02T01:35:54Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "review",
+      "cc": "2e028dd9-6d65-4944-8876-376785d85ec3",
+      "sir": "1.0.62",
+      "started": "2026-12-02T01:43:05Z",
+      "ended": "2026-12-02T02:56:55Z",
+      "outcome": "complete"
+    }
+  ],
+  "metrics": {
+    "userInteractions": 3,
+    "escalationsRaised": 1,
+    "reviewRounds": 2
+  },
+  "pushed": true
+}
