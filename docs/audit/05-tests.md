@@ -1506,11 +1506,11 @@ category: testability
 authority: judgment
 citation: n/a
 locations:
-  - src/DungeonMaster.Tests/Domain/Entities/Dungeon/DungeonAggregateTests.cs:8-18
-  - src/DungeonMaster.Tests/Domain/Entities/Dungeon/DungeonAggregateTests.cs:58-72
-  - src/DungeonMaster.Tests/Domain/Entities/Area/AreaOutlineTests.cs:34-59
-  - src/DungeonMaster.Tests/Domain/Entities/Floor/FloorObjectMethodsTests.cs:17-33
-  - src/DungeonMaster.Tests/Domain/Entities/Floor/PlacedObjectTests.cs:74-90
+  - src/DungeonMaster.Tests/Domain/Entities/Dungeons/DungeonAggregateTests.cs:8-18
+  - src/DungeonMaster.Tests/Domain/Entities/Dungeons/DungeonAggregateTests.cs:58-72
+  - src/DungeonMaster.Tests/Domain/Entities/Areas/AreaOutlineTests.cs:34-59
+  - src/DungeonMaster.Tests/Domain/Entities/Floors/FloorObjectMethodsTests.cs:17-33
+  - src/DungeonMaster.Tests/Domain/Entities/Floors/PlacedObjectTests.cs:74-90
 effort: M
 risk: low
 independent: true
@@ -1536,7 +1536,7 @@ silently no-opping"), the day after this document was written. The entry was rig
 Previous wording, verbatim: *"no test of `AddFloor` on an aggregate at any boundary"*. **This was
 never true.** `DungeonAggregateTests.cs:12` and `:24` were **both present at the audit commit
 `413be78`** (2026-08-17), and `:12` falls inside this entry's **own first cited location**,
-`src/DungeonMaster.Tests/Domain/Entities/Dungeon/DungeonAggregateTests.cs:8-18`. The entry cited the
+`src/DungeonMaster.Tests/Domain/Entities/Dungeons/DungeonAggregateTests.cs:8-18`. The entry cited the
 tests that refute its own clause.
 
 **Classification evidence.** Presence at `413be78` is what settles it: the clause did not become
@@ -1568,7 +1568,7 @@ currently covered by exactly one three-floor happy-path case each."* At `1407090
 4 tests and `ReorderFloor` has 6**, counted from this session's `measurement.md`.
 
 **Classification evidence.** `781f73b` (2026-08-18) grew
-`src/DungeonMaster.Tests/Domain/Entities/Dungeon/DungeonAggregateTests.cs` **from 104 to 336 lines
+`src/DungeonMaster.Tests/Domain/Entities/Dungeons/DungeonAggregateTests.cs` **from 104 to 336 lines
 and from 8 to 21 tests** -- precisely the boundary coverage this entry asked for, landing the day
 after it was written. The entry was accurate on the day and obsolete the next.**]**
 
@@ -1682,7 +1682,7 @@ locations:
   - src/DungeonMaster.Tests/Application/Features/Dungeons/Commands/AddAreaCommandHandlerTests.cs:23-43
   - src/DungeonMaster.Tests/Application/Common/Map/MapDrawingSessionTests.cs:10-17
   - src/DungeonMaster.Tests/Application/Common/Map/TileCoordinateHelperTests.cs:17-22
-  - src/DungeonMaster.Tests/Domain/Entities/Area/AreaOutlineTests.cs:10-32
+  - src/DungeonMaster.Tests/Domain/Entities/Areas/AreaOutlineTests.cs:10-32
   - src/DungeonMaster.Tests/Infrastructure/Persistence/Repositories/DungeonWriteRepositoryTests.cs:34-49
 effort: S
 risk: low
@@ -1741,9 +1741,9 @@ category: naming
 authority: conventions
 citation: backend/dotnet-format.md#Lambda Variable Names
 locations:
-  - src/DungeonMaster.Tests/Domain/Entities/Dungeon/DungeonAggregateTests.cs:29
-  - src/DungeonMaster.Tests/Domain/Entities/Dungeon/DungeonAggregateTests.cs:43
-  - src/DungeonMaster.Tests/Domain/Entities/Dungeon/DungeonAggregateTests.cs:68
+  - src/DungeonMaster.Tests/Domain/Entities/Dungeons/DungeonAggregateTests.cs:29
+  - src/DungeonMaster.Tests/Domain/Entities/Dungeons/DungeonAggregateTests.cs:43
+  - src/DungeonMaster.Tests/Domain/Entities/Dungeons/DungeonAggregateTests.cs:68
   - src/DungeonMaster.Tests/Infrastructure/Persistence/Repositories/DungeonReadRepositoryTests.cs:51
   - src/DungeonMaster.Tests/Infrastructure/Persistence/Repositories/DungeonReadRepositoryTests.cs:52
   - src/DungeonMaster.Tests/Application/Features/Dungeons/Validators/AddAreaCommandValidatorTests.cs:37
@@ -1830,14 +1830,14 @@ category: style
 authority: judgment
 citation: n/a
 locations:
-  - src/DungeonMaster.Tests/Domain/Entities/Floor/ObjectScaleTests.cs:8-28
+  - src/DungeonMaster.Tests/Domain/Entities/Floors/ObjectScaleTests.cs:8-28
 effort: XS
 risk: low
 independent: true
 ```
 
 **What.** A scan for leading tab characters across the 45 files returns exactly one:
-`Domain/Entities/Floor/ObjectScaleTests.cs`. The other 44 use four spaces.
+`Domain/Entities/Floors/ObjectScaleTests.cs`. The other 44 use four spaces.
 
 **Why it matters.** I state this as belief because the repository has no `.editorconfig` and
 `dotnet-format.md` states no *dedicated* indentation-character rule. It is not silent on the
@@ -1869,9 +1869,9 @@ category: docs
 authority: conventions
 citation: backend/dotnet-format.md#9. XML Documentation Comments
 locations:
-  - src/DungeonMaster.Tests/Domain/Entities/Area/AreaOutlineTests.cs:8
-  - src/DungeonMaster.Tests/Domain/Entities/Dungeon/DungeonAggregateTests.cs:6
-  - src/DungeonMaster.Tests/Domain/Entities/Floor/PlacedObjectTests.cs:7
+  - src/DungeonMaster.Tests/Domain/Entities/Areas/AreaOutlineTests.cs:8
+  - src/DungeonMaster.Tests/Domain/Entities/Dungeons/DungeonAggregateTests.cs:6
+  - src/DungeonMaster.Tests/Domain/Entities/Floors/PlacedObjectTests.cs:7
   - src/DungeonMaster.Tests/Application/Common/Map/MapDrawingSessionTests.cs:7
   - src/DungeonMaster.Tests/Application/Features/Dungeons/Commands/AddAreaCommandHandlerTests.cs:10
   - src/DungeonMaster.Tests/Application/Features/Dungeons/Validators/CreateDungeonCommandValidatorTests.cs:6
@@ -2001,7 +2001,7 @@ authority: microsoft
 citation: https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-best-practices
 locations:
   - src/DungeonMaster.Tests/Application/Features/Dungeons/Commands/AddAreaCommandHandlerTests.cs:22
-  - src/DungeonMaster.Tests/Domain/Entities/Floor/ObjectScaleTests.cs:11
+  - src/DungeonMaster.Tests/Domain/Entities/Floors/ObjectScaleTests.cs:11
   - src/DungeonMaster.Tests/App/Theme/ThemeHygieneTests.cs:71
   - src/DungeonMaster.Tests/App/Theme/ThemeDictionaryTests.cs:121
   - src/DungeonMaster.Tests/App/Theme/DmThemeKeysResolveTests.cs:51
