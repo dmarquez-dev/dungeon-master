@@ -109,7 +109,7 @@ public sealed class FloorSidebarAutomationTests
 	///		The label binds <c>Dungeon.Name</c>, and the page's view model leaves <c>Dungeon</c> null until a load that found the dungeon completes (<c>Repopulate</c> in DungeonDetailViewModel.cs).
 	///		So the label carries the name only once the page has loaded its dungeon.
 	///		It declares no AutomationId and is not given one, so it is reached structurally, as <see cref="ScrollViewportXPath"/> is, and anchoring on the notebook button keeps an element elsewhere that shows the same name from matching.
-	///		This route has not been run against an Appium server: it rests on the two being siblings in the XAML.
+	///		It rests on the two being siblings in the XAML; a run of the whole class against an Appium server passed on 2026-12-01 with this wait in place, which shows the path matched in that run, not that the anchoring is what kept another element from matching.
 	/// </remarks>
 	private const string LoadedDungeonNameXPath = $"//*[@AutomationId='DungeonNotebookButton']/../*[@Name='{SeededDungeonName}']";
 

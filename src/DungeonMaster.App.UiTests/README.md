@@ -119,13 +119,13 @@ The seed session waits for the name because the page shows it only once its firs
 dungeon has completed. Adding a floor reloads the dungeon, and nothing orders that reload against
 the first load, so a floor added sooner can be missing from the sidebar the seed session waits on.
 
-**The seeding route as it now stands has not been run against an Appium server.** The change that
-added it could not run it: this suite is outside `src/DungeonMaster.sln` and no Appium server was
-available. Its first run with a server failed in the seed session: no `FloorCard` appeared after
-the `AddFloorButton` click. The cause of that failure was not established, and the wait for the
-dungeon's name was added after that run and has not been run itself. In particular, whether typing
-into a MAUI `Entry` through the driver's `SendKeys` stores exactly the typed text is unmeasured in
-this app. The next run with a server is what settles it.
+The change that added the seeding route could not run it: this suite is outside
+`src/DungeonMaster.sln` and no Appium server was available. Its first run with a server failed in
+the seed session: no `FloorCard` appeared after the `AddFloorButton` click. The cause of that
+failure was not established. The wait for the dungeon's name was added after that run. A later
+run of the whole `FloorSidebarAutomationTests` class, with that wait in place, passed 9 of 9 on
+2026-12-01. That run is recorded as each fact's pass or fail only; no figure from it is recorded
+here.
 
 The facts' measurements below were proven on **2026-09-14**, against the route the class used
 before the seeding route replaced it. Each fact names the control that stays green when it
@@ -153,7 +153,8 @@ reddens, and the first bullet is the apparatus control all four share:
   that style's minimum width with 0 on this button only, so its width is the glyph plus 4 DIU
   of padding, below 23; the style's 44 minimum height stays and holds the row. The fact asserts
   height at least 23 and width at most 40 pixels, a bound the old 55-pixel button fails. The
-  narrowed width has not been measured.
+  narrowed width's figure has not been recorded: the 2026-12-01 run reports only that this fact
+  passed.
   Control: `ControlFloorNotebookButtonMeasuresAtLeast23By23`, an untouched button of the same
   header row read through the same rectangle channel.
 - `FloorDragHandleRightEdgeClearsTheScrollViewportRightEdgeByAtLeast14` — the `MASTER-163`
