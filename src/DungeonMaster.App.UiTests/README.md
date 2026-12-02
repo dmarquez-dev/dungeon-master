@@ -69,6 +69,14 @@ deletes) need no Appium server and no built app. Run them alone with:
 dotnet test src/DungeonMaster.App.UiTests/DungeonMaster.App.UiTests.csproj --no-build --filter "FullyQualifiedName~DungeonMaster.App.UiTests.AppSessionDatabaseTests" --logger "console;verbosity=detailed"
 ```
 
+The facts about the display scale (`DisplayScaleTests`: the pixel-to-DIU conversion, the parse of a
+`NativeWindowHandle`, and the exceptions a bad handle or a 0 DPI throws) also need no Appium server
+and no built app. Run them alone with:
+
+```
+dotnet test src/DungeonMaster.App.UiTests/DungeonMaster.App.UiTests.csproj --no-build --filter "FullyQualifiedName~DungeonMaster.App.UiTests.DisplayScaleTests"
+```
+
 Stop the server when finished. Each test quits its own driver, which normally closes the app window
 it launched. That is not a guarantee: after a run in which a test FAILED, one
 `DungeonMaster.App.exe` was measured still running with the driver already quit (2026-09-04). Check
@@ -127,6 +135,12 @@ run of the whole `FloorSidebarAutomationTests` class, with that wait in place, p
 2026-12-01. That run is recorded as each fact's pass or fail only; no figure from it is recorded
 here. A separate run of the class on 2026-12-01, which also passed 9 of 9, logged the expand
 toggle's size and the tab walk; those are the two measurements the bullets below date to that day.
+Those runs predate the conversion of measurements to DIU, described under Notes, and the scale
+control that came with it. The DIU-converted facts (`ControlFloorNotebookButtonMeasuresAtLeast23By23`,
+`FloorExpandToggleMeasuresAtLeast23HighAndAtMost32Wide` and
+`FloorDragHandleRightEdgeClearsTheScrollViewportRightEdgeByAtLeast14`) and the scale control
+`ControlTheAppWindowDisplayScaleIsAtLeast1AndAtMost5` have not yet been run against an Appium
+server.
 
 The facts' measurements below were proven on **2026-09-14**, against the route the class used
 before the seeding route replaced it, except the tab walk and the expand toggle's narrowed size,
@@ -136,6 +150,14 @@ reddens, and the first bullet is the apparatus control all four share:
 - `ControlASessionOpensAndTheFirstDungeonDetailPageShowsAtLeastOneFloorCard` — the apparatus
   control for all four. If this reddens, the session never reached a page with floors and every
   other failure in the class is apparatus rather than defect.
+- `ControlTheAppWindowDisplayScaleIsAtLeast1AndAtMost5` — the control for the pixel-to-DIU
+  conversion in `ControlFloorNotebookButtonMeasuresAtLeast23By23`,
+  `FloorExpandToggleMeasuresAtLeast23HighAndAtMost32Wide` and
+  `FloorDragHandleRightEdgeClearsTheScrollViewportRightEdgeByAtLeast14`. It reads the app window's
+  scale exactly as they do (the window element's `NativeWindowHandle`, then `GetDpiForWindow` on
+  that handle), writes the scale line described under Notes, and asserts 1.0 <= factor <= 5.0, a
+  display scale of 100% to 500%. If it reddens, the scale was not read, or was read outside that
+  range, and the DIU comparisons in those three facts mean nothing.
 - `TabbingFromTheDetailPageEntryReachesFloorExpandToggle` — presses `Tab`, reports the focused
   `AutomationId` after each press, and asserts `FloorExpandToggle` appears in the sequence. It
   does not assert a press number. The walk measured on 2026-12-01 is `DungeonNotebookButton`,
@@ -148,21 +170,28 @@ reddens, and the first bullet is the apparatus control all four share:
   `ControlOneTabPressFromPageEntryMovesFocusOffTheEntryElement`, which establishes only that a
   `Tab` reaches the app at all — so a red walk beside a green control means the chevron is
   genuinely out of the tab ring, which is what it was while it was a `Label`.
-- `FloorExpandToggleMeasuresAtLeast23HighAndAtMost40Wide` — the chevron's hit footprint. The
+- `FloorExpandToggleMeasuresAtLeast23HighAndAtMost32Wide` — the chevron's hit footprint. The
   implicit `Button` style's 44x44 minimum (`DmTouchTargetMinimum`) is what sized the button: it
-  measured 55x55 on 2026-09-14, before this change. At the user's choice the toggle overrides
-  that style's minimum width with 0 on this button only; the style's 44 minimum height stays and
-  holds the row. The fact asserts height at least 23 and width at most 40 pixels, a bound the old
-  55-pixel button fails. The separate 2026-12-01 run named above measured the narrowed toggle at
-  21x55 pixels at 1.25 display scale, and a re-run of this fact alone measured 21x55 again; the
-  width is 16.8 DIU, and the height is the 44-DIU minimum height at that scale. The width was
+  measured 55x55 pixels on 2026-09-14, before this change, which is 44x44 DIU at the 1.25 scale
+  that display reported. At the user's choice the toggle overrides that style's minimum width
+  with 0 on this button only; the style's 44 minimum height stays and holds the row. The fact
+  converts the measured width and height from pixels to DIU at the scale it logs, then asserts
+  width at most 32 DIU and height at least 23 DIU. 32 is the 40 pixels the fact's earlier pixel
+  bound allowed, at that 1.25 scale. The un-overridden 44-DIU minimum width, 55 pixels at 1.25
+  scale, fails the 32-DIU bound. The separate 2026-12-01 run named above measured the narrowed
+  toggle at 21x55 pixels at 1.25 display scale, which is 16.8x44 DIU, and a re-run of the fact
+  alone, then still comparing pixels, measured 21x55 pixels again; the height is the 44-DIU
+  minimum height at that scale. The width was
   predicted to be the glyph plus 4 DIU of padding, below 23; a pixel width cannot separate the
   glyph's advance from the padding or any native `Button` chrome, so that composition remains
   predicted.
   Control: `ControlFloorNotebookButtonMeasuresAtLeast23By23`, an untouched button of the same
-  header row read through the same rectangle channel.
+  header row read through the same rectangle channel, and compared in DIU after the same
+  conversion: width and height each at least 23 DIU.
 - `FloorDragHandleRightEdgeClearsTheScrollViewportRightEdgeByAtLeast14` — the `MASTER-163`
-  ratchet. Measured clearance 30, threshold 14. Control:
+  ratchet. The clearance is measured in pixels between the two right edges, converted to DIU at
+  the logged scale, and compared with a 14-DIU threshold. Measured clearance 30 pixels, which is
+  24 DIU at the 1.25 scale that display reported, against the 14-DIU threshold. Control:
   `ControlTheSidebarScrollViewportResolvesAsAScrollViewerWiderThanAFloorCard`, which proves the
   element the clearance is measured against really is the scroll viewport.
 - `AddAreaButtonIsAbsentWhileTheFloorIsCollapsedAndPresentAfterTheExpandToggleIsActivated` —
@@ -197,12 +226,31 @@ and edits no `.xaml` file.**
 
 ## Notes
 
-- **The driver reports rectangles in physical pixels, and the thresholds are written in
-  device-independent units on purpose.** This display reports 120 `LOGPIXELSX`, a 1.25 scale: a
-  44-DIU button measured 55 pixels on 2026-09-14. At 100% scale the two units coincide; above it
-  a DIU threshold applied to a pixel measurement is the *weaker* claim, so a display change
-  cannot redden these tests without the defect having genuinely returned. Same reason the
-  clearance threshold is 14 and not the 23 that was measured.
+- **The driver reports rectangles in physical pixels, and the thresholds are DIU figures compared
+  with DIU values.** This display reports 120 `LOGPIXELSX`, a 1.25 scale: a 44-DIU button
+  measured 55 pixels on 2026-09-14. So each measurement that meets a threshold
+  (`MinimumToggleEdge` 23, `MaximumToggleWidth` 32, `MinimumHandleClearance` 14) is converted to
+  DIU, its pixels divided by the scale factor, before it is compared. The factor is the DPI that
+  `GetDpiForWindow` reports for the app's own window, divided by 96, and the window's handle is
+  read from the app window element's `NativeWindowHandle` attribute
+  (`AppSession.ReadAppWindowNativeWindowHandle`). A comparison of one pixel measurement with
+  another, or with zero, holds in either unit and stays in pixels.
+- **No fallback scale is used.** A `NativeWindowHandle` that does not parse, a zero handle, or a
+  0 DPI from `GetDpiForWindow` fails the fact with an exception naming the value read
+  (`DisplayScale.ParseNativeWindowHandle` quotes the text it was given; `DisplayScale.ForWindow`
+  names the handle in hexadecimal). A substituted factor of 1.0 would compare pixels with DIU
+  again.
+- **Where the scale appears in a run's output.** Each fact that converts, and the scale control,
+  writes one scale line before any size line:
+  `display scale: source=GetDpiForWindow NativeWindowHandle='<raw>' hwnd=0x<HEX> dpi=<int> factor=<decimal>`.
+  Each measured edge or clearance compared with a threshold is then written in both units, as
+  `<int> px = <decimal> DIU`, for example
+  `clearance = <int> px = <decimal> DIU (threshold 14 DIU)`. The drag handle's and the
+  viewport's right edges are logged in pixels only. Run with `verbosity=detailed` to see them.
+- **The clearance threshold is 14 and not the 23 that was measured.** The property it guards is
+  that the drag handle clears the overlay scrollbar band, measured at 14 DIU wide, not the
+  clearance's exact size: asserting 23 would redden on a layout change that used up the slack
+  without reintroducing `MASTER-163`.
 - **Test classes do not run in parallel** (`AssemblyInfo.cs`). Every test owns its session, but
   the desktop's foreground keyboard focus is shared, so two collections at once would have one
   test's `Tab` land in another test's window.
