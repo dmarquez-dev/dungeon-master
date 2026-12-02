@@ -186,6 +186,66 @@ public sealed class AppSessionDatabaseTests
 	}
 
 	/// <summary>
+	///		A blank value is refused before anything about the launch is read.
+	///		A defect that let it through would reach the executable path or the driver, which throw an exception that is not an <see cref="ArgumentException"/> naming the parameter.
+	/// </summary>
+	[Theory]
+	[InlineData("")]
+	[InlineData("   ")]
+	public void OpenForABlankPathThrowsArgumentExceptionNamingDatabasePath(string value)
+	{
+		var act = () => AppSession.Open(value);
+
+		act.Should().Throw<ArgumentException>().Which.ParamName.Should().Be("databasePath");
+	}
+
+	/// <summary>
+	///		A path inside the session root that cannot be quoted is refused before anything about the launch is read.
+	///		Its directory's parent is the session root, so only the quoting rule can refuse it.
+	/// </summary>
+	[Fact]
+	public void OpenForAPathInsideTheSessionRootContainingADoubleQuoteThrowsArgumentExceptionNamingDatabasePath()
+	{
+		var path = Path.Combine(AppSession.SessionDatabaseRoot, "has\"quote", DatabaseFileName);
+		Path.GetDirectoryName(Path.GetDirectoryName(path)).Should().Be(
+			AppSession.SessionDatabaseRoot,
+			because: "the case must pass the root rule, so that the refusal under test is the quoting rule's");
+
+		var act = () => AppSession.Open(path);
+
+		act.Should().Throw<ArgumentException>().Which.ParamName.Should().Be("databasePath");
+	}
+
+	/// <summary>
+	///		A quotable path outside the session root is refused before anything about the launch is read, and nothing is created for it.
+	///		The quoting rule accepts it, so only the root rule can refuse it.
+	/// </summary>
+	[Fact]
+	public void OpenForAPathOutsideTheSessionRootThrowsArgumentExceptionNamingDatabasePathAndCreatesNothing()
+	{
+		var directory = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"));
+		var path = Path.Combine(directory, DatabaseFileName);
+		AppSession.DatabaseArguments(path).Should().NotBeNullOrEmpty(
+			because: "the case must pass the quoting rule, so that the refusal under test is the root rule's");
+		try
+		{
+			var act = () => AppSession.Open(path);
+
+			act.Should().Throw<ArgumentException>().Which.ParamName.Should().Be("databasePath");
+			Directory.Exists(directory).Should().BeFalse(because: "a refused path creates nothing on disk");
+		}
+		finally
+		{
+			// Guarded: the directory exists only if a defect created it, and the cleanup must not
+			// replace that failure with its own.
+			if (Directory.Exists(directory))
+			{
+				Directory.Delete(directory, recursive: true);
+			}
+		}
+	}
+
+	/// <summary>
 	/// One session directory a test owns. Removes it on dispose, and the session database root too
 	/// when this instance found it missing and leaves it empty.
 	/// </summary>

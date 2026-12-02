@@ -60,14 +60,46 @@ namespace DungeonMaster.App.UiTests;
 public sealed class FloorSidebarAutomationTests
 {
 	/// <summary>
-	/// The per-dungeon edit button on the start route. Declared in DungeonListPage.xaml.
+	///		The per-dungeon edit button on the start route.
+	///		Declared in DungeonListPage.xaml.
 	/// </summary>
 	/// <remarks>
-	/// This is the only route from the app's start route to a DungeonDetailPage, and every fact in
-	/// this class needs that page. It is NOT an id this project introduced — it predates this
-	/// session and its Hint already reads "Opens this dungeon in the floor and map designer".
+	///		Every fact in this class needs a DungeonDetailPage, and this button is one of two routes to it from the app's start route.
+	///		Tapping the dungeon's card is the other, through <c>OnCardTapped</c> in DungeonListPage.xaml.cs.
+	///		The harness clicks this button instead because it carries an AutomationId and the card does not, and this project adds none to the app.
+	///		It is NOT an id this project introduced: it predates this harness, and its Hint already reads "Opens this dungeon in the floor and map designer".
 	/// </remarks>
 	private const string EditDungeonButtonId = "EditDungeonButton";
+
+	/// <summary>
+	///		The list page's floating button that opens the create-dungeon popup.
+	///		Declared in DungeonListPage.xaml.
+	/// </summary>
+	private const string CreateDungeonButtonId = "CreateDungeonButton";
+
+	/// <summary>
+	///		The dungeon name entry in the create-dungeon popup.
+	///		Declared in CreateDungeonPopup.xaml.
+	/// </summary>
+	private const string CreateDungeonNameEntryId = "CreateDungeonNameEntry";
+
+	/// <summary>
+	///		The popup's CREATE button, disabled while the name is blank.
+	///		Declared in CreateDungeonPopup.xaml.
+	/// </summary>
+	private const string CreateDungeonConfirmButtonId = "CreateDungeonConfirmButton";
+
+	/// <summary>
+	///		The detail page's button that adds a floor to the dungeon.
+	///		Declared in DungeonDetailPage.xaml.
+	/// </summary>
+	private const string AddFloorButtonId = "AddFloorButton";
+
+	/// <summary>
+	///		The name the seeding route types into <see cref="CreateDungeonNameEntryId"/>.
+	///		Any non-blank value enables CREATE; this one says where the dungeon came from.
+	/// </summary>
+	private const string SeededDungeonName = "Floor sidebar test dungeon";
 
 	/// <summary>The card-body layout of one floor. Contract C2 section 1.</summary>
 	private const string FloorCardId = "FloorCard";
@@ -392,12 +424,30 @@ public sealed class FloorSidebarAutomationTests
 	// ---------------------------------------------------------------- helpers
 
 	/// <summary>
-	/// Opens a session and navigates from the start route to the first dungeon's detail page,
-	/// returning once at least one floor card has resolved.
+	///		Seeds a database with one dungeon holding one floor, relaunches the app on it, and navigates from the start route to that dungeon's detail page.
+	///		Returns once at least one floor card has resolved; the caller disposes the session, which deletes the seeded database.
 	/// </summary>
+	/// <remarks>
+	///		There are two launches because adding a floor selects it, and so expands it (<c>OnAddFloorClicked</c> in DungeonDetailPage.xaml.cs).
+	///		That selection lives in the transient <c>DungeonDetailViewModel</c> (registered transient in MauiProgram.cs), so the seed session's page is left with its floor expanded.
+	///		Only a new launch shows the floor collapsed with focus at page entry, which is the state every fact in this class starts from.
+	///		The seeded database is deleted on every path: by the seed session's Dispose if seeding fails, here if the relaunch throws, and by the returned session's Dispose otherwise.
+	/// </remarks>
 	private AppSession OpenFirstDungeonDetailPage()
 	{
-		var session = AppSession.Open();
+		var databasePath = SeedADungeonWithOneFloor();
+
+		AppSession session;
+		try
+		{
+			session = AppSession.Open(databasePath);
+		}
+		catch
+		{
+			_ = AppSession.DeleteSessionDatabase(databasePath);
+			throw;
+		}
+
 		try
 		{
 			_output.WriteLine(session.Describe());
@@ -410,6 +460,54 @@ public sealed class FloorSidebarAutomationTests
 			session.Dispose();
 			throw;
 		}
+	}
+
+	/// <summary>
+	///		Populates a new session database through the UI alone: one dungeon created through the create-dungeon popup, opened, and given one floor.
+	///		Returns the database's path, which the caller then owns and must open or delete.
+	/// </summary>
+	/// <remarks>
+	///		No file is written from test code and the app's assemblies are not referenced, so the database holds only what the app itself stored.
+	///		CREATE stays disabled while the name is blank, so the route waits for it to report Enabled before clicking it.
+	///		The seed session ends through <see cref="AppSession.EndKeepingDatabase"/>, which keeps the database for the relaunch.
+	///		If any step fails, the seed session's Dispose deletes the database; if ending the session fails, the database is deleted here.
+	/// </remarks>
+	private string SeedADungeonWithOneFloor()
+	{
+		var session = AppSession.Open();
+		try
+		{
+			_output.WriteLine(session.Describe());
+			session.WaitForElement(CreateDungeonButtonId).Click();
+			session.WaitForElement(CreateDungeonNameEntryId).SendKeys(SeededDungeonName);
+
+			var confirm = session.WaitForElement(CreateDungeonConfirmButtonId);
+			var enabled = AppSession.WaitUntil(() => confirm.Enabled);
+			enabled.Should().BeTrue(
+				because: $"CREATE is enabled once the name is non-blank, and '{SeededDungeonName}' was typed into {CreateDungeonNameEntryId}");
+			confirm.Click();
+
+			session.FindAllElements(EditDungeonButtonId)[0].Click();
+			session.WaitForElement(AddFloorButtonId).Click();
+			_ = session.WaitForElement(FloorCardId);
+		}
+		catch
+		{
+			session.Dispose();
+			throw;
+		}
+
+		try
+		{
+			session.EndKeepingDatabase();
+		}
+		catch
+		{
+			_ = AppSession.DeleteSessionDatabase(session.DatabasePath);
+			throw;
+		}
+
+		return session.DatabasePath;
 	}
 
 	private static string Line(FormattableString message) =>

@@ -21,6 +21,10 @@ namespace DungeonMaster.App.UiTests;
 /// what makes the tests order-independent.
 /// </para>
 /// <para>
+///		A test may open two sessions in sequence over one database: the first ends through <see cref="EndKeepingDatabase"/> and keeps its database, and the second is opened on that path through <see cref="Open(string)"/>.
+///		The database still belongs to that one test, and the second session's <see cref="Dispose"/> deletes it.
+/// </para>
+/// <para>
 /// Driver lifetime here is an ordinary <see cref="IDisposable"/> owned by the test method. This
 /// project uses xunit, so there is no framework-scoped setup class holding a static driver.
 /// </para>
@@ -142,14 +146,11 @@ internal sealed class AppSession : IDisposable
 
 		var fullPath = Path.GetFullPath(databasePath);
 		var directory = Path.GetDirectoryName(fullPath);
-		var parent = directory is null ? null : Path.GetDirectoryName(directory);
-		var root = Path.TrimEndingDirectorySeparator(Path.GetFullPath(SessionDatabaseRoot));
 
-		if (parent is null
-			|| !string.Equals(Path.TrimEndingDirectorySeparator(Path.GetFullPath(parent)), root, StringComparison.OrdinalIgnoreCase))
+		if (!IsInSessionDirectory(databasePath))
 		{
 			throw new ArgumentException(
-				$"Refusing to delete '{databasePath}': its directory's parent is not the session database root '{root}'.",
+				$"Refusing to delete '{databasePath}': its directory's parent is not the session database root '{SessionRootFullPath()}'.",
 				nameof(databasePath));
 		}
 
@@ -172,6 +173,29 @@ internal sealed class AppSession : IDisposable
 
 		return allAbsent;
 	}
+
+	/// <summary>
+	///		Whether the directory of <paramref name="databasePath"/> sits directly under <see cref="SessionDatabaseRoot"/>.
+	///		Both are compared as full paths without a trailing separator, ignoring case, as Windows paths are.
+	/// </summary>
+	/// <remarks>
+	///		This is the one rule both <see cref="DeleteSessionDatabase"/> and <see cref="Open(string)"/> apply, so a path a session may launch on is exactly a path it may later delete.
+	///		The caller has already refused a blank value.
+	/// </remarks>
+	private static bool IsInSessionDirectory(string databasePath)
+	{
+		var directory = Path.GetDirectoryName(Path.GetFullPath(databasePath));
+		var parent = directory is null ? null : Path.GetDirectoryName(directory);
+
+		return parent is not null
+			&& string.Equals(Path.TrimEndingDirectorySeparator(Path.GetFullPath(parent)), SessionRootFullPath(), StringComparison.OrdinalIgnoreCase);
+	}
+
+	/// <summary>
+	///		The full path of <see cref="SessionDatabaseRoot"/> without a trailing separator.
+	/// </summary>
+	private static string SessionRootFullPath() =>
+		Path.TrimEndingDirectorySeparator(Path.GetFullPath(SessionDatabaseRoot));
 
 	/// <summary>Deletes one file if it exists; returns whether it is absent afterwards.</summary>
 	private static bool TryDeleteFile(string path)
@@ -213,9 +237,38 @@ internal sealed class AppSession : IDisposable
 	/// local database is never opened.
 	/// </para>
 	/// </remarks>
-	internal static AppSession Open()
+	internal static AppSession Open() => Open(CreateDatabasePath());
+
+	/// <summary>
+	///		Launches the app under Appium against <paramref name="databasePath"/> and returns the open session.
+	/// </summary>
+	/// <remarks>
+	///		This is how a test relaunches the app on a database an earlier session of its own kept through <see cref="EndKeepingDatabase"/>.
+	///		The returned session owns that database from then on, and its <see cref="Dispose"/> deletes it.
+	///		The value is checked before the executable path is read or a driver is constructed, so a refused value never reaches the server.
+	///		The capabilities are the ones <see cref="Open()"/> documents.
+	/// </remarks>
+	/// <param name="databasePath">
+	///		The database file the app opens, in a directory directly under <see cref="SessionDatabaseRoot"/>.
+	/// </param>
+	/// <exception cref="ArgumentException">
+	///		<paramref name="databasePath"/> is blank, its directory's parent is not <see cref="SessionDatabaseRoot"/>, or <see cref="DatabaseArguments"/> cannot quote it.
+	/// </exception>
+	internal static AppSession Open(string databasePath)
 	{
-		var databasePath = CreateDatabasePath();
+		if (string.IsNullOrWhiteSpace(databasePath))
+		{
+			throw new ArgumentException("A session database path must not be blank.", nameof(databasePath));
+		}
+
+		if (!IsInSessionDirectory(databasePath))
+		{
+			throw new ArgumentException(
+				$"Refusing to launch on '{databasePath}': its directory's parent is not the session database root '{SessionDatabaseRoot}'.",
+				nameof(databasePath));
+		}
+
+		var arguments = DatabaseArguments(databasePath);
 
 		var options = new AppiumOptions
 		{
@@ -223,7 +276,7 @@ internal sealed class AppSession : IDisposable
 			AutomationName = "Windows",
 			App = UiTestEnvironment.AppExecutablePath,
 		};
-		options.AddAdditionalAppiumOption("appium:appArguments", DatabaseArguments(databasePath));
+		options.AddAdditionalAppiumOption("appium:appArguments", arguments);
 
 		var driver = new WindowsDriver(UiTestEnvironment.ServerUri, options, TimeSpan.FromMinutes(3));
 		driver.Manage().Timeouts().ImplicitWait = ElementTimeout;
@@ -371,9 +424,39 @@ internal sealed class AppSession : IDisposable
 		$"session={SessionId} app={UiTestEnvironment.AppExecutablePath} server={UiTestEnvironment.ServerUri} database={DatabasePath}");
 
 	/// <summary>
+	///		Ends the session and keeps its database, for a later session of the same test to open through <see cref="Open(string)"/>.
+	/// </summary>
+	/// <remarks>
+	///		The driver is quit and disposed as <see cref="Dispose"/> does it, which closes the application window this session launched.
+	///		None of the four files <see cref="DeleteSessionDatabase"/> names is deleted.
+	///		The instance is left disposed, so a later <see cref="Dispose"/> on it deletes nothing and does not throw.
+	///		The caller now owns <see cref="DatabasePath"/>: it must open a session on it, whose own <see cref="Dispose"/> deletes it, or delete it through <see cref="DeleteSessionDatabase"/>.
+	/// </remarks>
+	internal void EndKeepingDatabase()
+	{
+		if (_disposed)
+		{
+			return;
+		}
+
+		_disposed = true;
+		try
+		{
+			_driver.Quit();
+		}
+		finally
+		{
+			_driver.Dispose();
+		}
+	}
+
+	/// <summary>
 	/// Ends the session, which closes the application window it launched, then deletes the
 	/// session's database.
 	/// </summary>
+	/// <remarks>
+	///		A session already ended through <see cref="EndKeepingDatabase"/> is already disposed, so this deletes nothing for it: its database belongs to the session opened on it next.
+	/// </remarks>
 	public void Dispose()
 	{
 		if (_disposed)
