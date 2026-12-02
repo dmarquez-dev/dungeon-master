@@ -269,9 +269,13 @@ and edits no `.xaml` file.**
   database passes to the second session the same test opens on it, and that session's `Dispose`
   deletes it. The file is still the test's own, and no other test reads it.
 - The project targets plain `net10.0`. The `System.Drawing.Common` platform annotations that
-  `Appium.WebDriver` drags in produce no `CA1416` here, measured on 2026-09-04: nothing in this
-  project touches a `System.Drawing` type. If a future test does, move the project to
-  `net10.0-windows10.0.19041.0` rather than adding `NoWarn`.
+  `Appium.WebDriver` drags in produce no `CA1416` here, measured on 2026-09-04. The project does
+  use two `System.Drawing` types, `System.Drawing.Size` and `System.Drawing.Point`, read through
+  `IWebElement.Size` and `IWebElement.Location` in `FloorSidebarAutomationTests.cs`. Both live in
+  `System.Drawing.Primitives`, not `System.Drawing.Common`, and neither carries a platform
+  annotation, so neither raises `CA1416`. If a future test uses a `System.Drawing.Common` type
+  that carries a platform annotation, move the project to `net10.0-windows10.0.19041.0` rather
+  than adding `NoWarn`.
 - This project uses **xunit**, like the rest of the repository — `Appium.WebDriver` is a client
   library and imposes no runner, so no second test framework is introduced. Driver lifetime is an
   ordinary `IDisposable` owned by each test, not a framework-scoped fixture holding a shared driver.

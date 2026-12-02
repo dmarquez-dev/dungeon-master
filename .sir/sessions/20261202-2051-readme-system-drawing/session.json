@@ -1,0 +1,35 @@
+{
+  "id": "20261202-2051-readme-system-drawing",
+  "name": "readme-system-drawing",
+  "scope": "small",
+  "status": "WRAPPED",
+  "started": "2026-12-02T20:51:58Z",
+  "ended": "2026-12-02T21:09:01Z",
+  "parent": null,
+  "children": [],
+  "integration": "pr",
+  "pushed": true,
+  "branchType": "docs",
+  "runs": [
+    {
+      "cc": "107fcfbe-6773-4f7d-a30f-f0cbb3349197",
+      "phase": "small",
+      "sir": "1.0.62",
+      "started": "2026-12-02T20:51:58Z",
+      "ended": "2026-12-02T21:09:01Z",
+      "outcome": "complete"
+    }
+  ],
+  "metrics": {
+    "userInteractions": 2,
+    "escalationsRaised": 0,
+    "reviewRounds": 0
+  },
+  "criteria": [
+    "C1: In `src/DungeonMaster.App.UiTests/README.md`, the bullet that opens `- The project targets plain `net10.0`.` (`:271-274` at cedb983) no longer says that nothing in the project touches a `System.Drawing` type; it names `System.Drawing.Size` and `System.Drawing.Point` as the `System.Drawing` types the project uses, says they are read through `IWebElement.Size` and `IWebElement.Location` in `FloorSidebarAutomationTests.cs`, and says that neither carries a platform annotation, so neither raises `CA1416`.",
+    "C2: Every claim the rewritten bullet keeps or makes is true at the branch tip: the project targets plain `net10.0` (`grep -n TargetFramework src/DungeonMaster.App.UiTests/DungeonMaster.App.UiTests.csproj` prints `:4` `<TargetFramework>net10.0</TargetFramework>`); `Size` and `Point` come from `System.Drawing.Primitives`, not `System.Drawing.Common`, and `grep -c SupportedOSPlatform` prints 0 on `C:/Program Files/dotnet/packs/Microsoft.NETCore.App.Ref/10.0.14/ref/net10.0/System.Drawing.Primitives.dll` while the same command prints a nonzero count on that folder's `System.Runtime.InteropServices.dll` (control; 0 and 1 measured by the orchestrator at cedb983); and `dotnet build src/DungeonMaster.App.UiTests/DungeonMaster.App.UiTests.csproj -v m` prints `0 Warning(s)` and `0 Error(s)` (as at cedb983).",
+    "C3: The bullet still advises moving the project to `net10.0-windows10.0.19041.0` rather than adding `NoWarn`, now conditioned on a test coming to use a `System.Drawing.Common` type that carries a platform annotation, not on a test touching any `System.Drawing` type.",
+    "C4: Only that bullet changes: `git diff --stat` against cedb983 lists `src/DungeonMaster.App.UiTests/README.md` as the only source file, every changed line lies inside the bullet (between the line ending `deletes it. The file is still the test's own, and no other test reads it.` and the line opening `- This project uses **xunit**`), each rewritten line is at most 100 characters with continuation lines indented two spaces like the bullet's neighbours, and the file stays all-CRLF with no lone CR (a Python byte count giving equal CR, LF and CRLF counts; 277 each at cedb983).",
+    "C5: On approval, the `.sir/backlog.md` row from 20261202-1852-appium-display-scale, \"Correct the UiTests README claim that nothing in the project touches a `System.Drawing` type\", is removed and no other backlog line changes."
+  ]
+}
