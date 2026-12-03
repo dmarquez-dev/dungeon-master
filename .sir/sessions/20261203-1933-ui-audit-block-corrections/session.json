@@ -1,0 +1,49 @@
+{
+  "id": "20261203-1933-ui-audit-block-corrections",
+  "name": "ui-audit-block-corrections",
+  "scope": "standard",
+  "status": "WRAPPED",
+  "integration": "pr",
+  "branchType": "docs",
+  "brief": "Correct four audit-record defects in docs/audit/03-app-shell-and-views.md, each re-measured at the ref its claim was written against, and remove the four .sir/backlog.md rows that asked for them at Gate 3. (1) Qualify the read-and-sound listing for Platforms/Windows/App.xaml.cs with its dotnet-format.md section 9 doc-comment deviations, measured at be80273 (file unchanged since the audit base 45495c1). (2) In UI-024's AMENDED 6b-xix block, correct the post-change undocumented-public-site census from 11 across 5 files to 12 across 6, adding Platforms/MacCatalyst/AppDelegate.cs:6, and restate the predicate so it walks above an attribute run before testing for ///, with a new control matching the attributed-but-undocumented case; re-measured at 41198bd. (3) In UI-032's AMENDED 6b-xix block, replace the 'identical hex predicate' wording with the bare predicate that actually returns 87 on Tokens.xaml at 41198bd. (4) In UI-026's AMENDED 6b-xix block, correct 'the other at :12' to name both remaining field lines, :12 and :13. One file changes; no source code changes.",
+  "started": "2026-12-03T19:33:34Z",
+  "ended": "2026-12-03T22:12:31Z",
+  "parent": null,
+  "children": [],
+  "runs": [
+    {
+      "phase": "discuss",
+      "cc": "fe872c9e-11ee-466e-bd05-a2877bd08933",
+      "sir": "1.0.62",
+      "started": "2026-12-03T19:33:34Z",
+      "ended": "2026-12-03T21:12:27Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "spec",
+      "cc": "a3bb700f-ad14-441b-878e-07d8001ef303",
+      "sir": "1.0.62",
+      "started": "2026-12-03T21:15:35Z",
+      "ended": "2026-12-03T21:54:13Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "implement",
+      "cc": "a840aa2c-a4f0-41ee-a2d6-f86aca920fd6",
+      "sir": "1.0.62",
+      "started": "2026-12-03T21:55:42Z",
+      "ended": "2026-12-03T22:04:49Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "review",
+      "cc": "a85e57e0-3bfc-4e34-b9c2-7efe576569c0",
+      "sir": "1.0.62",
+      "started": "2026-12-03T22:06:39Z",
+      "ended": "2026-12-03T22:12:31Z",
+      "outcome": "complete"
+    }
+  ],
+  "metrics": { "userInteractions": 3, "escalationsRaised": 0, "reviewRounds": 0 },
+  "pushed": true
+}

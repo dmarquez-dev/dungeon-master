@@ -1,0 +1,33 @@
+{
+  "session": "20261203-1933-ui-audit-block-corrections",
+  "track": "standard",
+  "baseBranch": "main",
+  "createdAt": "2026-12-03T21:51:17Z",
+  "contracts": [
+    "contracts/C1-ui-block-edits.md"
+  ],
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "Apply edits E1-E6 to 03-app-shell-and-views.md (four UI audit block corrections)",
+      "agent": "sir-architect",
+      "domain": "architecture",
+      "owns": [
+        "docs/audit/03-app-shell-and-views.md"
+      ],
+      "dependsOn": [],
+      "acceptance": [
+        "Exact text (C1 section 1): `python -I <own scratch>/uab_check.py C:/dm-wt/20261203-1933-ui-audit-block-corrections/docs/audit/03-app-shell-and-views.md`, run with the instrument recreated byte for byte from section 5 of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261203-1933-ui-audit-block-corrections/contracts/C1-ui-block-edits.md (its sha256 `9b7dcaf53c07f1bfa46a6815c7ab411af1439491e76d29389390293068f5ebb8`), prints `CONTROLS PASS` and `SHA256 ad9401217f206d4a18c4b03d5fb0c3f13185fb63f43c1cb2901be4b76a7529c7` before the first edit and `SHA256 a46587d85923d5d48630cf52efefaaa49327d3426180a9bc702506d51e0bf16e` after the last (E6 with the D1-A new_string); the report quotes both runs' full output.",
+        "Line endings and line count (lessons.md:16, lessons.md:20; C1 U2): the same instrument prints `CR 2651 LF 2651 CRLF 2651 LONE_CR 0 LINES 2651` before the first edit and `CR 2706 LF 2706 CRLF 2706 LONE_CR 0 LINES 2706` after the last; both runs quoted in the report.",
+        "No line at or above `:1276` moves (C1 U1) -- preserved, newly tested: before the first edit and after the last, `grep -n '^### UI-003 ' C:/dm-wt/20261203-1933-ui-audit-block-corrections/docs/audit/03-app-shell-and-views.md` prints a line beginning `171:`, `grep -n '^[*][*][[]AMENDED 6b-xvi, 2026-10-07'` on the same path one beginning `201:`, `grep -n '^### UI-024 '` one beginning `1099:`, and ``grep -n '^`GenerateDocumentationFile` across'`` one beginning `1235:`; both runs quoted in the report.",
+        "Block placement (C1 sections 2 and 7): after the last edit, `grep -n '^[*][*][[]AMENDED 20261203-1933-ui-audit-block-corrections' C:/dm-wt/20261203-1933-ui-audit-block-corrections/docs/audit/03-app-shell-and-views.md` prints exactly two lines, beginning `1278:` and `1303:` (before the first edit it prints nothing), and on the same path `grep -n '^### UI-025 '`, `grep -n '^### UI-026 '` and `grep -n '^### UI-032 '` print lines beginning `1326:`, `1452:` and `2131:`, where before the first edit they print `1278:`, `1404:` and `2081:`.",
+        "E-A, backlog row 2026-08-17-code-quality-audit (qualify the read-and-sound listing for `Platforms/Windows/App.xaml.cs`; C1 E1, E6 D1-A): the after-run of the instrument with the needles `AMENDED 20261203-1933-ui-audit-block-corrections`, `finds **31** such lines` and `protected override MauiApp CreateMauiApp()` prints `COUNT 3`, `COUNT 1` and `COUNT 1`, where the before-run prints `COUNT 0` for each.",
+        "E-B, backlog row 2026-10-12-ui-layer-batch (UI-024's post-change census, walk above attribute runs; C1 E2, E5): the after-run with the needles `[corrected from 11 across 5`, `**12 undocumented public sites across 6 files**`, `` `Platforms/MacCatalyst/AppDelegate.cs` 1 (`:6`) `` and `with the predicate and controls described above` prints `COUNT 1`, `COUNT 1`, `COUNT 2` and `COUNT 1`, where the before-run prints `COUNT 0`, `COUNT 0`, `COUNT 0` and `COUNT 1` (the last phrase leaves the census paragraph and is quoted verbatim in E5's block).",
+        "E-C, backlog row 2026-10-12-ui-layer-batch (UI-032's \"identical\" hex predicate; C1 E4): the after-run with the needles `because the identical hex` and `[corrected from \"the identical hex predicate\"` prints `COUNT 0` and `COUNT 1`, where the before-run prints `COUNT 1` and `COUNT 0`.",
+        "E-D, backlog row 2026-10-12-ui-layer-batch (UI-026 \"with the other at `:12`\"; C1 E3): the after-run with the needles `with the other two at` and ``[corrected from \"with the other at **`:12`**\"`` prints `COUNT 1` and `COUNT 1`, where the before-run prints `COUNT 0` and `COUNT 0`.",
+        "Figures re-measured before writing them (lessons.md:27; C1 section 3.1): before the first edit, `python -I <own scratch>/uab_measure.py C:/dm-wt/20261203-1933-ui-audit-block-corrections`, run with the script recreated byte for byte from section 6 of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261203-1933-ui-audit-block-corrections/contracts/C1-ui-block-edits.md (its sha256 `b3c8db5f2405d21f3b723898ca11407f25de1e844f0edf214461d56638c14aa2`), prints output identical, line for line, to the fenced block of C1 section 3.1 (from `CONTROLS PASS` to the `OPV 14` line); the report quotes the full output. If any line differs, the task stops and escalates instead of editing.",
+        "Tools (lessons.md:20-21; C1 U2): every change to the file is made with `Edit` calls whose `old_string` and `new_string` values are C1 section 4's texts (E6's new_string the D1-A text), applied in the order E1, E2, E3, E4, E5, E6; the report lists the six calls in order; no `Write`, no `sed -i` and no script writes the file."
+      ]
+    }
+  ]
+}
