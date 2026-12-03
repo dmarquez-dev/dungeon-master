@@ -1,0 +1,49 @@
+{
+  "id": "20261203-2219-audit-record-amendments",
+  "name": "audit-record-amendments",
+  "scope": "standard",
+  "status": "WRAPPED",
+  "brief": "Close five documentation-only backlog rows by correcting docs/TODO.md and the audit record under docs/audit/, each re-measured at 3c61c63. R-A: TODO item 5 still says AppDbContext is registered with AddDbContext; production uses AddDbContextFactory and each notebook write opens its own context. R-B: an AMENDED block on XCUT-002 records that its 'I believe it cannot' is superseded. R-C: an in-place clause on INFRA-020 records that 7a4bb2d's message says nine migrations while the tree supports six. R-D: the AMENDED 6b-xv figure 'all six production writes' names its source, reviews/T2.md:53-69 of the canvaspoint session. R-E: seven Infrastructure DependencyInjection.cs citations outside 05 and 06 record the rename to InfrastructureServiceCollectionExtensions.cs. One task, T1, applies eleven exact edits frozen in C1, checked by predicted sha256 per file; no cited line moves in 00, 01 or 03, and no file under src/ changes. The five rows are removed from .sir/backlog.md at Gate 3.",
+  "started": "2026-12-03T22:19:58Z",
+  "ended": "2026-12-03T23:40:37Z",
+  "parent": null,
+  "children": [],
+  "integration": "pr",
+  "branchType": "docs",
+  "runs": [
+    {
+      "phase": "discuss",
+      "cc": "751934dc-ee10-4aa5-823d-6d40346e38d9",
+      "sir": "1.0.62",
+      "started": "2026-12-03T22:19:58Z",
+      "ended": "2026-12-03T22:24:13Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "spec",
+      "cc": "161b91a5-313b-4483-aede-3095e93cb4ee",
+      "sir": "1.0.62",
+      "started": "2026-12-03T22:25:05Z",
+      "ended": "2026-12-03T23:08:28Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "implement",
+      "cc": "edeae98c-cdb2-4af3-be5c-c340284ce427",
+      "sir": "1.0.62",
+      "started": "2026-12-03T23:10:06Z",
+      "ended": "2026-12-03T23:23:44Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "review",
+      "cc": "17016a04-2029-424f-930e-2289b009af31",
+      "sir": "1.0.62",
+      "started": "2026-12-03T23:31:41Z",
+      "ended": "2026-12-03T23:40:37Z",
+      "outcome": "complete"
+    }
+  ],
+  "metrics": { "userInteractions": 3, "escalationsRaised": 0, "reviewRounds": 0 },
+  "pushed": true
+}
