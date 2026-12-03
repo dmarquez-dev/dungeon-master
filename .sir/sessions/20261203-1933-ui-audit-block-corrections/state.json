@@ -1,0 +1,22 @@
+{
+  "session": "20261203-1933-ui-audit-block-corrections",
+  "updatedAt": "2026-12-03T22:09:51Z",
+  "worktree": "C:/dm-wt/20261203-1933-ui-audit-block-corrections",
+  "branch": "docs/ui-audit-block-corrections",
+  "verification": [
+    {
+      "command": "dotnet build C:/dm-wt/20261203-1933-ui-audit-block-corrections/src/DungeonMaster.sln",
+      "runnable": true,
+      "probe": "Build succeeded. 0 Warning(s) 0 Error(s), exit=0"
+    },
+    {
+      "command": "dotnet test C:/dm-wt/20261203-1933-ui-audit-block-corrections/src/DungeonMaster.sln --no-build",
+      "runnable": true,
+      "probe": "Passed! Failed: 0, Passed: 238 (App.UnitTests); Passed: 1048 (Tests); Passed: 150 (App.Tests), exit=0"
+    }
+  ],
+  "tasks": [
+    { "id": "T1", "status": "done", "startRef": "be80273", "model": "opus", "revisionRounds": 0, "commit": "5a623dd" }
+  ],
+  "metrics": { "userInteractions": 3, "escalationsRaised": 0, "reviewRounds": 0 }
+}
