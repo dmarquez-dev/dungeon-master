@@ -1,0 +1,35 @@
+{
+  "id": "20261203-0149-area-outline-comment-reconcile",
+  "name": "area-outline-comment-reconcile",
+  "scope": "small",
+  "status": "WRAPPED",
+  "started": "2026-12-03T01:49:17Z",
+  "ended": "2026-12-03T02:38:57Z",
+  "parent": null,
+  "children": [],
+  "integration": "pr",
+  "pushed": true,
+  "branchType": "docs",
+  "runs": [
+    {
+      "cc": "e3cea843-147a-453a-a200-bd3a1985f83f",
+      "phase": "small",
+      "sir": "1.0.62",
+      "started": "2026-12-03T01:49:17Z",
+      "ended": "2026-12-03T02:38:57Z",
+      "outcome": "complete"
+    }
+  ],
+  "metrics": {
+    "userInteractions": 2,
+    "escalationsRaised": 0,
+    "reviewRounds": 1
+  },
+  "criteria": [
+    "C1: Only comment lines change: every `+` and `-` line of `git diff -U0 afbe4eb -- src/DungeonMaster.Domain/Entities/Areas/Area.cs`, past the header, is a `//` comment line once leading tabs are stripped, and no line of the getter (`:105-121` at afbe4eb) or any declaration changes.",
+    "C2: The MASTER-114 comment block in `Area.cs` (`:12-52` at afbe4eb) contradicts neither itself nor the getter: the claim at `:36-38` that not reading `Outline` concurrently \"avoids every stale return\" is either narrowed or reconciled with the single read overlapping EF's replacement that `:23-25` allows to return the old wrapper, and every interleaving the block describes matches the getter's three reads and two writes (`:109-117` at afbe4eb). This is judged over the whole block in one pass, not only the sentences the backlog row cites.",
+    "C3: `grep -n \"code above\" src/DungeonMaster.Domain/Entities/Areas/Area.cs` prints nothing (it prints `:36` at afbe4eb), and wherever the block refers to the getter's position it says the getter is below it.",
+    "C4: `dotnet build src/DungeonMaster.sln` prints `0 Warning(s)` and `0 Error(s)`; `dotnet test src/DungeonMaster.sln` reports no failures, with the same passing count as the implementer's own pre-change run; only `Area.cs` changes outside `.sir/`; and `Area.cs` stays CRLF with no lone CR (CR count = LF count before and after; 122 and 122 at afbe4eb).",
+    "C5: On approval, the `.sir/backlog.md` row from 20261203-0111-area-outline-reload-guard that opens \"Reconcile two sentences of the MASTER-114 comment\" (`:69` at afbe4eb) is removed and no other backlog line changes."
+  ]
+}
