@@ -1,0 +1,91 @@
+{
+  "id": "20261202-2304-core-audit-path-anchors",
+  "name": "core-audit-path-anchors",
+  "scope": "small",
+  "status": "WRAPPED",
+  "started": "2026-12-02T23:04:12Z",
+  "ended": "2026-12-03T00:13:06Z",
+  "parent": null,
+  "children": [],
+  "integration": "pr",
+  "pushed": true,
+  "branchType": "docs",
+  "runs": [
+    {
+      "cc": "47e4d253-7c9a-4d73-8eca-a8c404769493",
+      "phase": "small",
+      "sir": "1.0.62",
+      "started": "2026-12-02T23:04:12Z",
+      "ended": "2026-12-03T00:13:06Z",
+      "outcome": "complete"
+    }
+  ],
+  "metrics": {
+    "userInteractions": 2,
+    "escalationsRaised": 1,
+    "reviewRounds": 1
+  },
+  "escalations": [
+    {
+      "id": "E1",
+      "taskId": "T1",
+      "question": "T1 re-anchored CORE-004's six location lines to the plural folders, but the entry's own AMENDED 6b-v block (`docs/audit/01-domain-application.md:260-262`) says the `locations:` block deliberately keeps its singular paths as where the defect was observed, and the diff makes that sentence false. Backlog row 70 did not mention that decision. Keep, extend, or withdraw the re-anchor?",
+      "reason": "ambiguous",
+      "resolved": true,
+      "answer": "Withdraw (Recommended), at Gate 3: revert the six lines, keep the singular anchors as 6b-v recorded them, and remove backlog row 70 as not a defect; C1 to C4 amended (A1 to A4).",
+      "options": [
+        {
+          "summary": "Withdraw the re-anchor: revert the six lines and remove backlog row 70 as not a defect",
+          "rationale": "6b-v recorded the singular anchors as deliberate. CORE-004's defect is the singular folder and namespace itself, so its anchors belong with the historical 16d594b citations the request already keeps, and a plural anchor points at code where the defect no longer exists.",
+          "evidence": { "kind": "repo", "sources": ["docs/audit/01-domain-application.md:260-262","src/DungeonMaster.Domain/Entities/Dungeons/Dungeon.cs:1"] }
+        },
+        {
+          "summary": "Keep the re-anchor and add a dated amendment note at :260-262 saying the block now cites the plural paths for navigability (widens C3's 6 6 numstat)",
+          "rationale": "This follows the precedent at 00-master-index.md:398, which wrote the current plural path so the citation stays navigable and explained the choice inline.",
+          "evidence": { "kind": "repo", "sources": ["docs/audit/00-master-index.md:398"] }
+        },
+        {
+          "summary": "Approve as-is and carry a backlog row to correct the sentence at :259-262",
+          "rationale": "This costs least now, but it leaves a falsified sentence on main until that row is scheduled.",
+          "evidence": { "kind": "judgment" }
+        }
+      ]
+    }
+  ],
+  "amendments": [
+    {
+      "id": "A1",
+      "escalation": "E1",
+      "criterion": "C1",
+      "before": "C1: Each of the six CORE-004 location lines at `docs/audit/01-domain-application.md:207-212` at fcf6ecc has its folder segment pluralised (`Dungeon/` to `Dungeons/`, `Floor/` to `Floors/`, `Area/` to `Areas/`), with the two-space indent, the `- ` marker, the file name, the `:line` suffix and every other character of the line unchanged.",
+      "after": "C1: The six CORE-004 location lines at `docs/audit/01-domain-application.md:207-212` stay byte-identical to fcf6ecc (singular `Entities/{Dungeon,Floor,Area}/`), as the entry's AMENDED 6b-v block at `:260-262` records them deliberately; T1's re-anchor is reverted."
+    },
+    {
+      "id": "A2",
+      "escalation": "E1",
+      "criterion": "C2",
+      "before": "C2: `git grep -nE '^  - src/DungeonMaster.Domain/Entities/(Area|Dungeon|Floor)/' -- docs/audit` prints nothing (6 lines at fcf6ecc), and `git grep -cE '^  - src/DungeonMaster.Domain/Entities/(Areas|Dungeons|Floors)/' -- docs/audit` prints `docs/audit/01-domain-application.md:75` (69 at fcf6ecc), each of the six new lines naming a path that `git ls-tree -r --name-only HEAD src/DungeonMaster.Domain/Entities/` lists.",
+      "after": "C2: `git grep -nE '^  - src/DungeonMaster.Domain/Entities/(Area|Dungeon|Floor)/' -- docs/audit` prints exactly the six lines `:207-212` it prints at fcf6ecc, and `git grep -cE '^  - src/DungeonMaster.Domain/Entities/(Areas|Dungeons|Floors)/' -- docs/audit` prints `docs/audit/01-domain-application.md:69`, as at fcf6ecc."
+    },
+    {
+      "id": "A3",
+      "escalation": "E1",
+      "criterion": "C3",
+      "before": "C3: The historical citations stay: `git grep -nE 'Entities/(Area|Dungeon|Floor)/' -- docs/audit` prints exactly the seven lines it prints at fcf6ecc outside :207-212 (`00-master-index.md:295`, `:398`; `01-domain-application.md:805`, `:808`, `:863`, `:1472`, `:1738`), and `git diff --numstat fcf6ecc -- docs` lists exactly `6 6 docs/audit/01-domain-application.md`; the file stays all-CRLF with no lone CR (a Python byte count giving CR, LF and CRLF each 3608, as at fcf6ecc).",
+      "after": "C3: `git diff --numstat fcf6ecc -- docs` prints nothing, and the file stays all-CRLF with no lone CR (a Python byte count giving CR, LF and CRLF each 3608, as at fcf6ecc)."
+    },
+    {
+      "id": "A4",
+      "escalation": "E1",
+      "criterion": "C4",
+      "before": "C4: On approval, the `.sir/backlog.md` row from 20261202-2115-audit-test-path-anchors, \"Re-anchor the six CORE-004 location lines\", is removed and no other backlog line changes.",
+      "after": "C4: On approval, the `.sir/backlog.md` row from 20261202-2115-audit-test-path-anchors, \"Re-anchor the six CORE-004 location lines\", is removed as not a defect, since the singular anchors are deliberate per `docs/audit/01-domain-application.md:260-262` (E1), and no other backlog line changes."
+    }
+  ],
+  "criteria": [
+    "C1: The six CORE-004 location lines at `docs/audit/01-domain-application.md:207-212` stay byte-identical to fcf6ecc (singular `Entities/{Dungeon,Floor,Area}/`), as the entry's AMENDED 6b-v block at `:260-262` records them deliberately; T1's re-anchor is reverted.",
+    "C2: `git grep -nE '^  - src/DungeonMaster.Domain/Entities/(Area|Dungeon|Floor)/' -- docs/audit` prints exactly the six lines `:207-212` it prints at fcf6ecc, and `git grep -cE '^  - src/DungeonMaster.Domain/Entities/(Areas|Dungeons|Floors)/' -- docs/audit` prints `docs/audit/01-domain-application.md:69`, as at fcf6ecc.",
+    "C3: `git diff --numstat fcf6ecc -- docs` prints nothing, and the file stays all-CRLF with no lone CR (a Python byte count giving CR, LF and CRLF each 3608, as at fcf6ecc).",
+    "C4: On approval, the `.sir/backlog.md` row from 20261202-2115-audit-test-path-anchors, \"Re-anchor the six CORE-004 location lines\", is removed as not a defect, since the singular anchors are deliberate per `docs/audit/01-domain-application.md:260-262` (E1), and no other backlog line changes."
+  ]
+}
