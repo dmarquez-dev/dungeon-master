@@ -1,8 +1,10 @@
 using DungeonMaster.App.Core.Map;
+using DungeonMaster.Domain.Entities.Areas;
 using DungeonMaster.Domain.Entities.Floors;
 using DungeonMaster.Domain.ValueObjects;
 using DungeonMaster.Tests.Infrastructure.Persistence;
 using FluentAssertions;
+using Microsoft.EntityFrameworkCore;
 using DomainDungeon = DungeonMaster.Domain.Entities.Dungeons.Dungeon;
 
 namespace DungeonMaster.Tests.Domain;
@@ -191,6 +193,85 @@ public sealed class CollectionWrapperCachingTests : SqliteInMemoryTestBase
 		first.Should().BeSameAs(second);
 		first.Should().HaveCount(3);
 		first.Should().Equal(Outline());
+	}
+
+	/// <summary>
+	///		Guards the <c>Area.Outline</c> cache against EF replacing the backing list after the first read.
+	///		The area is loaded and its <c>Outline</c> read, so the cache exists; a second unit of work then commits a different four-segment outline, and <c>Entry(area).Reload()</c> makes EF assign a new converted list over the backing field of the already-read instance.
+	///		A cache built once per instance keeps wrapping the replaced three-segment list and fails the <c>Equal</c> assertion; a cache keyed on the list it wraps rebuilds over the reloaded list and passes.
+	/// </summary>
+	[Fact]
+	public async Task Outline_ReadAgainAfterReloadOfAChangedOutline_ReturnsTheReloadedOutline()
+	{
+		// Arrange
+		var dungeon = new DomainDungeon("Sunken Temple", "A flooded ruin.");
+		var seedFloor = dungeon.AddFloor(null);
+		var seedArea = dungeon.AddArea(seedFloor.Id, "Nave", null)!;
+
+		dungeon.UpdateAreaOutline(
+			seedFloor.Id,
+			seedArea.Id,
+			Outline());
+
+		await using (var seeding = await CreateFactory().CreateAsync(CancellationToken.None))
+		{
+			seeding.Dungeons.Add(dungeon);
+			await seeding.CommitAsync(CancellationToken.None);
+		}
+
+		IReadOnlyList<PathSegment> reloadedOutline =
+		[
+			new PathSegment(
+				PathSegmentKind.Line,
+				new TilePoint(0, 0),
+				null,
+				null),
+			new PathSegment(
+				PathSegmentKind.Line,
+				new TilePoint(6, 0),
+				null,
+				null),
+			new PathSegment(
+				PathSegmentKind.Line,
+				new TilePoint(6, 6),
+				null,
+				null),
+			new PathSegment(
+				PathSegmentKind.Line,
+				new TilePoint(0, 6),
+				null,
+				null),
+		];
+
+		await using var context = CreateContext();
+
+		var area = await context.Set<Area>().SingleAsync(
+			candidate => candidate.Id == seedArea.Id,
+			CancellationToken.None);
+
+		var beforeReload = area.Outline;
+
+		await using (var editing = await CreateFactory().CreateAsync(CancellationToken.None))
+		{
+			var editable = await editing.Dungeons.LoadAsync(
+				dungeon.Id,
+				CancellationToken.None);
+
+			editable!.UpdateAreaOutline(
+				seedFloor.Id,
+				seedArea.Id,
+				reloadedOutline);
+
+			await editing.CommitAsync(CancellationToken.None);
+		}
+
+		// Act
+		await context.Entry(area).ReloadAsync(CancellationToken.None);
+		var afterReload = area.Outline;
+
+		// Assert
+		beforeReload.Should().Equal(Outline());
+		afterReload.Should().Equal(reloadedOutline);
 	}
 
 	[Fact]
