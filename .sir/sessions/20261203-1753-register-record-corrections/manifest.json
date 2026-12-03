@@ -1,0 +1,49 @@
+{
+  "session": "20261203-1753-register-record-corrections",
+  "track": "standard",
+  "baseBranch": "main",
+  "createdAt": "2026-12-03T18:28:17Z",
+  "contracts": [
+    "contracts/C1-register-edits.md"
+  ],
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "Apply edits E1-E5 to the audit register 00-master-index.md",
+      "agent": "sir-architect",
+      "domain": "architecture",
+      "owns": [
+        "docs/audit/00-master-index.md"
+      ],
+      "dependsOn": [],
+      "acceptance": [
+        "Exact text: `python -I <own scratch>/rrc_check.py <worktree>/docs/audit/00-master-index.md`, run with the instrument recreated byte for byte from section 6 of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261203-1753-register-record-corrections/contracts/C1-register-edits.md (its sha256 `c8f75023313da24814a902c6e789986f841135fd3cbde9185fbaa9cc2cc67724`), prints `CONTROLS PASS` and `SHA256 8ea70167bac746adef54a9e013bfca541b46004f872b41d86f41ab27b78b7618` before the first edit and `SHA256 3f558733f69aa387f397579886f7edbfdbf7e35bd5fce77ca2e5200183ce523a` after the last (E1 with the E1-ALT new_string and E3c, both selected at Gate 2); the report quotes both runs' full output.",
+        "Line endings and line count (lessons.md:16, lessons.md:20; C1 U1): the same instrument prints `CR 691 LF 691 CRLF 691 LONE_CR 0 LINES 691` both before the first edit and after the last -- preserved, newly tested: the before-run and the after-run are both quoted in the report.",
+        "Register pipe census (backlog row 2026-10-16-infra-layer-batch): the after-run prints `ROWS 181 PIPES 11:181`, where the before-run prints `ROWS 181 PIPES 11:180 13:1`.",
+        "Citation counts (backlog row 2026-10-09-uikit-layer-batch, the Gate 1 extension and Gate 2's E3c; C1 section 3 items 1-2): the after-run with needles `` `:623` `` and `` `:625` `` prints `COUNT 1` and `COUNT 16` respectively (E3c, selected at Gate 2, corrects MASTER-107's `:623` too), where the before-run prints `COUNT 4` and `COUNT 13`; and with the needle `An earlier draft of this cell cited `:623` as` it prints `COUNT 1` before and after, because that historical citation is kept.",
+        "No line of the register moves (C1 U1): after the last edit, `grep -n -o \"T6. cannot invoke git; the orchestrator writes the closure with commit evidence at Gate 3\" docs/audit/00-master-index.md` prints line numbers 235, 295, 625 and 678, exactly as before the first edit -- preserved, newly tested: both runs quoted in the report.",
+        "Caption placement (C1 section 3 item 3): after the last edit, `grep -n '^## Source documents' docs/audit/00-master-index.md` prints `172:## Source documents` (it printed `173:` before) and `grep -n '^. Document . Layer ' docs/audit/00-master-index.md` prints a line beginning `175:` both before and after.",
+        "Figures re-measured before writing them (lessons.md:27; C1 section 3 item 6): before the first edit, in the worktree, `grep -rn RotationDirection src --include=*.cs --exclude-dir=obj --exclude-dir=bin` piped to `grep -v 'Tests/'` and then to `wc -l` prints 6, and `grep -rn \"RotationDirection\" src/` piped to `wc -l` prints 46 and piped to `grep -c 'Binary file'` prints 40; the report quotes the three outputs. If any differs from C1, the task stops and escalates instead of editing E5's figures.",
+        "Tools (lessons.md:20-21; C1 U4): every change to the file is made with `Edit` calls whose `old_string` values are C1's section 4 `old_string` texts, applied in the order E1, E2, E3a, E3b, E3c, E4a, E4b, E5; the report lists the eight calls in order; no `Write`, no `sed -i` and no script writes the file."
+      ]
+    },
+    {
+      "id": "T2",
+      "title": "Apply edit E6 to 04-app-controls-and-theme.md",
+      "agent": "sir-architect",
+      "domain": "architecture",
+      "owns": [
+        "docs/audit/04-app-controls-and-theme.md"
+      ],
+      "dependsOn": [],
+      "acceptance": [
+        "Exact text: `python -I <own scratch>/rrc_check.py <worktree>/docs/audit/04-app-controls-and-theme.md`, run with the instrument recreated byte for byte from section 6 of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261203-1753-register-record-corrections/contracts/C1-register-edits.md (its sha256 `c8f75023313da24814a902c6e789986f841135fd3cbde9185fbaa9cc2cc67724`), prints `CONTROLS PASS` and `SHA256 4b36846e7bcedce20e0a1f069c635667e85b87d5660d247d8be4dece48ce989c` before the edit and `SHA256 194456353f5ce2292fd80fd69d94601d334487671e56bfd6213aee084c9b65a5` after it; the report quotes both runs' full output.",
+        "Line endings and line count (lessons.md:16, lessons.md:20): the same instrument prints `CR 1896 LF 1896 CRLF 1896 LONE_CR 0 LINES 1896` before the edit and `CR 1910 LF 1910 CRLF 1910 LONE_CR 0 LINES 1910` after it.",
+        "Block placement (C1 section 2): after the edit, `grep -n '^### UIKIT-025' docs/audit/04-app-controls-and-theme.md` prints a line beginning `1445:` (it printed `1431:` before), and `grep -n '^[*][*][[]AMENDED 20261203-1753-register-record-corrections' docs/audit/04-app-controls-and-theme.md` prints exactly one line, beginning `1431:` (it printed nothing before).",
+        "The original figure is kept, not rewritten (C1 section 3 item 7): the after-run with the needle `all 58 `.cs` files` prints `COUNT 3` (the original at `:1421`, plus E6's headline and quotation), where the before-run prints `COUNT 1`.",
+        "Figure re-measured before writing it (lessons.md:27): before the edit, in the worktree, `find src/DungeonMaster.App -name '*.cs' -not -path '*/bin/*' -not -path '*/obj/*'` piped to `wc -l` prints 75; the report quotes the output. If it differs, the task stops and escalates instead of editing E6.",
+        "Tools (lessons.md:20-21; C1 U4): the change is made with one `Edit` call whose `old_string` is C1's E6 `old_string`; no `Write`, no `sed -i` and no script writes the file."
+      ]
+    }
+  ]
+}

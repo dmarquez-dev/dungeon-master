@@ -1,0 +1,49 @@
+{
+  "id": "20261203-1753-register-record-corrections",
+  "name": "register-record-corrections",
+  "scope": "standard",
+  "status": "WRAPPED",
+  "brief": "Clear five rows of .sir/backlog.md's 'Corrections to the audit record' section by correcting the audit register docs/audit/00-master-index.md and one figure in docs/audit/04-app-controls-and-theme.md. T1 applies five edits to the register: it adds e55eb85 and the merge 7684c5e to the Session 6 Progress row, captions the Source documents table as an intake census against 181 live rows, repoints MASTER-047's and MASTER-051's MASTER-164 citation from :623 to :625, escapes MASTER-051's two raw pipes, and adds a dated AMENDED note to MASTER-171's narrative restating the RotationDirection count with a source-only instrument. No register line moves. T2 adds a dated AMENDED block to 04 recording that 'all 58 .cs files' was the 6b-xviii base count (58, 62 at merge, 75 at 5b24c57). Every edit's exact text and its predicted file hash are frozen in contracts/C1-register-edits.md. The orchestrator removes the five backlog rows at Gate 3.",
+  "integration": "pr",
+  "branchType": "docs",
+  "started": "2026-12-03T17:53:05Z",
+  "ended": "2026-12-03T19:14:48Z",
+  "parent": null,
+  "children": [],
+  "runs": [
+    {
+      "phase": "discuss",
+      "cc": "9d64f8de-a93e-4dfb-ad1b-eea0700feeba",
+      "sir": "1.0.62",
+      "started": "2026-12-03T17:53:05Z",
+      "ended": "2026-12-03T18:01:54Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "spec",
+      "cc": "d48f4b48-50b6-48d8-95e3-320adf1fb77a",
+      "sir": "1.0.62",
+      "started": "2026-12-03T18:03:38Z",
+      "ended": "2026-12-03T18:39:52Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "implement",
+      "cc": "35c3f134-8a34-4cae-b610-a59746655554",
+      "sir": "1.0.62",
+      "started": "2026-12-03T18:52:39Z",
+      "ended": "2026-12-03T19:00:33Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "review",
+      "cc": "90fa7146-52d7-4ffa-9644-9fe625cabebc",
+      "sir": "1.0.62",
+      "started": "2026-12-03T19:03:44Z",
+      "ended": "2026-12-03T19:14:48Z",
+      "outcome": "complete"
+    }
+  ],
+  "metrics": { "userInteractions": 3, "escalationsRaised": 0, "reviewRounds": 0 },
+  "pushed": true
+}

@@ -1428,6 +1428,20 @@ recorded here only so the bound is not mistaken for a count by a later reader wh
 session's artifacts; **only `SetAreaEditing` was ever inside this row's scope**, either way. The
 record's severity, category and risk are unchanged; **effort is corrected from `S` to `XS`.**]**
 
+**[AMENDED 20261203-1753-register-record-corrections, 2026-12-03 -- 2026-10-09-uikit-layer-batch, the
+`.cs` file count: "all 58 `.cs` files" above is that session's base figure, not a current one.
+Classification: DRIFT.** Previous wording, verbatim, from the layer-wide `<param>` paragraph above,
+joined across its line break: *"reports **14** public members across all 58 `.cs` files of
+`DungeonMaster.App`"*. The population is the tracked `.cs` files under `src/DungeonMaster.App`:
+`git ls-tree -r --name-only <ref> -- src/DungeonMaster.App`, filtered by `grep -c '[.]cs$'`, prints
+**58** at `57b7eba`, the 6b-xviii session base, **62** at `f18681b`, the merge that closed that session,
+and **75** at `5b24c57`. A second count agrees at `5b24c57`:
+`find src/DungeonMaster.App -name '*.cs' -not -path '*/bin/*' -not -path '*/obj/*'`, run on this
+session's built worktree, prints **75**. So the 58 was true of the tree that session measured and was
+four short by the time its block merged. The **14** was counted over those 58 files and is not
+re-measured here: it remains the upper bound the paragraph above describes, over that population only.
+**Nothing above is deleted.**]**
+
 ### UIKIT-025 -- Blank-line and trailing-line formatting deviations
 
 ```yaml
