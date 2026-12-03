@@ -232,6 +232,20 @@ costs a second test host, a longer build, and a suite that cannot run on a machi
 workload. I believe the first is the better trade at this size, and that the second is what
 `TEST-021`'s Roslyn suggestion is really an argument against.
 
+**[AMENDED 20261203-2219-audit-record-amendments, 2026-12-03 -- 2026-08-17-code-quality-audit, the entry's
+"I believe it cannot": the belief is superseded, not reproduced.** The `**Why it matters.**` paragraph
+states the belief that a project targeting `net10.0` has no target framework in common with the App, so that
+adding the `ProjectReference` "would fail to restore rather than work". The App's targets have since
+changed, so there is no restore failure left to reproduce. At `3c61c63`, read by this session:
+`src/DungeonMaster.App/DungeonMaster.App.csproj:9` is
+`<TargetFrameworks>net10.0;net10.0-windows10.0.19041.0;net10.0-maccatalyst</TargetFrameworks>`, `net10.0`
+first; `src/DungeonMaster.App.UnitTests/DungeonMaster.App.UnitTests.csproj:13` is
+`<TargetFramework>net10.0</TargetFramework>`, and its `:32` is
+`<ProjectReference Include="..\DungeonMaster.App\DungeonMaster.App.csproj" />`; and the register row
+`MASTER-026`, at `00-master-index.md:214`, is **done** (5a). This block does not test the belief against the
+two platform targets the entry quotes; it records that the premise no longer describes the repository. The
+rest of the entry is left as written, as the record of the audited state.**]**
+
 ### XCUT-003 -- No global.json and no AnalysisLevel pin, so the analyzer set floats under TreatWarningsAsErrors
 
 ```yaml

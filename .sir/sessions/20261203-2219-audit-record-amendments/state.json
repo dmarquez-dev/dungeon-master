@@ -1,0 +1,22 @@
+{
+  "session": "20261203-2219-audit-record-amendments",
+  "updatedAt": "2026-12-03T23:35:00Z",
+  "worktree": "C:/dm-wt/20261203-2219-audit-record-amendments",
+  "branch": "docs/audit-record-amendments",
+  "verification": [
+    {
+      "command": "dotnet build C:/dm-wt/20261203-2219-audit-record-amendments/src/DungeonMaster.sln",
+      "runnable": true,
+      "probe": "Build succeeded. 0 Warning(s) 0 Error(s), exit=0"
+    },
+    {
+      "command": "dotnet test C:/dm-wt/20261203-2219-audit-record-amendments/src/DungeonMaster.sln --no-build",
+      "runnable": true,
+      "probe": "Passed! Failed: 0, Passed: 238 (App.UnitTests); Passed: 1048 (Tests); Passed: 150 (App.Tests), exit=0"
+    }
+  ],
+  "tasks": [
+    { "id": "T1", "status": "done", "revisionRounds": 0, "startRef": "3c61c6313468df82257a251775729f8f238d641a", "model": "opus", "commit": "9f47176aeb37daa8d88a686a08aa40b7484727fd" }
+  ],
+  "metrics": { "userInteractions": 3, "escalationsRaised": 0, "reviewRounds": 0 }
+}

@@ -87,7 +87,7 @@ Read but cited in no record, and found sound. The 21 cited files plus the 13 lis
   this".
 - One boundary read outside this scope, for context only and not recorded here:
   `src/DungeonMaster.Infrastructure/DependencyInjection.cs`, to establish the registered lifetime of
-  `AppDbContext`. The boundary record itself belongs to T6.
+  `AppDbContext`. The boundary record itself belongs to T6. **[AMENDED 20261203-2219-audit-record-amendments, 2026-12-03 -- 20261110-1857-tests-audit-corrections, the `DependencyInjection.cs` rename: renamed by `69e3c14` (2026-10-16, `R100`) to `src/DungeonMaster.Infrastructure/InfrastructureServiceCollectionExtensions.cs`; the path is left as written.]**
 
 ## Summary
 

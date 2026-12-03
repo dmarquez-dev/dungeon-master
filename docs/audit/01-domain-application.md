@@ -1036,7 +1036,7 @@ because the entry's severity should rest on a run result rather than on the type
 `grep -c "public void"`) pins it, and **the answer is split.** For **`ZoomLevel` there is no reachable
 non-finite path on the shipping Windows TFM**: all six production writes to `ZoomLevel` / `PanOffset`
 were enumerated, and the generated-code route was closed by a grep restricted to `obj/` | `bin/`
-returning zero. For **`PanOffset` the question is OPEN**, recorded as an open question by explicit user
+returning zero. **[AMENDED 20261203-2219-audit-record-amendments, 2026-12-03 -- 2026-09-30-canvaspoint-finiteness-guard, the source of "all six production writes": the census in `.dir-sdlc/sessions/2026-09-30-canvaspoint-finiteness-guard/reviews/T2.md:53-69`, which lists the six sites, `FloorMapDrawable.cs:439` and `:442` and `DungeonDetailPage.xaml.cs:500`, `:507`, `:508` and `:1632-1634` as numbered then, and records an independent reproduction of the count, 14 write-shaped production lines classified as 6 writes and 8 reads. The same session's `measurement.md:255-257` lists the same six sites. Neither file writes out the command of the census that found six: the only command over these two identifiers that either writes out is the narrower grep at `T2.md:65`, which found 4.]** For **`PanOffset` the question is OPEN**, recorded as an open question by explicit user
 decision (escalation E2) and **deliberately not resolved in either direction**.
 `DungeonDetailPage.xaml.cs` accumulates raw touch coordinates with no finiteness test, and only
 `ResetViewport` sanitizes it; one non-finite touch coordinate would make `PanOffset` permanently `NaN`
