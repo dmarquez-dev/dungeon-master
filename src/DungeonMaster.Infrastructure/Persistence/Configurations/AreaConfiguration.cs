@@ -17,9 +17,14 @@ public sealed class AreaConfiguration
 
 	// INFRA-004 / MASTER-015, revised for MASTER-114. Area.Outline no longer allocates a fresh
 	// AsReadOnly() wrapper on every read: it caches the wrapper on first read and hands back that same
-	// instance thereafter. The original symptom this comparer was filed for -- DetectChanges marking
-	// Outline modified on every SaveChanges for every tracked Area, because reference equality on the
-	// converted reference type never saw the same wrapper twice -- is therefore gone.
+	// instance for as long as the _outline field holds the same list. When EF assigns a new list over
+	// _outline (context.Entry(area).Reload() is one such path), the next read builds and caches a
+	// wrapper over the new list, which is then returned until the list is replaced again. The original
+	// symptom this comparer was filed for -- DetectChanges marking Outline modified on every
+	// SaveChanges for every tracked Area, because reference equality on the converted reference type
+	// never saw the same wrapper twice -- is therefore gone: a new wrapper appears only when EF itself
+	// has installed a new list, not on every read, and the comparer below compares contents, so a new
+	// wrapper over an equal outline is not reported as a change either.
 	//
 	// The comparer is still required, and caching is precisely why: it is now load-bearing in the
 	// opposite direction. Area.SetOutline mutates the _outline list IN PLACE, so after caching the

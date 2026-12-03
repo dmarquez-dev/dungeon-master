@@ -1,0 +1,71 @@
+{
+  "id": "20261203-0111-area-outline-reload-guard",
+  "name": "area-outline-reload-guard",
+  "scope": "small",
+  "status": "WRAPPED",
+  "started": "2026-12-03T01:11:40Z",
+  "ended": "2026-12-03T01:43:03Z",
+  "parent": null,
+  "children": [],
+  "integration": "pr",
+  "pushed": true,
+  "branchType": "fix",
+  "runs": [
+    {
+      "cc": "5fe87775-0fbe-4d00-b09c-01b47d2c2629",
+      "phase": "small",
+      "sir": "1.0.62",
+      "started": "2026-12-03T01:11:40Z",
+      "ended": "2026-12-03T01:43:03Z",
+      "outcome": "complete"
+    }
+  ],
+  "metrics": {
+    "userInteractions": 2,
+    "escalationsRaised": 1,
+    "reviewRounds": 2
+  },
+  "escalations": [
+    {
+      "id": "E1",
+      "taskId": "T1",
+      "question": "The review found that `AreaConfiguration.cs:19-20` still says Outline hands back the same wrapper instance after the first read, which this change made false after an EF list replacement. Fixing it now touches a file outside C4's two-file surface. Fix it now and amend C4, carry, or drop?",
+      "reason": "expensive-to-reverse",
+      "resolved": true,
+      "answer": "Fix it now (Recommended), at Gate 3: reword the sentence in the same revision as the Area.cs race-sentence fix, and amend C4 to admit AreaConfiguration.cs, comment only (A1).",
+      "options": [
+        {
+          "summary": "Fix it now: reword the sentence and amend C4 to admit the third file",
+          "rationale": "This session made the sentence false, and it would mislead the next reader of the comparer's rationale.",
+          "evidence": { "kind": "repo", "sources": ["src/DungeonMaster.Infrastructure/Persistence/Configurations/AreaConfiguration.cs:18-22"] }
+        },
+        {
+          "summary": "Carry a backlog row to correct the sentence, with a grep check",
+          "rationale": "C4 stays as written, but the sentence stays false on main until the row is scheduled.",
+          "evidence": { "kind": "judgment" }
+        },
+        {
+          "summary": "Drop it",
+          "rationale": "The rest of the block still holds, and the sentence describes a path no production code takes today.",
+          "evidence": { "kind": "judgment" }
+        }
+      ]
+    }
+  ],
+  "amendments": [
+    {
+      "id": "A1",
+      "escalation": "E1",
+      "criterion": "C4",
+      "before": "C4: `dotnet build src/DungeonMaster.sln` prints `0 Warning(s)` and `0 Error(s)`; `dotnet test src/DungeonMaster.sln` reports no failures, with exactly one more passing test than the implementer's own pre-change run; only the two named files change outside `.sir/`, and both stay CRLF with no lone CR (byte counts CR = LF = CRLF before and after).",
+      "after": "C4: `dotnet build src/DungeonMaster.sln` prints `0 Warning(s)` and `0 Error(s)`; `dotnet test src/DungeonMaster.sln` reports no failures, with exactly one more passing test than the implementer's own pre-change run; only the two named files and `src/DungeonMaster.Infrastructure/Persistence/Configurations/AreaConfiguration.cs` (its comment only) change outside `.sir/`, and all three stay CRLF with no lone CR (byte counts CR = LF = CRLF before and after)."
+    }
+  ],
+  "criteria": [
+    "C1: `Area.Outline` (src/DungeonMaster.Domain/Entities/Areas/Area.cs) returns a read-only view over whichever list `_outline` currently holds: once `_outline` has been replaced after a first read, the next read returns a wrapper over the new list; while `_outline` is the same list, repeated reads return the same wrapper instance. The existing `Outline_*` facts in `CollectionWrapperCachingTests.cs` pass unchanged.",
+    "C2: `CollectionWrapperCachingTests.cs` gains one fact that loads an Area through EF, reads `Outline`, changes the persisted outline out of band, calls `Entry(area).Reload()` and asserts `Outline` equals the new outline; it uses no reflection (`git grep -n -E \"GetField|BindingFlags|System\\.Reflection\" -- src/DungeonMaster.Tests/Domain/CollectionWrapperCachingTests.cs` prints nothing, as at c72a4ec; positive control: a two-line fixture holding `GetField(..., BindingFlags.NonPublic)` and `using System.Reflection;` prints 2). Red step: the fact fails against the unchanged c72a4ec `Area.cs`, with the failing assertion's message reported, and passes after the change.",
+    "C3: The MASTER-114 comment in `Area.cs` (`:12-28` at c72a4ec) describes the new behaviour truthfully: no sentence says the wrapper is built only once per Area or that a reassigned `_outline` is unguarded, and the non-atomic first-read caveat stays accurate for the new code.",
+    "C4: `dotnet build src/DungeonMaster.sln` prints `0 Warning(s)` and `0 Error(s)`; `dotnet test src/DungeonMaster.sln` reports no failures, with exactly one more passing test than the implementer's own pre-change run; only the two named files and `src/DungeonMaster.Infrastructure/Persistence/Configurations/AreaConfiguration.cs` (its comment only) change outside `.sir/`, and all three stay CRLF with no lone CR (byte counts CR = LF = CRLF before and after).",
+    "C5: On approval, the `.sir/backlog.md` row from 2026-10-09-core-layer-batch, \"Guard or pin the invariant behind `Area`'s lazily cached `Outline` wrapper\", is removed and no other backlog line changes."
+  ]
+}
