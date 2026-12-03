@@ -37,7 +37,7 @@ Read but cited in no record, and found sound. The 21 cited files plus the 13 lis
   six-line comment justifying why it must run after `InitializeComponent` and before the first window.
 - `Platforms/Windows/App.xaml.cs` -- the WinUI system-brush overrides. Long, but every non-obvious choice
   is recorded in the file: the merge-not-replace `ThemeDictionaries` reasoning that UI-022 leans on, the
-  measured evidence for which scrollbar keys actually paint, and the deliberate call site.
+  measured evidence for which scrollbar keys actually paint, and the deliberate call site. **[AMENDED 20261203-1933-ui-audit-block-corrections, 2026-12-03 -- qualified, not withdrawn: see that session's block after `UI-024`.]**
 - `Extensions/NavigationExtensions.cs` -- one internal extension method, fully documented, correct
   parameter wrapping, no state.
 - `Views/DungeonDetailPage/PaletteThumb.cs` -- a small internal static helper that correctly avoids eager
@@ -1185,18 +1185,18 @@ immediately preceding line is `</summary>` -- and the three palette views return
 each under an undocumented-site predicate, so documented members are correctly not counted.
 
 **THE LAYER-WIDE UNIVERSAL IS FALSIFIED, AND IT IS RECORDED HERE AS FALSE RATHER THAN REPEATED.** Previous
-wording, verbatim: "These are the only public API surfaces in the layer that do not comply."
-**FALSE.** At this session's base there were **33 undocumented public sites across 9 files** in
-`src/DungeonMaster.App`, of which **12 were OUTSIDE the three cited views -- so the universal was false by
-12 sites.** Those figures are ATTRIBUTED to `measurement.md` section 6; **this block did not reproduce them
-and says so**, because its own validated predicate is not the same instrument. What this block measures
-post-change, with the predicate and controls described above, is **11 undocumented public sites across 5
-files**: `Assets/ObjectAssets/ObjectKindInfo.cs` 4 (`:5`, `:24`, `:76`, `:118`),
-`Assets/ObjectAssets/ObjectPackRegistry.cs` **4** (`:6`, `:8`, `:11`, `:54`),
+wording, verbatim: "These are the only public API surfaces in the layer that do not comply." **FALSE.** At
+this session's base there were **33 undocumented public sites across 9 files** in `src/DungeonMaster.App`,
+of which **12 were OUTSIDE the three cited views -- so the universal was false by 12 sites.** Those figures
+are ATTRIBUTED to `measurement.md` section 6; **this block did not reproduce them and says so**, because its
+own validated predicate is not the same instrument. What this block measures post-change, with the predicate
+corrected in the next block, is **12 undocumented public sites across 6 files** [corrected from 11 across 5
+by 20261203-1933-ui-audit-block-corrections, 2026-12-03]: `Assets/ObjectAssets/ObjectKindInfo.cs` 4 (`:5`,
+`:24`, `:76`, `:118`), `Assets/ObjectAssets/ObjectPackRegistry.cs` **4** (`:6`, `:8`, `:11`, `:54`),
 `Assets/ObjectAssets/ObjectAssetCatalogue.cs` 1 (`:14`), `Controls/NotebookView/NotebookView.xaml.cs` 1
-(`:85`), and `Platforms/MacCatalyst/Program.cs` 1 (`:6`). **Either way the universal is false and the
-direction is the same: public sites in this layer remain undocumented outside the three views, and no row
-covers them.** They are carried to `.dir-sdlc/backlog.md`.
+(`:85`), `Platforms/MacCatalyst/AppDelegate.cs` 1 (`:6`), and `Platforms/MacCatalyst/Program.cs` 1 (`:6`).
+**Either way the universal is false and the direction is the same: public sites in this layer remain
+undocumented outside the three views, and no row covers them.** They are carried to `.dir-sdlc/backlog.md`.
 
 **A CORRECTION TO THIS BLOCK'S OWN PREDICATE, and the defect is worth the words because the predicate's
 whole purpose is that no undocumented public member is lost from the record.** An earlier draft returned
@@ -1274,6 +1274,54 @@ not attribute it to this change. And one new sentence is **true only through a n
 grouping the asset-paths dictionary, so no kind in a category is missing from `Paths` -- which was verified
 and judged sound, **while noting the sentence becomes false the day that derivation changes, and nothing
 local to the file would reveal it.**]
+
+**[AMENDED 20261203-1933-ui-audit-block-corrections, 2026-12-03 -- 2026-10-12-ui-layer-batch, the
+post-change census of undocumented public sites: the figure was 11 across 5 files and is 12 across 6,
+because the predicate never looked above an attribute. Classification: ERROR.** Form follows the
+`AMENDED 6b-xvi` block on `UI-003` at `:201`. The figure is corrected in place in the paragraph at
+`:1187-1199`, whose phrase "with the predicate and controls described above" now reads "with the predicate
+corrected in the next block", and whose list now includes `Platforms/MacCatalyst/AppDelegate.cs` 1 (`:6`).
+**The cause is the attribute test described at `:1206-1211`.** A `public` line whose nearest preceding
+non-blank line is a complete attribute was treated as documented, on the reasoning that its doc comment sits
+above the attribute, but nothing checked that a `///` line was there, so a member carrying an attribute and
+no doc comment was skipped. The block above corrected what counts as an attribute line; it did not correct
+this. The site lost is `Platforms/MacCatalyst/AppDelegate.cs:6`,
+`public class AppDelegate : MauiUIApplicationDelegate`, whose nearest preceding non-blank line is
+`[Register("AppDelegate")]` at `:5`. **The corrected predicate walks above the attribute run:** from a
+`public` line it steps up past blank lines and complete-attribute lines, the shape given at `:1210`, and
+counts the `public` line as documented only if the first other line it reaches opens with `///`. Run over
+the tracked `.cs` files under `src/DungeonMaster.App` at `41198bd`, the commit that wrote the block above,
+it returns **12 sites across 6 files**, the eleven sites the block above listed and `AppDelegate.cs:6`,
+where the predicate as `:1206-1211` describes it returns 11 across 5 at the same commit. **It is validated
+on the defect class:** must-match `AppDelegate.cs:6`, attributed and undocumented, is counted; near-miss
+`CreateDungeonViewModel.cs:21`, whose attribute run ends at `:20` with a `///` line above it, is not
+counted. The four cases at `:1215-1221` give the same verdicts under the walk. At this session's base
+`be80273` the two predicates, over the `.cs` files under `src/DungeonMaster.App` outside `bin` and `obj`,
+return 6 sites across 3 files and 7 across 4, `AppDelegate.cs:6` again the difference, so that site is still
+undocumented. **No other wording above is changed.**]**
+
+**[AMENDED 20261203-1933-ui-audit-block-corrections, 2026-12-03 -- 2026-08-17-code-quality-audit, the
+read-and-sound listing for `Platforms/Windows/App.xaml.cs` at `:38-40`: that file departs from section 9 of
+`dotnet-format.md`, and the listing is qualified rather than withdrawn.** This block sits here and not
+beside the listing so that no line above it moves, because this file cites its own `:201` by number and
+`01-domain-application.md` and `02-infrastructure.md` cite `:171-266` and `:1235` of it. The file is
+unchanged between the audit's base `45495c1` and `be80273`, so every line cited below was there when the
+listing was written. Section 9 is `backend/dotnet-format.md:365-409` in `dm-conventions`, as numbered on
+2026-12-03. Below, a rule's number is a line of `dotnet-format.md` and every other number is a line of
+`App.xaml.cs`. **Indentation, rule `:370`** (descriptions indented two tabs from the `///` marker): the
+description lines at `:14`, `:19` and `:20` are indented one space. **Sentence breaks, rule `:373`** (line
+breaks only at sentence boundaries): each of the file's five multi-line doc-comment elements breaks a
+sentence across `///` lines, at `:19-20`, `:31-33`, `:36-44`, `:95-121` and `:141-142`. The predicate, a
+description line (a `///` line that is not a lone tag) that does not end in `.`, `!` or `?` and is followed
+directly by another description line, finds **31** such lines in the file. Its must-match is `:19`, which
+ends `authored code` and runs on into `:20`; its near-miss is `:30`, which ends `replaces.` and is followed
+by `:31`, and is not counted. A colon does not end a sentence, so `:31` and `:40`, which end in `:` and run
+on, are counted; a predicate that treats `:` as an ending finds 29. **An undocumented member, rule `:367`**
+("All public types, members, and parameters must have XML documentation comments"):
+`protected override MauiApp CreateMauiApp()` at `:27` carries no `///` comment. It is `protected`, not
+`public`, but it is a member of the `public` class `App` that a deriving type outside the assembly can see.
+The three choices the listing records, the merge-not-replace reasoning, the scrollbar evidence and the
+deliberate call site, are not disputed. **Nothing above is deleted.**]**
 
 ### UI-025 -- MapTool's enum members use single-line summary comments
 
@@ -1472,12 +1520,14 @@ interpolated lists every modifier-opening member line of the type, and the five 
 them -- `:9`, `:10`, `:313`, `:314`, `:315` -- were identified by eye from that listing. **An earlier draft of this paragraph called `:9` the only other field**, which
 `:10` falsifies; the first predicate written for this census returned **0** on a file that plainly has five
 fields, and was discarded as blind rather than believed.
-Post-change the same three fields are at **`:346-348`** with the other at **`:12`**, re-derived by the same
-content search on the post-change tree. **ATTRIBUTION, stated because it bounds the claim:** the base
-positions were read from the orchestrator's base snapshot of this file rather than from history, which a
-task that cannot run git could not re-derive; the snapshot is corroborated as unchanged at this session's
-base by its file length of **370** lines, the figure `UI-024`'s block independently carries for the base,
-and by its `foreach` at `:33`, the anchor `UI-028`'s block independently carries for the base.
+Post-change the same three fields are at **`:346-348`** with the other two at **`:12`** and **`:13`**, `:13`
+being the opening line of the wrapped `_categories` declaration and `:14` its continuation
+[corrected from "with the other at **`:12`**" by 20261203-1933-ui-audit-block-corrections, 2026-12-03],
+re-derived by the same content search on the post-change tree. **ATTRIBUTION, stated because it bounds the
+claim:** the base positions were read from the orchestrator's base snapshot of this file rather than from
+history, which a task that cannot run git could not re-derive; the snapshot is corroborated as unchanged at
+this session's base by its file length of **370** lines, the figure `UI-024`'s block independently carries
+for the base, and by its `foreach` at `:33`, the anchor `UI-028`'s block independently carries for the base.
 
 *Correction 2 -- `PlaceObjectArgs` was never nested, and the page's reference to it was never qualified.*
 Previous wording, verbatim: "`PlaceObjectArgs` is a public record declared inside `DungeonDetailViewModel`
@@ -2192,9 +2242,14 @@ near-misses", and **both figures are one low**. The single cause is the `Charact
 **6 and not 5** -- `grep -c 'CharacterSpacing'` returns 2 / 1 / 2 / 1 across the four files, and all six
 lines are enumerated above so the count can be checked by eye rather than re-derived. Every other component
 of the census reproduced exactly. **There are zero hex colours anywhere in the four files**, by the hex half
-of the same predicate returning 0 on each -- **and that zero is CONTROLLED, because the identical hex
-predicate returns 87 on `Resources/Theme/Tokens.xaml`**, so it is a measured absence and not a blind
-pattern. The two real exceptions are the carved-out zoom thicknesses, which the entry already excludes.
+of the same predicate returning 0 on each -- **and that zero is CONTROLLED, because the bare hex predicate
+`#[0-9A-Fa-f]{3,8}`, run with `grep -cE`, returns 87 on `Resources/Theme/Tokens.xaml`**
+[corrected from "the identical hex predicate" by 20261203-1933-ui-audit-block-corrections, 2026-12-03], so
+it is a measured absence and not a blind pattern. The bare form matches every line the printed hex half
+matches, and it too returns 0 on each of the four files. The printed half, `="#[0-9A-Fa-f]{3,8}"`, returns 0
+on `Tokens.xaml`, because that file carries its colours as element content rather than as attribute values:
+of its 87 matching lines, 67 are `<Color>` elements and 20 sit inside XML comments. The two real exceptions
+are the carved-out zoom thicknesses, which the entry already excludes.
 
 **The two `220`s are coincidence, and nothing links them.** `grep -rn '220'` over
 `Views/DungeonDetailPage` and `Resources/Theme` returns **exactly two lines**,
