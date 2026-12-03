@@ -31,7 +31,7 @@ merge them, but they compose into one user-visible behaviour: an edit that silen
 
 Two further problems are structural rather than local. The composition root is split across
 `DependencyInjection.cs` and `MauiProgram.cs`, and neither states a lifetime contract, so scoped
-services resolve from the root provider and one `DbContext` lives for the process (`MASTER-023`).
+services resolve from the root provider and one `DbContext` lives for the process (`MASTER-023`). **[AMENDED 20261203-2219-audit-record-amendments, 2026-12-03 -- 20261110-1857-tests-audit-corrections, the `DependencyInjection.cs` rename: the `DependencyInjection.cs` named here is the Infrastructure file, renamed by `69e3c14` (2026-10-16, `R100`) to `src/DungeonMaster.Infrastructure/InfrastructureServiceCollectionExtensions.cs`; `src/DungeonMaster.Application/DependencyInjection.cs` is a different file. The name above is left as written.]**
 And the editor's state machine has no seam: 2,226 lines of code-behind hold draw, selection, drag
 and hover state whose invariants against the view model are maintained by hand.
 

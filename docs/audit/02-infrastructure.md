@@ -4,7 +4,7 @@
 
 | Directory or glob | Files | Lines |
 |---|---|---|
-| `src/DungeonMaster.Infrastructure/DependencyInjection.cs` | 1 | 52 |
+| `src/DungeonMaster.Infrastructure/DependencyInjection.cs` **[AMENDED 20261203-2219-audit-record-amendments, 2026-12-03 -- 20261110-1857-tests-audit-corrections, the `DependencyInjection.cs` rename: renamed by `69e3c14` (2026-10-16, `R100`) to `src/DungeonMaster.Infrastructure/InfrastructureServiceCollectionExtensions.cs`; the path is left as written.]** | 1 | 52 |
 | `src/DungeonMaster.Infrastructure/Persistence/*.cs` | 2 | 69 |
 | `src/DungeonMaster.Infrastructure/Persistence/Configurations/*.cs` | 4 | 281 |
 | `src/DungeonMaster.Infrastructure/Persistence/Repositories/*.cs` | 2 | 133 |
@@ -39,7 +39,7 @@ history, not as craft, and it is still not counted as a read file.
 
 The nine hand-written files are audited as hand-written code at full depth, style included.
 `DependencyInjection.cs` is judged as hand-written composition-root code -- service lifetimes,
-registration correctness and the startup migration call are all in scope for it.
+registration correctness and the startup migration call are all in scope for it. **[AMENDED 20261203-2219-audit-record-amendments, 2026-12-03 -- 20261110-1857-tests-audit-corrections, the `DependencyInjection.cs` rename: the file named here is the Infrastructure file, renamed by `69e3c14` (2026-10-16, `R100`) to `src/DungeonMaster.Infrastructure/InfrastructureServiceCollectionExtensions.cs`; the name is left as written.]**
 
 ## Method
 
@@ -1094,6 +1094,17 @@ repository's documentation -- `docs/audit/05-tests.md` and `docs/audit/06-cross-
 `DependencyInjection.cs` and are outside this session's scope, reported rather than edited. Commit evidence
 for this session is added by the orchestrator at Gate 3.]
 
+**[AMENDED 20261203-2219-audit-record-amendments, 2026-12-03 -- 20261110-1857-tests-audit-corrections, the
+`DependencyInjection.cs` rename: the citation in `locations:` names the file that the `AMENDED 6b-xx` block
+above renamed.** The citation is `src/DungeonMaster.Infrastructure/DependencyInjection.cs:12`. That block
+records the rename and the new path but not against this citation; this block does. The rename is `69e3c14`
+(2026-10-16), `R100`, to `src/DungeonMaster.Infrastructure/InfrastructureServiceCollectionExtensions.cs`
+(told: `.sir/sessions/20261110-1857-tests-audit-corrections/measurement.md`, section M3). At `3c61c63` the
+declaration the citation names, `public static class InfrastructureServiceCollectionExtensions`, is at
+`InfrastructureServiceCollectionExtensions.cs:12`, the same line, read by this session. The bare
+`DependencyInjection.cs` in the title and in the `**What.**` paragraph names the same file under its old
+name. The front matter, the title and the prose above are left as written.**]**
+
 ### INFRA-018 -- Scoped registrations resolve from the root provider, so one DbContext lives for the whole process
 
 ```yaml
@@ -1136,6 +1147,21 @@ DbContext lifetime", naming Blazor, which has the same shape as MAUI. Alternativ
 dispatcher open an `IServiceScope` per command or query. The App-side half of this is T3/T6
 territory; the registration is Infrastructure's.
 
+**[AMENDED 20261203-2219-audit-record-amendments, 2026-12-03 -- 20261110-1857-tests-audit-corrections, the
+`DependencyInjection.cs` rename: the citation in `locations:` names a file since renamed.** The citation is
+`src/DungeonMaster.Infrastructure/DependencyInjection.cs:30-34`. The file was renamed by `69e3c14`
+(2026-10-16), `R100`, to `src/DungeonMaster.Infrastructure/InfrastructureServiceCollectionExtensions.cs`
+(told: `.sir/sessions/20261110-1857-tests-audit-corrections/measurement.md`, section M3, which also reads
+the old file's blob `e2c9267`: there `:30-31` is the `AddDbContext<AppDbContext>` registration and `:33` and
+`:34` are the two `AddScoped` repository registrations). The counterpart at `3c61c63`, read by this session
+in `InfrastructureServiceCollectionExtensions.cs` (the code now in the cited role, not the cited code): the
+same span holds `AddDbContextFactory<AppDbContext>` at `:30-31`,
+`AddSingleton<IUnitOfWorkFactory, UnitOfWorkFactory>` at `:33` and
+`AddSingleton<IDungeonReadRepository, DungeonReadRepository>` at `:34`. `06-cross-cutting.md` records the
+same correction for the same span on `XCUT-001`. The front matter and the prose above are left as written,
+as the `AMENDED 6b-xx` block on `INFRA-017` leaves its own; this block makes no claim about whether the
+finding of this entry still holds.**]**
+
 ### INFRA-019 -- MigrateDatabase applies migrations synchronously on the startup path and takes no cancellation token
 
 ```yaml
@@ -1170,6 +1196,19 @@ timeout to cut it short.
 CancellationToken ct)` returning `Task`, call `MigrateAsync(ct)`, and await it from a startup path
 that can surface a failure to the user rather than blocking app construction.
 
+**[AMENDED 20261203-2219-audit-record-amendments, 2026-12-03 -- 20261110-1857-tests-audit-corrections, the
+`DependencyInjection.cs` rename: the citation in `locations:` names a file since renamed.** The citation is
+`src/DungeonMaster.Infrastructure/DependencyInjection.cs:45-51`. The file was renamed by `69e3c14`
+(2026-10-16), `R100`, to `src/DungeonMaster.Infrastructure/InfrastructureServiceCollectionExtensions.cs`
+(told: `.sir/sessions/20261110-1857-tests-audit-corrections/measurement.md`, section M3, which also reads
+the old file's blob `e2c9267`: there `:45` to `:51` is the synchronous `MigrateDatabase`, which opens a
+scope at `:47` and calls `db.Database.Migrate()` at `:50`). The counterpart at `3c61c63`, read by this
+session in `InfrastructureServiceCollectionExtensions.cs` (the code now in the cited role, not the cited
+code): `MigrateDatabaseAsync` at `:51-60`, which resolves `IDbContextFactory<AppDbContext>` at `:55`, awaits
+`MigrateAsync(cancellationToken)` at `:59` and opens no scope. `06-cross-cutting.md` records the same
+correction for the same span on `XCUT-001`. The front matter and the prose above are left as written; this
+block makes no claim about whether the finding of this entry still holds.**]**
+
 ### INFRA-020 -- The migration history was squashed onto a new baseline identifier no database has applied
 
 ```yaml
@@ -1188,7 +1227,11 @@ independent: true
 ```
 
 **What.** Commit `7a4bb2d` ("chore(db): squash migrations to a single floor-level baseline")
-replaced the six migrations then in the tree with a single baseline. Its diffstat shows five deleted
+replaced the six migrations then in the tree with a single baseline [clause added by
+20261203-2219-audit-record-amendments, 2026-12-03, for 2026-08-17-code-quality-audit: `7a4bb2d`'s own
+message says it "Replaces nine migrations with one InitialCreate"; the tree supports six, because the parent
+`7a4bb2d^` holds six migration identifiers and `7a4bb2d` leaves one, a new `20260805014736_InitialCreate`,
+so this entry keeps six]. Its diffstat shows five deleted
 outright -- `RemoveFloorNumberUniqueIndex`, `AddDungeonNotesMaxLength`, `AddPlacedObjects`,
 `MigrateToCanvasPoint` and `AddPlacedObjectScale` -- while the sixth, `20260511004006_InitialCreate`,
 was rewritten to create the full four-table schema and renamed onto `20260805014736_InitialCreate`.
