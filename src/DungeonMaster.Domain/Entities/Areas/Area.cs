@@ -17,25 +17,25 @@ public sealed partial class Area : Entity
 	// the old one. context.Entry(area).Reload() is one path on which EF assigns a new converted list
 	// over _outline on an instance whose Outline has already been read; it is pinned by
 	// Outline_ReadAgainAfterReloadOfAChangedOutline_ReturnsTheReloadedOutline in
-	// CollectionWrapperCachingTests. The compare-then-assign is not atomic: two threads making the
-	// first read at once, or the first read after a replacement, can each build a wrapper over the
-	// same list, and the fields keep whichever is assigned last, so the instance is unique only when
-	// those reads are not concurrent. A single read cannot leave the fields mismatched, because it
-	// records the same list it wrapped: one that overlaps the replacement returns a wrapper over the
-	// old list at worst, and the next read sees the new list and rebuilds. A mismatch needs two
-	// concurrent reads straddling the replacement: if the reader that saw the old list assigns
-	// _outlineView last and the reader that saw the new list assigns _outlineViewSource last, the new
-	// list is recorded beside a wrapper over the old one, the comparison holds, and the stale wrapper
-	// is returned until _outline is replaced again. Outline must not be read on one thread while EF
-	// is writing the entity on another, and that rule is what rules the straddling pair out. It does
-	// not rule out a stale return. Two first reads that both start after a replacement, neither
-	// overlapping EF's write, can still return the old wrapper: reader B reads the new list and then
-	// the old cached wrapper into its locals, reader A then stores the new wrapper and the new list,
-	// and reader B finds _outlineViewSource equal to the new list and returns the old-list wrapper it
-	// already read. The fields stay consistent, so only reader B's return is stale and the next read
-	// is correct. Both interleavings are reasoned from the code above, not observed in any test. What
-	// avoids every stale return is not reading Outline concurrently on two threads at all; the rule
-	// against reading it while EF writes the entity avoids only the stale stored pairing.
+	// CollectionWrapperCachingTests.
+	//
+	// Outline is not safe for concurrent reads and must not be read on two threads at once, and
+	// EF's own reads count: AreaConfiguration maps Outline with PreferFieldDuringConstruction, under
+	// which EF reads it through the getter below outside entity construction, so the app must not
+	// read Outline while an EF operation on this entity runs on another thread. Under that rule each
+	// read returns a wrapper over the list it loaded from _outline, and leaves _outlineView wrapping
+	// the list recorded in _outlineViewSource. A read that overlaps EF's replacement of _outline
+	// loads either the old list or the new one, so it returns as if ordered before or after that
+	// write; if it loaded the old list, the next read sees the new one and rebuilds. That holds for
+	// the assignment alone: the EF operation making it may also read Outline through the getter, so
+	// overlapping that operation is a concurrent read, which the rule forbids. Reads on two threads
+	// at once break these guarantees, because the getter's compare-then-assign is not atomic. Two of
+	// them can each build and return their own wrapper, so the cached instance is not unique. One
+	// that starts after a replacement can return the wrapper over the old list: it loads the new
+	// list and the old wrapper, the other read then stores the new pair, and its comparison finds
+	// the new list recorded. And two that straddle a replacement can record the new list beside a
+	// wrapper over the old one, which every read then returns until _outline is replaced again.
+	// These interleavings are reasoned from the getter below, not observed in a test.
 	//
 	// Unlike the wrappers on Dungeon.Floors, Floor.Areas and Floor.Objects, this one CANNOT be a
 	// readonly field built in the constructor. Outline is a value-converted property mapped with
@@ -47,9 +47,8 @@ public sealed partial class Area : Entity
 	// 3 (the assertions on the loaded aggregate and on the reloaded edited outline); deferring the
 	// wrapper to first read passes 3 of 3. First read always follows materialization, so the wrapper
 	// pairs with whichever list instance EF installed, and keying the cache on that instance extends
-	// the same stored pairing to any list EF installs later, provided the rule above against reading
-	// Outline while EF writes the entity holds. Even with that rule held, a read is certain to return
-	// the wrapper over the list _outline holds only when Outline is not also read on another thread.
+	// the same pairing to any list EF installs later, under the rule above against concurrent reads,
+	// EF's own included.
 	private IReadOnlyList<PathSegment>? _outlineView;
 
 	private List<PathSegment>? _outlineViewSource;
