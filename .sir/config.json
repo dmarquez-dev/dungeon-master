@@ -3,5 +3,9 @@
   "git": {
     "worktreeRoot": "C:/dm-wt/",
     "integration": "pr"
+  },
+  "disciplines": {
+    "backend": ["../dm-conventions/backend/dotnet-format.md"],
+    "test": ["../dm-conventions/backend/dotnet-format.md"]
   }
 }

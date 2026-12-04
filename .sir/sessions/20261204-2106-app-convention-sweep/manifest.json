@@ -1,0 +1,116 @@
+{
+  "session": "20261204-2106-app-convention-sweep",
+  "createdAt": "2026-12-04T21:42:43Z",
+  "track": "standard",
+  "baseBranch": "main",
+  "contracts": [
+    "contracts/C1-measurement.md",
+    "contracts/verify-blocks.pl",
+    "contracts/bytes.pl",
+    "contracts/C1-T1.spec",
+    "contracts/C1-T1-seams-split.spec",
+    "contracts/C1-T2.spec",
+    "contracts/C1-T3.spec"
+  ],
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "Row :18 - move each extra top-level type in DungeonMaster.App into a file named after it, and expand FloorMapDrawable.cs's single-line summaries",
+      "agent": "sir-backend-engineer",
+      "domain": "backend",
+      "owns": [
+        "src/DungeonMaster.App/Graphics/FloorMapDrawable.cs",
+        "src/DungeonMaster.App/Graphics/FloorMapPalette.cs",
+        "src/DungeonMaster.App/Assets/ObjectAssets/ObjectPackRegistry.cs",
+        "src/DungeonMaster.App/Assets/ObjectAssets/PackLoadResult.cs",
+        "src/DungeonMaster.App/Assets/ObjectAssets/PackManifest.cs",
+        "src/DungeonMaster.App/Assets/ObjectAssets/PackObjectEntry.cs",
+        "src/DungeonMaster.App/Services/Platform/PlatformSeams.Unsupported.cs",
+        "src/DungeonMaster.App/Services/Platform/PlatformCanvasCursor.Unsupported.cs",
+        "src/DungeonMaster.App/Services/Platform/PlatformPointer.Unsupported.cs"
+      ],
+      "dependsOn": [],
+      "acceptance": [
+        "Encodes dotnet-format.md section 2 'One type per file' (disciplines/backend.md:100). The row :18 census, run exactly as written in section 2 of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261204-2106-app-convention-sweep/contracts/C1-measurement.md against the worktree C:/dm-wt/20261204-2106-app-convention-sweep, prints nothing. At startRef de3753c it prints the 5 lines that section quotes (4 files).",
+        "The row :18 census still examines the moved types: its grep and sed stages (the C1-measurement.md section 2 command up to, not including, its '| awk' stage) piped to 'wc -l' print 78 (78 at de3753c), and their output includes a line starting 'Graphics/FloorMapPalette.cs:' and a line starting 'Services/Platform/PlatformCanvasCursor.Unsupported.cs:' (neither exists at de3753c). Control that must not fire: the 'Platforms/Windows/PlatformCanvasCursor.Windows.cs:8:' line stays in that output and stays out of the full census's output.",
+        "Each of FloorMapPalette, PackLoadResult and PackObjectEntry is moved byte-for-byte, its doc comment with it, and FloorMapDrawable.cs's 10 single-line summaries each become '/// <summary>', '///<TAB><TAB><text>', '/// </summary>' at the member's own indentation with the text unchanged (dotnet-format.md section 9, 'Tag descriptions go on a new line, indented with two tabs', disciplines/backend.md:414): 'perl C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261204-2106-app-convention-sweep/contracts/verify-blocks.pl C:/dm-wt/20261204-2106-app-convention-sweep C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261204-2106-app-convention-sweep/contracts/C1-T1.spec' ends 'TOTAL PASS=26 FAIL=0'. At de3753c it ends 'TOTAL PASS=0 FAIL=26'.",
+        "PlatformSeams.Unsupported.cs is split (Gate 2 decision, option A in C1-measurement.md section 4): 'perl C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261204-2106-app-convention-sweep/contracts/verify-blocks.pl C:/dm-wt/20261204-2106-app-convention-sweep C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261204-2106-app-convention-sweep/contracts/C1-T1-seams-split.spec' ends 'TOTAL PASS=8 FAIL=0' (at de3753c 'TOTAL PASS=0 FAIL=8'), so each body sits alone in Services/Platform/PlatformCanvasCursor.Unsupported.cs or Services/Platform/PlatformPointer.Unsupported.cs inside its own '#if !WINDOWS && !MACCATALYST' ... '#endif'.",
+        "src/DungeonMaster.App/Services/Platform/PlatformSeams.Unsupported.cs no longer exists in the worktree: 'test -e C:/dm-wt/20261204-2106-app-convention-sweep/src/DungeonMaster.App/Services/Platform/PlatformSeams.Unsupported.cs' exits 1 (exits 0 at de3753c).",
+        "The future-seam direction in PlatformCanvasCursor.Unsupported.cs stays true after the split: 'grep -c -F \"NEEDS A THIRD BODY IN THIS FILE\"' over that file prints 0 (the sentence at PlatformSeams.Unsupported.cs:11 at de3753c prints 1 there), and 'grep -c -F \".Unsupported.cs\"' over that file prints at least 1, because the sentence telling a future author where a new seam's platform-less body goes names a '<Seam>.Unsupported.cs' file in Services/Platform (0 in PlatformSeams.Unsupported.cs at de3753c). The two rules the base remarks state (no body uses the discard token; no body throws) are still stated, in that file, as governing every '*.Unsupported.cs' seam body.",
+        "PlatformPointer.Unsupported.cs points at the shared rules by file: 'grep -c -F \"PlatformCanvasCursor.Unsupported.cs\"' over it prints at least 1, and 'grep -c -F \"remarks in this file\"' over it prints 0 (PlatformSeams.Unsupported.cs:47 carries that phrase at de3753c).",
+        "Each of the five new files declares the namespace of the file it was moved from, so no consumer needs a new using: 'grep -h -x -E \"namespace DungeonMaster[.]App[.](Graphics|Assets[.]ObjectAssets|Services[.]Platform);\"' over FloorMapPalette.cs, PackLoadResult.cs, PackObjectEntry.cs, PlatformCanvasCursor.Unsupported.cs and PlatformPointer.Unsupported.cs (worktree paths under src/DungeonMaster.App) prints 5 lines: Graphics once, Assets.ObjectAssets twice, Services.Platform twice. (grep with a file argument strips CR here, lessons.md:16, which is what lets -x match.)",
+        "No single-line summary is introduced: 'grep -c -E \"/// <summary>.*</summary>\"' over each of the five new files prints 0.",
+        "Line endings, indentation and encoding of every file T1 leaves in the worktree: 'perl C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261204-2106-app-convention-sweep/contracts/bytes.pl' given the working-tree paths of FloorMapDrawable.cs, FloorMapPalette.cs, ObjectPackRegistry.cs, PackLoadResult.cs, PackManifest.cs, PackObjectEntry.cs, PlatformCanvasCursor.Unsupported.cs and PlatformPointer.Unsupported.cs ends 'TOTAL OK=8 BAD=0 MISSING=0' (CRLF only, no lone CR, no space-led line, no trailing whitespace, no BOM). Preserved for the three edited files (OK at de3753c, newly tested by this instrument) and new for the five created ones (MISSING at de3753c).",
+        "The edits are exactly the moves and the summary expansions, by line count: bytes.pl's LF field prints 855 for FloorMapDrawable.cs, 52 for ObjectPackRegistry.cs and 8 for PackManifest.cs (908, 58 and 12 at de3753c; derivation in C1-measurement.md section 5).",
+        "No project file changes: the new files compile by SDK default globbing (DungeonMaster.App.csproj declares no Compile item at de3753c: \"grep -c '<Compile'\" over it prints 0, where a bare 'Compile' prints 1 for the comment at its line 47), and the build criterion below is the evidence that they do.",
+        "'dotnet build C:/dm-wt/20261204-2106-app-convention-sweep/src/DungeonMaster.sln' exits 0 and its output's summary lines read 'Build succeeded.', '0 Warning(s)' and '0 Error(s)', quoted in the report (never a grep -icE count, lessons.md:18). Preserved behaviour, newly tested: at de3753c the orchestrator's probe printed the same three lines.",
+        "'dotnet test C:/dm-wt/20261204-2106-app-convention-sweep/src/DungeonMaster.sln --no-build', run after the build above, exits 0 with DungeonMaster.App.UnitTests 238/238, DungeonMaster.Tests 1048/1048 and DungeonMaster.App.Tests 150/150 passed, the three per-project 'Passed!' lines quoted. Preserved behaviour (the same figures at de3753c); the full output is saved before any filtering (lessons.md:38)."
+      ]
+    },
+    {
+      "id": "T2",
+      "title": "Row :19 in DungeonMaster.App and App.Core - expand single-line summaries, wrap the eight *Args records, move the two base lists and wrap the constructor",
+      "agent": "sir-backend-engineer",
+      "domain": "backend",
+      "owns": [
+        "src/DungeonMaster.App/Behaviors/BehaviorCursorShape.cs",
+        "src/DungeonMaster.App/Behaviors/CanvasLongPressDetector.cs",
+        "src/DungeonMaster.App/Behaviors/HoverOrLongPressBehavior.cs",
+        "src/DungeonMaster.App/Controls/DmInlineEditor/DmInlineEditor.xaml.cs",
+        "src/DungeonMaster.App/Controls/NotebookView/NotebookKind.cs",
+        "src/DungeonMaster.App/Controls/NotebookView/NotebookView.xaml.cs",
+        "src/DungeonMaster.App/Services/Platform/CanvasCursorShape.cs",
+        "src/DungeonMaster.App.Core/Editor/DrawState.cs",
+        "src/DungeonMaster.App/ViewModels/AddAreaWithOutlineArgs.cs",
+        "src/DungeonMaster.App/ViewModels/MoveAreaOutlineArgs.cs",
+        "src/DungeonMaster.App/ViewModels/PlaceObjectArgs.cs",
+        "src/DungeonMaster.App/ViewModels/RemoveAreaArgs.cs",
+        "src/DungeonMaster.App/ViewModels/RemovePlacedObjectArgs.cs",
+        "src/DungeonMaster.App/ViewModels/ReorderFloorArgs.cs",
+        "src/DungeonMaster.App/ViewModels/UpdateAreaArgs.cs",
+        "src/DungeonMaster.App/ViewModels/UpdateFloorArgs.cs",
+        "src/DungeonMaster.App/ViewModels/DungeonDetailViewModel.cs",
+        "src/DungeonMaster.App/ViewModels/DungeonListViewModel.cs"
+      ],
+      "dependsOn": ["T1"],
+      "acceptance": [
+        "Encodes dotnet-format.md section 9 'Tag descriptions go on a new line, indented with two tabs from the /// marker' (disciplines/backend.md:414): 'grep -rn --include=*.cs --exclude-dir=obj --exclude-dir=bin -E \"/// <summary>.*</summary>\" C:/dm-wt/20261204-2106-app-convention-sweep/src/DungeonMaster.App C:/dm-wt/20261204-2106-app-convention-sweep/src/DungeonMaster.App.Core' prints nothing. At de3753c it prints 38 lines; at this task's startRef (after T1 expands FloorMapDrawable.cs's 10) it prints 28, NotebookKind.cs:11 among them as the control that must match.",
+        "Encodes dotnet-format.md section 3 'Primary constructor parameters: always one per line' (disciplines/backend.md:112): 'grep -rn --include=*.cs --exclude-dir=obj --exclude-dir=bin -E \"record [A-Za-z]+Args[(][A-Za-z]\" C:/dm-wt/20261204-2106-app-convention-sweep/src' prints nothing (8 lines at de3753c, all in src/DungeonMaster.App/ViewModels). Near-miss that must stay out: NotebookSaveArgs.cs:14 and UpdatePlacedObjectArgs.cs:20.",
+        "Encodes dotnet-format.md sections 3 and 6 (disciplines/backend.md:114, :279): the row's own checks in C1-measurement.md section 3.3, run against the worktree, both print nothing (they print '23:', '54:' and '17:' at de3753c).",
+        "Every site is in its required form with its text and members unchanged, and every old form is gone: 'perl C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261204-2106-app-convention-sweep/contracts/verify-blocks.pl C:/dm-wt/20261204-2106-app-convention-sweep C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261204-2106-app-convention-sweep/contracts/C1-T2.spec' ends 'TOTAL PASS=78 FAIL=0' (at de3753c 'TOTAL PASS=0 FAIL=78'). The spec fixes: each summary as '/// <summary>' / '///<TAB><TAB><text>' / '/// </summary>' at the base indentation; each *Args record as 'public sealed record <Name>(' then one '<TAB><param>' line per parameter, the last ending ');'; 'public partial class DungeonDetailViewModel' then '<TAB>: ObservableObject, IQueryAttributable, IDungeonEditingContext' then '{'; the constructor as '<TAB>public DungeonDetailViewModel(' / '<TAB><TAB>AppDispatcher dispatcher,' / '<TAB><TAB>INavigationService navigation)' / '<TAB>{'; and DungeonListViewModel's '<TAB>INavigationService navigation)' then '<TAB><TAB>: ObservableObject' then '{'.",
+        "Line endings, indentation and encoding: 'perl C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261204-2106-app-convention-sweep/contracts/bytes.pl' given the working-tree paths of all 18 files in this task's owns ends 'TOTAL OK=18 BAD=0 MISSING=0'. Preserved, newly tested: all 18 are OK at de3753c, and the Edit tool's measured hazards (trailing-whitespace stripping, lone-CR normalisation, lessons.md:20) are what this guards.",
+        "The edits add only the lines the layouts imply: bytes.pl's LF field for each of the 18 files equals the 'Required' figure C1-measurement.md section 5 lists for it (for example NotebookKind.cs 22, PlaceObjectArgs.cs 19, DungeonDetailViewModel.cs 288, DungeonListViewModel.cs 109).",
+        "'dotnet build C:/dm-wt/20261204-2106-app-convention-sweep/src/DungeonMaster.sln' exits 0 and its summary lines read 'Build succeeded.', '0 Warning(s)' and '0 Error(s)', quoted in the report. Preserved behaviour, newly tested after the reformat (IDE0055 is a build warning under TreatWarningsAsErrors, .editorconfig:65 and Directory.Build.props:5).",
+        "'dotnet test C:/dm-wt/20261204-2106-app-convention-sweep/src/DungeonMaster.sln --no-build', run after the build above, exits 0 with DungeonMaster.App.UnitTests 238/238, DungeonMaster.Tests 1048/1048 and DungeonMaster.App.Tests 150/150 passed, the three per-project lines quoted. Preserved behaviour; DungeonDetailViewModel.cs is read as source text by NavigationLoadIsObservedTests, FailureIsSurfacedTests and ResultSentinelIsAbsentTests, so this run is also their check."
+      ]
+    },
+    {
+      "id": "T3",
+      "title": "Row :19 in DungeonMaster.App.Tests and DungeonMaster.App.UiTests - expand single-line summaries",
+      "agent": "sir-test-engineer",
+      "domain": "test",
+      "owns": [
+        "src/DungeonMaster.App.Tests/Behaviors/HoverOrLongPressBehaviorTests.cs",
+        "src/DungeonMaster.App.Tests/Graphics/MapTestScene.cs",
+        "src/DungeonMaster.App.Tests/Hosting/MauiHostCollection.cs",
+        "src/DungeonMaster.App.Tests/Hosting/MauiHostFixture.cs",
+        "src/DungeonMaster.App.UiTests/AppSession.cs",
+        "src/DungeonMaster.App.UiTests/AppSessionDatabaseTests.cs",
+        "src/DungeonMaster.App.UiTests/DungeonListPageInteractionTests.cs",
+        "src/DungeonMaster.App.UiTests/FloorSidebarAutomationTests.cs",
+        "src/DungeonMaster.App.UiTests/UiTestEnvironment.cs",
+        "src/DungeonMaster.App.UiTests/UiaFocus.cs"
+      ],
+      "dependsOn": ["T2"],
+      "acceptance": [
+        "Encodes dotnet-format.md section 9 'Tag descriptions go on a new line, indented with two tabs from the /// marker' (disciplines/test.md:409): 'grep -rn --include=*.cs --exclude-dir=obj --exclude-dir=bin -E \"/// <summary>.*</summary>\" C:/dm-wt/20261204-2106-app-convention-sweep/src/DungeonMaster.App.Tests C:/dm-wt/20261204-2106-app-convention-sweep/src/DungeonMaster.App.UiTests' prints nothing. At de3753c (and at this task's startRef, since T1 and T2 touch neither project) it prints 37 lines, UiaFocus.cs:28 among them as the control that must match.",
+        "Every site is in its required form with its text unchanged and every single-line form is gone: 'perl C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261204-2106-app-convention-sweep/contracts/verify-blocks.pl C:/dm-wt/20261204-2106-app-convention-sweep C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261204-2106-app-convention-sweep/contracts/C1-T3.spec' ends 'TOTAL PASS=74 FAIL=0' (at de3753c 'TOTAL PASS=0 FAIL=74'), each summary as '/// <summary>' / '///<TAB><TAB><text>' / '/// </summary>' at its base indentation (the three in AppSessionDatabaseTests.cs at two tabs).",
+        "Line endings, indentation and encoding: 'perl C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261204-2106-app-convention-sweep/contracts/bytes.pl' given the working-tree paths of all 10 files in this task's owns ends 'TOTAL OK=10 BAD=0 MISSING=0'. Preserved, newly tested: all 10 are OK at de3753c.",
+        "The edits add only the lines the layout implies: bytes.pl's LF field for each of the 10 files equals the 'Required' figure C1-measurement.md section 5 lists for it (for example AppSession.cs 525, FloorSidebarAutomationTests.cs 620).",
+        "DungeonMaster.App.UiTests, which is not in src/DungeonMaster.sln, still compiles clean: 'dotnet build C:/dm-wt/20261204-2106-app-convention-sweep/src/DungeonMaster.App.UiTests/DungeonMaster.App.UiTests.csproj' exits 0 with 'Build succeeded.', '0 Warning(s)' and '0 Error(s)' quoted. Preserved behaviour, newly tested; the UiTests facts themselves are NOT executed (they need Appium and a running app), so this build and the greps above are the whole evidence for those six files.",
+        "'dotnet build C:/dm-wt/20261204-2106-app-convention-sweep/src/DungeonMaster.sln' exits 0 and its summary lines read 'Build succeeded.', '0 Warning(s)' and '0 Error(s)', quoted in the report. Preserved behaviour, newly tested.",
+        "'dotnet test C:/dm-wt/20261204-2106-app-convention-sweep/src/DungeonMaster.sln --no-build', run after the solution build above, exits 0 with DungeonMaster.App.UnitTests 238/238, DungeonMaster.Tests 1048/1048 and DungeonMaster.App.Tests 150/150 passed, the three per-project lines quoted. Preserved behaviour; this run also executes AppSessionSwitchParityTests and CreateDungeonPopupAutomationIdParityTests, which read AppSession.cs and FloorSidebarAutomationTests.cs as source text."
+      ]
+    }
+  ]
+}
