@@ -152,7 +152,9 @@ public sealed class MauiHostFixture : IDisposable
 	/// </remarks>
 	public IReadOnlyList<Exception> HandledExceptions => [.. _handledExceptions];
 
-	/// <summary>Runs <paramref name="work"/> on the host's UI dispatcher and waits for it.</summary>
+	/// <summary>
+	///		Runs <paramref name="work"/> on the host's UI dispatcher and waits for it.
+	/// </summary>
 	public void Invoke(Action work)
 	{
 		ArgumentNullException.ThrowIfNull(work);
@@ -165,7 +167,9 @@ public sealed class MauiHostFixture : IDisposable
 		});
 	}
 
-	/// <summary>Runs <paramref name="work"/> on the host's UI dispatcher and returns its result.</summary>
+	/// <summary>
+	///		Runs <paramref name="work"/> on the host's UI dispatcher and returns its result.
+	/// </summary>
 	[SuppressMessage(
 		"Design",
 		"CA1031:Do not catch general exception types",
@@ -218,7 +222,9 @@ public sealed class MauiHostFixture : IDisposable
 		}
 	}
 
-	/// <summary>Resolves a service from the running application's DI container.</summary>
+	/// <summary>
+	///		Resolves a service from the running application's DI container.
+	/// </summary>
 	/// <remarks>
 	///		Anything deriving from <c>Microsoft.Maui.Controls.Element</c> must be resolved from
 	///		inside <see cref="Invoke(Action)"/>: this method does not marshal, it only reads the

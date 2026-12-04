@@ -18,10 +18,14 @@ namespace DungeonMaster.App.Tests.Graphics;
 /// </remarks>
 internal static class MapTestScene
 {
-	/// <summary>The colour a highlighted area's outline is painted in.</summary>
+	/// <summary>
+	///		The colour a highlighted area's outline is painted in.
+	/// </summary>
 	public static Color FullOpacityStroke { get; } = Color.FromRgb(255, 0, 0);
 
-	/// <summary>The colour a dimmed area's outline is painted in.</summary>
+	/// <summary>
+	///		The colour a dimmed area's outline is painted in.
+	/// </summary>
 	public static Color DimmedStroke { get; } = Color.FromRgb(0, 0, 255);
 
 	/// <summary>

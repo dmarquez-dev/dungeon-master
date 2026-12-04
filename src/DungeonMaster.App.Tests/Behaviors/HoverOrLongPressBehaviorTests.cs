@@ -124,7 +124,9 @@ public sealed class HoverOrLongPressBehaviorTeardownTests(MauiHostFixture host)
 [Collection(MauiHostCollection.Name)]
 public sealed class HoverOrLongPressBehaviorLongPressTests(MauiHostFixture host)
 {
-	/// <summary>The gesture id the platform would supply; any stable value serves.</summary>
+	/// <summary>
+	///		The gesture id the platform would supply; any stable value serves.
+	/// </summary>
 	private const int GestureId = 1;
 
 	/// <summary>

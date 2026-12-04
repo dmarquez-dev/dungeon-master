@@ -25,10 +25,14 @@ namespace DungeonMaster.App.UiTests;
 /// </remarks>
 internal static partial class UiaFocus
 {
-	/// <summary>Reported for a focused node that carries no AutomationId of its own.</summary>
+	/// <summary>
+	///		Reported for a focused node that carries no AutomationId of its own.
+	/// </summary>
 	internal const string UnnamedFocus = "<unnamed>";
 
-	/// <summary>Reported when no node in the document claims the keyboard focus.</summary>
+	/// <summary>
+	///		Reported when no node in the document claims the keyboard focus.
+	/// </summary>
 	internal const string NoFocus = "<none>";
 
 	/// <summary>

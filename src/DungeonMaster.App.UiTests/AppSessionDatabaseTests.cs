@@ -19,7 +19,9 @@ namespace DungeonMaster.App.UiTests;
 /// </remarks>
 public sealed class AppSessionDatabaseTests
 {
-	/// <summary>The database file name every session path ends in.</summary>
+	/// <summary>
+	///		The database file name every session path ends in.
+	/// </summary>
 	private const string DatabaseFileName = "dungeon-master.db";
 
 	/// <summary>
@@ -253,13 +255,19 @@ public sealed class AppSessionDatabaseTests
 	{
 		private readonly bool _rootExisted = Directory.Exists(AppSession.SessionDatabaseRoot);
 
-		/// <summary>A fresh path from <see cref="AppSession.CreateDatabasePath"/>.</summary>
+		/// <summary>
+		///		A fresh path from <see cref="AppSession.CreateDatabasePath"/>.
+		/// </summary>
 		internal string DatabasePath { get; } = AppSession.CreateDatabasePath();
 
-		/// <summary>The directory <see cref="DatabasePath"/> sits in.</summary>
+		/// <summary>
+		///		The directory <see cref="DatabasePath"/> sits in.
+		/// </summary>
 		internal string DirectoryPath => Path.GetDirectoryName(DatabasePath)!;
 
-		/// <summary>Creates <see cref="DirectoryPath"/> on disk.</summary>
+		/// <summary>
+		///		Creates <see cref="DirectoryPath"/> on disk.
+		/// </summary>
 		internal void Create() => Directory.CreateDirectory(DirectoryPath);
 
 		public void Dispose()

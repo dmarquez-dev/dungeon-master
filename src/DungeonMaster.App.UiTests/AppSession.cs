@@ -31,7 +31,9 @@ namespace DungeonMaster.App.UiTests;
 /// </remarks>
 internal sealed class AppSession : IDisposable
 {
-	/// <summary>How long a lookup waits for an element to appear before failing.</summary>
+	/// <summary>
+	///		How long a lookup waits for an element to appear before failing.
+	/// </summary>
 	internal static readonly TimeSpan ElementTimeout = TimeSpan.FromSeconds(15);
 
 	/// <summary>
@@ -52,7 +54,9 @@ internal sealed class AppSession : IDisposable
 	/// </summary>
 	internal static readonly string SessionDatabaseRoot = Path.Combine(Path.GetTempPath(), "DungeonMaster.App.UiTests");
 
-	/// <summary>The SQLite side files that sit beside a database, by the suffix appended to its path.</summary>
+	/// <summary>
+	///		The SQLite side files that sit beside a database, by the suffix appended to its path.
+	/// </summary>
 	private static readonly string[] SideFileSuffixes = ["-journal", "-wal", "-shm"];
 
 	private readonly WindowsDriver _driver;
@@ -64,7 +68,9 @@ internal sealed class AppSession : IDisposable
 		DatabasePath = databasePath;
 	}
 
-	/// <summary>The session id the server issued. Non-null once the session is open.</summary>
+	/// <summary>
+	///		The session id the server issued. Non-null once the session is open.
+	/// </summary>
 	internal string SessionId =>
 		_driver.SessionId?.ToString() ?? throw new InvalidOperationException("The driver has no session id.");
 
@@ -73,7 +79,9 @@ internal sealed class AppSession : IDisposable
 	/// </summary>
 	internal string DatabasePath { get; }
 
-	/// <summary>The capabilities this session was opened with, for the run's own evidence.</summary>
+	/// <summary>
+	///		The capabilities this session was opened with, for the run's own evidence.
+	/// </summary>
 	internal static IReadOnlyDictionary<string, object> Capabilities(string appExecutablePath, string databasePath) =>
 		new Dictionary<string, object>(StringComparer.Ordinal)
 		{
@@ -197,7 +205,9 @@ internal sealed class AppSession : IDisposable
 	private static string SessionRootFullPath() =>
 		Path.TrimEndingDirectorySeparator(Path.GetFullPath(SessionDatabaseRoot));
 
-	/// <summary>Deletes one file if it exists; returns whether it is absent afterwards.</summary>
+	/// <summary>
+	///		Deletes one file if it exists; returns whether it is absent afterwards.
+	/// </summary>
 	private static bool TryDeleteFile(string path)
 	{
 		if (!File.Exists(path))
@@ -346,7 +356,9 @@ internal sealed class AppSession : IDisposable
 		return _driver.FindElements(MobileBy.AccessibilityId(automationId)).Cast<AppiumElement>().ToArray();
 	}
 
-	/// <summary>Finds one element by XPath over the UIA tree.</summary>
+	/// <summary>
+	///		Finds one element by XPath over the UIA tree.
+	/// </summary>
 	/// <remarks>
 	/// Used for the sidebar's scroll viewport, which declares no AutomationId. It is NOT given
 	/// one: contract C2 section 1 freezes the id table and this project adds none, so the
@@ -390,7 +402,9 @@ internal sealed class AppSession : IDisposable
 		}
 	}
 
-	/// <summary>The AutomationId of the element that currently holds the keyboard focus.</summary>
+	/// <summary>
+	///		The AutomationId of the element that currently holds the keyboard focus.
+	/// </summary>
 	internal string FocusedAutomationId() => UiaFocus.FocusedAutomationId(PageSource);
 
 	/// <summary>
@@ -440,7 +454,9 @@ internal sealed class AppSession : IDisposable
 		return condition();
 	}
 
-	/// <summary>A one-line description of this session, for console evidence.</summary>
+	/// <summary>
+	///		A one-line description of this session, for console evidence.
+	/// </summary>
 	internal string Describe() => string.Create(
 		CultureInfo.InvariantCulture,
 		$"session={SessionId} app={UiTestEnvironment.AppExecutablePath} server={UiTestEnvironment.ServerUri} database={DatabasePath}");

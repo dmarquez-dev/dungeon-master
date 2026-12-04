@@ -14,22 +14,34 @@ namespace DungeonMaster.App.UiTests;
 /// </remarks>
 internal static class UiTestEnvironment
 {
-	/// <summary>Environment variable overriding <see cref="ServerUri"/>.</summary>
+	/// <summary>
+	///		Environment variable overriding <see cref="ServerUri"/>.
+	/// </summary>
 	internal const string ServerUriVariable = "DM_UITESTS_APPIUM_URL";
 
-	/// <summary>Environment variable overriding <see cref="AppExecutablePath"/>.</summary>
+	/// <summary>
+	///		Environment variable overriding <see cref="AppExecutablePath"/>.
+	/// </summary>
 	internal const string AppPathVariable = "DM_UITESTS_APP_PATH";
 
-	/// <summary>The build configuration whose output this project drives by default.</summary>
+	/// <summary>
+	///		The build configuration whose output this project drives by default.
+	/// </summary>
 	internal const string Configuration = "Debug";
 
-	/// <summary>The Windows target framework the app's executable is produced under.</summary>
+	/// <summary>
+	///		The Windows target framework the app's executable is produced under.
+	/// </summary>
 	internal const string AppTargetFramework = "net10.0-windows10.0.19041.0";
 
-	/// <summary>The runtime identifier folder the app's executable is produced under.</summary>
+	/// <summary>
+	///		The runtime identifier folder the app's executable is produced under.
+	/// </summary>
 	internal const string AppRuntimeIdentifier = "win-x64";
 
-	/// <summary>The Appium server endpoint, default <c>http://127.0.0.1:4723/</c>.</summary>
+	/// <summary>
+	///		The Appium server endpoint, default <c>http://127.0.0.1:4723/</c>.
+	/// </summary>
 	internal static Uri ServerUri
 	{
 		get

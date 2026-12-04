@@ -7,6 +7,8 @@ namespace DungeonMaster.App.Tests.Hosting;
 [CollectionDefinition(MauiHostCollection.Name)]
 public sealed class MauiHostCollection : ICollectionFixture<MauiHostFixture>
 {
-	/// <summary>The collection name to pass to <c>[Collection(...)]</c>.</summary>
+	/// <summary>
+	///		The collection name to pass to <c>[Collection(...)]</c>.
+	/// </summary>
 	public const string Name = "maui-host";
 }
