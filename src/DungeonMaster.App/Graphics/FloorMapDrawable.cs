@@ -11,79 +11,6 @@ using Microsoft.Maui.Storage;
 namespace DungeonMaster.App.Graphics;
 
 /// <summary>
-///		The colours and the one font size a single map frame is painted with, resolved together
-///		rather than read one at a time from the draw path.
-/// </summary>
-/// <remarks>
-///		LIFETIME: <see cref="FromTheme"/> reads <see cref="DmTheme"/>, so it must not be called
-///		before <c>Application.Current.Resources</c> exists. <see cref="FloorMapDrawable"/> holds it
-///		as a method group and invokes it at the top of <see cref="FloorMapDrawable.Draw"/> — inside
-///		the draw path — never at construction time. See the remarks on <see cref="DmTheme"/> and the
-///		guard test <c>DmThemeKeysResolveTests.NoEagerDmThemeRead</c>.
-///		<para>
-///		The four dimmed and tinted variants are materialised HERE, once per frame, because
-///		<c>Color.WithAlpha</c> allocates: computing them at their use sites allocated one Color per
-///		area and per phantom-segment label on every frame (MASTER-097 / UIKIT-009).
-///		</para>
-/// </remarks>
-/// <param name="Grid">The tile grid stroke.</param>
-/// <param name="AreaOutline">The area outline stroke at full opacity.</param>
-/// <param name="AreaOutlineDimmed">The area outline stroke for areas that are not highlighted.</param>
-/// <param name="ObjectHighlightFill">The hover-glow fill behind a hovered placed object.</param>
-/// <param name="ObjectHighlightStroke">The hover-glow border around a hovered placed object.</param>
-/// <param name="ObjectPlaceholder">The stroke and glyph colour of the missing-object placeholder.</param>
-/// <param name="Vertex">The confirmed in-progress vertex dot fill.</param>
-/// <param name="VertexPath">The stroke joining the confirmed in-progress vertices.</param>
-/// <param name="PhantomSegment">The dashed stroke from the last vertex to the pointer.</param>
-/// <param name="DistanceLabel">The font colour of the phantom segment's distance label.</param>
-/// <param name="DistanceLabelFontSize">The font size of the phantom segment's distance label.</param>
-public readonly record struct FloorMapPalette(
-	Color Grid,
-	Color AreaOutline,
-	Color AreaOutlineDimmed,
-	Color ObjectHighlightFill,
-	Color ObjectHighlightStroke,
-	Color ObjectPlaceholder,
-	Color Vertex,
-	Color VertexPath,
-	Color PhantomSegment,
-	Color DistanceLabel,
-	float DistanceLabelFontSize)
-{
-	/// <summary>
-	///		The opacity every area that is not the highlighted one renders at.
-	/// </summary>
-	public const float DimmedAlpha = 0.3f;
-
-	/// <summary>
-	///		Reads the live theme. Call this only from the draw path; see the remarks on this type.
-	/// </summary>
-	public static FloorMapPalette FromTheme()
-	{
-		// Read once each and derive the variants, so the twelve DmTheme reads a frame used to make
-		// are seven resource-dictionary lookups.
-		var areaOutline = DmTheme.MapAreaStroke;
-		var vertex = DmTheme.MapVertex;
-
-		return new FloorMapPalette(
-			DmTheme.MapGrid,
-			// WithAlpha(1f) rather than the token as read: the call sites this replaced always
-			// went through WithAlpha, so a token declared with alpha below 1 must keep rendering
-			// exactly as it did.
-			areaOutline.WithAlpha(1f),
-			areaOutline.WithAlpha(DimmedAlpha),
-			DmTheme.MapAreaFillActive,
-			DmTheme.MapAreaStrokeActive,
-			DmTheme.MapObjectPlaceholder,
-			vertex,
-			vertex.WithAlpha(0.85f),
-			vertex.WithAlpha(0.5f),
-			vertex.WithAlpha(0.9f),
-			(float)DmTheme.FontSizeMicro);
-	}
-}
-
-/// <summary>
 ///		Renders the tile grid, area outlines, in-progress draw vertices, and phantom segment
 ///		for the currently selected dungeon floor.
 /// </summary>
@@ -451,16 +378,24 @@ public sealed class FloorMapDrawable : IDrawable, IDisposable
 	/// </summary>
 	public float TileSize { get; set; } = 40f;
 
-	/// <summary>Zoom multiplier. Clamped to [0.25, 4.0]. Default 1.0.</summary>
+	/// <summary>
+	///		Zoom multiplier. Clamped to [0.25, 4.0]. Default 1.0.
+	/// </summary>
 	public float ZoomLevel { get; set; } = 1.0f;
 
-	/// <summary>Viewport pan offset in screen pixels. Default (0,0).</summary>
+	/// <summary>
+	///		Viewport pan offset in screen pixels. Default (0,0).
+	/// </summary>
 	public PointF PanOffset { get; set; } = PointF.Zero;
 
-	/// <summary>Object ID currently under the pointer for hover-glow rendering. Null when nothing is hovered.</summary>
+	/// <summary>
+	///		Object ID currently under the pointer for hover-glow rendering. Null when nothing is hovered.
+	/// </summary>
 	public Guid? HoveredObjectId { get; set; }
 
-	/// <summary>Object currently being drag-moved. Rendered at <see cref="DraggingObjectTargetCanvas"/> instead of its stored position.</summary>
+	/// <summary>
+	///		Object currently being drag-moved. Rendered at <see cref="DraggingObjectTargetCanvas"/> instead of its stored position.
+	/// </summary>
 	public Guid? DraggingObjectId { get; set; }
 
 	/// <summary>
@@ -470,19 +405,29 @@ public sealed class FloorMapDrawable : IDrawable, IDisposable
 	/// </summary>
 	public PointF? DraggingObjectTargetCanvas { get; set; }
 
-	/// <summary>Active ghost object kind for the Place tool preview. Null when no object is selected.</summary>
+	/// <summary>
+	///		Active ghost object kind for the Place tool preview. Null when no object is selected.
+	/// </summary>
 	public ObjectKind? GhostObjectKind { get; set; }
 
-	/// <summary>Current ghost position in canvas-space pixels (absolute floor pixels). Null when cursor is off canvas.</summary>
+	/// <summary>
+	///		Current ghost position in canvas-space pixels (absolute floor pixels). Null when cursor is off canvas.
+	/// </summary>
 	public PointF? GhostCanvasPosition { get; set; }
 
-	/// <summary>Rotation applied to the ghost preview (and used when placing).</summary>
+	/// <summary>
+	///		Rotation applied to the ghost preview (and used when placing).
+	/// </summary>
 	public ObjectRotation GhostRotation { get; set; } = ObjectRotation.None;
 
-	/// <summary>Scale multiplier applied to the ghost preview (and used when placing).</summary>
+	/// <summary>
+	///		Scale multiplier applied to the ghost preview (and used when placing).
+	/// </summary>
 	public float GhostScale { get; set; } = ObjectScale.Default;
 
-	/// <summary>Feet per tile used for phantom segment distance labels. Default 5 (standard D&amp;D).</summary>
+	/// <summary>
+	///		Feet per tile used for phantom segment distance labels. Default 5 (standard D&amp;D).
+	/// </summary>
 	public float TileSizeInFeet { get; set; } = 5f;
 
 	/// <inheritdoc/>
@@ -642,7 +587,9 @@ public sealed class FloorMapDrawable : IDrawable, IDisposable
 		canvas.DrawPath(path);
 	}
 
-	/// <summary>Converts a screen-space point to canvas-space by inverting the viewport transform.</summary>
+	/// <summary>
+	///		Converts a screen-space point to canvas-space by inverting the viewport transform.
+	/// </summary>
 	public PointF ScreenToCanvas(PointF screen) =>
 		new((screen.X - PanOffset.X) / ZoomLevel,
 			(screen.Y - PanOffset.Y) / ZoomLevel);

@@ -50,9 +50,3 @@ public static class ObjectPackRegistry
 		}
 	}
 }
-
-public sealed record PackLoadResult(
-	string DisplayName,
-	IReadOnlyDictionary<ObjectKind, string> Paths,
-	IReadOnlyList<string> CategoryOrder,
-	IReadOnlyDictionary<string, IReadOnlyList<ObjectKind>> Categories);
