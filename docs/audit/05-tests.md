@@ -2478,6 +2478,71 @@ commits touched the csproj in that range: `5347813`, `dfa49d7` and `828327a`.
 The limit: the census is at commit granularity and makes no claim about uncommitted working-tree states;
 the record's unit is the commit.**]**
 
+### TEST-033 -- IUnitOfWorkFactory.CreateAsync documents an OperationCanceledException that no test asserts
+
+```yaml
+id: TEST-033
+layer: TEST
+severity: S3
+category: async
+authority: judgment
+citation: n/a
+locations:
+  - src/DungeonMaster.Application/Common/Interfaces/IUnitOfWorkFactory.cs:17-19
+  - src/DungeonMaster.Infrastructure/Persistence/UnitOfWorkFactory.cs:14-19
+effort: XS
+risk: low
+independent: true
+```
+
+**Filed by session 20261203-2349-record-correction-notes on 2026-12-03, not by the 2026-08-17 audit.**
+The register row is `MASTER-182` in `00-master-index.md`, filed open, with no test written. The gap
+was raised by `2026-09-11-measure-then-close-the-test-gaps` (6b-iii), whose hand-off recommends a
+numbered entry alongside `MASTER-172` and `MASTER-173`
+(`.dir-sdlc/sessions/2026-09-11-measure-then-close-the-test-gaps/HANDOFF-session-6b-iv.md:125-126`),
+and `2026-09-18-dispatcher-test-gaps` (6b-x) recorded it as adjacent and left it out at its Gate 2
+(`.dir-sdlc/sessions/2026-09-18-dispatcher-test-gaps/measurement.md:169-183`). The `## Summary` table
+above is the 2026-08-17 intake census and is not changed by this entry, as `01-domain-application.md`'s
+and `03-app-shell-and-views.md`'s are not for the entries appended to them.
+
+**What.** `IUnitOfWorkFactory.cs:17-19` documents `<exception cref="OperationCanceledException">`,
+"Thrown when `<paramref name="cancellationToken"/>` is cancelled before the session is created.", and
+no test in any of the four test projects asserts it. `UnitOfWorkFactory.cs:16` forwards the token to
+`dbContextFactory.CreateDbContextAsync(cancellationToken)`; whether the factory production registers
+(`AddDbContextFactory<AppDbContext>` at `InfrastructureServiceCollectionExtensions.cs:30`) observes an
+already-cancelled token is not measured here.
+
+**The census, measured on this session's worktree at `d09bec2`.**
+`grep -rn --include=*.cs --exclude-dir=bin --exclude-dir=obj 'CreateAsync('` over
+`src/DungeonMaster.Tests`, `src/DungeonMaster.App.Tests`, `src/DungeonMaster.App.UnitTests` and
+`src/DungeonMaster.App.UiTests` prints 36 lines, all in `src/DungeonMaster.Tests`: 33 pass
+`CancellationToken.None`, and the other 3 are the substitute's set-up (`UnitOfWorkSubstitute.cs:24`,
+`Arg.Any<CancellationToken>()`), the pass-through test's name (`CommandHandlerTestBase.cs:69`) and its
+assertion (`:79-81`, `Received(1).CreateAsync(token)`), which proves the token arrives and nothing about
+cancellation. Control: the same command with `'ThrowAsync<OperationCanceledException>'` prints 5
+lines, the already-cancelled-token tests of the factory's siblings, `UnitOfWorkTests.cs:134`
+(`CommitAsync`), `DungeonWriteRepositoryTests.cs:269` (`LoadAsync`), `DungeonReadRepositoryTests.cs:102`
+(`GetSummariesAsync`) and `:130` (`GetDetailAsync`), and `DungeonReadRepositoryFloorDetailTests.cs:154`
+(`GetFloorDetailAsync`), so the predicate finds the cancellation tests the suite has, and none of the
+five passes a cancelled token to `CreateAsync`.
+
+**Why it matters.** A documented exception is a contract a caller may rely on, and no test pins this
+one, while each of the five sibling persistence calls above has a test for the same cancellation case.
+If the registered factory does not observe the token, the `<exception>` element is false and
+nothing reports it. The suite's own route to the factory cannot settle this either: `CreateFactory()`
+(`SqliteInMemoryTestBase.cs:66-67`) hands `UnitOfWorkFactory` a `TestDbContextFactory` that implements
+only `CreateDbContext` and takes the interface's default `CreateDbContextAsync`
+(`TestDbContextFactory.cs:7-8`), so a test through it measures that default, not the registered
+factory. This is the shape of `MASTER-172` and `MASTER-173`, a coverage gap beside behaviour that
+exists: its severity, effort and risk follow theirs (`S3`, `XS`, `low`), and its category follows
+`MASTER-172`'s (`async`).
+
+**Suggested direction.** Add one test that calls `CreateAsync` with an already-cancelled token on a
+`UnitOfWorkFactory` built over the factory `AddDbContextFactory` registers, and asserts
+`OperationCanceledException`. If it fails, the finding becomes a production one: either `CreateAsync`
+checks the token itself or the `<exception>` element is corrected, and choosing between them is a
+design decision, not part of writing the test.
+
 ## Layer verdict
 
 The suite holds its shape in Domain and Application and loses it in `App/`. The Domain tests drive

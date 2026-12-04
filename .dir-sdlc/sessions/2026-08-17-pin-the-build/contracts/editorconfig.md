@@ -317,7 +317,7 @@ absent from the original list, are: `DungeonMaster.App/Views/DungeonDetailPage/D
   `DungeonMaster.App/Platforms/MacCatalyst/Program.cs`, whose **only** change is a BOM strip. Those
   two are outside T3's ownership, so an unscoped run is a scope violation. Passing the 62 paths to
   `--include` confines the footprint exactly; measured against a `--verify-no-changes --report`
-  dry-run, the 62 are covered completely, none is missed, and no file under `Migrations/` is touched.
+  dry-run, the 62 are covered completely, none is missed, and no file under `Migrations/` is touched. [note by 20261203-2349-record-correction-notes, 2026-12-03: covered here means the `--include` footprint matches the dry-run report's 62 files, not that the formatter finishes the whitespace goal, which it did not: 45 leading-space lines survived the scoped run and T3 fixed them by hand (section 8's note below; `reviews/T3.md:29` and `:54-55`).]
 - **The five migration files are not touched.** Section 7 of `.editorconfig` exempts them.
 - **No `.xaml` file is touched.**
 - Alignment inside multi-line block comments (` *` continuation lines) is left alone; the check in
@@ -357,4 +357,4 @@ spaces outside a block comment and outside the exempted migrations.
 > spaces only, and the widened scope in §6 includes files whose violation is intra-line alignment,
 > which this command cannot see. The authoritative check is the one in §5 — `IDE0055` at `warning`
 > with `TreatWarningsAsErrors=true` and a build that reports 0 warnings and 0 errors. Run both; the
-> grep localises a failure fast, the build is what proves completeness.
+> grep localises a failure fast, the build is what proves completeness. [note by 20261203-2349-record-correction-notes, 2026-12-03: this records one direction only. The converse also held: after the scoped formatter run the grep above still printed 45 leading-space lines inside multi-line collection expressions, which `IDE0055` does not flag (`GeometryScaleTests.cs` 8, `ThemeDictionaryTests.cs` 24, `ThemeTokenParityTests.cs` 3, `TokenNamingTests.cs` 10), so each check is blind to a class the other sees and neither replaces the other. Source: `reviews/T3.md:29` and `:51-52` of this record, as recorded there; the correcting session did not re-measure it.]

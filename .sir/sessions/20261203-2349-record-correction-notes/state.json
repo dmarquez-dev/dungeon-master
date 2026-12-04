@@ -1,0 +1,24 @@
+{
+  "session": "20261203-2349-record-correction-notes",
+  "updatedAt": "2026-12-04T01:01:17Z",
+  "worktree": "C:/dm-wt/20261203-2349-record-correction-notes",
+  "branch": "docs/record-correction-notes",
+  "verification": [
+    {
+      "command": "dotnet build C:/dm-wt/20261203-2349-record-correction-notes/src/DungeonMaster.sln",
+      "runnable": true,
+      "probe": "Build succeeded. 0 Warning(s) 0 Error(s) build-exit=0"
+    },
+    {
+      "command": "dotnet test C:/dm-wt/20261203-2349-record-correction-notes/src/DungeonMaster.sln --no-build",
+      "runnable": true,
+      "probe": "Passed! - Failed: 0, Passed: 238 (App.UnitTests), 1048 (DungeonMaster.Tests), 150 (App.Tests); test-exit=0"
+    }
+  ],
+  "tasks": [
+    { "id": "T1", "status": "done", "revisionRounds": 0, "model": "opus", "startRef": "d09bec207024153960ab7de4333b8a7f150d6fab", "commit": "87788bc833e718706942409bc984a3450e2c30c8" }
+  ],
+  "escalations": [],
+  "amendments": [],
+  "metrics": { "userInteractions": 3, "escalationsRaised": 0, "reviewRounds": 0 }
+}

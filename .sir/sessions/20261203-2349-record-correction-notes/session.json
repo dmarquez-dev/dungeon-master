@@ -1,0 +1,49 @@
+{
+  "id": "20261203-2349-record-correction-notes",
+  "name": "record-correction-notes",
+  "scope": "standard",
+  "status": "WRAPPED",
+  "brief": "Close four documentation-only backlog rows. R-A: a dated AMENDED block on UIKIT-022 in docs/audit/04 recording the leading-space census file by file at the audit base 45495c1 (19 files, 18 at 0 and FloorMapDrawable.cs at 429) and at d09bec2 (24 files, all 0), naming 413be78 as the converting commit and the 6b-xviii block's FALSE as drift. R-B: register entry MASTER-182 in docs/audit/00 citing a new TEST-033 in docs/audit/05 for IUnitOfWorkFactory.CreateAsync's documented but untested OperationCanceledException. R-C and R-D: dated same-line notes in two closed DIR sessions' records (app-core-presentation.cs, and pin-the-build's manifest.json and editorconfig.md). One task applies all nine edits with an extracted byte-patching instrument, rcn.py, that checks predicted hashes; no file under src/ changes, and the four rows leave .sir/backlog.md at Gate 3.",
+  "started": "2026-12-03T23:49:08Z",
+  "ended": "2026-12-04T01:05:17Z",
+  "parent": null,
+  "children": [],
+  "integration": "pr",
+  "branchType": "docs",
+  "runs": [
+    {
+      "phase": "discuss",
+      "cc": "16e41145-64aa-4aca-a1e7-d0cd22b448e7",
+      "sir": "1.0.62",
+      "started": "2026-12-03T23:49:08Z",
+      "ended": "2026-12-03T23:52:19Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "spec",
+      "cc": "b499b580-96b6-4214-8216-68282d62c080",
+      "sir": "1.0.62",
+      "started": "2026-12-03T23:53:56Z",
+      "ended": "2026-12-04T00:39:38Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "implement",
+      "cc": "d5f649df-95e5-4a47-a914-426c72dc04a2",
+      "sir": "1.0.62",
+      "started": "2026-12-04T00:41:30Z",
+      "ended": "2026-12-04T00:54:28Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "review",
+      "cc": "784d1604-6f1d-4dca-8f1b-5a5ddeca748c",
+      "sir": "1.0.62",
+      "started": "2026-12-04T00:56:55Z",
+      "ended": "2026-12-04T01:05:17Z",
+      "outcome": "complete"
+    }
+  ],
+  "metrics": { "userInteractions": 3, "escalationsRaised": 0, "reviewRounds": 0 },
+  "pushed": true
+}

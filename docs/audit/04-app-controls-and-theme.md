@@ -1229,6 +1229,75 @@ a standing convention of this repository.** The evidence it rests on, measured h
 row stays open for them. A future census that returns 35 for this predicate is reading the exemption,
 not a regression. The record's severity, category, effort and risk are unchanged.**]**
 
+**[AMENDED 20261203-2349-record-correction-notes, 2026-12-03 -- 2026-08-26-settle-the-app-boundaries, the
+leading-whitespace census re-measured file by file at the audit base and at this session's base.
+Classification: the entry's leading-space census was CORRECT at `45495c1`, so Correction 1 of the
+`AMENDED 6b-xviii` block above records DRIFT, not a falsified measurement.** Previous wording,
+verbatim, from `What.`: *"A leading-whitespace census across the layer's 19 `.cs` files returns 429
+space-indented lines and 0 tab-indented lines in `FloorMapDrawable.cs`; every other file in the layer
+is tab-indented with zero space-indented lines."* The population is the tracked `.cs` files under the
+five directories, listed by
+`git ls-tree -r --name-only <ref> -- src/DungeonMaster.App/{Controls,Converters,Behaviors,Graphics,Theme}`
+filtered by `grep '[.]cs$'`: **19** paths at `45495c1`, the base this document names under
+`## Method`, and **24** at `d09bec2`, this session's base. Each count is `grep -c '^ '` over one blob
+read from git, `git show <ref>:<path>`, which keeps leading spaces. Every git figure in this block was
+measured by this session's orchestrator, because the task that wrote the block could not run git.
+
+| File, under `src/DungeonMaster.App/` | `45495c1` | `d09bec2` |
+|---|---|---|
+| `Behaviors/BehaviorCursorShape.cs` | absent | 0 |
+| `Behaviors/CanvasLongPressDetector.cs` | 0 | 0 |
+| `Behaviors/DispatcherLongPressTimer.cs` | absent | 0 |
+| `Behaviors/HandCursorBehavior.cs` | 0 | 0 |
+| `Behaviors/HoverOrLongPressBehavior.cs` | 0 | 0 |
+| `Controls/AreaSidebarItem/AreaSidebarItem.xaml.cs` | 0 | 0 |
+| `Controls/BookmarkTabShape.cs` | 0 | 0 |
+| `Controls/DmCard/DmCard.xaml.cs` | 0 | 0 |
+| `Controls/DmConfirmPopup/DmConfirmPopup.xaml.cs` | 0 | 0 |
+| `Controls/DmDivider/DmDivider.xaml.cs` | 0 | 0 |
+| `Controls/DmFlagBanner/DmFlagBanner.xaml.cs` | 0 | 0 |
+| `Controls/DmInlineEditor/DmInlineEditor.xaml.cs` | 0 | 0 |
+| `Controls/DmPopup/DmPopup.xaml.cs` | 0 | 0 |
+| `Controls/DmSearchBar/DmSearchBar.xaml.cs` | 0 | 0 |
+| `Controls/FloorSidebarItem/FloorSidebarItem.xaml.cs` | 0 | 0 |
+| `Controls/NotebookAffordance.cs` | 0 | 0 |
+| `Controls/NotebookView/NotebookKind.cs` | absent | 0 |
+| `Controls/NotebookView/NotebookSaveArgs.cs` | absent | 0 |
+| `Controls/NotebookView/NotebookTarget.cs` | absent | 0 |
+| `Controls/NotebookView/NotebookView.xaml.cs` | 0 | 0 |
+| `Converters/GreaterThanZeroConverter.cs` | 0 | absent |
+| `Converters/GuidEqualityConverter.cs` | absent | 0 |
+| `Converters/NotNullConverter.cs` | 0 | 0 |
+| `Graphics/FloorMapDrawable.cs` | **429** | 0 |
+| `Theme/DmTheme.cs` | 0 | 0 |
+
+At `45495c1` 18 files print 0 and `Graphics/FloorMapDrawable.cs` prints 429, the entry's own figure,
+so the census misstated no file and nothing in `What.` is corrected; on the same blob
+`grep -c "^$TAB"`, with `TAB=$(printf '\t')`, prints 0, the entry's other figure. That 429 is also
+the base side's positive control: the same predicate through the same pipe at the same ref prints a
+non-zero count on a file that holds leading spaces, so the 18 zeros are measurements. The control the
+source row names,
+`src/DungeonMaster.Infrastructure/Migrations/20260818232300_UtcDateTimeTimestampsAndScaleWithoutStoreDefault.cs`,
+does not exist at `45495c1` (`git cat-file -e` on it exits 128), so it controls the current side only,
+where the same command prints 110 at `d09bec2`. At `d09bec2` all 24 files print 0, and
+`git grep -c '^ ' d09bec2 -- <the 24 paths>` prints no file. Membership differs by seven files:
+`Converters/GreaterThanZeroConverter.cs` is at the base only (deleted, as the
+`AMENDED 20261103-2239-app-follow-ups` block on `UIKIT-004` records), and the six marked absent at
+`45495c1` were added since; 19 - 1 + 6 = 24.
+
+Which commit converted `FloorMapDrawable.cs`, the question the `AMENDED 6b-xviii` block left "NOT
+MEASURED BY THIS SESSION": `413be78` (2026-08-17, "build: standardize tab indentation and enforce via
+build"), one of Session 1's commits in the `## Progress` table of `00-master-index.md` (Pin the build,
+whose T3 owned the file, `.dir-sdlc/sessions/2026-08-17-pin-the-build/manifest.json:77`).
+`git log --format='%h %ad %s' --date=short 45495c1..d09bec2 -- src/DungeonMaster.App/Graphics/FloorMapDrawable.cs`
+lists it, and `grep -c '^ '` prints 429 on the file at `413be78^` and 0 at `413be78`. The entry's 429
+is therefore right for `45495c1`, and the 6b-xviii figures, 0 leading-space lines, 722 leading-tab
+lines and 898 in total, are right for the later tree that block measured. The words FALSE and
+FALSIFIED in that block, and its title correction, are left as written, because nothing in this
+register deletes previous wording; read this block alongside them. Not re-measured here: whether each
+of the other 18 base files was tab-indented, and the entry's doc-comment half, which the 6b-xviii block
+covers. The record's severity, category, effort and risk are unchanged.**]**
+
 ### UIKIT-023 -- Four public types are declared in files named for a different type
 
 ```yaml
