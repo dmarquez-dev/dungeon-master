@@ -1,0 +1,53 @@
+{
+  "id": "20261204-0112-build-encoding-hygiene",
+  "name": "build-encoding-hygiene",
+  "scope": "standard",
+  "status": "WRAPPED",
+  "started": "2026-12-04T01:10:44Z",
+  "ended": "2026-12-04T18:41:33Z",
+  "pushed": true,
+  "parent": null,
+  "children": [],
+  "integration": "pr",
+  "branchType": "chore",
+  "runs": [
+    {
+      "phase": "discuss",
+      "cc": "83cd5fe1-12f1-4e3c-9730-35c659dc38db",
+      "sir": "1.0.62",
+      "started": "2026-12-04T01:10:44Z",
+      "ended": "2026-12-04T17:43:11Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "spec",
+      "cc": "cdd83736-8bd0-4b96-bfb5-a5da2261acc2",
+      "sir": "1.0.62",
+      "started": "2026-12-04T17:48:39Z",
+      "ended": "2026-12-04T18:08:36Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "implement",
+      "cc": "37f99592-dc3b-4c22-9127-39167575d417",
+      "sir": "1.0.62",
+      "started": "2026-12-04T18:11:20Z",
+      "ended": "2026-12-04T18:20:41Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "review",
+      "cc": "a731e50b-c55d-497e-8efd-7e5ea830f366",
+      "sir": "1.0.62",
+      "started": "2026-12-04T18:31:36Z",
+      "ended": "2026-12-04T18:41:33Z",
+      "outcome": "complete"
+    }
+  ],
+  "metrics": {
+    "userInteractions": 3,
+    "escalationsRaised": 0,
+    "reviewRounds": 0
+  },
+  "brief": "Close the three 2026-08-17-pin-the-build backlog rows in one task (T1). Strip the UTF-8 BOM from the two MacCatalyst entry points (AppDelegate.cs, Program.cs) so an unscoped `dotnet format whitespace --verify-no-changes` exits 0. Add `charset = utf-8-bom` to .editorconfig's Migrations section so the nine generated migration files stop reporting CHARSET. Convert the Application, Domain, Infrastructure and Tests .csproj files from 2-space to tab indentation, changing nothing else and rewriting no lock file. Every write is byte-level and checked by sha256 and a CR/LF census. The row asking to drop `end_of_line = crlf` turned out to rest on a false premise on Windows: with the line removed, an LF-converted .cs file still fails IDE0055, because Roslyn falls back to the platform newline. Its disposition is Gate 2's decision D1, drafted as keep the line and close the row on that measurement. The solution must still build with 0 warnings and the three suites pass at 238/1048/150."
+}

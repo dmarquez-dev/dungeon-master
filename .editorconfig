@@ -48,6 +48,7 @@ indent_size = 2
 
 [src/DungeonMaster.Infrastructure/Migrations/*.cs]
 generated_code = true
+charset = utf-8-bom
 
 # ============================================================================
 # ANALYZER BACKLOG - MASTER-078 / XCUT-010 - NOT A PERMANENT DECISION
