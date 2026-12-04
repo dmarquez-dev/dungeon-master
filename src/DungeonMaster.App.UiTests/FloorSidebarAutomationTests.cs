@@ -115,22 +115,34 @@ public sealed class FloorSidebarAutomationTests
 	/// </remarks>
 	private const string LoadedDungeonNameXPath = $"//*[@AutomationId='DungeonNotebookButton']/../*[@Name='{SeededDungeonName}']";
 
-	/// <summary>The card-body layout of one floor. Contract C2 section 1.</summary>
+	/// <summary>
+	///		The card-body layout of one floor. Contract C2 section 1.
+	/// </summary>
 	private const string FloorCardId = "FloorCard";
 
-	/// <summary>The expand chevron, a Button since T2. Contract C2 section 1.</summary>
+	/// <summary>
+	///		The expand chevron, a Button since T2. Contract C2 section 1.
+	/// </summary>
 	private const string FloorExpandToggleId = "FloorExpandToggle";
 
-	/// <summary>The per-floor notebook button, unchanged this session. Contract C2 section 1.</summary>
+	/// <summary>
+	///		The per-floor notebook button, unchanged this session. Contract C2 section 1.
+	/// </summary>
 	private const string FloorNotebookButtonId = "FloorNotebookButton";
 
-	/// <summary>The per-floor delete button, unchanged this session. Contract C2 section 1.</summary>
+	/// <summary>
+	///		The per-floor delete button, unchanged this session. Contract C2 section 1.
+	/// </summary>
 	private const string FloorDeleteButtonId = "FloorDeleteButton";
 
-	/// <summary>The reorder handle, widened by T3. Contract C2 section 1.</summary>
+	/// <summary>
+	///		The reorder handle, widened by T3. Contract C2 section 1.
+	/// </summary>
 	private const string FloorDragHandleId = "FloorDragHandle";
 
-	/// <summary>The "+ Add area" button, IsVisible-gated on IsExpanded. Contract C2 section 1.</summary>
+	/// <summary>
+	///		The "+ Add area" button, IsVisible-gated on IsExpanded. Contract C2 section 1.
+	/// </summary>
 	private const string AddAreaButtonId = "AddAreaButton";
 
 	/// <summary>
@@ -140,7 +152,9 @@ public sealed class FloorSidebarAutomationTests
 	/// </summary>
 	private const string ScrollViewportXPath = "//*[@AutomationId='FloorCard'][1]/..";
 
-	/// <summary>The UIA ClassName the sidebar's scroll viewport must report.</summary>
+	/// <summary>
+	///		The UIA ClassName the sidebar's scroll viewport must report.
+	/// </summary>
 	private const string ScrollViewportClassName = "ScrollViewer";
 
 	/// <summary>

@@ -11,4 +11,9 @@ namespace DungeonMaster.App.ViewModels;
 /// <param name="Position">The object's position, in canvas coordinates.</param>
 /// <param name="Rotation">The object's rotation.</param>
 /// <param name="Scale">The object's scale.</param>
-public sealed record PlaceObjectArgs(Guid FloorId, ObjectKind Kind, CanvasPoint Position, ObjectRotation Rotation, float Scale);
+public sealed record PlaceObjectArgs(
+	Guid FloorId,
+	ObjectKind Kind,
+	CanvasPoint Position,
+	ObjectRotation Rotation,
+	float Scale);

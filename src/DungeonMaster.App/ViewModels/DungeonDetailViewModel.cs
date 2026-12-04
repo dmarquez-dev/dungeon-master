@@ -20,7 +20,8 @@ namespace DungeonMaster.App.ViewModels;
 ///		they reach back through <see cref="IDungeonEditingContext"/>, which is the seam that makes
 ///		the refresh policy two members instead of a line copied into every command.
 /// </remarks>
-public partial class DungeonDetailViewModel : ObservableObject, IQueryAttributable, IDungeonEditingContext
+public partial class DungeonDetailViewModel
+	: ObservableObject, IQueryAttributable, IDungeonEditingContext
 {
 	private static readonly Result UnusableNavigationIdResult = Result.Failure(
 		"This dungeon could not be opened because the navigation request carried no usable dungeon identifier.",
@@ -51,7 +52,9 @@ public partial class DungeonDetailViewModel : ObservableObject, IQueryAttributab
 	///		Route navigation behind an interface, so this type can be exercised without a live
 	///		navigation host and never reads a static ambient accessor.
 	/// </param>
-	public DungeonDetailViewModel(AppDispatcher dispatcher, INavigationService navigation)
+	public DungeonDetailViewModel(
+		AppDispatcher dispatcher,
+		INavigationService navigation)
 	{
 		ArgumentNullException.ThrowIfNull(dispatcher);
 		ArgumentNullException.ThrowIfNull(navigation);

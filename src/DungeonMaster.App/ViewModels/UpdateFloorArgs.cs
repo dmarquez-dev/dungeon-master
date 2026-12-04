@@ -8,4 +8,8 @@ namespace DungeonMaster.App.ViewModels;
 /// <param name="Name">The floor's new name.</param>
 /// <param name="Description">The floor's new description.</param>
 /// <param name="Notes">The floor's new notes.</param>
-public sealed record UpdateFloorArgs(Guid FloorId, string? Name, string? Description, string? Notes);
+public sealed record UpdateFloorArgs(
+	Guid FloorId,
+	string? Name,
+	string? Description,
+	string? Notes);

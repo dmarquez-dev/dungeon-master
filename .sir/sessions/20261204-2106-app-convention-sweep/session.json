@@ -1,0 +1,49 @@
+{
+  "id": "20261204-2106-app-convention-sweep",
+  "name": "app-convention-sweep",
+  "scope": "standard",
+  "status": "WRAPPED",
+  "brief": "Close two App-layer convention rows from .sir/backlog.md as they stand at de3753c, with no behaviour change. Row :18: move FloorMapPalette, PackLoadResult and PackObjectEntry into files named after them, and split PlatformSeams.Unsupported.cs into PlatformCanvasCursor.Unsupported.cs and PlatformPointer.Unsupported.cs (or record why it stays, per Gate 2 D1), so the one-type-per-file census prints nothing. Row :19: put all 75 single-line /// <summary> lines across DungeonMaster.App, App.Core, App.Tests and App.UiTests into the three-line dotnet-format section 9 form, wrap the eight one-line *Args records one parameter per line, and move DungeonDetailViewModel's and DungeonListViewModel's base lists onto their own lines and wrap DungeonDetailViewModel's two-parameter constructor. The row's <param> half is split off to a new backlog row (E1). Three serial tasks (T1 type moves plus FloorMapDrawable's summaries, T2 App and Core, T3 test projects), each proven by byte-exact block specs, a CRLF/whitespace byte check, LF-count deltas, a 0-warning build and the full test suite at 238/1048/150.",
+  "integration": "pr",
+  "branchType": "chore",
+  "started": "2026-12-04T21:06:40Z",
+  "ended": "2026-12-04T22:37:46Z",
+  "parent": null,
+  "children": [],
+  "runs": [
+    {
+      "phase": "discuss",
+      "cc": "7029d1de-02bb-4ab8-b829-c3dd3741a780",
+      "sir": "1.0.62",
+      "started": "2026-12-04T21:06:40Z",
+      "ended": "2026-12-04T21:09:32Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "spec",
+      "cc": "040fd706-c126-4a55-a547-197450b07df2",
+      "sir": "1.0.62",
+      "started": "2026-12-04T21:12:56Z",
+      "ended": "2026-12-04T21:47:18Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "implement",
+      "cc": "e5c0243f-177a-455e-a240-3085d7b151d6",
+      "sir": "1.0.62",
+      "started": "2026-12-04T21:49:19Z",
+      "ended": "2026-12-04T22:18:09Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "review",
+      "cc": "617e0690-3a61-48d6-b256-71fcc0c35148",
+      "sir": "1.0.62",
+      "started": "2026-12-04T22:24:16Z",
+      "ended": "2026-12-04T22:37:46Z",
+      "outcome": "complete"
+    }
+  ],
+  "metrics": { "userInteractions": 3, "escalationsRaised": 1, "reviewRounds": 0 },
+  "pushed": true
+}
