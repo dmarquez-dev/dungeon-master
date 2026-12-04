@@ -8,4 +8,7 @@ namespace DungeonMaster.App.ViewModels;
 /// <param name="FloorId">The unique identifier of the floor that owns the area.</param>
 /// <param name="AreaId">The unique identifier of the area that moved.</param>
 /// <param name="Outline">The translated outline, in canvas coordinates.</param>
-public sealed record MoveAreaOutlineArgs(Guid FloorId, Guid AreaId, IReadOnlyList<PathSegment> Outline);
+public sealed record MoveAreaOutlineArgs(
+	Guid FloorId,
+	Guid AreaId,
+	IReadOnlyList<PathSegment> Outline);

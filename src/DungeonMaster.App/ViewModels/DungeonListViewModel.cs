@@ -14,7 +14,8 @@ namespace DungeonMaster.App.ViewModels;
 /// </summary>
 public partial class DungeonListViewModel(
 	AppDispatcher dispatcher,
-	INavigationService navigation) : ObservableObject
+	INavigationService navigation)
+		: ObservableObject
 {
 	private readonly ObservableCollection<DungeonSummaryDto> _allDungeons = [];
 

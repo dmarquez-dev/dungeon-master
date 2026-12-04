@@ -5,4 +5,6 @@ namespace DungeonMaster.App.ViewModels;
 /// </summary>
 /// <param name="FloorId">The unique identifier of the floor to move.</param>
 /// <param name="NewNumber">The floor's new display number.</param>
-public sealed record ReorderFloorArgs(Guid FloorId, int NewNumber);
+public sealed record ReorderFloorArgs(
+	Guid FloorId,
+	int NewNumber);

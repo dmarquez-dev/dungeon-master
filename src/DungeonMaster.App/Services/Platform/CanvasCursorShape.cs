@@ -13,18 +13,28 @@ namespace DungeonMaster.App.Services.Platform;
 /// </remarks>
 public enum CanvasCursorShape
 {
-	/// <summary>The default pointer. Used by every tool that does not name another shape.</summary>
+	/// <summary>
+	///		The default pointer. Used by every tool that does not name another shape.
+	/// </summary>
 	Arrow,
 
-	/// <summary>A precision crosshair. Used by the draw and erase tools.</summary>
+	/// <summary>
+	///		A precision crosshair. Used by the draw and erase tools.
+	/// </summary>
 	Crosshair,
 
-	/// <summary>Free movement in any direction. Used by the area move tool.</summary>
+	/// <summary>
+	///		Free movement in any direction. Used by the area move tool.
+	/// </summary>
 	Move,
 
-	/// <summary>The surface can be grabbed and panned. Used by the pan tool at rest.</summary>
+	/// <summary>
+	///		The surface can be grabbed and panned. Used by the pan tool at rest.
+	/// </summary>
 	Grab,
 
-	/// <summary>The surface is being panned right now. Used by the pan tool while dragging.</summary>
+	/// <summary>
+	///		The surface is being panned right now. Used by the pan tool while dragging.
+	/// </summary>
 	Grabbing,
 }

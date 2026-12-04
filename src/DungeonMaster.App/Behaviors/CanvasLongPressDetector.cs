@@ -23,7 +23,9 @@ namespace DungeonMaster.App.Behaviors;
 /// </remarks>
 public sealed class CanvasLongPressDetector : IDisposable
 {
-	/// <summary>How long a press must be held before <see cref="LongPressed"/> is raised.</summary>
+	/// <summary>
+	///		How long a press must be held before <see cref="LongPressed"/> is raised.
+	/// </summary>
 	private static readonly TimeSpan LongPressDelay = TimeSpan.FromMilliseconds(450);
 
 	private readonly ILongPressTimer _timer;
@@ -56,17 +58,23 @@ public sealed class CanvasLongPressDetector : IDisposable
 		_timer.Elapsed += OnElapsed;
 	}
 
-	/// <summary>Raised once for a press held past the long-press delay and not yet released.</summary>
+	/// <summary>
+	///		Raised once for a press held past the long-press delay and not yet released.
+	/// </summary>
 	public event EventHandler? LongPressed;
 
-	/// <summary>Records that a press went down and starts, or restarts, the delay.</summary>
+	/// <summary>
+	///		Records that a press went down and starts, or restarts, the delay.
+	/// </summary>
 	public void TouchStarted()
 	{
 		_active = true;
 		_timer.Start(LongPressDelay);
 	}
 
-	/// <summary>Records that the press was released and cancels the pending delay.</summary>
+	/// <summary>
+	///		Records that the press was released and cancels the pending delay.
+	/// </summary>
 	public void TouchEnded()
 	{
 		_active = false;

@@ -9,4 +9,9 @@ namespace DungeonMaster.App.ViewModels;
 /// <param name="Name">The area's new name.</param>
 /// <param name="Description">The area's new description.</param>
 /// <param name="Notes">The area's new notes.</param>
-public sealed record UpdateAreaArgs(Guid FloorId, Guid AreaId, string Name, string? Description, string? Notes);
+public sealed record UpdateAreaArgs(
+	Guid FloorId,
+	Guid AreaId,
+	string Name,
+	string? Description,
+	string? Notes);

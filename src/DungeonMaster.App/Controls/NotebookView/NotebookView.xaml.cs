@@ -13,30 +13,42 @@ namespace DungeonMaster.App.Controls;
 /// </remarks>
 public partial class NotebookView : ContentView
 {
-	/// <summary>Identifies which pane — and therefore which ribbon — is currently selected.</summary>
+	/// <summary>
+	///		Identifies which pane — and therefore which ribbon — is currently selected.
+	/// </summary>
 	private enum NotebookPane
 	{
 		Description,
 		Notes
 	}
 
-	/// <summary>How long the user must pause before an edit is committed, in milliseconds.</summary>
+	/// <summary>
+	///		How long the user must pause before an edit is committed, in milliseconds.
+	/// </summary>
 	private const int DebounceMilliseconds = 900;
 
-	/// <summary>Ribbon height when selected, in device-independent units.</summary>
+	/// <summary>
+	///		Ribbon height when selected, in device-independent units.
+	/// </summary>
 	private const double SelectedRibbonHeight = 60;
 
-	/// <summary>Ribbon height when not selected.</summary>
+	/// <summary>
+	///		Ribbon height when not selected.
+	/// </summary>
 	private const double UnselectedRibbonHeight = 40;
 
-	/// <summary>How long a ribbon takes to grow or shrink between the two heights, in milliseconds.</summary>
+	/// <summary>
+	///		How long a ribbon takes to grow or shrink between the two heights, in milliseconds.
+	/// </summary>
 	/// <remarks>
 	///		Snapping between the heights reads as an element resizing; over this duration it reads
 	///		as a bookmark sliding out of the book, which is the whole metaphor.
 	/// </remarks>
 	private const uint RibbonTransitionMilliseconds = 140;
 
-	/// <summary>Animation handle, so a second tap replaces the running transition instead of racing it.</summary>
+	/// <summary>
+	///		Animation handle, so a second tap replaces the running transition instead of racing it.
+	/// </summary>
 	private const string RibbonHeightAnimation = "RibbonHeight";
 
 	// How far a ribbon's fold gradient darkens toward black at its foot. The selected ribbon

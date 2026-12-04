@@ -26,7 +26,9 @@ namespace DungeonMaster.App.Behaviors;
 /// </remarks>
 public sealed class HoverOrLongPressBehavior : Behavior<View>
 {
-	/// <summary>How long a press must be held before <see cref="LongPressed"/> is raised.</summary>
+	/// <summary>
+	///		How long a press must be held before <see cref="LongPressed"/> is raised.
+	/// </summary>
 	private static readonly TimeSpan LongPressDelay = TimeSpan.FromMilliseconds(450);
 
 	private readonly Func<View, ILongPressTimer> _timerFactory;
@@ -64,13 +66,19 @@ public sealed class HoverOrLongPressBehavior : Behavior<View>
 		_timerFactory = timerFactory;
 	}
 
-	/// <summary>Raised when a pointer enters the attached view.</summary>
+	/// <summary>
+	///		Raised when a pointer enters the attached view.
+	/// </summary>
 	public event EventHandler? HoverEntered;
 
-	/// <summary>Raised when a pointer leaves the attached view.</summary>
+	/// <summary>
+	///		Raised when a pointer leaves the attached view.
+	/// </summary>
 	public event EventHandler? HoverExited;
 
-	/// <summary>Raised once for a press held past the long-press delay and not yet released.</summary>
+	/// <summary>
+	///		Raised once for a press held past the long-press delay and not yet released.
+	/// </summary>
 	public event EventHandler? LongPressed;
 
 	/// <inheritdoc/>

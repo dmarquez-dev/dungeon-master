@@ -212,10 +212,14 @@ public partial class DmInlineEditor : ContentView
 		set => SetValue(AcceptsReturnProperty, value);
 	}
 
-	/// <summary>Raised when the internal input control gains focus.</summary>
+	/// <summary>
+	///		Raised when the internal input control gains focus.
+	/// </summary>
 	public event EventHandler? EditingStarted;
 
-	/// <summary>Raised when the internal input control loses focus.</summary>
+	/// <summary>
+	///		Raised when the internal input control loses focus.
+	/// </summary>
 	public event EventHandler? EditingEnded;
 
 	private bool _isEditing;

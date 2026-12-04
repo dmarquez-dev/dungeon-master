@@ -6,4 +6,6 @@ namespace DungeonMaster.App.ViewModels;
 /// </summary>
 /// <param name="FloorId">The unique identifier of the floor that owns the object.</param>
 /// <param name="ObjectId">The unique identifier of the object to remove.</param>
-public sealed record RemovePlacedObjectArgs(Guid FloorId, Guid ObjectId);
+public sealed record RemovePlacedObjectArgs(
+	Guid FloorId,
+	Guid ObjectId);
