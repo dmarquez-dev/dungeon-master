@@ -1,0 +1,61 @@
+{
+  "session": "20261204-1850-xaml-tabs-and-lone-cr",
+  "track": "standard",
+  "baseBranch": "main",
+  "createdAt": "2026-12-04T19:20:24Z",
+  "contracts": ["contracts/C1-measurement.md"],
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "Tab-indent the 27 tracked src XAML files per E1 and delete the 8 lone CR bytes in .dir-sdlc/backlog.md",
+      "agent": "sir-frontend-engineer",
+      "domain": "frontend",
+      "owns": [
+        "src/DungeonMaster.App/App.xaml",
+        "src/DungeonMaster.App/AppShell.xaml",
+        "src/DungeonMaster.App/Controls/AreaSidebarItem/AreaSidebarItem.xaml",
+        "src/DungeonMaster.App/Controls/DmCard/DmCard.xaml",
+        "src/DungeonMaster.App/Controls/DmConfirmPopup/DmConfirmPopup.xaml",
+        "src/DungeonMaster.App/Controls/DmDivider/DmDivider.xaml",
+        "src/DungeonMaster.App/Controls/DmFlagBanner/DmFlagBanner.xaml",
+        "src/DungeonMaster.App/Controls/DmInlineEditor/DmInlineEditor.xaml",
+        "src/DungeonMaster.App/Controls/DmPopup/DmPopup.xaml",
+        "src/DungeonMaster.App/Controls/DmSearchBar/DmSearchBar.xaml",
+        "src/DungeonMaster.App/Controls/FloorSidebarItem/FloorSidebarItem.xaml",
+        "src/DungeonMaster.App/Controls/NotebookView/NotebookView.xaml",
+        "src/DungeonMaster.App/Platforms/Windows/App.xaml",
+        "src/DungeonMaster.App/Resources/Theme/Controls.Base.xaml",
+        "src/DungeonMaster.App/Resources/Theme/Controls.Parchment.xaml",
+        "src/DungeonMaster.App/Resources/Theme/Controls.Semantic.xaml",
+        "src/DungeonMaster.App/Resources/Theme/Controls.Tavern.xaml",
+        "src/DungeonMaster.App/Resources/Theme/Implicit.xaml",
+        "src/DungeonMaster.App/Resources/Theme/Tokens.xaml",
+        "src/DungeonMaster.App/Resources/Theme/Typography.xaml",
+        "src/DungeonMaster.App/Views/CreateDungeonPopup/CreateDungeonPopup.xaml",
+        "src/DungeonMaster.App/Views/DungeonDetailPage/ControlsPaletteView.xaml",
+        "src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml",
+        "src/DungeonMaster.App/Views/DungeonDetailPage/ObjectPaletteView.xaml",
+        "src/DungeonMaster.App/Views/DungeonDetailPage/SecondaryPaletteView.xaml",
+        "src/DungeonMaster.App/Views/DungeonDetailPage/ToolTileView.xaml",
+        "src/DungeonMaster.App/Views/DungeonListPage/DungeonListPage.xaml",
+        ".dir-sdlc/backlog.md"
+      ],
+      "dependsOn": [],
+      "acceptance": [
+        "Instrument control (deliberately satisfied at startRef: it certifies the instrument every later criterion reads, not T1's work). The program in C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261204-1850-xaml-tabs-and-lone-cr/contracts/C1-measurement.md, extracted with the command in its R1, hashes to sha256 2012f76650d4e12fef12edbc62d81674794fe56773c8e6c40d1b7ed310febc1b, and `python <extracted c1.py> - selftest` prints 18 lines beginning PASS, 0 beginning FAIL, and the last line `SELFTEST OK` (C1 R2: its must-pass and must-fail controls; lessons.md:21, :50). The implementer and the reviewer each run it before reading any other C1 figure. Below, <extracted c1.py> is that extraction wherever the runner placed it.",
+        "XAML indentation is tabs per E1: `python <extracted c1.py> C:/dm-wt/20261204-1850-xaml-tabs-and-lone-cr census`, run after T1's last write, prints a TOTAL line containing `space_led=0 tab_led=3951 bad_form=0` over the 27 tracked src XAML files (working-tree bytes; the program reads them by name, so the build copy under src/DungeonMaster.App/obj is outside its population). Red step: the implementer's report quotes the same command run before its first write, printing `space_led=3951 tab_led=0 bad_form=3951` as C1 R3's base line does.",
+        "XAML line endings preserved, newly tested: the same census TOTAL line (working-tree bytes of the 27 files) contains `CR=4483 LF=4483 CRLF=4483 lone=0 final_nl=27`, identical to its value at eacfa74 quoted in C1 R3.",
+        "XAML BOMs preserved, newly tested: in the same census output the per-file field is `bom=1` on exactly the 12 files C1 R3 lists as carrying a BOM and `bom=0` on the other 15, and the TOTAL line contains `bom=12`, as at eacfa74.",
+        "Only leading whitespace changed, and every line keeps its indentation width (preserved, newly tested: the values are satisfied at startRef by design, and fail on any change to a byte after the leading whitespace, a line terminator, a BOM, or a width, per C1 R2's must-fail controls): `python <extracted c1.py> C:/dm-wt/20261204-1850-xaml-tabs-and-lone-cr sig` prints, for each of the 27 files, exactly the value C1 R4 lists for it.",
+        "Each XAML file is byte-exactly its E1 conversion (width-n lead becomes n // 4 tabs then n % 4 spaces; BOM, CRLF, blank lines and every byte after the lead unchanged): `python <extracted c1.py> C:/dm-wt/20261204-1850-xaml-tabs-and-lone-cr sha` prints, for each of the 27 .xaml paths, the value in C1 R5's `required after T1` column (at eacfa74 all 27 print the different `base` column value).",
+        "The 8 lone CR bytes in .dir-sdlc/backlog.md are gone (working-tree file): `python <extracted c1.py> C:/dm-wt/20261204-1850-xaml-tabs-and-lone-cr backlog` prints `.dir-sdlc/backlog.md bytes=204220 CR=525 LF=525 CRLF=525 lone=0 CRCRLF=0 lone_lines=[]`. Red step: the implementer's report quotes the same command run before its write, printing `bytes=204228 CR=533 LF=525 CRLF=525 lone=8 CRCRLF=8 lone_lines=[257, 258, 259, 260, 261, 262, 263, 264]` as C1 R6's base line does.",
+        "No other byte of .dir-sdlc/backlog.md changed (lessons.md:21): the `sha` mode run of criterion 6 prints `c108e947109cf714 .dir-sdlc/backlog.md`, the value C1 R5 requires, which is the eacfa74 working-tree file (`1671046af6688b5e`) with each `\\r\\r\\n` replaced by `\\r\\n` and nothing else; C1 R2's one-disturbed-byte and one-deleted-byte controls show the value moves on any other change.",
+        "The solution builds clean on the converted XAML (preserved, newly tested: the same three lines print at eacfa74, and this run is the first to compile the converted files): with no DungeonMaster.App.exe running (the report quotes `tasklist //FI \"IMAGENAME eq DungeonMaster.App.exe\"` printing no match; lessons.md:29), `dotnet build C:/dm-wt/20261204-1850-xaml-tabs-and-lone-cr/src/DungeonMaster.sln`, run after T1's last write, ends with the three lines `Build succeeded.`, `0 Warning(s)`, `0 Error(s)`, quoted verbatim in the report (FORM 8, lessons.md:18: never a grep for warning or error).",
+        "DungeonMaster.App.UnitTests still passes at its base count (preserved): `dotnet test C:/dm-wt/20261204-1850-xaml-tabs-and-lone-cr/src/DungeonMaster.sln --no-build`, run after criterion 9's build with its full output saved before any filtering (lessons.md:38), prints `Failed:     0, Passed:   238` for DungeonMaster.App.UnitTests.dll, as at eacfa74.",
+        "DungeonMaster.Tests still passes at its base count (preserved): the same test run prints `Failed:     0, Passed:  1048` for DungeonMaster.Tests.dll, as at eacfa74.",
+        "DungeonMaster.App.Tests still passes at its base count (preserved): the same test run prints `Failed:     0, Passed:   150` for DungeonMaster.App.Tests.dll, as at eacfa74.",
+        "Every owned file is written by a byte-level script, never by the Write or Edit tool (lessons.md:20, :21; discussion.md Decisions, Write method): the report quotes the full text of the script(s) that wrote the 28 owned files and the command(s) that ran them, and states that no Write or Edit tool call targeted an owned path."
+      ]
+    }
+  ]
+}

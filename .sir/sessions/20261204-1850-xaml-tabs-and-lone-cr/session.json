@@ -1,0 +1,53 @@
+{
+  "id": "20261204-1850-xaml-tabs-and-lone-cr",
+  "name": "xaml-tabs-and-lone-cr",
+  "scope": "standard",
+  "status": "WRAPPED",
+  "brief": "Close the last two Build-section encoding rows of .sir/backlog.md. One task (T1, sir-frontend-engineer on opus) converts the 27 tracked src XAML files from space to tab indentation per Gate 1's E1: a lead of n spaces becomes n // 4 tabs then n % 4 spaces, nothing after it changes, BOMs and CRLF kept. It also deletes the 8 lone CR bytes on lines 257-264 of .dir-sdlc/backlog.md, leaving every other working-tree byte unchanged. Every write is a byte-level script, never Write or Edit. Frozen contract C1 is a measurement program with self-test controls, base values and required hashes for every file. The solution must still build with 0 warnings, and the three suites must pass at 238/1048/150. No converted whitespace reaches a rendered string, so there is no human check. The orchestrator owns the git evidence: the commit's file list, the XAML diff, and how .dir-sdlc/backlog.md lands as a blob, which becomes LF once git reclassifies it as text (Gate 2 decision D1). Gate 3 removes both backlog rows.",
+  "started": "2026-12-04T18:50:13Z",
+  "ended": "2026-12-04T20:38:53Z",
+  "parent": null,
+  "children": [],
+  "integration": "pr",
+  "branchType": "chore",
+  "runs": [
+    {
+      "phase": "discuss",
+      "cc": "d4ff32ec-1bfe-496f-b1a4-0209efc85eb7",
+      "sir": "1.0.62",
+      "started": "2026-12-04T18:50:13Z",
+      "ended": "2026-12-04T19:01:10Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "spec",
+      "cc": "a7c4d280-3b19-451c-9fc0-1480d1def0d8",
+      "sir": "1.0.62",
+      "started": "2026-12-04T19:06:43Z",
+      "ended": "2026-12-04T19:23:50Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "implement",
+      "cc": "ee269348-502c-45e4-97fe-f81802748ff4",
+      "sir": "1.0.62",
+      "started": "2026-12-04T19:25:56Z",
+      "ended": "2026-12-04T19:37:38Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "review",
+      "cc": "25dca41b-3ff5-44fd-ac0f-a297cbeabf94",
+      "sir": "1.0.62",
+      "started": "2026-12-04T19:41:06Z",
+      "ended": "2026-12-04T20:38:53Z",
+      "outcome": "complete"
+    }
+  ],
+  "metrics": {
+    "userInteractions": 3,
+    "escalationsRaised": 1,
+    "reviewRounds": 0
+  },
+  "pushed": true
+}
