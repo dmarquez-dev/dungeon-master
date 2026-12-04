@@ -36,7 +36,7 @@
 // TWO keep naming them, and that is correct rather than an omission — DungeonDetailViewModel is
 // what calls the dispatcher and receives DungeonDetailDto, and DungeonDetailPage is the page
 // boundary UIKIT-005 names as the place to map. A criterion demanding zero DTO references across
-// all five would be demanding that the query result arrive from nowhere.
+// all five would be demanding that the query result arrive from nowhere. [note by 20261203-2349-record-correction-notes, 2026-12-03: the clause at :37-38 calling DungeonDetailPage the page boundary UIKIT-005 names as the place to map is superseded by this same contract, which draws that boundary at the view model rather than in the page (WHERE THE MAPPING HAPPENS, :218-223, the sentence at :219-222). DungeonDetailPage.xaml.cs names no GetDungeonDetail type: sub-session 5b removed the import (.dir-sdlc/sessions/2026-08-27-give-the-editor-a-seam/coverage.md:25), and grep -c GetDungeonDetail src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs prints 0 at d09bec2.]
 //
 // ---------------------------------------------------------------------------------------------
 // THE SHAPES ARE DELIBERATELY CLOSE TO THE DTOs, AND THAT IS NOT A FAILURE
