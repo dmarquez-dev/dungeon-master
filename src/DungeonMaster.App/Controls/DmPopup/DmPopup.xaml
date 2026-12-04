@@ -1,63 +1,63 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentView
-    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    x:Class="DungeonMaster.App.Controls.DmPopup"
-    x:Name="Root">
+	xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+	xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+	x:Class="DungeonMaster.App.Controls.DmPopup"
+	x:Name="Root">
 
-    <Border
-        Stroke="{StaticResource DmBorderParchmentBrush}"
-        StrokeThickness="{StaticResource DmStrokeEmphasis}"
-        MinimumWidthRequest="300"
-        MaximumWidthRequest="420">
-        <Border.StrokeShape>
-            <RoundRectangle CornerRadius="{StaticResource DmRadiusLoose}" />
-        </Border.StrokeShape>
-        <Border.Background>
-            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                <GradientStop Color="{StaticResource DmSurfaceParchment}" Offset="0.0" />
-                <GradientStop Color="{StaticResource DmSurfaceParchmentDeep}" Offset="1.0" />
-            </LinearGradientBrush>
-        </Border.Background>
+	<Border
+		Stroke="{StaticResource DmBorderParchmentBrush}"
+		StrokeThickness="{StaticResource DmStrokeEmphasis}"
+		MinimumWidthRequest="300"
+		MaximumWidthRequest="420">
+		<Border.StrokeShape>
+			<RoundRectangle CornerRadius="{StaticResource DmRadiusLoose}" />
+		</Border.StrokeShape>
+		<Border.Background>
+			<LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+				<GradientStop Color="{StaticResource DmSurfaceParchment}" Offset="0.0" />
+				<GradientStop Color="{StaticResource DmSurfaceParchmentDeep}" Offset="1.0" />
+			</LinearGradientBrush>
+		</Border.Background>
 
-        <Grid RowDefinitions="Auto,*,Auto">
+		<Grid RowDefinitions="Auto,*,Auto">
 
-            <!-- Header bar -->
-            <Grid Grid.Row="0" Padding="{StaticResource DmPaddingPanel}">
-                <Grid.Background>
-                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                        <GradientStop Color="{StaticResource DmAccentGoldLight}" Offset="0.0" />
-                        <GradientStop Color="{StaticResource DmAccentGoldDark}" Offset="1.0" />
-                    </LinearGradientBrush>
-                </Grid.Background>
-                <Label
-                    AutomationId="PopupTitle"
-                    Text="{Binding Title, Source={x:Reference Root}}"
-                    FontFamily="{StaticResource DmFontTitleDecorative}"
-                    FontSize="{StaticResource DmFontSizeTitle}"
-                    TextColor="{StaticResource DmTextParchment}"
-                    HorizontalOptions="Center"
-                    VerticalOptions="Center" />
-            </Grid>
+			<!-- Header bar -->
+			<Grid Grid.Row="0" Padding="{StaticResource DmPaddingPanel}">
+				<Grid.Background>
+					<LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+						<GradientStop Color="{StaticResource DmAccentGoldLight}" Offset="0.0" />
+						<GradientStop Color="{StaticResource DmAccentGoldDark}" Offset="1.0" />
+					</LinearGradientBrush>
+				</Grid.Background>
+				<Label
+					AutomationId="PopupTitle"
+					Text="{Binding Title, Source={x:Reference Root}}"
+					FontFamily="{StaticResource DmFontTitleDecorative}"
+					FontSize="{StaticResource DmFontSizeTitle}"
+					TextColor="{StaticResource DmTextParchment}"
+					HorizontalOptions="Center"
+					VerticalOptions="Center" />
+			</Grid>
 
-            <!-- Body content slot. The inset comes from this control's own BodyPadding rather
-                 than from the role token directly, so a host can override it in one place and
-                 every other host keeps the shared default. -->
-            <ContentView
-                x:Name="BodyPresenter"
-                Grid.Row="1"
-                Padding="{Binding BodyPadding, Source={x:Reference Root}}" />
+			<!-- Body content slot. The inset comes from this control's own BodyPadding rather
+				 than from the role token directly, so a host can override it in one place and
+				 every other host keeps the shared default. -->
+			<ContentView
+				x:Name="BodyPresenter"
+				Grid.Row="1"
+				Padding="{Binding BodyPadding, Source={x:Reference Root}}" />
 
-            <!-- Bottom scroll bar -->
-            <BoxView Grid.Row="2" HeightRequest="5">
-                <BoxView.Background>
-                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                        <GradientStop Color="{StaticResource DmAccentGoldDark}" Offset="0.0" />
-                        <GradientStop Color="{StaticResource DmAccentGoldLight}" Offset="1.0" />
-                    </LinearGradientBrush>
-                </BoxView.Background>
-            </BoxView>
+			<!-- Bottom scroll bar -->
+			<BoxView Grid.Row="2" HeightRequest="5">
+				<BoxView.Background>
+					<LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+						<GradientStop Color="{StaticResource DmAccentGoldDark}" Offset="0.0" />
+						<GradientStop Color="{StaticResource DmAccentGoldLight}" Offset="1.0" />
+					</LinearGradientBrush>
+				</BoxView.Background>
+			</BoxView>
 
-        </Grid>
-    </Border>
+		</Grid>
+	</Border>
 </ContentView>

@@ -1,58 +1,58 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="DungeonMaster.App.Views.DungeonDetail.SecondaryPaletteView">
+			 xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+			 x:Class="DungeonMaster.App.Views.DungeonDetail.SecondaryPaletteView">
 
-    <Border BackgroundColor="{StaticResource DmSurfaceToolPanel}"
-            Stroke="{StaticResource DmBorderParchment}"
-            StrokeThickness="{StaticResource DmStrokeHairline}"
-            Padding="{StaticResource DmPaddingCompact}"
-            WidthRequest="272"
-            HorizontalOptions="Start">
-        <Border.StrokeShape>
-            <RoundRectangle CornerRadius="{StaticResource DmRadiusLoose}" />
-        </Border.StrokeShape>
-        <VerticalStackLayout Spacing="{StaticResource DmSpaceXS}">
+	<Border BackgroundColor="{StaticResource DmSurfaceToolPanel}"
+			Stroke="{StaticResource DmBorderParchment}"
+			StrokeThickness="{StaticResource DmStrokeHairline}"
+			Padding="{StaticResource DmPaddingCompact}"
+			WidthRequest="272"
+			HorizontalOptions="Start">
+		<Border.StrokeShape>
+			<RoundRectangle CornerRadius="{StaticResource DmRadiusLoose}" />
+		</Border.StrokeShape>
+		<VerticalStackLayout Spacing="{StaticResource DmSpaceXS}">
 
-            <Grid ColumnDefinitions="*,Auto">
-                <Label x:Name="TitleLabel"
-                       Grid.Column="0"
-                       FontFamily="{StaticResource DmFontBody}"
-                       FontSize="{StaticResource DmFontSizeCaption}"
-                       TextColor="{StaticResource DmTextToolPanel}"
-                       TextTransform="Uppercase"
-                       CharacterSpacing="0.8"
-                       VerticalOptions="Center" />
-                <Button Grid.Column="1"
-                        Text="✕"
-                        AutomationId="SecondaryPaletteCloseButton"
-                        SemanticProperties.Description="Close this object category"
-                        ToolTipProperties.Text="Close"
-                        FontFamily="{StaticResource DmFontBody}"
-                        FontSize="{StaticResource DmIconSizeTiny}"
-                        TextColor="{StaticResource DmTextParchmentMuted}"
-                        BackgroundColor="Transparent"
-                        Padding="0"
-                        WidthRequest="22" HeightRequest="22"
-                        Clicked="OnCloseClicked" />
-            </Grid>
+			<Grid ColumnDefinitions="*,Auto">
+				<Label x:Name="TitleLabel"
+					   Grid.Column="0"
+					   FontFamily="{StaticResource DmFontBody}"
+					   FontSize="{StaticResource DmFontSizeCaption}"
+					   TextColor="{StaticResource DmTextToolPanel}"
+					   TextTransform="Uppercase"
+					   CharacterSpacing="0.8"
+					   VerticalOptions="Center" />
+				<Button Grid.Column="1"
+						Text="✕"
+						AutomationId="SecondaryPaletteCloseButton"
+						SemanticProperties.Description="Close this object category"
+						ToolTipProperties.Text="Close"
+						FontFamily="{StaticResource DmFontBody}"
+						FontSize="{StaticResource DmIconSizeTiny}"
+						TextColor="{StaticResource DmTextParchmentMuted}"
+						BackgroundColor="Transparent"
+						Padding="0"
+						WidthRequest="22" HeightRequest="22"
+						Clicked="OnCloseClicked" />
+			</Grid>
 
-            <ScrollView Orientation="Vertical"
-                        VerticalScrollBarVisibility="Always"
-                        MaximumHeightRequest="200">
-                <Grid x:Name="ObjectGrid"
-                      ColumnSpacing="{StaticResource DmSpaceXS}"
-                      RowSpacing="{StaticResource DmSpaceXS}">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="48" />
-                        <ColumnDefinition Width="48" />
-                        <ColumnDefinition Width="48" />
-                        <ColumnDefinition Width="48" />
-                        <ColumnDefinition Width="48" />
-                    </Grid.ColumnDefinitions>
-                </Grid>
-            </ScrollView>
+			<ScrollView Orientation="Vertical"
+						VerticalScrollBarVisibility="Always"
+						MaximumHeightRequest="200">
+				<Grid x:Name="ObjectGrid"
+					  ColumnSpacing="{StaticResource DmSpaceXS}"
+					  RowSpacing="{StaticResource DmSpaceXS}">
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition Width="48" />
+						<ColumnDefinition Width="48" />
+						<ColumnDefinition Width="48" />
+						<ColumnDefinition Width="48" />
+						<ColumnDefinition Width="48" />
+					</Grid.ColumnDefinitions>
+				</Grid>
+			</ScrollView>
 
-        </VerticalStackLayout>
-    </Border>
+		</VerticalStackLayout>
+	</Border>
 </ContentView>
