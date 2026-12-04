@@ -1,0 +1,40 @@
+{
+  "session": "20261204-0112-build-encoding-hygiene",
+  "updatedAt": "2026-12-04T18:33:59Z",
+  "worktree": "C:/dm-wt/20261204-0112-build-encoding-hygiene",
+  "branch": "chore/build-encoding-hygiene",
+  "verification": [
+    {
+      "command": "dotnet build C:/dm-wt/20261204-0112-build-encoding-hygiene/src/DungeonMaster.sln",
+      "runnable": true,
+      "probe": "Build succeeded. 0 Warning(s) 0 Error(s) exit=0"
+    },
+    {
+      "command": "dotnet test C:/dm-wt/20261204-0112-build-encoding-hygiene/src/DungeonMaster.sln --no-build",
+      "runnable": true,
+      "probe": "Passed! - Failed: 0, Passed: 238 (DungeonMaster.App.UnitTests), 1048 (DungeonMaster.Tests), 150 (DungeonMaster.App.Tests); exit=0"
+    },
+    {
+      "command": "dotnet format whitespace C:/dm-wt/20261204-0112-build-encoding-hygiene/src/DungeonMaster.sln --verify-no-changes",
+      "runnable": true,
+      "probe": "exit=2; 2 lines: AppDelegate.cs(1,1): error CHARSET and Program.cs(1,1): error CHARSET (src/DungeonMaster.App/Platforms/MacCatalyst) -- ran to completion; the failure is row 30's defect"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T1",
+      "status": "done",
+      "commit": "a5e8e13ac127da49f447d49d44437144a3b84068",
+      "revisionRounds": 0,
+      "startRef": "8baf25ce3cb6ff421f80e27aae9a1d7bd2ec60d1",
+      "model": "opus"
+    }
+  ],
+  "escalations": [],
+  "amendments": [],
+  "metrics": {
+    "userInteractions": 3,
+    "escalationsRaised": 0,
+    "reviewRounds": 0
+  }
+}
