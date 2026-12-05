@@ -128,8 +128,7 @@ public class SyncOverAsyncIsAbsentTests
 	}
 
 	/// <summary>
-	///		A blocking call inside a comment line is excluded from the scan. This is the shape of
-	///		<c>Graphics/FloorMapDrawable.cs</c> line 291, which would otherwise be a false positive.
+	///		A source whose only <c>GetAwaiter().GetResult()</c> blocking call appears inside a <c>//</c> comment line is not reported.
 	/// </summary>
 	[Fact]
 	public void ScanG4ReportsNothingWhenTheOnlyBlockingCallIsInACommentLine()
