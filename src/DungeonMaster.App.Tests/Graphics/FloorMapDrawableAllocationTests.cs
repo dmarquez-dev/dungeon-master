@@ -21,6 +21,12 @@ public class FloorMapDrawableAllocationTests
 
 	private const int WarmupFrames = 200;
 
+	/// <summary>
+	///		The number of independent measurement rounds each side of the comparison is measured over.
+	///		Each side's figure is the smallest per-frame reading among its rounds.
+	/// </summary>
+	private const int MeasurementRounds = 3;
+
 	private static readonly RectF FrameRect = new(0f, 0f, 1600f, 1200f);
 
 	/// <summary>
@@ -57,49 +63,68 @@ public class FloorMapDrawableAllocationTests
 	}
 
 	/// <summary>
-	///		Bytes allocated per <c>Draw</c> call in steady state, after the JIT and the label cache
-	///		have warmed.
+	///		Bytes allocated per <c>Draw</c> call in steady state, after the JIT and the label cache have warmed.
+	///		One call is one measurement round: it draws its own warm-up frames, then reads the allocation counter around its own window of measured frames.
 	/// </summary>
 	private static long BytesPerFrame(FloorMapDrawable drawable)
 	{
 		var canvas = new RecordingCanvas { Recording = false };
 
 		for (var i = 0; i < WarmupFrames; i++)
-			drawable.Draw(canvas, FrameRect);
+		{
+			drawable.Draw(
+				canvas,
+				FrameRect);
+		}
 
 		var before = GC.GetAllocatedBytesForCurrentThread();
 
 		for (var i = 0; i < MeasuredFrames; i++)
-			drawable.Draw(canvas, FrameRect);
+		{
+			drawable.Draw(
+				canvas,
+				FrameRect);
+		}
 
 		return (GC.GetAllocatedBytesForCurrentThread() - before) / MeasuredFrames;
 	}
 
 	/// <summary>
-	///		A frame that paints twenty MOVED areas allocates no more than the same frame painting
-	///		them unmoved: after MASTER-097 the tile offset is folded into the pixel conversion
-	///		instead of building a shifted <see cref="TilePoint"/> — a record, and so a heap
-	///		allocation — for every segment end and every curve control point.
+	///		A frame that paints twenty MOVED areas allocates no more than the same frame painting them unmoved: after MASTER-097 the tile offset is folded into the pixel conversion instead of building a shifted <see cref="TilePoint"/> — a record, and so a heap allocation — for every segment end and every curve control point.
 	/// </summary>
 	/// <remarks>
 	///		This is a difference rather than a byte ceiling, because a ceiling here would be noise.
-	///		Measured on this scene with <c>dotnet test</c> on 2026-09-01: before MASTER-097 the
-	///		moved frame allocated 24,664 bytes and the unmoved frame 17,848; after it, both
-	///		allocate 17,208. The difference the offsets used to cost -- 6,816 bytes a frame -- is
-	///		now exactly zero, which is a sharp assertion, while the 17,208 that remains is almost
-	///		all <c>PathF</c> and its point lists and would need a wide, uninformative ceiling.
+	///		Measured on this scene with <c>dotnet test</c> on 2026-09-01: before MASTER-097 the moved frame allocated 24,664 bytes and the unmoved frame 17,848; after it, both allocate 17,208.
+	///		The difference the offsets used to cost -- 6,816 bytes a frame -- is now exactly zero, which is a sharp assertion, while the 17,208 that remains is almost all <c>PathF</c> and its point lists and would need a wide, uninformative ceiling.
+	///		Each side's figure is the minimum per-frame allocation over <see cref="MeasurementRounds"/> independent rounds, taken alternately moved then unmoved, and the assertion compares the two minimums exactly, with no tolerance.
+	///		A comparison of one reading per side once failed by a single byte, 17,209 against 17,208, because an allocation that happens once raises the one reading it lands in.
+	///		A stray allocation confined to one round raises only that round's reading, so it cannot raise a side's minimum while another round on that side ran clean.
+	///		A per-point regression is paid on every moved frame of every round, so it still reaches the moved minimum and fails the assertion.
 	///		The <c>moved &lt;= unmoved</c> assertion cannot see an unconditional per-frame allocation regression, one paid on every frame whether or not any area moved, because such an allocation lands on both sides of the comparison and leaves the difference unchanged.
 	/// </remarks>
 	[Fact]
 	public void MovedAreas_AllocateNoMorePerFrameThanUnmovedOnes()
 	{
-		var moved = BytesPerFrame(RepresentativeDrawable(withTileOffsets: true));
-		var unmoved = BytesPerFrame(RepresentativeDrawable(withTileOffsets: false));
+		var movedDrawable = RepresentativeDrawable(withTileOffsets: true);
+		var unmovedDrawable = RepresentativeDrawable(withTileOffsets: false);
+		var moved = long.MaxValue;
+		var unmoved = long.MaxValue;
+
+		for (var round = 0; round < MeasurementRounds; round++)
+		{
+			moved = Math.Min(
+				moved,
+				BytesPerFrame(movedDrawable));
+
+			unmoved = Math.Min(
+				unmoved,
+				BytesPerFrame(unmovedDrawable));
+		}
 
 		Assert.True(
 			moved <= unmoved,
-			$"a frame painting moved areas allocated {moved} bytes against {unmoved} for the same "
-			+ "areas unmoved, so the tile offset is allocating per point again");
+			$"the minimum over {MeasurementRounds} rounds of a frame painting moved areas was {moved} bytes against a minimum of {unmoved} "
+			+ "for the same areas unmoved, so the tile offset is allocating per point again");
 	}
 
 	/// <summary>
