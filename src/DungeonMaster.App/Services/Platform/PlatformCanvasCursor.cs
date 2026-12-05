@@ -5,15 +5,14 @@ namespace DungeonMaster.App.Services.Platform;
 /// </summary>
 /// <remarks>
 ///		<para>
-///		This is a compile-time seam, not a dependency-injected service: the implementing
-///		declaration lives under <c>Platforms/Windows</c> and <c>Platforms/MacCatalyst</c>, and the
-///		MAUI single-project convention compiles exactly one of them per target framework. Nothing
-///		is registered in <c>MauiProgram.cs</c> and nothing is resolved at run time.
+///		This is a compile-time seam, not a dependency-injected service: nothing is registered in <c>MauiProgram.cs</c> and nothing is resolved at run time.
+///		Three files supply the implementing declaration, and each target framework compiles exactly one of them.
+///		<c>PlatformCanvasCursor.Windows.cs</c> under <c>Platforms/Windows</c> and <c>PlatformCanvasCursor.MacCatalyst.cs</c> under <c>Platforms/MacCatalyst</c> are selected by the MAUI single-project convention, which compiles each per-platform folder only for its own target framework.
+///		<c>PlatformCanvasCursor.Unsupported.cs</c> beside this file is selected by its own <c>#if !WINDOWS &amp;&amp; !MACCATALYST</c> guard, so it supplies a no-op body for every target framework that is neither Windows nor MacCatalyst, which today is the plain <c>net10.0</c>.
 ///		</para>
 ///		<para>
-///		Both target frameworks supply an implementing declaration, which is what an extended
-///		partial method requires. Adding a third target framework without adding a third
-///		implementation is a compile error rather than a silent no-op, which is the point.
+///		The seam is an extended partial method because a target framework that compiles no implementing declaration of it fails with <c>CS8795</c> rather than silently doing nothing, which is the point of the pattern.
+///		Because of that guard, a newly added target framework that is neither Windows nor MacCatalyst compiles the no-op body of <c>PlatformCanvasCursor.Unsupported.cs</c>, and the tripwire instead catches a target framework that loses its implementing declaration.
 ///		</para>
 /// </remarks>
 internal static partial class PlatformCanvasCursor
