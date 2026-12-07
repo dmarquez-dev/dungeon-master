@@ -9,7 +9,7 @@ internal static class SpaceLedLineScanner
 	/// <summary>
 	///		The byte order mark as it appears when a reader leaves it in the decoded text.
 	/// </summary>
-	private const char ByteOrderMark = '﻿';
+	private const char ByteOrderMark = '\uFEFF';
 
 	/// <summary>
 	///		Returns every line, across the supplied sources, whose first character is a space.
