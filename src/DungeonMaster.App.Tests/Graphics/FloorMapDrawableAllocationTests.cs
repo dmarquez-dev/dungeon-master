@@ -97,7 +97,7 @@ public class FloorMapDrawableAllocationTests
 	///		Measured on this scene with <c>dotnet test</c> on 2026-09-01: before MASTER-097 the moved frame allocated 24,664 bytes and the unmoved frame 17,848; after it, both allocate 17,208.
 	///		The difference the offsets used to cost -- 6,816 bytes a frame -- is now exactly zero, which is a sharp assertion, while the 17,208 that remains is almost all <c>PathF</c> and its point lists and would need a wide, uninformative ceiling.
 	///		Each side's figure is the minimum per-frame allocation over <see cref="MeasurementRounds"/> independent rounds, taken alternately moved then unmoved, and the assertion compares the two minimums exactly, with no tolerance.
-	///		A comparison of one reading per side once failed by a single byte, 17,209 against 17,208, because an allocation that happens once raises the one reading it lands in.
+	///		A comparison of one reading per side once failed by a single byte, 17,209 against 17,208, and what allocated that byte was never captured, though the likely cause is an allocation that happens once and so raises only the one reading it lands in.
 	///		A stray allocation confined to one round raises only that round's reading, so it cannot raise a side's minimum while another round on that side ran clean.
 	///		A per-point regression is paid on every moved frame of every round, so it still reaches the moved minimum and fails the assertion.
 	///		The <c>moved &lt;= unmoved</c> assertion cannot see an unconditional per-frame allocation regression, one paid on every frame whether or not any area moved, because such an allocation lands on both sides of the comparison and leaves the difference unchanged.
