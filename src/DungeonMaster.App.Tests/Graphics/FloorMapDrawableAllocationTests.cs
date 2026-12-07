@@ -5,15 +5,12 @@ using Microsoft.Maui.Graphics;
 namespace DungeonMaster.App.Tests.Graphics;
 
 /// <summary>
-///		Measures what one map frame allocates, and pins the two reductions MASTER-097 made that are
-///		observable from outside the drawable.
+///		Measures what one map frame allocates, and pins the two reductions MASTER-097 made that are observable from outside the drawable.
 /// </summary>
 /// <remarks>
-///		UIKIT-009 asks for a number rather than an argument: "Measure before and after -- this is
-///		the kind of change that should be justified by a number." <see cref="RecordingCanvas"/> is
-///		put in its non-recording mode for the measurement, so the bytes counted are the drawable's
-///		own and not a mock's call log. The palette is supplied fixed, so theme resolution is
-///		outside the measurement on both sides of the comparison.
+///		UIKIT-009 asks for a number rather than an argument: "Measure before and after -- this is the kind of change that should be justified by a number."
+///		<see cref="RecordingCanvas"/> is put in its non-recording mode for the measurement, so the bytes counted are the drawable's own and not a mock's call log.
+///		The palette is supplied fixed, so theme resolution is outside the measurement on both sides of the comparison.
 /// </remarks>
 public class FloorMapDrawableAllocationTests
 {
@@ -30,10 +27,8 @@ public class FloorMapDrawableAllocationTests
 	private static readonly RectF FrameRect = new(0f, 0f, 1600f, 1200f);
 
 	/// <summary>
-	///		The drawable and scene the measurement runs against: twenty areas of twelve segments,
-	///		two of them curved, six placed objects, a ghost outline, and a five-vertex in-progress
-	///		draw with a live phantom segment. <paramref name="withTileOffsets"/> puts a pending move
-	///		offset on every area, which is the only difference between the two measured runs.
+	///		The drawable and scene the measurement runs against: twenty areas of twelve segments, two of them curved, six placed objects, a ghost outline, and a five-vertex in-progress draw with a live phantom segment.
+	///		<paramref name="withTileOffsets"/> puts a pending move offset on every area, which is the only difference between the two measured runs.
 	/// </summary>
 	private static FloorMapDrawable RepresentativeDrawable(bool withTileOffsets)
 	{
@@ -56,7 +51,9 @@ public class FloorMapDrawableAllocationTests
 		if (withTileOffsets)
 		{
 			for (var i = 0; i < drawable.Floor.Areas.Count; i++)
+			{
 				drawable.SetPendingMoveOffset(MapTestScene.AreaId(i), new TilePoint(2, 3));
+			}
 		}
 
 		return drawable;
@@ -128,9 +125,7 @@ public class FloorMapDrawableAllocationTests
 	}
 
 	/// <summary>
-	///		Two frames drawn with the pointer at the same distance from the last vertex paint the
-	///		same distance-label INSTANCE, because the label is formatted only when the number
-	///		changes rather than once per frame.
+	///		Two frames drawn with the pointer at the same distance from the last vertex paint the same distance-label INSTANCE, because the label is formatted only when the number changes rather than once per frame.
 	/// </summary>
 	[Fact]
 	public void PhantomDistanceLabel_IsTheSameInstanceAcrossFramesAtTheSameDistance()
@@ -150,8 +145,7 @@ public class FloorMapDrawableAllocationTests
 	}
 
 	/// <summary>
-	///		Moving the pointer to a new distance formats a new label, so the cache reports the
-	///		distance the frame is actually showing rather than a stale one.
+	///		Moving the pointer to a new distance formats a new label, so the cache reports the distance the frame is actually showing rather than a stale one.
 	/// </summary>
 	[Fact]
 	public void PhantomDistanceLabel_IsReformattedWhenTheDistanceChanges()
