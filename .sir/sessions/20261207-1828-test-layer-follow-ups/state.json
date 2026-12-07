@@ -1,0 +1,24 @@
+{
+  "session": "20261207-1828-test-layer-follow-ups",
+  "updatedAt": "2026-12-07T19:48:01Z",
+  "worktree": "C:/dm-wt/20261207-1828-test-layer-follow-ups",
+  "branch": "test/test-layer-follow-ups",
+  "verification": [
+    {
+      "command": "dotnet build C:/dm-wt/20261207-1828-test-layer-follow-ups/src/DungeonMaster.sln",
+      "runnable": true,
+      "probe": "exit=0; Build succeeded. 0 Warning(s) 0 Error(s); git status --short clean afterwards"
+    },
+    {
+      "command": "dotnet test C:/dm-wt/20261207-1828-test-layer-follow-ups/src/DungeonMaster.sln --no-build",
+      "runnable": true,
+      "probe": "exit=0; Passed! Failed: 0, Passed: 238 (App.UnitTests); Passed! Failed: 0, Passed: 1048 (DungeonMaster.Tests); Passed! Failed: 0, Passed: 150 (App.Tests); no result line for DungeonMaster.App.UiTests; git status --short clean afterwards"
+    }
+  ],
+  "tasks": [
+    { "id": "T1", "status": "done", "revisionRounds": 1, "startRef": "2bd67526ddd3db350f26ee04b93f25646352d41b", "commit": "75d5306ca9a8305b40347cb2eae919f203562ced", "model": "opus" },
+    { "id": "T2", "status": "done", "revisionRounds": 0, "startRef": "d9270ed00978be85e4a327491df2bc06a57e2b75", "commit": "3ed28d4098303490ff240f4f88b64bbe34c35bd0", "model": "opus" }
+  ],
+  "escalations": [],
+  "metrics": { "userInteractions": 3, "escalationsRaised": 0, "reviewRounds": 1 }
+}

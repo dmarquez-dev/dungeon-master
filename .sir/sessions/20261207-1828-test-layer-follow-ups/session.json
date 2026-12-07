@@ -1,0 +1,49 @@
+{
+  "id": "20261207-1828-test-layer-follow-ups",
+  "name": "test-layer-follow-ups",
+  "scope": "standard",
+  "status": "WRAPPED",
+  "integration": "pr",
+  "branchType": "test",
+  "brief": "Close three test-layer rows of .sir/backlog.md (lines 45, 47 and 48 at 2bd6752) with no production change. Row 45: add a test in DungeonMaster.Tests that reads every App XAML file through RepoPaths (build output excluded; 27 tracked files, 12 with a BOM) and fails when any line, after a leading BOM, starts with a space, so the tab indentation .editorconfig asks for cannot regress; a space after a leading tab stays allowed, and the test is shown to fail on a fixture holding one space-led line. Rows 47 and 48: in src/DungeonMaster.App.Tests/Graphics/FloorMapDrawableAllocationTests.cs, reflow the five cited /// blocks to one whole sentence per line with two tabs after ///, no wording change (dotnet-format §9), and brace the for loop in RepresentativeDrawable (dotnet-format §4). Edited files keep CRLF and tab indentation, checked at byte level; the solution builds with no warnings and every test suite still passes. The three rows are removed from the backlog at Gate 3.",
+  "started": "2026-12-07T18:28:41Z",
+  "ended": "2026-12-07T19:53:08Z",
+  "pushed": true,
+  "parent": null,
+  "children": [],
+  "runs": [
+    {
+      "phase": "discuss",
+      "cc": "7e60d27a-6b9e-4a35-a779-764bf23e068d",
+      "sir": "1.0.62",
+      "started": "2026-12-07T18:28:41Z",
+      "ended": "2026-12-07T18:34:23Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "spec",
+      "cc": "46b7775b-f958-41e2-b878-a43059dc0351",
+      "sir": "1.0.62",
+      "started": "2026-12-07T18:35:34Z",
+      "ended": "2026-12-07T18:55:47Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "implement",
+      "cc": "d390dca8-dc45-4ac5-bdc0-023da7ef5a3d",
+      "sir": "1.0.62",
+      "started": "2026-12-07T18:58:54Z",
+      "ended": "2026-12-07T19:21:22Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "review",
+      "cc": "513ae043-888f-49e6-9cb1-14c4e61f5346",
+      "sir": "1.0.62",
+      "started": "2026-12-07T19:23:54Z",
+      "ended": "2026-12-07T19:53:08Z",
+      "outcome": "complete"
+    }
+  ],
+  "metrics": { "userInteractions": 3, "escalationsRaised": 0, "reviewRounds": 1 }
+}
