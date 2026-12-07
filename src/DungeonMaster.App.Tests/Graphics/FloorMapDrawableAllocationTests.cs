@@ -52,7 +52,9 @@ public class FloorMapDrawableAllocationTests
 		{
 			for (var i = 0; i < drawable.Floor.Areas.Count; i++)
 			{
-				drawable.SetPendingMoveOffset(MapTestScene.AreaId(i), new TilePoint(2, 3));
+				drawable.SetPendingMoveOffset(
+					MapTestScene.AreaId(i),
+					new TilePoint(2, 3));
 			}
 		}
 
@@ -137,8 +139,13 @@ public class FloorMapDrawableAllocationTests
 		drawable.PhantomEnd = new PointF(120f, 0f);
 
 		var canvas = new RecordingCanvas();
-		drawable.Draw(canvas, FrameRect);
-		drawable.Draw(canvas, FrameRect);
+		drawable.Draw(
+			canvas,
+			FrameRect);
+
+		drawable.Draw(
+			canvas,
+			FrameRect);
 
 		Assert.Equal(2, canvas.DrawnStrings.Count);
 		Assert.Same(canvas.DrawnStrings[0], canvas.DrawnStrings[1]);
@@ -159,10 +166,14 @@ public class FloorMapDrawableAllocationTests
 		var canvas = new RecordingCanvas();
 
 		drawable.PhantomEnd = new PointF(120f, 0f);
-		drawable.Draw(canvas, FrameRect);
+		drawable.Draw(
+			canvas,
+			FrameRect);
 
 		drawable.PhantomEnd = new PointF(200f, 0f);
-		drawable.Draw(canvas, FrameRect);
+		drawable.Draw(
+			canvas,
+			FrameRect);
 
 		Assert.Equal(["15'", "25'"], canvas.DrawnStrings);
 	}
