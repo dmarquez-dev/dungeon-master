@@ -1,0 +1,49 @@
+{
+  "id": "20261204-2245-convention-sweep-follow-ups",
+  "name": "convention-sweep-follow-ups",
+  "scope": "standard",
+  "status": "WRAPPED",
+  "integration": "pr",
+  "branchType": "chore",
+  "brief": "Close the three backlog rows the 20261204-2106-app-convention-sweep session carried at Gate 3, with no production behaviour change. (1) Rewrite both <remarks> paragraphs of PlatformCanvasCursor.cs so they name the three implementing declarations (Windows, MacCatalyst and the platform-less Unsupported body compiled for every other target framework), drop the false 'Both target frameworks' and 'third target framework is a compile error' claims, and keep the CS8795 tripwire that PlatformCanvasCursor.Unsupported.cs cites. (2) Reword the summary of the comment-line exclusion fact in SyncOverAsyncIsAbsentTests.cs so it describes the fixture's commented blocking call without citing a production file or line. (3) Make FloorMapDrawableAllocationTests.MovedAreas_AllocateNoMorePerFrameThanUnmovedOnes robust to a stray allocation by comparing the minimum of several measurement rounds per side, proven by 20 consecutive passing filtered runs and by a conditional per-point TilePoint allocation injected into FloorMapDrawable's tile-offset path turning it red. Edited files keep CRLF and tab indentation.",
+  "started": "2026-12-04T22:45:02Z",
+  "ended": "2026-12-07T18:22:38Z",
+  "parent": null,
+  "children": [],
+  "runs": [
+    {
+      "phase": "discuss",
+      "cc": "4e20236b-5a06-40fa-afd8-0742d41f04c2",
+      "sir": "1.0.62",
+      "started": "2026-12-04T22:45:02Z",
+      "ended": "2026-12-05T00:47:40Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "spec",
+      "cc": "df1df3a3-c1e1-4213-b767-6dcce95742e0",
+      "sir": "1.0.62",
+      "started": "2026-12-05T00:51:29Z",
+      "ended": "2026-12-05T01:16:05Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "implement",
+      "cc": "eb717e3b-b762-45fb-acd2-848ce7a0cd4b",
+      "sir": "1.0.62",
+      "started": "2026-12-05T01:17:14Z",
+      "ended": "2026-12-05T01:49:22Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "review",
+      "cc": "dc8afdb7-5900-4bad-8d57-6978c862bc9a",
+      "sir": "1.0.62",
+      "started": "2026-12-05T01:51:19Z",
+      "ended": "2026-12-07T18:22:38Z",
+      "outcome": "complete"
+    }
+  ],
+  "metrics": { "userInteractions": 3, "escalationsRaised": 0, "reviewRounds": 1 },
+  "pushed": true
+}
