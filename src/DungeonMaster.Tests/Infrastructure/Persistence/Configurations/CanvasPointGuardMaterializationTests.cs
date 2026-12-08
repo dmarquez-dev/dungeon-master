@@ -54,18 +54,20 @@ public sealed class CanvasPointGuardMaterializationTests : SqliteInMemoryTestBas
 			[stored],
 			CancellationToken.None);
 
-		// The bypass is itself asserted, not assumed. Were the write to land as a NULL, a 0 or nothing at all, the
-		// load below would throw for some entirely different reason — or not throw — and the test would be reporting
-		// on an arrangement that never happened.
-		updated.Should().Be(1);
-		(await ReadStoredPositionXAsync(writer)).Should().Be(stored);
+		var storedPositionX = await ReadStoredPositionXAsync(writer);
 
 		using var verify = new AppDbContext(Options);
 		var load = async () => await new DungeonWriteRepository(verify).LoadAsync(
 			dungeon.Id,
 			CancellationToken.None);
 
-		// Assert. The observed outcome is the guard's own exception, surfacing unwrapped: EF does not wrap a
+		// Assert. The bypass is itself asserted, not assumed. Were the write to land as a NULL, a 0 or nothing at all,
+		// the load below would throw for some entirely different reason — or not throw — and the test would be
+		// reporting on an arrangement that never happened.
+		updated.Should().Be(1);
+		storedPositionX.Should().Be(stored);
+
+		// The observed outcome is the guard's own exception, surfacing unwrapped: EF does not wrap a
 		// constructor-binding failure here, so there is no DbUpdateException or InvalidOperationException around it.
 		var thrown = await load.Should().ThrowExactlyAsync<ArgumentOutOfRangeException>();
 

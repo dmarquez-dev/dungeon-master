@@ -26,6 +26,22 @@ public sealed class AreaPersistenceTests : SqliteInMemoryTestBase
 	}
 
 	[Fact]
+	public async Task LoadAsync_ForAnAreaSeededWithNoOutline_ReloadsAnEmptyOutline()
+	{
+		// Arrange
+		var (dungeonId, _, _) = await SeedAsync();
+
+		// Act
+		await using var unitOfWork = await CreateFactory().CreateAsync(CancellationToken.None);
+		var loaded = await unitOfWork.Dungeons.LoadAsync(
+			dungeonId,
+			CancellationToken.None);
+
+		// Assert
+		loaded!.Floors.Single().Areas.Single().Outline.Should().BeEmpty();
+	}
+
+	[Fact]
 	public async Task RemoveArea_WithEmptyOutline_PersistsAcrossReload()
 	{
 		// Arrange
@@ -35,8 +51,7 @@ public sealed class AreaPersistenceTests : SqliteInMemoryTestBase
 		await using (var unitOfWork = await CreateFactory().CreateAsync(CancellationToken.None))
 		{
 			var loaded = await unitOfWork.Dungeons.LoadAsync(dungeonId, CancellationToken.None);
-			loaded!.Floors.Single().Areas.Single().Outline.Should().BeEmpty();
-			loaded.RemoveArea(floorId, areaId);
+			loaded!.RemoveArea(floorId, areaId);
 			unitOfWork.Dungeons.Update(loaded);
 			await unitOfWork.CommitAsync(CancellationToken.None);
 		}

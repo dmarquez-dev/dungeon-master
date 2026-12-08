@@ -48,10 +48,6 @@ public class ConfigureAwaitDisciplineTests
 				sourceRoot,
 				relativePath.Replace('/', Path.DirectorySeparatorChar));
 
-			File.Exists(fullPath)
-				.Should()
-				.BeTrue($"the scoped file '{relativePath}' must exist for this guard to mean anything");
-
 			var lines = File.ReadAllLines(fullPath);
 
 			for (var index = 0; index < lines.Length; index++)
@@ -85,6 +81,40 @@ public class ConfigureAwaitDisciplineTests
 					+ "build enforces it. Unconfigured sites:"
 					+ Environment.NewLine
 					+ string.Join(Environment.NewLine, unconfigured));
+	}
+
+	[Fact]
+	public void ScopedFiles_EveryEntry_ResolvesToAnExistingFile()
+	{
+		// Arrange
+		var sourceRoot = LocateSourceRoot();
+
+		List<string> missing = [];
+
+		// Act
+		foreach (var relativePath in ScopedFiles)
+		{
+			var fullPath = Path.Combine(
+				sourceRoot,
+				relativePath.Replace(
+					'/',
+					Path.DirectorySeparatorChar));
+
+			if (!File.Exists(fullPath))
+			{
+				missing.Add(relativePath);
+			}
+		}
+
+		// Assert
+		missing
+			.Should()
+			.BeEmpty(
+				"every scoped file must exist for the ConfigureAwait guard to mean anything. Missing files:"
+					+ Environment.NewLine
+					+ string.Join(
+						Environment.NewLine,
+						missing));
 	}
 
 	private static bool IsComment(string line)
