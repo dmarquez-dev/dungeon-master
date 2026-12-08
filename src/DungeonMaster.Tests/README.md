@@ -21,6 +21,16 @@ These facts assert over the app's source files and its theme, and usually have n
 test, so there is no member name to put first. The name reads as the property that holds. There is
 no exception for a fact that exercises a helper method directly: it is a sentence too.
 
+### `Docs/` -- sentence form
+
+A test method under `Docs/` follows the sentence form, for the same reason `App/` does. These facts
+assert over the repository's documents, such as the audit record in `docs/audit`, and over the
+scanner that reads them, so the name reads as the property that holds. For example:
+
+```csharp
+public void NoAmendedBlockInTheAuditRecordHasAParagraphWithAnUnpairedBoldMarker()
+```
+
 ### `AppCore/`, `Application/`, `Domain/`, `Infrastructure/` -- `Method_Scenario_ExpectedBehaviour`
 
 A test method in these directories is named `Method_Scenario_ExpectedBehaviour`, with the parts

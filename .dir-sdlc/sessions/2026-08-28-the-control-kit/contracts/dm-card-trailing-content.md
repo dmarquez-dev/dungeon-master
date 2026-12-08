@@ -63,7 +63,7 @@ These are the invariants. Everything else about `DmCard` is negotiable.
    visual tree.
 2. `DungeonListPage.OnEditClicked` and `OnDeleteClicked` are reachable from those buttons. Session 4
    recorded both handlers as guarded but **never seen running**, precisely because of this defect
-   (`00-master-index.md:415`, the `MASTER-019` qualification). Closing `MASTER-159` is what makes
+   (`00-master-index.md:419` [corrected from 415 by 20261208-1755-audit-record-sweep, 2026-12-08], the `MASTER-019` qualification). Closing `MASTER-159` is what makes
    that observation possible; T2 should expect its reviewer to ask for it.
 3. `DmCard` keeps a public `TrailingContent` bindable property of type `View`, settable from XAML as
    a property element. The property's **name, type and public accessibility are frozen**; its

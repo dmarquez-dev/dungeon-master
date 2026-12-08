@@ -1,0 +1,153 @@
+{
+  "session": "20261208-1755-audit-record-sweep",
+  "updatedAt": "2026-12-08T19:52:51Z",
+  "worktree": "C:/dm-wt/20261208-1755-audit-record-sweep",
+  "branch": "docs/audit-record-sweep",
+  "verification": [
+    {
+      "command": "dotnet build C:/dm-wt/20261208-1755-audit-record-sweep/src/DungeonMaster.sln",
+      "runnable": true,
+      "probe": "exit=0; Build succeeded. 0 Warning(s) 0 Error(s)"
+    },
+    {
+      "command": "dotnet test C:/dm-wt/20261208-1755-audit-record-sweep/src/DungeonMaster.sln --no-build",
+      "runnable": true,
+      "probe": "exit=0; Passed! Failed: 0, Passed: 238 (App.UnitTests); Passed! Failed: 0, Passed: 1055 (DungeonMaster.Tests); Passed! Failed: 0, Passed: 150 (App.Tests); no result line for DungeonMaster.App.UiTests; git status --short clean afterwards"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T1",
+      "status": "done",
+      "revisionRounds": 0,
+      "commit": "2a12399d7c6193694b895a7124edc75fb0673419",      "model": "opus",
+      "startRef": "e637d340bb0d9d5fad6f4c5b4145d6952cf07f40"
+    },
+    {
+      "id": "T2",
+      "status": "done",
+      "revisionRounds": 0,
+      "commit": "fc5fde0f0d00d7fff53997056649298223737d58",
+      "model": "opus",
+      "startRef": "e637d340bb0d9d5fad6f4c5b4145d6952cf07f40"
+    },
+    {
+      "id": "T3",
+      "status": "done",
+      "revisionRounds": 0,
+      "commit": "089fcc2b3d27686ca5eb4ee5c4f8f3a9c1a8d399",
+      "model": "opus",
+      "startRef": "e637d340bb0d9d5fad6f4c5b4145d6952cf07f40"
+    },
+    {
+      "id": "T4",
+      "status": "done",
+      "revisionRounds": 0,
+      "commit": "a04686a7e56af0a528a9e3276f710b3ee92f54ab",
+      "model": "opus",
+      "startRef": "fc5fde0f0d00d7fff53997056649298223737d58"
+    }
+  ],
+  "escalations": [
+    {
+      "id": "E1",
+      "question": "Scope of the 2026-09-11-measure-then-close-the-test-gaps backlog row: which 00-master-index.md:NNN citations does the sweep change?",
+      "reason": "ambiguous",
+      "resolved": true,
+      "answer": "Correct only citations that were wrong when written, in place, with [corrected from <old> by 20261208-1755-audit-record-sweep, 2026-12-08] on the same line; leave drifted citations untouched; record the full census (current / drifted / wrong-when-written, each drifted citation with its MASTER row) in the session directory, which closes the row. Asked inside Gate 1."
+    },
+    {
+      "id": "E2",
+      "taskId": "T3",
+      "question": "T3 criterion 2 says `grep -c 'note by' <app-core-presentation.cs>` prints 2, but C3 places both notes on line 39 and grep -c counts lines, so the file at C3's frozen sha256 063b6f0e... prints 1 (orchestrator re-measured: grep -c prints 1, grep -o | wc -l prints 2, sha256 matches C3). How should criterion 2 (and C3 section 3's matching sentence) read?",
+      "reason": "expensive-to-reverse",
+      "resolved": true,
+      "answer": "Count occurrences (recommended option): amend criterion 2 and C3 section 3 to `grep -o 'note by' <file> | wc -l` prints 2 (base 1). Done as A1.",
+      "options": [
+        {
+          "summary": "Amend criterion 2 and C3 section 3 to count occurrences: `grep -o 'note by' <file> | wc -l` prints 2 (base 1)",
+          "rationale": "Measures what the row meant (a second note now exists), keeps the frozen placement, 232 lines and sha256; the implementer ran it against the pre-change copy as a control (1) and the result (2)",
+          "evidence": { "kind": "repo", "sources": [".dir-sdlc/sessions/2026-08-26-settle-the-app-boundaries/contracts/app-core-presentation.cs", ".sir/sessions/20261208-1755-audit-record-sweep/contracts/C3-presentation-note.md"] }
+        },
+        {
+          "summary": "Amend criterion 2 to `grep -c 'note by'` prints 1 (unchanged), relying on criterion 4's line-39 match for the new note",
+          "rationale": "Keeps the row's own command but the check no longer discriminates: it prints 1 with or without the note",
+          "evidence": { "kind": "judgment" }
+        },
+        {
+          "summary": "Move the new note onto its own line so grep -c prints 2",
+          "rationale": "Contradicts C3 section 1 (232 lines kept, the :60 citation in 2026-09-14 log.md:15 would move) and the frozen sha256; not recommended",
+          "evidence": { "kind": "repo", "sources": [".sir/sessions/20261208-1755-audit-record-sweep/contracts/C3-presentation-note.md"] }
+        }
+      ]
+    },
+    {
+      "id": "E3",
+      "taskId": "T4",
+      "question": "Does C2 section 1's 'code spans are removed' mean deleted, or replaced by one non-* placeholder character? Deletion fuses the italic * on each side of the code span at docs/audit/05-tests.md:264 into ** and flags block 05:262-284 at base and after the repairs, contradicting C2 section 2's 'exactly blocks #3-#9' and failing T4's production fact; substitution (what bp.py and both T2 scratch implementations do) gives section 2's result. Raised by the T2 reviewer as criterion question Q1; T2 was judged met on the substitution reading.",
+      "reason": "ambiguous",
+      "resolved": true,
+      "answer": "Amend + fixture F8 (recommended option): C2 section 1 now says each code span is replaced by one non-* character, and the 05:264 shape is fixture F8, not flagged, with a T4 criterion. Done as A2.",
+      "options": [
+        {
+          "summary": "Amend C2 section 1 to 'each code span is replaced by one character that is not *', and add the 05:264 shape (*, code span, *) as fixture F8, which must not be flagged",
+          "rationale": "States the behaviour section 2's figures were measured with, matches CommonMark (a code span separates the delimiters on either side), and makes the rule enforced by a test rather than by prose",
+          "evidence": { "kind": "repo", "sources": ["docs/audit/05-tests.md", ".sir/sessions/20261110-1857-tests-audit-corrections/bp.py"] }
+        },
+        {
+          "summary": "Amend C2 section 1's wording only, with no new fixture",
+          "rationale": "Settles the ambiguity; the production fact over 05-tests.md still fails if T4 deletes instead of substituting, so the shape is guarded indirectly",
+          "evidence": { "kind": "repo", "sources": ["docs/audit/05-tests.md"] }
+        },
+        {
+          "summary": "Leave C2 frozen as is and put the substitution requirement in T4's dispatch brief only",
+          "rationale": "No amendment, but the frozen text stays ambiguous for the next reader",
+          "evidence": { "kind": "judgment" }
+        }
+      ]
+    },
+    {
+      "id": "E4",
+      "taskId": "T1",
+      "question": "Census row C023 is unanchored (C1 section 3.3, so classed right when written) and drifted (its line changed by e637d34). C1 section 4.3 says an unanchored row's 'target at e637d34' cell is '-'; T1 criterion 8 says every drifted row's cell gives a line or 'not located' with a reason. The implementer wrote 'not located: unanchored (C1 3.3), so there is no target to place'. Which wording binds? Raised by the T1 reviewer as criterion question Q1; T1 otherwise passed with 0 blocking.",
+      "reason": "ambiguous",
+      "resolved": true,
+      "answer": "Accept as written (recommended option): criterion 8 binds; the C023 cell stays 'not located: unanchored (C1 3.3), so there is no target to place'. No amendment.",
+      "options": [
+        {
+          "summary": "Accept the cell as written",
+          "rationale": "Criterion 8 is the acceptance standard; section 4.3's '-' did not anticipate an unanchored drifted row, and the cell still says the row is unanchored; nothing changes",
+          "evidence": { "kind": "repo", "sources": [".sir/sessions/20261208-1755-audit-record-sweep/manifest.json", ".sir/sessions/20261208-1755-audit-record-sweep/contracts/C1-citation-census.md"] }
+        },
+        {
+          "summary": "Change the cell to '-' and record that criterion 8 does not bind unanchored rows",
+          "rationale": "Follows section 4.3 literally; a one-cell census edit touching no cited file, but it narrows criterion 8 by amendment",
+          "evidence": { "kind": "repo", "sources": [".sir/sessions/20261208-1755-audit-record-sweep/contracts/C1-citation-census.md"] }
+        }
+      ]
+    }
+  ],
+  "amendments": [
+    {
+      "id": "A1",
+      "escalation": "E2",
+      "artifact": "manifest.json",
+      "before": "T3 criterion 2: `grep -c 'note by' <app-core-presentation.cs>` prints `2` (base `1`); C3 section 3 said the same",
+      "after": "T3 criterion 2: `grep -o 'note by' <app-core-presentation.cs> | wc -l` prints `2` (base `1`); C3 section 3 amended to match (contracts/C3-presentation-note.md)",
+      "inFlight": []
+    },
+    {
+      "id": "A2",
+      "escalation": "E3",
+      "artifact": "contracts/C2-bold-parity.md",
+      "before": "C2 section 1: code spans are removed as CommonMark pairs them; fixtures F1-F7; T4 criteria F1-F7, at least 8 facts and cases",
+      "after": "C2 section 1: each code span is replaced by one non-* character; section 4 and manifest.json T4 add fixture F8 (the 05-tests.md:264 italic-star-code-span shape, not flagged); at least 9 facts and cases",
+      "inFlight": []
+    }
+  ],
+  "metrics": {
+    "userInteractions": 4,
+    "escalationsRaised": 4,
+    "reviewRounds": 0
+  }
+}
