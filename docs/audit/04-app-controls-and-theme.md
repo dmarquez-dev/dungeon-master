@@ -1495,7 +1495,7 @@ parentheses are mistaken for a parameter list, and `EventHandler<(Guid, int)>? R
 generic event type resembles one. **THE EXACT GENUINE FIGURE WAS NOT MEASURED BY THIS SESSION.** It is
 recorded here only so the bound is not mistaken for a count by a later reader who finds it in this
 session's artifacts; **only `SetAreaEditing` was ever inside this row's scope**, either way. The
-record's severity, category and risk are unchanged; **effort is corrected from `S` to `XS`.**]**
+record's severity, category and risk are unchanged; **effort is corrected from `S` to `XS`.**]
 
 **[AMENDED 20261203-1753-register-record-corrections, 2026-12-03 -- 2026-10-09-uikit-layer-batch, the
 `.cs` file count: "all 58 `.cs` files" above is that session's base figure, not a current one.
@@ -1509,7 +1509,7 @@ and **75** at `5b24c57`. A second count agrees at `5b24c57`:
 session's built worktree, prints **75**. So the 58 was true of the tree that session measured and was
 four short by the time its block merged. The **14** was counted over those 58 files and is not
 re-measured here: it remains the upper bound the paragraph above describes, over that population only.
-**Nothing above is deleted.**]**
+**Nothing above is deleted.**]
 
 ### UIKIT-025 -- Blank-line and trailing-line formatting deviations
 

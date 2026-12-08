@@ -447,7 +447,7 @@ nothing above is deleted or edited.
 renumbers every later floor, `ReorderFloorCommand` renumbers every floor between the two positions, and
 the header `SaveCommand` changes the dungeon-level projection itself. Each still leaves `FloorList.Items`
 as `Populate` does, `Clear()` then one `Add` per floor (`FloorListViewModel.cs:42-65`). The record's
-severity, category, effort and risk are unchanged.]**
+severity, category, effort and risk are unchanged.]
 
 ### UI-008 -- Five public async methods sit outside the command surface, three re-taking an id the type holds
 
@@ -867,7 +867,7 @@ prints 3 lines, all the drag placeholder's, `Remove(_dragPlaceholder)` at `Dunge
 and `:2670` and `Insert(insertIdx, _dragPlaceholder)` at `:2658`, and no `Clear(` or `Add(` line. The
 first remedy (5b) is not re-assessed here. `locations:` is kept unchanged as a record of the audited
 state; nothing above is deleted or edited. The record's severity, category, effort and risk are
-unchanged.]**
+unchanged.]
 
 ### UI-017 -- Geometry and model transformation are performed in the page rather than in a testable type
 
@@ -1298,7 +1298,7 @@ on the defect class:** must-match `AppDelegate.cs:6`, attributed and undocumente
 counted. The four cases at `:1215-1221` give the same verdicts under the walk. At this session's base
 `be80273` the two predicates, over the `.cs` files under `src/DungeonMaster.App` outside `bin` and `obj`,
 return 6 sites across 3 files and 7 across 4, `AppDelegate.cs:6` again the difference, so that site is still
-undocumented. **No other wording above is changed.**]**
+undocumented. **No other wording above is changed.**]
 
 **[AMENDED 20261203-1933-ui-audit-block-corrections, 2026-12-03 -- 2026-08-17-code-quality-audit, the
 read-and-sound listing for `Platforms/Windows/App.xaml.cs` at `:38-40`: that file departs from section 9 of
@@ -1321,7 +1321,7 @@ on, are counted; a predicate that treats `:` as an ending finds 29. **An undocum
 `protected override MauiApp CreateMauiApp()` at `:27` carries no `///` comment. It is `protected`, not
 `public`, but it is a member of the `public` class `App` that a deriving type outside the assembly can see.
 The three choices the listing records, the merge-not-replace reasoning, the scrollbar evidence and the
-deliberate call site, are not disputed. **Nothing above is deleted.**]**
+deliberate call site, are not disputed. **Nothing above is deleted.**]
 
 ### UI-025 -- MapTool's enum members use single-line summary comments
 
@@ -2396,7 +2396,7 @@ succeeded.`, `0 Warning(s)`, `0 Error(s)`, and the regenerated manifest reads
 `<DisplayName>Dungeon Master</DisplayName>` and `<PublisherDisplayName>Dungeon Master</PublisherDisplayName>`.
 Both `locations:` citations have drifted by the new six-line comment: `<Identity`, cited `:9`, is now
 at `Package.appxmanifest:15`, and the `<DisplayName>`/`<PublisherDisplayName>`/`<Logo>` span, cited
-`:14-16`, is now `:20-22`.]**
+`:14-16`, is now `:20-22`.]
 
 ### UI-035 -- The Start Session button is present, prominent, and unwired in two views
 
