@@ -1,0 +1,53 @@
+{
+  "id": "20261208-1755-audit-record-sweep",
+  "name": "audit-record-sweep",
+  "scope": "standard",
+  "status": "WRAPPED",
+  "integration": "pr",
+  "branchType": "docs",
+  "brief": "Close the three open .sir/backlog.md rows that correct the audit and session record, documentation only. (1) Census every 00-master-index.md:NNN citation under docs/audit and .dir-sdlc/sessions (178 lines, 179 occurrences at e637d34), measuring each against the master index at the commit that wrote it; correct in place, with a dated [corrected from ...] marker, only those wrong when written, leave drift, and record the full census in the session directory. (2) Build BP, the per-AMENDED-block bold-marker parity check, as a committed instrument outside .sir/sessions, run it over docs/audit 01-04, classify each flagged block as a rendering defect or an instrument miss, and repair the defective ones. (3) Add a dated note to the settle-the-app-boundaries app-core-presentation.cs contract recording that its 'TWO keep naming them' sentence no longer describes the App layer, byte-level and keeping CRLF and 232 lines. No production src changes; the three backlog rows are removed at Gate 3 once their checks pass.",
+  "started": "2026-12-08T17:55:20Z",
+  "ended": "2026-12-08T19:57:17Z",
+  "parent": null,
+  "children": [],
+  "runs": [
+    {
+      "phase": "discuss",
+      "cc": "6759b7bf-45b6-417f-8d06-4aef1ca78341",
+      "sir": "1.0.62",
+      "started": "2026-12-08T17:55:20Z",
+      "ended": "2026-12-08T17:58:48Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "spec",
+      "cc": "9ab4d94f-d086-4349-96de-7d795abfa29f",
+      "sir": "1.0.62",
+      "started": "2026-12-08T18:00:09Z",
+      "ended": "2026-12-08T18:50:40Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "implement",
+      "cc": "6119146a-63dd-47e4-9372-3e497c95de39",
+      "sir": "1.0.62",
+      "started": "2026-12-08T18:53:06Z",
+      "ended": "2026-12-08T19:44:13Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "review",
+      "cc": "fd9726b5-43ed-4cb5-8a1a-89463666f51d",
+      "sir": "1.0.62",
+      "started": "2026-12-08T19:47:43Z",
+      "ended": "2026-12-08T19:57:17Z",
+      "outcome": "complete"
+    }
+  ],
+  "metrics": {
+    "userInteractions": 4,
+    "escalationsRaised": 4,
+    "reviewRounds": 0
+  },
+  "pushed": true
+}
