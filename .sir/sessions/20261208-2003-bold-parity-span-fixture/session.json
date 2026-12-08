@@ -1,0 +1,35 @@
+{
+  "id": "20261208-2003-bold-parity-span-fixture",
+  "name": "bold-parity-span-fixture",
+  "scope": "small",
+  "status": "WRAPPED",
+  "started": "2026-12-08T20:03:11Z",
+  "ended": "2026-12-08T20:25:10Z",
+  "parent": null,
+  "children": [],
+  "integration": "pr",
+  "pushed": true,
+  "branchType": "test",
+  "runs": [
+    {
+      "cc": "7d6c962d-6a78-417d-a10c-87e73bf82b51",
+      "phase": "small",
+      "sir": "1.0.62",
+      "started": "2026-12-08T20:03:11Z",
+      "ended": "2026-12-08T20:25:10Z",
+      "outcome": "complete"
+    }
+  ],
+  "metrics": {
+    "userInteractions": 2,
+    "escalationsRaised": 0,
+    "reviewRounds": 0
+  },
+  "criteria": [
+    "C1: Before any edit to `AuditBoldParityTests.cs`, the injection `return CountBoldMarkers(WithCodeSpansReplaced(joined));` -> `return CountBoldMarkers(joined);` in `ParagraphBoldMarkerCount` of `src/DungeonMaster.Tests/Docs/AuditBoldParity/BoldParityScanner.cs`, run with `dotnet test src/DungeonMaster.Tests/DungeonMaster.Tests.csproj --filter FullyQualifiedName~AuditBoldParity`, fails `ScanDoesNotFlagABlockWhoseCodeSpanHoldsAnOddNumberOfBoldMarkers` and passes `ScanDoesNotFlagABlockWhoseCodeSpanHoldsBoldMarkers`; the report lists every fact in the filter with its outcome under the injection; the scanner is then reverted and the sha256 of the working-tree `BoldParityScanner.cs` equals the one read before the injection, and `git status --porcelain` on that path prints nothing.",
+    "C2: `ScanDoesNotFlagABlockWhoseCodeSpanHoldsBoldMarkers` is removed: `grep -c 'ScanDoesNotFlagABlockWhoseCodeSpanHoldsBoldMarkers(' src/DungeonMaster.Tests/Docs/AuditBoldParity/AuditBoldParityTests.cs` prints 0, and `git diff -U0 c271f6d -- src/DungeonMaster.Tests/Docs/AuditBoldParity/AuditBoldParityTests.cs` adds no line and removes exactly lines `:81-101` at c271f6d (its `[Fact]`, the method, and the blank line after it), leaving `ScanDoesNotFlagABlockWhoseCodeSpanHoldsAnOddNumberOfBoldMarkers` byte-identical.",
+    "C3: After the edit, the same injection fails `ScanDoesNotFlagABlockWhoseCodeSpanHoldsAnOddNumberOfBoldMarkers` under the same filter run; the scanner is reverted, its working-tree sha256 again equals the pre-injection read, and `git status --porcelain` on it prints nothing.",
+    "C4: `dotnet build src/DungeonMaster.sln` prints `0 Warning(s)` and `0 Error(s)`; `dotnet test src/DungeonMaster.sln` reports no failures with a passing total exactly one below the implementer's own pre-change run of that command; only `AuditBoldParityTests.cs` changes outside `.sir/`; and that file stays CRLF with no lone CR (CR = LF, 345 and 345 at c271f6d in the working tree, 324 and 324 expected after).",
+    "C5: On approval, the `.sir/backlog.md` row from 20261208-1755-audit-record-sweep that opens \"Make the C2 F2 fixture\" (`:44` at c271f6d) is removed and no other backlog line changes."
+  ]
+}

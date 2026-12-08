@@ -79,27 +79,6 @@ public sealed class AuditBoldParityTests : IDisposable
 	}
 
 	[Fact]
-	public void ScanDoesNotFlagABlockWhoseCodeSpanHoldsBoldMarkers()
-	{
-		var path = WriteFixture(
-			Preamble
-			+ Opener + "\r\n"
-			+ "body **b** `**c**`.**]**\r\n");
-
-		BoldParityScanner
-			.Scan(ReadFixtures(path))
-			.Should()
-			.Equal(
-				[
-					new AmendedBlock(
-						path,
-						3,
-						false),
-				],
-				"the markers inside the code span render as code, and every marker outside it pairs");
-	}
-
-	[Fact]
 	public void ScanDoesNotFlagABlockWhoseCodeSpanHoldsAnOddNumberOfBoldMarkers()
 	{
 		var path = WriteFixture(
