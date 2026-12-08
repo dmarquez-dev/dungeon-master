@@ -1,0 +1,42 @@
+{
+  "session": "20261207-1958-test-hygiene-follow-ups",
+  "updatedAt": "2026-12-08T17:48:01Z",
+  "worktree": "C:/dm-wt/20261207-1958-test-hygiene-follow-ups",
+  "branch": "test/test-hygiene-follow-ups",
+  "verification": [
+    {
+      "command": "dotnet build C:/dm-wt/20261207-1958-test-hygiene-follow-ups/src/DungeonMaster.sln",
+      "runnable": true,
+      "probe": "exit=0; Build succeeded. 0 Warning(s) 0 Error(s)"
+    },
+    {
+      "command": "dotnet test C:/dm-wt/20261207-1958-test-hygiene-follow-ups/src/DungeonMaster.sln --no-build",
+      "runnable": true,
+      "probe": "exit=0; Passed! Failed: 0, Passed: 238 (App.UnitTests); Passed! Failed: 0, Passed: 1053 (DungeonMaster.Tests); Passed! Failed: 0, Passed: 150 (App.Tests); no result line for DungeonMaster.App.UiTests; git status --short clean afterwards"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T1",
+      "status": "done",
+      "startRef": "2ec3338",
+      "model": "opus",
+      "revisionRounds": 0,
+      "commit": "e1f21bc"
+    },
+    {
+      "id": "T2",
+      "status": "done",
+      "startRef": "e1f21bc",
+      "model": "opus",
+      "revisionRounds": 0,
+      "commit": "f8a004e"
+    }
+  ],
+  "escalations": [],
+  "metrics": {
+    "userInteractions": 3,
+    "escalationsRaised": 0,
+    "reviewRounds": 0
+  }
+}

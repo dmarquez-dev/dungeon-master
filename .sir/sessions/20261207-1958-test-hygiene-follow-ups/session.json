@@ -1,0 +1,53 @@
+{
+  "id": "20261207-1958-test-hygiene-follow-ups",
+  "name": "test-hygiene-follow-ups",
+  "scope": "standard",
+  "status": "WRAPPED",
+  "brief": "Test-only cleanup closing two backlog rows. T1 extends the 20261104-1726-test-hygiene-sweep AAA rule with rule 5 (no assertion between // Act and // Assert) and its session instrument PACT, which finds exactly three sites at 2ec3338: AreaPersistenceTests, ConfigureAwaitDisciplineTests and CanvasPointGuardMaterializationTests. The S1 and S2 preconditions move into two new guard facts, and S3's assertions move into the Assert section ahead of ThrowExactlyAsync, taking DungeonMaster.Tests from 1053 to 1055. Each change is shown able to fail by an injected defect. T2 puts each argument of SetPendingMoveOffset and four Draw(canvas, FrameRect) calls in FloorMapDrawableAllocationTests.cs on its own line per dotnet-format section 3, with the section 5 blank line, layout only. T2 runs after T1 because both build the shared solution. Every edited file stays CRLF and tab-indented. The orchestrator checks at Gate 3 that no production file changed and removes the two rows, filing one new row for section 3 call-site wrapping across src (1896 sites).",
+  "integration": "pr",
+  "branchType": "test",
+  "started": "2026-12-07T19:58:45Z",
+  "ended": "2026-12-08T17:48:01Z",
+  "parent": null,
+  "children": [],
+  "runs": [
+    {
+      "phase": "discuss",
+      "cc": "219d282e-121d-47ed-9ac7-9af2ba33b7be",
+      "sir": "1.0.62",
+      "started": "2026-12-07T19:58:45Z",
+      "ended": "2026-12-07T20:03:15Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "spec",
+      "cc": "1375c587-a114-4e33-890b-2b696ca1a5c3",
+      "sir": "1.0.62",
+      "started": "2026-12-07T20:07:01Z",
+      "ended": "2026-12-07T22:06:39Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "implement",
+      "cc": "8a87bb06-cc87-4c92-85cf-4f7bd9d75f19",
+      "sir": "1.0.62",
+      "started": "2026-12-07T22:10:09Z",
+      "ended": "2026-12-07T23:01:23Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "review",
+      "cc": "9a055ae7-d9f3-42ed-b19a-9902c1a46f69",
+      "sir": "1.0.62",
+      "started": "2026-12-08T01:19:21Z",
+      "ended": "2026-12-08T17:48:01Z",
+      "outcome": "complete"
+    }
+  ],
+  "metrics": {
+    "userInteractions": 3,
+    "escalationsRaised": 0,
+    "reviewRounds": 0
+  },
+  "pushed": true
+}
