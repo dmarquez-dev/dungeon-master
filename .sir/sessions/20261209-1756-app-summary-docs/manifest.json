@@ -1,0 +1,205 @@
+{
+  "session": "20261209-1756-app-summary-docs",
+  "createdAt": "2026-12-09T18:30:09Z",
+  "track": "standard",
+  "baseBranch": "main",
+  "contracts": [
+    "contracts/C1-summary-form.md",
+    "contracts/C2-targets.md",
+    "contracts/summary_shape.py",
+    "contracts/doc_diag.py"
+  ],
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "Re-break the 28 non-section-9 summaries in the App root, Behaviors, Converters, Platforms/Windows and Services files, and wrap the LoadPackAsync declaration",
+      "agent": "sir-backend-engineer",
+      "domain": "backend",
+      "owns": [
+        "src/DungeonMaster.App/App.xaml.cs",
+        "src/DungeonMaster.App/Behaviors/CanvasLongPressDetector.cs",
+        "src/DungeonMaster.App/Behaviors/DispatcherLongPressTimer.cs",
+        "src/DungeonMaster.App/Behaviors/HandCursorBehavior.cs",
+        "src/DungeonMaster.App/Behaviors/HoverOrLongPressBehavior.cs",
+        "src/DungeonMaster.App/Converters/GuidEqualityConverter.cs",
+        "src/DungeonMaster.App/Converters/NotNullConverter.cs",
+        "src/DungeonMaster.App/DatabasePathSelection.cs",
+        "src/DungeonMaster.App/MauiProgram.cs",
+        "src/DungeonMaster.App/Platforms/Windows/App.xaml.cs",
+        "src/DungeonMaster.App/Platforms/Windows/PlatformCanvasCursor.Windows.cs",
+        "src/DungeonMaster.App/Services/Navigation/INavigationService.cs",
+        "src/DungeonMaster.App/Assets/ObjectAssets/ObjectPackRegistry.cs"
+      ],
+      "dependsOn": [],
+      "acceptance": [
+        "Section 9 form (dotnet-format section 9 ('## 9. XML Documentation Comments' in backend.md: tag text on a new line indented `///` + two tabs, complete sentences ending with a period, line breaks only at sentence boundaries), as rules R1-R8 of section 1 of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/C1-summary-form.md apply it): `python -I C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/summary_shape.py shape C:/dm-wt/20261209-1756-app-summary-docs/src/DungeonMaster.App App.xaml.cs Behaviors/CanvasLongPressDetector.cs Behaviors/DispatcherLongPressTimer.cs Behaviors/HandCursorBehavior.cs Behaviors/HoverOrLongPressBehavior.cs Converters/GuidEqualityConverter.cs Converters/NotNullConverter.cs DatabasePathSelection.cs MauiProgram.cs Platforms/Windows/App.xaml.cs Platforms/Windows/PlatformCanvasCursor.Windows.cs Services/Navigation/INavigationService.cs Assets/ObjectAssets/ObjectPackRegistry.cs` (the T1 command) prints NOTFORM=0 for each of its 13 files, and its last line is `TOTAL FILES=13 SUMMARIES=49 SUMBLOCKS=49 NOTFORM=0 FILESNOTFORM=0 MIDSENT=2 XMLBAD=0` (at 14c8570 it printed SUMBLOCKS=21 NOTFORM=28 FILESNOTFORM=12).",
+        "Every one of the 28 elements reads exactly its target lines in section T1 of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/C2-targets.md (one sentence per line, R2-R7): the T1 command prints, for each of its 13 files, the DOCX value of that file's line in the predicted block of section 5 (T1) of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/C1-summary-form.md (DOCX differs from base for each of the 12 files holding an element; ObjectPackRegistry.cs holds none and keeps its base DOCX).",
+        "Doc text unchanged apart from whitespace and the <para>-to-<remarks> move (R6; preserved, newly tested by the DOCW field, whose selftest controls show it changes on a changed word or a duplicated line): the T1 command prints, for each of its 13 files, the DOCW value of that file's base line in section 5 (T1) of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/C1-summary-form.md.",
+        "No non-`///` line changes except the declaration of section 2 of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/C1-summary-form.md (R8, Gate 1 scope): the T1 command prints, for each of the 12 files other than Assets/ObjectAssets/ObjectPackRegistry.cs, CODE and CODEX equal to that file's base line in section 5 (T1) of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/C1-summary-form.md; for ObjectPackRegistry.cs it prints CODE=8574ff7ea94bfaaf (its base) and CODEX=aba6f62ef13b1a68 (predicted; base 1f1f0ea1a5aea897).",
+        "LoadPackAsync wrapped (dotnet-format section 3, backend.md: a regular method's parameters one per line when there are 2 or more): `grep -c 'LoadPackAsync(string packId, CancellationToken' C:/dm-wt/20261209-1756-app-summary-docs/src/DungeonMaster.App/Assets/ObjectAssets/ObjectPackRegistry.cs` prints 0 (1 at 14c8570), and the declaration is exactly the three lines of section 2 of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/C1-summary-form.md, followed by the unchanged `{` line.",
+        "Per-file LF count (.sir/lessons.md line 66 at 14c8570): the T1 command prints, for each of its 13 files, the LF value of that file's predicted line in section 5 (T1) of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/C1-summary-form.md (-28 lines over the 13 files).",
+        "Line endings and encoding preserved (.sir/lessons.md line 20 at 14c8570): the T1 command prints CR equal to LF, LONECR=0 and BOM=0 for each of its 13 files.",
+        "No two sentences on one summary line in what the task wrote (R2): the T1 command prints, for each of its 13 files, the MIDSENT value of that file's base line in section 5 (T1) of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/C1-summary-form.md (those lines sit in elements already in form at 14c8570, which the task does not touch).",
+        "Doc XML well formed (the task's stand-in for CS1570, since it runs no build): the T1 command prints XMLBAD=0 for each of its 13 files.",
+        "The instrument's fixtures pass: `python -I C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/summary_shape.py selftest` prints `SELFTEST PASS=29 FAIL=0`; the report quotes that line.",
+        "The instrument fails on this task's own output (.sir/lessons.md line 66 at 14c8570): on copies of the finished Platforms/Windows/App.xaml.cs in the implementer's scratch directory (never the worktree), each made from the worktree file, run `python -I C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/summary_shape.py shape <copy root> Platforms/Windows/App.xaml.cs` on (a) a copy whose text line `Initializes the singleton application object.` is joined to the line after it with one space: it prints MIDSENT=1, LF=209 and a DOCX other than c1f24581b5bce3c0; (b) a copy whose `///<TAB><TAB>` on that line is replaced by `/// `: it prints NOTFORM=1; (c) a copy with that line duplicated: it prints LF=211 and a DOCW other than 1a70abd6489007a2. The report quotes the three output lines and states that the worktree file was never modified for them."
+      ]
+    },
+    {
+      "id": "T2",
+      "title": "Re-break the 35 non-section-9 summaries in the App Controls files",
+      "agent": "sir-backend-engineer",
+      "domain": "backend",
+      "owns": [
+        "src/DungeonMaster.App/Controls/AreaSidebarItem/AreaSidebarItem.xaml.cs",
+        "src/DungeonMaster.App/Controls/BookmarkTabShape.cs",
+        "src/DungeonMaster.App/Controls/DmCard/DmCard.xaml.cs",
+        "src/DungeonMaster.App/Controls/DmDivider/DmDivider.xaml.cs",
+        "src/DungeonMaster.App/Controls/DmInlineEditor/DmInlineEditor.xaml.cs",
+        "src/DungeonMaster.App/Controls/DmPopup/DmPopup.xaml.cs",
+        "src/DungeonMaster.App/Controls/DmSearchBar/DmSearchBar.xaml.cs",
+        "src/DungeonMaster.App/Controls/FloorSidebarItem/FloorSidebarItem.xaml.cs",
+        "src/DungeonMaster.App/Controls/NotebookAffordance.cs",
+        "src/DungeonMaster.App/Controls/NotebookView/NotebookView.xaml.cs"
+      ],
+      "dependsOn": [],
+      "acceptance": [
+        "Section 9 form (dotnet-format section 9 ('## 9. XML Documentation Comments' in backend.md: tag text on a new line indented `///` + two tabs, complete sentences ending with a period, line breaks only at sentence boundaries), as rules R1-R8 of section 1 of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/C1-summary-form.md apply it): `python -I C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/summary_shape.py shape C:/dm-wt/20261209-1756-app-summary-docs/src/DungeonMaster.App Controls/AreaSidebarItem/AreaSidebarItem.xaml.cs Controls/BookmarkTabShape.cs Controls/DmCard/DmCard.xaml.cs Controls/DmDivider/DmDivider.xaml.cs Controls/DmInlineEditor/DmInlineEditor.xaml.cs Controls/DmPopup/DmPopup.xaml.cs Controls/DmSearchBar/DmSearchBar.xaml.cs Controls/FloorSidebarItem/FloorSidebarItem.xaml.cs Controls/NotebookAffordance.cs Controls/NotebookView/NotebookView.xaml.cs` (the T2 command) prints NOTFORM=0 for each of its 10 files, and its last line is `TOTAL FILES=10 SUMMARIES=124 SUMBLOCKS=124 NOTFORM=0 FILESNOTFORM=0 MIDSENT=1 XMLBAD=0` (at 14c8570 it printed SUMBLOCKS=89 NOTFORM=35 FILESNOTFORM=10).",
+        "Every one of the 35 elements reads exactly its target lines in section T2 of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/C2-targets.md (one sentence per line, R2-R7): the T2 command prints, for each of its 10 files, the DOCX value of that file's line in the predicted block of section 5 (T2) of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/C1-summary-form.md (it differs from base for all 10 files).",
+        "Doc text unchanged apart from whitespace and the <para>-to-<remarks> move (R6; preserved, newly tested by the DOCW field, whose selftest controls show it changes on a changed word or a duplicated line): the T2 command prints, for each of its 10 files, the DOCW value of that file's base line in section 5 (T2) of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/C1-summary-form.md.",
+        "No non-`///` line changes (R8, Gate 1 scope; no behaviour change): the T2 command prints, for each of its 10 files, CODE and CODEX equal to that file's base line in section 5 (T2) of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/C1-summary-form.md.",
+        "Per-file LF count (.sir/lessons.md line 66 at 14c8570): the T2 command prints, for each of its 10 files, the LF value of that file's predicted line in section 5 (T2) of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/C1-summary-form.md (-54 lines over the 10 files).",
+        "Line endings and encoding preserved (.sir/lessons.md line 20 at 14c8570): the T2 command prints CR equal to LF, LONECR=0 and BOM=0 for each of its 10 files.",
+        "No two sentences on one summary line in what the task wrote (R2): the T2 command prints, for each of its 10 files, the MIDSENT value of that file's base line in section 5 (T2) of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/C1-summary-form.md (those lines sit in elements already in form at 14c8570, which the task does not touch).",
+        "Doc XML well formed (the task's stand-in for CS1570, since it runs no build): the T2 command prints XMLBAD=0 for each of its 10 files.",
+        "The instrument's fixtures pass: `python -I C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/summary_shape.py selftest` prints `SELFTEST PASS=29 FAIL=0`; the report quotes that line.",
+        "The instrument fails on this task's own output (.sir/lessons.md line 66 at 14c8570): on copies of the finished Controls/DmPopup/DmPopup.xaml.cs in the implementer's scratch directory (never the worktree), each made from the worktree file, run `python -I C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/summary_shape.py shape <copy root> Controls/DmPopup/DmPopup.xaml.cs` on (a) a copy whose text line `Gets or sets the inset around the popup body.` is joined to the line after it with one space: it prints MIDSENT=1, LF=173 and a DOCX other than 9b0b410d50fa066a; (b) a copy whose `///<TAB><TAB>` on that line is replaced by `/// `: it prints NOTFORM=1; (c) a copy with that line duplicated: it prints LF=175 and a DOCW other than 99d98624838c1024. The report quotes the three output lines and states that the worktree file was never modified for them."
+      ]
+    },
+    {
+      "id": "T3",
+      "title": "Re-break the 29 non-section-9 summaries in the App Graphics and Theme files",
+      "agent": "sir-backend-engineer",
+      "domain": "backend",
+      "owns": [
+        "src/DungeonMaster.App/Graphics/FloorMapDrawable.cs",
+        "src/DungeonMaster.App/Graphics/FloorMapPalette.cs",
+        "src/DungeonMaster.App/Theme/DmTheme.cs"
+      ],
+      "dependsOn": [],
+      "acceptance": [
+        "Section 9 form (dotnet-format section 9 ('## 9. XML Documentation Comments' in backend.md: tag text on a new line indented `///` + two tabs, complete sentences ending with a period, line breaks only at sentence boundaries), as rules R1-R8 of section 1 of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/C1-summary-form.md apply it): `python -I C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/summary_shape.py shape C:/dm-wt/20261209-1756-app-summary-docs/src/DungeonMaster.App Graphics/FloorMapDrawable.cs Graphics/FloorMapPalette.cs Theme/DmTheme.cs` (the T3 command) prints NOTFORM=0 for each of its 3 files, and its last line is `TOTAL FILES=3 SUMMARIES=99 SUMBLOCKS=99 NOTFORM=0 FILESNOTFORM=0 MIDSENT=14 XMLBAD=0` (at 14c8570 it printed SUMBLOCKS=70 NOTFORM=29 FILESNOTFORM=3).",
+        "Every one of the 29 elements reads exactly its target lines in section T3 of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/C2-targets.md (one sentence per line, R2-R7): the T3 command prints, for each of its 3 files, the DOCX value of that file's line in the predicted block of section 5 (T3) of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/C1-summary-form.md (it differs from base for all 3 files).",
+        "Doc text unchanged apart from whitespace and the <para>-to-<remarks> move (R6; preserved, newly tested by the DOCW field, whose selftest controls show it changes on a changed word or a duplicated line): the T3 command prints, for each of its 3 files, the DOCW value of that file's base line in section 5 (T3) of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/C1-summary-form.md.",
+        "No non-`///` line changes (R8, Gate 1 scope; no behaviour change): the T3 command prints, for each of its 3 files, CODE and CODEX equal to that file's base line in section 5 (T3) of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/C1-summary-form.md.",
+        "Per-file LF count (.sir/lessons.md line 66 at 14c8570): the T3 command prints, for each of its 3 files, the LF value of that file's predicted line in section 5 (T3) of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/C1-summary-form.md (-49 lines over the 3 files).",
+        "Line endings and encoding preserved (.sir/lessons.md line 20 at 14c8570): the T3 command prints CR equal to LF, LONECR=0 and BOM=0 for each of its 3 files.",
+        "No two sentences on one summary line in what the task wrote (R2): the T3 command prints, for each of its 3 files, the MIDSENT value of that file's base line in section 5 (T3) of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/C1-summary-form.md (those lines sit in elements already in form at 14c8570, which the task does not touch).",
+        "Doc XML well formed (the task's stand-in for CS1570, since it runs no build): the T3 command prints XMLBAD=0 for each of its 3 files.",
+        "The instrument's fixtures pass: `python -I C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/summary_shape.py selftest` prints `SELFTEST PASS=29 FAIL=0`; the report quotes that line.",
+        "The instrument fails on this task's own output (.sir/lessons.md line 66 at 14c8570): on copies of the finished Graphics/FloorMapDrawable.cs in the implementer's scratch directory (never the worktree), each made from the worktree file, run `python -I C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/summary_shape.py shape <copy root> Graphics/FloorMapDrawable.cs` on (a) a copy whose text line `When set, this area renders highlighted and all others render dimmed.` is joined to the line after it with one space: it prints MIDSENT=14, LF=853 and a DOCX other than 33892aa6e0321e34; (b) a copy whose `///<TAB><TAB>` on that line is replaced by `/// `: it prints NOTFORM=1; (c) a copy with that line duplicated: it prints LF=855 and a DOCW other than 73c20f5cbdc49413. The report quotes the three output lines and states that the worktree file was never modified for them."
+      ]
+    },
+    {
+      "id": "T4",
+      "title": "Re-break the 28 non-section-9 summaries in the App ViewModels files",
+      "agent": "sir-backend-engineer",
+      "domain": "backend",
+      "owns": [
+        "src/DungeonMaster.App/ViewModels/CreateDungeonViewModel.cs",
+        "src/DungeonMaster.App/ViewModels/DungeonDetailViewModel.cs",
+        "src/DungeonMaster.App/ViewModels/DungeonHeaderViewModel.cs",
+        "src/DungeonMaster.App/ViewModels/FloorListViewModel.cs",
+        "src/DungeonMaster.App/ViewModels/IDungeonEditingContext.cs",
+        "src/DungeonMaster.App/ViewModels/MapCanvasViewModel.cs",
+        "src/DungeonMaster.App/ViewModels/RemovePlacedObjectArgs.cs",
+        "src/DungeonMaster.App/ViewModels/UpdateAreaArgs.cs",
+        "src/DungeonMaster.App/ViewModels/UpdateFloorArgs.cs",
+        "src/DungeonMaster.App/ViewModels/UpdatePlacedObjectArgs.cs"
+      ],
+      "dependsOn": [],
+      "acceptance": [
+        "Section 9 form (dotnet-format section 9 ('## 9. XML Documentation Comments' in backend.md: tag text on a new line indented `///` + two tabs, complete sentences ending with a period, line breaks only at sentence boundaries), as rules R1-R8 of section 1 of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/C1-summary-form.md apply it): `python -I C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/summary_shape.py shape C:/dm-wt/20261209-1756-app-summary-docs/src/DungeonMaster.App ViewModels/CreateDungeonViewModel.cs ViewModels/DungeonDetailViewModel.cs ViewModels/DungeonHeaderViewModel.cs ViewModels/FloorListViewModel.cs ViewModels/IDungeonEditingContext.cs ViewModels/MapCanvasViewModel.cs ViewModels/RemovePlacedObjectArgs.cs ViewModels/UpdateAreaArgs.cs ViewModels/UpdateFloorArgs.cs ViewModels/UpdatePlacedObjectArgs.cs` (the T4 command) prints NOTFORM=0 for each of its 10 files, and its last line is `TOTAL FILES=10 SUMMARIES=57 SUMBLOCKS=57 NOTFORM=0 FILESNOTFORM=0 MIDSENT=1 XMLBAD=0` (at 14c8570 it printed SUMBLOCKS=29 NOTFORM=28 FILESNOTFORM=10).",
+        "Every one of the 28 elements reads exactly its target lines in section T4 of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/C2-targets.md (one sentence per line, R2-R7): the T4 command prints, for each of its 10 files, the DOCX value of that file's line in the predicted block of section 5 (T4) of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/C1-summary-form.md (it differs from base for all 10 files).",
+        "Doc text unchanged apart from whitespace and the <para>-to-<remarks> move (R6; preserved, newly tested by the DOCW field, whose selftest controls show it changes on a changed word or a duplicated line): the T4 command prints, for each of its 10 files, the DOCW value of that file's base line in section 5 (T4) of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/C1-summary-form.md.",
+        "No non-`///` line changes (R8, Gate 1 scope; no behaviour change): the T4 command prints, for each of its 10 files, CODE and CODEX equal to that file's base line in section 5 (T4) of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/C1-summary-form.md.",
+        "Per-file LF count (.sir/lessons.md line 66 at 14c8570): the T4 command prints, for each of its 10 files, the LF value of that file's predicted line in section 5 (T4) of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/C1-summary-form.md (-25 lines over the 10 files).",
+        "Line endings and encoding preserved (.sir/lessons.md line 20 at 14c8570): the T4 command prints CR equal to LF, LONECR=0 and BOM=0 for each of its 10 files.",
+        "No two sentences on one summary line in what the task wrote (R2): the T4 command prints, for each of its 10 files, the MIDSENT value of that file's base line in section 5 (T4) of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/C1-summary-form.md (those lines sit in elements already in form at 14c8570, which the task does not touch).",
+        "Doc XML well formed (the task's stand-in for CS1570, since it runs no build): the T4 command prints XMLBAD=0 for each of its 10 files.",
+        "The instrument's fixtures pass: `python -I C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/summary_shape.py selftest` prints `SELFTEST PASS=29 FAIL=0`; the report quotes that line.",
+        "The instrument fails on this task's own output (.sir/lessons.md line 66 at 14c8570): on copies of the finished ViewModels/UpdateAreaArgs.cs in the implementer's scratch directory (never the worktree), each made from the worktree file, run `python -I C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/summary_shape.py shape <copy root> ViewModels/UpdateAreaArgs.cs` on (a) a copy whose text line `Arguments for renaming or re-describing an area.` is joined to the line after it with one space: it prints MIDSENT=1, LF=26 and a DOCX other than 5c6d121c6c88d621; (b) a copy whose `///<TAB><TAB>` on that line is replaced by `/// `: it prints NOTFORM=1; (c) a copy with that line duplicated: it prints LF=28 and a DOCW other than 90e92d70f4a15a7a. The report quotes the three output lines and states that the worktree file was never modified for them."
+      ]
+    },
+    {
+      "id": "T5",
+      "title": "Re-break the 25 non-section-9 summaries in the App Views files",
+      "agent": "sir-backend-engineer",
+      "domain": "backend",
+      "owns": [
+        "src/DungeonMaster.App/Views/CreateDungeonPopup/CreateDungeonPopup.xaml.cs",
+        "src/DungeonMaster.App/Views/DungeonDetailPage/DrawSessionResultGuard.cs",
+        "src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs",
+        "src/DungeonMaster.App/Views/DungeonDetailPage/PaletteThumb.cs",
+        "src/DungeonMaster.App/Views/DungeonDetailPage/ToolTileView.xaml.cs",
+        "src/DungeonMaster.App/Views/DungeonDetailPage/ZoomLevelGuard.cs"
+      ],
+      "dependsOn": [],
+      "acceptance": [
+        "Section 9 form (dotnet-format section 9 ('## 9. XML Documentation Comments' in backend.md: tag text on a new line indented `///` + two tabs, complete sentences ending with a period, line breaks only at sentence boundaries), as rules R1-R8 of section 1 of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/C1-summary-form.md apply it): `python -I C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/summary_shape.py shape C:/dm-wt/20261209-1756-app-summary-docs/src/DungeonMaster.App Views/CreateDungeonPopup/CreateDungeonPopup.xaml.cs Views/DungeonDetailPage/DrawSessionResultGuard.cs Views/DungeonDetailPage/DungeonDetailPage.xaml.cs Views/DungeonDetailPage/PaletteThumb.cs Views/DungeonDetailPage/ToolTileView.xaml.cs Views/DungeonDetailPage/ZoomLevelGuard.cs` (the T5 command) prints NOTFORM=0 for each of its 6 files, and its last line is `TOTAL FILES=6 SUMMARIES=48 SUMBLOCKS=48 NOTFORM=0 FILESNOTFORM=0 MIDSENT=0 XMLBAD=0` (at 14c8570 it printed SUMBLOCKS=23 NOTFORM=25 FILESNOTFORM=6).",
+        "Every one of the 25 elements reads exactly its target lines in section T5 of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/C2-targets.md (one sentence per line, R2-R7): the T5 command prints, for each of its 6 files, the DOCX value of that file's line in the predicted block of section 5 (T5) of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/C1-summary-form.md (it differs from base for all 6 files).",
+        "Doc text unchanged apart from whitespace and the <para>-to-<remarks> move (R6; preserved, newly tested by the DOCW field, whose selftest controls show it changes on a changed word or a duplicated line): the T5 command prints, for each of its 6 files, the DOCW value of that file's base line in section 5 (T5) of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/C1-summary-form.md.",
+        "No non-`///` line changes (R8, Gate 1 scope; no behaviour change): the T5 command prints, for each of its 6 files, CODE and CODEX equal to that file's base line in section 5 (T5) of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/C1-summary-form.md.",
+        "Per-file LF count (.sir/lessons.md line 66 at 14c8570): the T5 command prints, for each of its 6 files, the LF value of that file's predicted line in section 5 (T5) of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/C1-summary-form.md (-30 lines over the 6 files).",
+        "Line endings and encoding preserved (.sir/lessons.md line 20 at 14c8570): the T5 command prints CR equal to LF, LONECR=0 and BOM=0 for each of its 6 files.",
+        "No two sentences on one summary line in what the task wrote (R2): the T5 command prints, for each of its 6 files, the MIDSENT value of that file's base line in section 5 (T5) of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/C1-summary-form.md (those lines sit in elements already in form at 14c8570, which the task does not touch).",
+        "Doc XML well formed (the task's stand-in for CS1570, since it runs no build): the T5 command prints XMLBAD=0 for each of its 6 files.",
+        "The instrument's fixtures pass: `python -I C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/summary_shape.py selftest` prints `SELFTEST PASS=29 FAIL=0`; the report quotes that line.",
+        "The instrument fails on this task's own output (.sir/lessons.md line 66 at 14c8570): on copies of the finished Views/DungeonDetailPage/ZoomLevelGuard.cs in the implementer's scratch directory (never the worktree), each made from the worktree file, run `python -I C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/summary_shape.py shape <copy root> Views/DungeonDetailPage/ZoomLevelGuard.cs` on (a) a copy whose text line `Returns the zoom level that follows <paramref name=\"current\"/> when <paramref name=\"raw\"/> is requested.` is joined to the line after it with one space: it prints MIDSENT=1, LF=52 and a DOCX other than 810980e4cdcb8d93; (b) a copy whose `///<TAB><TAB>` on that line is replaced by `/// `: it prints NOTFORM=1; (c) a copy with that line duplicated: it prints LF=54 and a DOCW other than 0b4bac5705b9d004. The report quotes the three output lines and states that the worktree file was never modified for them."
+      ]
+    },
+    {
+      "id": "T6",
+      "title": "Record MapEditorState's old-field-to-new-property provenance in its members' remarks",
+      "agent": "sir-backend-engineer",
+      "domain": "backend",
+      "owns": [
+        "src/DungeonMaster.App.Core/Editor/MapEditorState.cs"
+      ],
+      "dependsOn": [],
+      "acceptance": [
+        "The mapping is in the doc comments: `grep -cF \"Replaces <c>DungeonDetailPage</c>'s former\" C:/dm-wt/20261209-1756-app-summary-docs/src/DungeonMaster.App.Core/Editor/MapEditorState.cs` prints 18 (0 at 14c8570), and each of the 18 sentences of the table in section 3 of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/C1-summary-form.md stands, exactly as written there, on its own line `<TAB>///<TAB><TAB><sentence>` inside the <remarks> element of the member that row names, placed as section 3 says (a new three-line <remarks> directly after </summary> for 16 members; one new line before the existing </remarks> for SelectedFloorId and FocusedAreaId).",
+        "The new doc text is in section 9 form (dotnet-format section 9 ('## 9. XML Documentation Comments' in backend.md: tag text on a new line indented `///` + two tabs, complete sentences ending with a period, line breaks only at sentence boundaries), as rules R1-R8 of section 1 of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/C1-summary-form.md apply it, R1) and nothing else in the file changes (Gate 1: the file's other comments are not reformatted): `python -I C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/summary_shape.py shape C:/dm-wt/20261209-1756-app-summary-docs/src/DungeonMaster.App.Core Editor/MapEditorState.cs` (the T6 command) prints exactly `Editor/MapEditorState.cs LF=414 CR=414 LONECR=0 BOM=0 SUMMARIES=27 SUMBLOCKS=14 NOTFORM=13 MIDSENT=1 XMLBAD=0 CODE=ce356bfc8c88d1fc CODEX=059f754a44c42e3a DOCW=3f8611fbd6cb2986 DOCX=c45bf0da689e3d5c` (at 14c8570: LF=364 CR=364, DOCW=7d914e20ea0f73dd, DOCX=403079b6190582ef, the rest as predicted).",
+        "No non-`///` line changes (no behaviour change): the T6 command prints CODE=ce356bfc8c88d1fc and CODEX=059f754a44c42e3a, the base values.",
+        "No comment cites the frozen contract or a session path (.sir/lessons.md line 26; Gate 1): `grep -cE '\\.sir/|\\.dir-sdlc|app-core-editor' C:/dm-wt/20261209-1756-app-summary-docs/src/DungeonMaster.App.Core/Editor/MapEditorState.cs` prints 0 (preserved from 14c8570, newly tested on the added text); the same command over C:/Users/dmarq/Development/Repos/dungeon-master/.sir/lessons.md prints a count above 0 (13 at 14c8570), the control that it can match.",
+        "The instruments fail on this task's own output: on a copy of the finished MapEditorState.cs in the implementer's scratch directory (never the worktree) with the `_ghostRotation` sentence line removed at byte level (not with grep -v or sed, which strip CR), the grep of the first criterion prints 17 and `python -I C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/summary_shape.py shape <copy root> Editor/MapEditorState.cs` prints LF=413 and a DOCX other than c45bf0da689e3d5c; the report quotes both outputs.",
+        "`python -I C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/summary_shape.py selftest` prints `SELFTEST PASS=29 FAIL=0`; the report quotes that line."
+      ]
+    },
+    {
+      "id": "T7",
+      "title": "Verify the session tip: whole-App census, documentation build, solution build and tests",
+      "agent": "sir-backend-engineer",
+      "domain": "backend",
+      "owns": [],
+      "dependsOn": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6"
+      ],
+      "acceptance": [
+        "The census instrument's controls hold: `python -I C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/summary_shape.py selftest` prints `SELFTEST PASS=29 FAIL=0`, including the row's two controls (a single-line `/// <summary>X.</summary>` counts NOTFORM=1, a section 9 block counts 0); the report quotes the output.",
+        "The backlog row's count is 0 over src/DungeonMaster.App: the last line of `python -I C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/summary_shape.py census C:/dm-wt/20261209-1756-app-summary-docs/src/DungeonMaster.App` is exactly `TOTAL FILES=79 SUMMARIES=460 SUMBLOCKS=460 NOTFORM=0 FILESNOTFORM=0 MIDSENT=23 XMLBAD=0` (at 14c8570: `TOTAL FILES=79 SUMMARIES=460 SUMBLOCKS=315 NOTFORM=145 FILESNOTFORM=41 MIDSENT=23 XMLBAD=0`).",
+        "Every App file is as predicted, owned or not (no stray change by any task): each of the 79 file lines of that census output equals its line in the predicted listing of section 6 of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/C1-summary-form.md (field for field, CODE, CODEX, DOCW and DOCX included); the report states the number of differing lines, which must be 0, and the command used to compare.",
+        "MapEditorState is as predicted at the tip: `python -I C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/summary_shape.py shape C:/dm-wt/20261209-1756-app-summary-docs/src/DungeonMaster.App.Core Editor/MapEditorState.cs` prints exactly the predicted T6 line of section 5 of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/C1-summary-form.md.",
+        "Documentation build clean for App and App.Core source: D-BUILD of section 4.2 of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/C1-summary-form.md (`dotnet build C:/dm-wt/20261209-1756-app-summary-docs/src/DungeonMaster.App/DungeonMaster.App.csproj --no-incremental -p:GenerateDocumentationFile=true -p:TreatWarningsAsErrors=false > <T7 scratch>/docbuild.log 2>&1`) exits 0, and `python -I C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/doc_diag.py <T7 scratch>/docbuild.log` prints a TOTAL line with NON1591=0, APPSRC1591=0 and APPCS1570=0 (preserved from 14c8570, where it printed `TOTAL LINES=186 NON1591=0 APPSRC1591=0 APPCS1570=0`; newly tested on 145 rewritten elements and 50 new MapEditorState lines). The report quotes the TOTAL line.",
+        "The documentation-build check can fire (run on a copy, never the worktree): copy C:/dm-wt/20261209-1756-app-summary-docs/Directory.Build.props, Directory.Packages.props, global.json, nuget.config and .editorconfig, and src/DungeonMaster.Domain, src/DungeonMaster.Application and src/DungeonMaster.App.Core without their bin/ and obj/, into T7's scratch directory; in the copy's src/DungeonMaster.App.Core/Editor/MapEditorState.cs remove the one `///<TAB><TAB></para>` line (the one closing the class remarks' paragraph) at byte level; `dotnet build <copy>/src/DungeonMaster.App.Core/DungeonMaster.App.Core.csproj -p:GenerateDocumentationFile=true -p:TreatWarningsAsErrors=false > <log> 2>&1` then makes `python -I C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/doc_diag.py <log>` print APPCS1570 of at least 1 with a FILES CS1570 line naming MapEditorState.cs (the architect's run at 14c8570 printed APPCS1570=4). The report quotes both lines.",
+        "The solution builds clean (FORM 8, .sir/lessons.md line 18 at 14c8570): S-BUILD of section 4.3 of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261209-1756-app-summary-docs/contracts/C1-summary-form.md (`dotnet build C:/dm-wt/20261209-1756-app-summary-docs/src/DungeonMaster.sln > <log> 2>&1`), run after D-BUILD, exits 0 and its log ends with `0 Warning(s)` and `0 Error(s)`; the report quotes those lines.",
+        "Every test suite passes with unchanged totals: S-TEST (`dotnet test C:/dm-wt/20261209-1756-app-summary-docs/src/DungeonMaster.sln --no-build > <log> 2>&1`), run after S-BUILD with its full output saved before any filtering (.sir/lessons.md line 38 at 14c8570), exits 0 and prints exactly three `Passed!` summary lines with `Failed:     0` and totals 238 (DungeonMaster.App.UnitTests.dll), 1065 (DungeonMaster.Tests.dll) and 150 (DungeonMaster.App.Tests.dll), the totals at 14c8570; the report quotes the three lines."
+      ]
+    }
+  ]
+}
