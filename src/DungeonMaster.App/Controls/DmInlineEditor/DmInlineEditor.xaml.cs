@@ -44,9 +44,7 @@ public partial class DmInlineEditor : ContentView
 
 	/// <summary>
 	///		Identifies the <see cref="FontFamily"/> bindable property.
-	///		The default mirrors <c>DmFontBody</c> and stays a literal deliberately: a bindable default
-	///		is evaluated in this static field initialiser, which can run before
-	///		<c>Application.Current.Resources</c> exists, so it cannot read <c>DmTheme</c>.
+	///		The default mirrors <c>DmFontBody</c> and stays a literal deliberately: a bindable default is evaluated in this static field initialiser, which can run before <c>Application.Current.Resources</c> exists, so it cannot read <c>DmTheme</c>.
 	///		<c>BindablePropertyDefaultsMatchTokensTests</c> fails if the two drift apart.
 	/// </summary>
 	public static readonly BindableProperty FontFamilyProperty =
@@ -58,8 +56,7 @@ public partial class DmInlineEditor : ContentView
 
 	/// <summary>
 	///		Identifies the <see cref="FontSize"/> bindable property.
-	///		The default mirrors <c>DmFontSizeBody</c> and stays a literal for the same reason given on
-	///		<see cref="FontFamilyProperty"/>.
+	///		The default mirrors <c>DmFontSizeBody</c> and stays a literal for the same reason given on <see cref="FontFamilyProperty"/>.
 	/// </summary>
 	public static readonly BindableProperty FontSizeProperty =
 		BindableProperty.Create(
@@ -71,9 +68,7 @@ public partial class DmInlineEditor : ContentView
 	/// <summary>
 	///		Identifies the <see cref="TextColor"/> bindable property.
 	///		Defaults to the dark-tavern primary text gold; parchment-hosted editors override it with an ink colour.
-	///		The default arrives through <c>defaultValueCreator</c> rather than as a constant because a
-	///		constant is evaluated in this static field initialiser, which can run before
-	///		<c>Application.Current.Resources</c> exists; the creator runs on first read of an instance.
+	///		The default arrives through <c>defaultValueCreator</c> rather than as a constant because a constant is evaluated in this static field initialiser, which can run before <c>Application.Current.Resources</c> exists; the creator runs on first read of an instance.
 	/// </summary>
 	public static readonly BindableProperty TextColorProperty =
 		BindableProperty.Create(
@@ -90,8 +85,7 @@ public partial class DmInlineEditor : ContentView
 
 	/// <summary>
 	///		Identifies the <see cref="PlaceholderColor"/> bindable property.
-	///		Defaults to the dark-tavern muted text colour, resolved lazily for the reason given on
-	///		<see cref="TextColorProperty"/>.
+	///		Defaults to the dark-tavern muted text colour, resolved lazily for the reason given on <see cref="TextColorProperty"/>.
 	/// </summary>
 	public static readonly BindableProperty PlaceholderColorProperty =
 		BindableProperty.Create(

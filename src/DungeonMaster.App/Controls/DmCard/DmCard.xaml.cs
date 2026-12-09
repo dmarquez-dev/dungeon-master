@@ -81,8 +81,7 @@ public partial class DmCard : ContentView
 	}
 
 	/// <summary>
-	///		Gets or sets a <see cref="View"/> placed in the card's trailing area, revealed while the
-	///		pointer is over the card or the keyboard focus is inside that area.
+	///		Gets or sets a <see cref="View"/> placed in the card's trailing area, revealed while the pointer is over the card or the keyboard focus is inside that area.
 	/// </summary>
 	public View? TrailingContent
 	{
@@ -136,8 +135,7 @@ public partial class DmCard : ContentView
 	}
 
 	/// <summary>
-	///		Subscribes focus tracking to every descendant of the trailing content, so the region
-	///		reveals itself for a keyboard user exactly as hover reveals it for a pointer user.
+	///		Subscribes focus tracking to every descendant of the trailing content, so the region reveals itself for a keyboard user exactly as hover reveals it for a pointer user.
 	/// </summary>
 	private void TrackTrailingFocus(View? oldContent, View? newContent)
 	{
@@ -185,8 +183,7 @@ public partial class DmCard : ContentView
 	}
 
 	/// <summary>
-	///		Reveals the trailing region while the pointer is over the card or the keyboard focus is
-	///		inside it, and hides it when neither holds.
+	///		Reveals the trailing region while the pointer is over the card or the keyboard focus is inside it, and hides it when neither holds.
 	/// </summary>
 	private void UpdateTrailingReveal()
 	{

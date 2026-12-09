@@ -29,10 +29,7 @@ public partial class AreaSidebarItem : ContentView
 
 	/// <summary>
 	///		Identifies the <see cref="IsSelected"/> bindable property.
-	///		This replaces the private <c>_isSelected</c> field the appearance used to hang off
-	///		(MASTER-098): a bindable property is a valid binding target, is settable through a style,
-	///		and is monitorable for change, which is what lets the SelectionStates group in the XAML
-	///		own the selected appearance instead of six assignments in code.
+	///		This replaces the private <c>_isSelected</c> field the appearance used to hang off (MASTER-098): a bindable property is a valid binding target, is settable through a style, and is monitorable for change, which is what lets the SelectionStates group in the XAML own the selected appearance instead of six assignments in code.
 	/// </summary>
 	public static readonly BindableProperty IsSelectedProperty =
 		BindableProperty.Create(
@@ -105,8 +102,7 @@ public partial class AreaSidebarItem : ContentView
 	}
 
 	/// <summary>
-	///		Gets or sets a value indicating whether this area is the one currently being edited,
-	///		which the SelectionStates group paints with the gold border and the selected tint.
+	///		Gets or sets a value indicating whether this area is the one currently being edited, which the SelectionStates group paints with the gold border and the selected tint.
 	/// </summary>
 	public bool IsSelected
 	{
@@ -116,9 +112,7 @@ public partial class AreaSidebarItem : ContentView
 
 	/// <summary>
 	///		Gets or sets the command invoked with this item's <see cref="Area"/> when the user taps it.
-	///		These five commands are what replaced the five events this control used to raise and
-	///		<see cref="FloorSidebarItem"/> used to republish unchanged (MASTER-099): the owner sets
-	///		them straight through the area list's item template, so nothing in between re-raises them.
+	///		These five commands are what replaced the five events this control used to raise and <see cref="FloorSidebarItem"/> used to republish unchanged (MASTER-099): the owner sets them straight through the area list's item template, so nothing in between re-raises them.
 	/// </summary>
 	public ICommand? SelectCommand
 	{
@@ -239,8 +233,7 @@ public partial class AreaSidebarItem : ContentView
 
 	/// <summary>
 	///		Selects the visual state that the current selection and hover flags together mean.
-	///		This method is the ONE owner of that decision: the states themselves say what each looks
-	///		like, and nothing else in this control writes a colour.
+	///		This method is the ONE owner of that decision: the states themselves say what each looks like, and nothing else in this control writes a colour.
 	/// </summary>
 	private void UpdateVisualState() =>
 		VisualStateManager.GoToState(

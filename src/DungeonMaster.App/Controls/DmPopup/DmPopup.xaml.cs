@@ -55,10 +55,8 @@ public partial class DmPopup : ContentView
 
 	/// <summary>
 	///		Identifies the <see cref="BodyPadding"/> bindable property.
-	///		The default arrives through <c>defaultValueCreator</c> rather than as a constant
-	///		because a constant is evaluated in this static field initialiser, which can run before
-	///		<c>Application.Current.Resources</c> exists; the creator runs on first read of an
-	///		instance. See the remarks on <see cref="DmTheme"/>.
+	///		The default arrives through <c>defaultValueCreator</c> rather than as a constant because a constant is evaluated in this static field initialiser, which can run before <c>Application.Current.Resources</c> exists; the creator runs on first read of an instance.
+	///		See the remarks on <see cref="DmTheme"/>.
 	/// </summary>
 	public static readonly BindableProperty BodyPaddingProperty =
 		BindableProperty.Create(
@@ -117,8 +115,8 @@ public partial class DmPopup : ContentView
 	}
 
 	/// <summary>
-	///		Gets or sets the inset around the popup body. Defaults to the panel padding role,
-	///		which is the same inset the title header uses.
+	///		Gets or sets the inset around the popup body.
+	///		Defaults to the panel padding role, which is the same inset the title header uses.
 	/// </summary>
 	public Thickness BodyPadding
 	{
@@ -128,8 +126,7 @@ public partial class DmPopup : ContentView
 
 	/// <summary>
 	///		Gets or sets the gap between the sections of the popup body.
-	///		Applied to <see cref="Body"/> when it is a stack layout that has not set its own
-	///		<c>Spacing</c>; see the remarks on this class.
+	///		Applied to <see cref="Body"/> when it is a stack layout that has not set its own <c>Spacing</c>; see the remarks on this class.
 	/// </summary>
 	public double ContentSpacing
 	{
@@ -139,8 +136,7 @@ public partial class DmPopup : ContentView
 
 	/// <summary>
 	///		Gets or sets the gap between the buttons of the popup's action row.
-	///		Offered for the host to bind; see the remarks on this class for why it cannot be
-	///		applied from here.
+	///		Offered for the host to bind; see the remarks on this class for why it cannot be applied from here.
 	/// </summary>
 	public double ButtonRowSpacing
 	{
