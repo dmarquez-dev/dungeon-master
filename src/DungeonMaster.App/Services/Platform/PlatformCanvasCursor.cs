@@ -21,9 +21,8 @@ internal static partial class PlatformCanvasCursor
 	///		Applies <paramref name="shape"/> to the cursor over <paramref name="platformView"/>.
 	/// </summary>
 	/// <param name="platformView">
-	///		The canvas's native view, as handed over by <c>Handler?.PlatformView</c>. May be null
-	///		while the handler has not been created, and may be a type the platform does not
-	///		recognise; either case leaves the cursor alone.
+	///		The canvas's native view, as handed over by <c>Handler?.PlatformView</c>.
+	///		May be null while the handler has not been created, and may be a type the platform does not recognise; either case leaves the cursor alone.
 	/// </param>
 	/// <param name="shape">
 	///		The shape the active tool implies.

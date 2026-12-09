@@ -23,9 +23,8 @@ namespace DungeonMaster.App.ViewModels;
 ///		The application dispatcher through which the area and placed-object commands are sent.
 /// </param>
 /// <param name="context">
-///		The dungeon-detail composition root, which owns the loaded dungeon identifier, the error
-///		channel, and the floor refresh. Every command here changes exactly one floor, so each one
-///		that succeeds refreshes that floor in place rather than reloading the whole detail.
+///		The dungeon-detail composition root, which owns the loaded dungeon identifier, the error channel, and the floor refresh.
+///		Every command here changes exactly one floor, so each one that succeeds refreshes that floor in place rather than reloading the whole detail.
 /// </param>
 public partial class MapCanvasViewModel(
 	AppDispatcher dispatcher,
@@ -345,9 +344,8 @@ public partial class MapCanvasViewModel(
 	///		that holds it.
 	/// </summary>
 	/// <param name="args">
-	///		The floor identifier, the object identifier, and the object's new position, rotation,
-	///		and scale. A caller that is not changing the scale omits it and the object is written
-	///		at <see cref="ObjectScale.Default"/>.
+	///		The floor identifier, the object identifier, and the object's new position, rotation, and scale.
+	///		A caller that is not changing the scale omits it and the object is written at <see cref="ObjectScale.Default"/>.
 	/// </param>
 	/// <returns>
 	///		A task that completes when the object has been updated and, on success, the floor refreshed.

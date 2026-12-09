@@ -53,8 +53,8 @@ public sealed class HoverOrLongPressBehavior : Behavior<View>
 	///		injected timer source, so the press lifecycle can be driven without a wall clock.
 	/// </summary>
 	/// <param name="timerFactory">
-	///		Produces the timer for a view at the moment the behavior attaches to it. Called once per
-	///		attach; the result is disposed on detach.
+	///		Produces the timer for a view at the moment the behavior attaches to it.
+	///		Called once per attach; the result is disposed on detach.
 	/// </param>
 	/// <exception cref="ArgumentNullException">
 	///		<paramref name="timerFactory"/> is null.
