@@ -17,11 +17,11 @@ public static class MauiProgram
 {
 	/// <summary>
 	///		Overrides, in process, the SQLite file the application migrates and opens.
-	///		Set before the WinUI application starts; read once, inside <see cref="CreateMauiApp"/>.
+	///		Set before the WinUI application starts; read once per build, inside <see cref="BuildMauiApp"/>.
 	///		Null, empty or whitespace defers to the <see cref="DatabasePathSelection.SwitchName"/> launch switch, and the default location under <see cref="Environment.SpecialFolder.LocalApplicationData"/> applies only when that switch is absent.
 	/// </summary>
 	/// <remarks>
-	///		A process-wide static rather than a parameter because the only call site is
+	///		A process-wide static rather than a parameter because the only production call site is
 	///		<c>MauiWinUIApplication.CreateMauiApp()</c>, which takes none. Single-writer: the test
 	///		host fixture sets it before <c>Application.Start</c> and nothing writes it afterwards.
 	///		When it is set it wins and the command line is not read, so the test host's own
@@ -40,6 +40,24 @@ public static class MauiProgram
 	///		The fully configured <see cref="MauiApp"/>.
 	/// </returns>
 	public static MauiApp CreateMauiApp()
+	{
+		return BuildMauiApp(null);
+	}
+
+	/// <summary>
+	///		Builds the <see cref="MauiApp"/> that <see cref="CreateMauiApp"/> returns, letting a caller change its services before the container is built.
+	///		In a Debug build it then checks that every command and query has exactly one registered handler.
+	/// </summary>
+	/// <param name="configureServices">
+	///		Called with the service collection after every registration this method makes and before the container is built, or null to change nothing.
+	/// </param>
+	/// <returns>
+	///		The fully configured <see cref="MauiApp"/>.
+	/// </returns>
+	/// <exception cref="InvalidOperationException">
+	///		Thrown in Debug builds only, when the handler-registration self-check finds a command or query with no registered handler, with more than one, or with more than one request marker.
+	/// </exception>
+	internal static MauiApp BuildMauiApp(Action<IServiceCollection>? configureServices)
 	{
 		var builder = MauiApp.CreateBuilder();
 		builder
@@ -117,8 +135,8 @@ public static class MauiProgram
 #endif
 			});
 
-		// DatabasePathOverride is read exactly once, here, where the connection string is built.
-		// Setting it after CreateMauiApp has returned has no effect.
+		// DatabasePathOverride is read exactly once per build, here, where the connection string is built.
+		// Setting it after this method has returned has no effect on the application it built.
 		// A malformed launch switch throws from the selection and fails startup: the catch below
 		// covers only the file-system and migration steps and deliberately does not reach it.
 		var dbPath = DatabasePathSelection.Select(
@@ -153,7 +171,18 @@ public static class MauiProgram
 		builder.Logging.AddDebug();
 #endif
 
+		configureServices?.Invoke(builder.Services);
+
 		var app = builder.Build();
+
+#if DEBUG
+		// Debug-only, so a registration mistake fails a developer's launch loudly and a shipped build skips the reflection scan.
+		// Handlers are registered Scoped, so they are resolved from a scope that is disposed here rather than held by the root.
+		using (var scope = app.Services.CreateScope())
+		{
+			ApplicationServiceCollectionExtensions.ValidateHandlerRegistrations(scope.ServiceProvider);
+		}
+#endif
 
 		// The database folder and the migration are the two startup steps that touch the file system.
 		// Neither may take the shell down: a failure here is logged and the app still starts.
@@ -202,7 +231,7 @@ public static class MauiProgram
 	/// </summary>
 	/// <remarks>
 	///		One body, two callers: the <c>EntryHandler</c> and <c>EditorHandler</c>
-	///		<c>DmNativeStyle</c> mappings in <see cref="CreateMauiApp"/> set the same eight values,
+	///		<c>DmNativeStyle</c> mappings in <see cref="BuildMauiApp"/> set the same eight values,
 	///		and a key added to only one copy would leave an <c>Entry</c> and an <c>Editor</c> that
 	///		no longer look alike. Each caller has already narrowed its handler's platform view to
 	///		<see cref="Microsoft.UI.Xaml.Controls.TextBox"/>, which is what makes this parameter
