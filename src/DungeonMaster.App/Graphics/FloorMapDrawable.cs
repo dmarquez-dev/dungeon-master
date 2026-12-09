@@ -108,7 +108,8 @@ public sealed class FloorMapDrawable : IDrawable, IDisposable
 	}
 
 	/// <summary>
-	///		True once <see cref="Dispose"/> has run. Never returns to false.
+	///		True once <see cref="Dispose"/> has run.
+	///		Never returns to false.
 	/// </summary>
 	/// <remarks>
 	///		Public, rather than a private field, because the owner that disposes this drawable is not
@@ -184,7 +185,8 @@ public sealed class FloorMapDrawable : IDrawable, IDisposable
 
 	/// <summary>
 	///		Loads and decodes every image named by <see cref="ObjectAssetCatalogue.Paths"/> into the cache.
-	///		Must be called on the UI thread. Safe to call repeatedly; entries already cached are not reloaded.
+	///		Must be called on the UI thread.
+	///		Safe to call repeatedly; entries already cached are not reloaded.
 	/// </summary>
 	/// <remarks>
 	///		Every write to _imageCache happens on the thread that called this method. The awaits deliberately
@@ -255,7 +257,8 @@ public sealed class FloorMapDrawable : IDrawable, IDisposable
 	}
 
 	/// <summary>
-	///		The floor whose areas are rendered. When null only the grid is drawn.
+	///		The floor whose areas are rendered.
+	///		When null only the grid is drawn.
 	/// </summary>
 	public FloorItem? Floor { get; set; }
 
@@ -272,12 +275,14 @@ public sealed class FloorMapDrawable : IDrawable, IDisposable
 	public Guid? HoveredAreaId { get; set; }
 
 	/// <summary>
-	///		The area currently being dragged. Its live delta is added on top of any pending offset.
+	///		The area currently being dragged.
+	///		Its live delta is added on top of any pending offset.
 	/// </summary>
 	public Guid? DragPreviewAreaId { get; set; }
 
 	/// <summary>
-	///		The live drag delta for <see cref="DragPreviewAreaId"/>. Null when no drag is in progress.
+	///		The live drag delta for <see cref="DragPreviewAreaId"/>.
+	///		Null when no drag is in progress.
 	/// </summary>
 	public TilePoint? DragPreviewDelta { get; set; }
 
@@ -372,27 +377,33 @@ public sealed class FloorMapDrawable : IDrawable, IDisposable
 	public PointF? PhantomEnd { get; set; }
 
 	/// <summary>
-	///		Size of one tile in pixels. Defaults to 40.
+	///		Size of one tile in pixels.
+	///		Defaults to 40.
 	/// </summary>
 	public float TileSize { get; set; } = 40f;
 
 	/// <summary>
-	///		Zoom multiplier. Clamped to [0.25, 4.0]. Default 1.0.
+	///		Zoom multiplier.
+	///		Clamped to [0.25, 4.0].
+	///		Default 1.0.
 	/// </summary>
 	public float ZoomLevel { get; set; } = 1.0f;
 
 	/// <summary>
-	///		Viewport pan offset in screen pixels. Default (0,0).
+	///		Viewport pan offset in screen pixels.
+	///		Default (0,0).
 	/// </summary>
 	public PointF PanOffset { get; set; } = PointF.Zero;
 
 	/// <summary>
-	///		Object ID currently under the pointer for hover-glow rendering. Null when nothing is hovered.
+	///		Object ID currently under the pointer for hover-glow rendering.
+	///		Null when nothing is hovered.
 	/// </summary>
 	public Guid? HoveredObjectId { get; set; }
 
 	/// <summary>
-	///		Object currently being drag-moved. Rendered at <see cref="DraggingObjectTargetCanvas"/> instead of its stored position.
+	///		Object currently being drag-moved.
+	///		Rendered at <see cref="DraggingObjectTargetCanvas"/> instead of its stored position.
 	/// </summary>
 	public Guid? DraggingObjectId { get; set; }
 
@@ -403,12 +414,14 @@ public sealed class FloorMapDrawable : IDrawable, IDisposable
 	public PointF? DraggingObjectTargetCanvas { get; set; }
 
 	/// <summary>
-	///		Active ghost object kind for the Place tool preview. Null when no object is selected.
+	///		Active ghost object kind for the Place tool preview.
+	///		Null when no object is selected.
 	/// </summary>
 	public ObjectKind? GhostObjectKind { get; set; }
 
 	/// <summary>
-	///		Current ghost position in canvas-space pixels (absolute floor pixels). Null when cursor is off canvas.
+	///		Current ghost position in canvas-space pixels (absolute floor pixels).
+	///		Null when cursor is off canvas.
 	/// </summary>
 	public PointF? GhostCanvasPosition { get; set; }
 
@@ -423,7 +436,8 @@ public sealed class FloorMapDrawable : IDrawable, IDisposable
 	public float GhostScale { get; set; } = ObjectScale.Default;
 
 	/// <summary>
-	///		Feet per tile used for phantom segment distance labels. Default 5 (standard D&amp;D).
+	///		Feet per tile used for phantom segment distance labels.
+	///		Default 5 (standard D&amp;D).
 	/// </summary>
 	public float TileSizeInFeet { get; set; } = 5f;
 

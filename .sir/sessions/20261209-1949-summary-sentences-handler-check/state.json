@@ -1,0 +1,50 @@
+{
+  "session": "20261209-1949-summary-sentences-handler-check",
+  "updatedAt": "2026-12-09T21:19:12Z",
+  "worktree": "C:/dm-wt/20261209-1949-summary-sentences-handler-check",
+  "branch": "chore/summary-sentences-handler-check",
+  "verification": [
+    {
+      "command": "dotnet build C:/dm-wt/20261209-1949-summary-sentences-handler-check/src/DungeonMaster.sln",
+      "runnable": true,
+      "probe": "Build succeeded. 0 Warning(s) 0 Error(s), exit=0"
+    },
+    {
+      "command": "dotnet test C:/dm-wt/20261209-1949-summary-sentences-handler-check/src/DungeonMaster.sln --no-build",
+      "runnable": true,
+      "probe": "Passed! App.UnitTests 238/238, DungeonMaster.Tests 1065/1065, App.Tests 150/150, exit=0"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T1",
+      "status": "done",
+      "startRef": "9fc34d574214636d2757cfcc11f692771954cd55",
+      "model": "opus",
+      "revisionRounds": 0,
+      "commit": "9b26cec"
+    },
+    {
+      "id": "T2",
+      "status": "done",
+      "startRef": "9fc34d574214636d2757cfcc11f692771954cd55",
+      "model": "opus",
+      "revisionRounds": 0,
+      "commit": "e381110"
+    },
+    {
+      "id": "T3",
+      "status": "done",
+      "startRef": "e381110435045509083ec1acce46dbfc49a009a8",
+      "model": "opus",
+      "revisionRounds": 0
+    }
+  ],
+  "escalations": [],
+  "amendments": [],
+  "metrics": {
+    "userInteractions": 3,
+    "escalationsRaised": 0,
+    "reviewRounds": 0
+  }
+}
