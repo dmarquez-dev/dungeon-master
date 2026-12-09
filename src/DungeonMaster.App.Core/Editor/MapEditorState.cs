@@ -27,6 +27,9 @@ public sealed class MapEditorState : INotifyPropertyChanged
 	///		The distance in device-independent units a pointer must travel before a press on an
 	///		object becomes a drag.
 	/// </summary>
+	/// <remarks>
+	///		Replaces <c>DungeonDetailPage</c>'s former <c>private const float ObjectDragThreshold = 6f</c>.
+	/// </remarks>
 	public const float ObjectDragThreshold = 6f;
 
 	private Guid? _selectedFloorId;
@@ -47,6 +50,7 @@ public sealed class MapEditorState : INotifyPropertyChanged
 	/// </summary>
 	/// <remarks>
 	///		A change raises <see cref="PropertyChanged"/> once, after the new value is stored.
+	///		Replaces <c>DungeonDetailPage</c>'s former private field <c>_selectedFloorId</c>.
 	/// </remarks>
 	public Guid? SelectedFloorId
 	{
@@ -68,6 +72,7 @@ public sealed class MapEditorState : INotifyPropertyChanged
 	/// </summary>
 	/// <remarks>
 	///		A change raises <see cref="PropertyChanged"/> once, after the new value is stored.
+	///		Replaces <c>DungeonDetailPage</c>'s former private field <c>_focusedAreaId</c>.
 	/// </remarks>
 	public Guid? FocusedAreaId
 	{
@@ -90,6 +95,9 @@ public sealed class MapEditorState : INotifyPropertyChanged
 	///		Gets the state of the outline-drawing interaction. Only <see cref="SetActiveTool"/> and
 	///		<see cref="ResetDrawState"/> change it.
 	/// </summary>
+	/// <remarks>
+	///		Replaces <c>DungeonDetailPage</c>'s former private field <c>_drawState</c>.
+	/// </remarks>
 	public DrawState DrawState { get; private set; }
 
 	// -- Area move drag ----------------------------------------------------------------------
@@ -97,17 +105,26 @@ public sealed class MapEditorState : INotifyPropertyChanged
 	/// <summary>
 	///		Gets a value indicating whether an area outline is currently being dragged.
 	/// </summary>
+	/// <remarks>
+	///		Replaces <c>DungeonDetailPage</c>'s former private field <c>_isMoveDragging</c>.
+	/// </remarks>
 	public bool IsMoveDragging { get; private set; }
 
 	/// <summary>
 	///		Gets the identifier of the area being dragged, or null when no drag is in progress.
 	/// </summary>
+	/// <remarks>
+	///		Replaces <c>DungeonDetailPage</c>'s former private field <c>_draggingAreaId</c>.
+	/// </remarks>
 	public Guid? DraggingAreaId { get; private set; }
 
 	/// <summary>
 	///		Gets the tile the pointer grabbed the dragged area by, or null when no drag is in
 	///		progress.
 	/// </summary>
+	/// <remarks>
+	///		Replaces <c>DungeonDetailPage</c>'s former private field <c>_moveGrabTile</c>.
+	/// </remarks>
 	public TilePoint? MoveGrabTile { get; private set; }
 
 	// -- Pan and ghost -----------------------------------------------------------------------
@@ -116,11 +133,17 @@ public sealed class MapEditorState : INotifyPropertyChanged
 	///		Gets or sets the screen point a pan gesture started from, or null when no pan is in
 	///		progress.
 	/// </summary>
+	/// <remarks>
+	///		Replaces <c>DungeonDetailPage</c>'s former private field <c>PointF? _panAnchorScreen</c>.
+	/// </remarks>
 	public CanvasPoint? PanAnchorScreen { get; set; }
 
 	/// <summary>
 	///		Gets or sets the rotation applied to the ghost object the place tool previews.
 	/// </summary>
+	/// <remarks>
+	///		Replaces <c>DungeonDetailPage</c>'s former private field <c>_ghostRotation</c>.
+	/// </remarks>
 	public ObjectRotation GhostRotation { get; set; }
 
 	// -- Object interaction ------------------------------------------------------------------
@@ -129,51 +152,78 @@ public sealed class MapEditorState : INotifyPropertyChanged
 	///		Gets or sets the identifier of the object under the cursor — the canvas highlight that
 	///		follows it — or null when the cursor is over no object.
 	/// </summary>
+	/// <remarks>
+	///		Replaces <c>DungeonDetailPage</c>'s former private field <c>_hoveredObjectId</c>.
+	/// </remarks>
 	public Guid? HoveredObjectId { get; set; }
 
 	/// <summary>
 	///		Gets or sets the identifier of the selected object, the popup target set on click or
 	///		long press, or null when nothing is selected.
 	/// </summary>
+	/// <remarks>
+	///		Replaces <c>DungeonDetailPage</c>'s former private field <c>_selectedObjectId</c>.
+	/// </remarks>
 	public Guid? SelectedObjectId { get; set; }
 
 	/// <summary>
 	///		Gets or sets the hit zone guarding popup button dispatch, or null when no popup is shown.
 	/// </summary>
+	/// <remarks>
+	///		Replaces <c>DungeonDetailPage</c>'s former private field <c>RectF _popupBounds</c>.
+	/// </remarks>
 	public CanvasRect? PopupBounds { get; set; }
 
 	/// <summary>
 	///		Gets or sets the last screen point a touch was seen at, or null when none has been seen.
 	/// </summary>
+	/// <remarks>
+	///		Replaces <c>DungeonDetailPage</c>'s former private field <c>PointF _lastTouchPoint</c>.
+	/// </remarks>
 	public CanvasPoint? LastTouchPoint { get; set; }
 
 	/// <summary>
 	///		Gets the identifier of the object pressed but not yet disambiguated into a click or a
 	///		drag, or null when no press is pending.
 	/// </summary>
+	/// <remarks>
+	///		Replaces <c>DungeonDetailPage</c>'s former private field <c>_pendingObjectClickId</c>.
+	/// </remarks>
 	public Guid? PendingObjectClickId { get; private set; }
 
 	/// <summary>
 	///		Gets the screen point the pending object press started from, or null when no press is
 	///		pending.
 	/// </summary>
+	/// <remarks>
+	///		Replaces <c>DungeonDetailPage</c>'s former private field <c>PointF _objectDragAnchorScreen</c>.
+	/// </remarks>
 	public CanvasPoint? ObjectDragAnchorScreen { get; private set; }
 
 	/// <summary>
 	///		Gets a value indicating whether the pending object press has been promoted to a drag.
 	/// </summary>
+	/// <remarks>
+	///		Replaces <c>DungeonDetailPage</c>'s former private field <c>_isObjectDragConfirmed</c>.
+	/// </remarks>
 	public bool IsObjectDragConfirmed { get; private set; }
 
 	/// <summary>
 	///		Gets or sets the floor-absolute pixel position the dragged object is being previewed at,
 	///		or null when no drag preview is showing.
 	/// </summary>
+	/// <remarks>
+	///		Replaces <c>DungeonDetailPage</c>'s former private field <c>_objectDragTargetCanvas</c>.
+	/// </remarks>
 	public CanvasPoint? ObjectDragTargetCanvas { get; set; }
 
 	/// <summary>
 	///		Gets or sets a value indicating whether a long press has already been handled, which
 	///		prevents the end of the interaction re-triggering a click.
 	/// </summary>
+	/// <remarks>
+	///		Replaces <c>DungeonDetailPage</c>'s former private field <c>_objectLongPressHandled</c>.
+	/// </remarks>
 	public bool ObjectLongPressHandled { get; set; }
 
 	// -- Transitions -------------------------------------------------------------------------
