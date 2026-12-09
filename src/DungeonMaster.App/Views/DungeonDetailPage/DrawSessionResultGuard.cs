@@ -3,9 +3,7 @@ using DungeonMaster.App.Core.Map;
 namespace DungeonMaster.App.Views.DungeonDetail;
 
 /// <summary>
-///		Rejects a <see cref="DrawSessionResult"/> that does not describe a placement attempt the
-///		drawing session performed, so a leaked value is detected at the consumer rather than
-///		silently falling through the page's equality comparisons (MASTER-179).
+///		Rejects a <see cref="DrawSessionResult"/> that does not describe a placement attempt the drawing session performed, so a leaked value is detected at the consumer rather than silently falling through the page's equality comparisons (MASTER-179).
 /// </summary>
 internal static class DrawSessionResultGuard
 {

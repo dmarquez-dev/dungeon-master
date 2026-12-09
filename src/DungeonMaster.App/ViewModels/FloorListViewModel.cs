@@ -31,8 +31,8 @@ public partial class FloorListViewModel(
 	public ObservableCollection<FloorItem> Items { get; } = [];
 
 	/// <summary>
-	///		Clears and refills <see cref="Items"/> from a loaded detail projection. Called by the
-	///		composition root during load.
+	///		Clears and refills <see cref="Items"/> from a loaded detail projection.
+	///		Called by the composition root during load.
 	/// </summary>
 	/// <param name="dto">
 	///		The loaded dungeon detail, or <see langword="null"/> when no dungeon is loaded, in which case the collection is left empty.
@@ -86,9 +86,8 @@ public partial class FloorListViewModel(
 	}
 
 	/// <summary>
-	///		Replaces the element of <see cref="Items"/> at <paramref name="index"/> with a new item
-	///		mapped from <paramref name="floor"/>. Called by the composition root when it refreshes
-	///		one floor in place.
+	///		Replaces the element of <see cref="Items"/> at <paramref name="index"/> with a new item mapped from <paramref name="floor"/>.
+	///		Called by the composition root when it refreshes one floor in place.
 	/// </summary>
 	/// <remarks>
 	///		The indexer assignment raises exactly one <c>CollectionChanged</c>, with
@@ -188,8 +187,7 @@ public partial class FloorListViewModel(
 	}
 
 	/// <summary>
-	///		Updates the name, description, and notes of an existing floor, then refreshes that
-	///		floor in place so its cached projection carries the new values.
+	///		Updates the name, description, and notes of an existing floor, then refreshes that floor in place so its cached projection carries the new values.
 	/// </summary>
 	/// <param name="args">
 	///		The floor identifier and its new name, description, and notes.

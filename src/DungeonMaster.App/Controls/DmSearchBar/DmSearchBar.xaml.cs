@@ -2,9 +2,8 @@ namespace DungeonMaster.App.Controls;
 
 /// <summary>
 ///		A themed search bar control that wraps a native entry.
-///		Focus and blur are painted declaratively in DmSearchBar.xaml, not from here; see the
-///		comment there for why not a visual state. This class carries the
-///		<see cref="SearchText"/> binding and nothing else.
+///		Focus and blur are painted declaratively in DmSearchBar.xaml, not from here; see the comment there for why not a visual state.
+///		This class carries the <see cref="SearchText"/> binding and nothing else.
 /// </summary>
 public partial class DmSearchBar : ContentView
 {

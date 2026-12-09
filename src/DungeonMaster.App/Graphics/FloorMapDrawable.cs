@@ -11,8 +11,7 @@ using Microsoft.Maui.Storage;
 namespace DungeonMaster.App.Graphics;
 
 /// <summary>
-///		Renders the tile grid, area outlines, in-progress draw vertices, and phantom segment
-///		for the currently selected dungeon floor.
+///		Renders the tile grid, area outlines, in-progress draw vertices, and phantom segment for the currently selected dungeon floor.
 /// </summary>
 /// <remarks>
 ///		The drawable owns its own draw state. Callers do not reach into a collection on it; they ask
@@ -62,8 +61,7 @@ public sealed class FloorMapDrawable : IDrawable, IDisposable
 	}
 
 	/// <summary>
-	///		Initializes a new instance that reads its colours from <paramref name="paletteSource"/> and
-	///		loads its object images from the app package.
+	///		Initializes a new instance that reads its colours from <paramref name="paletteSource"/> and loads its object images from the app package.
 	/// </summary>
 	/// <param name="paletteSource">
 	///		Supplies the frame's colours.
@@ -79,9 +77,8 @@ public sealed class FloorMapDrawable : IDrawable, IDisposable
 	}
 
 	/// <summary>
-	///		Initializes a new instance from all three of its seams. The palette source is invoked once
-	///		per <see cref="Draw"/> call; the other two are invoked once per kind by
-	///		<see cref="PreloadObjectImagesAsync"/>.
+	///		Initializes a new instance from all three of its seams.
+	///		The palette source is invoked once per <see cref="Draw"/> call; the other two are invoked once per kind by <see cref="PreloadObjectImagesAsync"/>.
 	/// </summary>
 	/// <param name="paletteSource">
 	///		Supplies the frame's colours.
@@ -121,8 +118,8 @@ public sealed class FloorMapDrawable : IDrawable, IDisposable
 	public bool IsDisposed { get; private set; }
 
 	/// <summary>
-	///		Releases every cached object image. This is the teardown half of UIKIT-001 / MASTER-013:
-	///		the handles this drawable decoded are owned by it, and nothing else releases them.
+	///		Releases every cached object image.
+	///		This is the teardown half of UIKIT-001 / MASTER-013: the handles this drawable decoded are owned by it, and nothing else releases them.
 	/// </summary>
 	/// <remarks>
 	///		Idempotent, and never throws. After it runs the drawable stays usable in the degraded sense
@@ -146,9 +143,8 @@ public sealed class FloorMapDrawable : IDrawable, IDisposable
 	}
 
 	/// <summary>
-	///		Raised when a change to this drawable's state means the painted frame is now out of
-	///		date. The host subscribes once and calls <c>Invalidate()</c> on the view it is drawn
-	///		into; nothing else has to remember to.
+	///		Raised when a change to this drawable's state means the painted frame is now out of date.
+	///		The host subscribes once and calls <c>Invalidate()</c> on the view it is drawn into; nothing else has to remember to.
 	/// </summary>
 	/// <remarks>
 	///		The scalar rendering properties on this type deliberately do NOT raise it. Those are
@@ -270,8 +266,8 @@ public sealed class FloorMapDrawable : IDrawable, IDisposable
 	public Guid? ActiveAreaId { get; set; }
 
 	/// <summary>
-	///		When set, this area renders highlighted and all others render dimmed. It outranks
-	///		<see cref="ActiveAreaId"/>.
+	///		When set, this area renders highlighted and all others render dimmed.
+	///		It outranks <see cref="ActiveAreaId"/>.
 	/// </summary>
 	public Guid? HoveredAreaId { get; set; }
 
@@ -286,8 +282,7 @@ public sealed class FloorMapDrawable : IDrawable, IDisposable
 	public TilePoint? DragPreviewDelta { get; set; }
 
 	/// <summary>
-	///		Records a committed move offset for one area (not yet saved to the database), so the
-	///		area keeps rendering at its new position while the write completes.
+	///		Records a committed move offset for one area (not yet saved to the database), so the area keeps rendering at its new position while the write completes.
 	/// </summary>
 	/// <param name="areaId">
 	///		The area the offset applies to.
@@ -316,8 +311,7 @@ public sealed class FloorMapDrawable : IDrawable, IDisposable
 	}
 
 	/// <summary>
-	///		Adds a newly drawn outline that has not yet been persisted, so it is visible from the
-	///		moment it is closed rather than from the reload that follows the write.
+	///		Adds a newly drawn outline that has not yet been persisted, so it is visible from the moment it is closed rather than from the reload that follows the write.
 	/// </summary>
 	/// <param name="outline">
 	///		The closed outline polygon, in tile coordinates.
@@ -334,8 +328,7 @@ public sealed class FloorMapDrawable : IDrawable, IDisposable
 	}
 
 	/// <summary>
-	///		Drops every unpersisted outline, normally because the reload that now carries them has
-	///		completed.
+	///		Drops every unpersisted outline, normally because the reload that now carries them has completed.
 	/// </summary>
 	public void ClearGhostAreas()
 	{
@@ -404,8 +397,7 @@ public sealed class FloorMapDrawable : IDrawable, IDisposable
 	public Guid? DraggingObjectId { get; set; }
 
 	/// <summary>
-	///		Target position for the object being drag-moved, in canvas-space pixels (same coordinate space as
-	///		the bounding-box center stored on <see cref="PlacedObjectItem.Position"/>: absolute floor pixels).
+	///		Target position for the object being drag-moved, in canvas-space pixels (same coordinate space as the bounding-box center stored on <see cref="PlacedObjectItem.Position"/>: absolute floor pixels).
 	///		Null when no drag is in progress.
 	/// </summary>
 	public PointF? DraggingObjectTargetCanvas { get; set; }
@@ -519,8 +511,8 @@ public sealed class FloorMapDrawable : IDrawable, IDisposable
 	}
 
 	/// <summary>
-	///		The total tile offset an area renders at: its committed pending move plus, if it is the
-	///		one being dragged, the live drag delta. (0, 0) when neither applies.
+	///		The total tile offset an area renders at: its committed pending move plus, if it is the one being dragged, the live drag delta.
+	///		(0, 0) when neither applies.
 	/// </summary>
 	private (int Col, int Row) GetEffectiveOffset(Guid areaId)
 	{
@@ -603,9 +595,8 @@ public sealed class FloorMapDrawable : IDrawable, IDisposable
 			(screen.Y - PanOffset.Y) / ZoomLevel);
 
 	/// <summary>
-	///		Reads an already-decoded object image out of the cache. This is a pure dictionary lookup:
-	///		it opens no file, decodes nothing and starts no task, because it runs on the Draw path and
-	///		Draw runs on the UI thread for every frame.
+	///		Reads an already-decoded object image out of the cache.
+	///		This is a pure dictionary lookup: it opens no file, decodes nothing and starts no task, because it runs on the Draw path and Draw runs on the UI thread for every frame.
 	/// </summary>
 	/// <remarks>
 	///		The cache is filled by PreloadObjectImagesAsync. A miss, or a cached null left by a load that

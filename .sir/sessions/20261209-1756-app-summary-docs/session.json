@@ -1,0 +1,53 @@
+{
+  "id": "20261209-1756-app-summary-docs",
+  "name": "app-summary-docs",
+  "scope": "standard",
+  "status": "WRAPPED",
+  "integration": "pr",
+  "branchType": "docs",
+  "brief": "Bring every <summary> element in the tracked src/DungeonMaster.App C# files to the dotnet-format section 9 form (open tag, one /// plus two-tab line per sentence ending in a period, close tag), 145 of 460 summaries in 41 of 79 files at 14c8570, and wrap ObjectPackRegistry.LoadPackAsync's one-line two-parameter declaration as section 3 requires. Record MapEditorState's old-field-to-new-property provenance, held until now only in a frozen 2026-08-27 contract, in that type's own doc comments, in section 9 form, citing no session path. Doc comments only, plus that one declaration wrap: no behaviour change and no human checks. Done when the census prints 0 with its controls, touched files' non-/// lines are unchanged apart from the wrap, the solution builds with 0 warnings, every suite passes with unchanged totals, and both backlog rows close at Gate 3.",
+  "started": "2026-12-09T17:56:55Z",
+  "ended": "2026-12-09T19:39:38Z",
+  "parent": null,
+  "children": [],
+  "runs": [
+    {
+      "phase": "discuss",
+      "cc": "99020709-ae5a-415b-9a16-6ff3498f361f",
+      "sir": "1.0.62",
+      "started": "2026-12-09T17:56:55Z",
+      "ended": "2026-12-09T18:00:47Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "spec",
+      "cc": "052bdb32-d40a-49b8-896c-000bb618a800",
+      "sir": "1.0.62",
+      "started": "2026-12-09T18:01:48Z",
+      "ended": "2026-12-09T18:38:09Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "implement",
+      "cc": "12495b57-d845-49cc-bf94-59ac829b5a80",
+      "sir": "1.0.62",
+      "started": "2026-12-09T18:41:25Z",
+      "ended": "2026-12-09T19:15:24Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "review",
+      "cc": "0c6ccf20-4d4c-4bac-9362-73ec8bcdd3a9",
+      "sir": "1.0.62",
+      "started": "2026-12-09T19:20:44Z",
+      "ended": "2026-12-09T19:39:38Z",
+      "outcome": "complete"
+    }
+  ],
+  "pushed": true,
+  "metrics": {
+    "userInteractions": 3,
+    "escalationsRaised": 0,
+    "reviewRounds": 0
+  }
+}

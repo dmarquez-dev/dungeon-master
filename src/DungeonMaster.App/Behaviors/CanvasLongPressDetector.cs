@@ -3,8 +3,7 @@ using DungeonMaster.App.Core.Timing;
 namespace DungeonMaster.App.Behaviors;
 
 /// <summary>
-///		Raises <see cref="LongPressed"/> for a canvas press held past the long-press delay and not
-///		yet released.
+///		Raises <see cref="LongPressed"/> for a canvas press held past the long-press delay and not yet released.
 /// </summary>
 /// <remarks>
 ///		<para>
@@ -31,17 +30,15 @@ public sealed class CanvasLongPressDetector : IDisposable
 	private readonly ILongPressTimer _timer;
 
 	/// <summary>
-	///		Whether a press is down. Written by <see cref="TouchStarted"/> / <see cref="TouchEnded"/>
-	///		on the UI thread and read in <see cref="OnElapsed"/>, which the timer raises on that same
-	///		thread - one thread, both accesses.
+	///		Whether a press is down.
+	///		Written by <see cref="TouchStarted"/> / <see cref="TouchEnded"/> on the UI thread and read in <see cref="OnElapsed"/>, which the timer raises on that same thread - one thread, both accesses.
 	/// </summary>
 	private bool _active;
 
 	private bool _disposed;
 
 	/// <summary>
-	///		Initializes a new instance of the <see cref="CanvasLongPressDetector"/> class over the
-	///		supplied timer, which it owns and disposes.
+	///		Initializes a new instance of the <see cref="CanvasLongPressDetector"/> class over the supplied timer, which it owns and disposes.
 	/// </summary>
 	/// <param name="timer">
 	///		The one-shot delay.

@@ -1,8 +1,7 @@
 namespace DungeonMaster.App;
 
 /// <summary>
-///		Selects the SQLite file the application migrates and opens, from the in-process override,
-///		the <c>--database-path</c> launch switch, or the default location, in that order.
+///		Selects the SQLite file the application migrates and opens, from the in-process override, the <c>--database-path</c> launch switch, or the default location, in that order.
 /// </summary>
 /// <remarks>
 ///		<para>
@@ -19,8 +18,8 @@ namespace DungeonMaster.App;
 public static class DatabasePathSelection
 {
 	/// <summary>
-	///		The launch switch whose following argument is the database path. Compared
-	///		<see cref="StringComparison.OrdinalIgnoreCase"/>.
+	///		The launch switch whose following argument is the database path.
+	///		Compared <see cref="StringComparison.OrdinalIgnoreCase"/>.
 	/// </summary>
 	public const string SwitchName = "--database-path";
 

@@ -6,11 +6,8 @@ using DungeonMaster.Domain.Entities.Floors;
 namespace DungeonMaster.App.Views.DungeonDetail;
 
 /// <summary>
-///		The 48x48 object thumbnail rendered by both <see cref="ObjectPaletteView"/> and
-///		<see cref="SecondaryPaletteView"/>. The two palettes show the same chip in two places, so
-///		its frame, its image-or-initial content, its two text alternatives and its hover treatment
-///		live here rather than being restated per view, where they had already drifted apart twice
-///		— once in the hover colours, and once in a one-unit image inset.
+///		The 48x48 object thumbnail rendered by both <see cref="ObjectPaletteView"/> and <see cref="SecondaryPaletteView"/>.
+///		The two palettes show the same chip in two places, so its frame, its image-or-initial content, its two text alternatives and its hover treatment live here rather than being restated per view, where they had already drifted apart twice — once in the hover colours, and once in a one-unit image inset.
 /// </summary>
 internal static class PaletteThumb
 {
@@ -31,8 +28,7 @@ internal static class PaletteThumb
 		new(DmTheme.Gold);
 
 	/// <summary>
-	///		Adds the hand cursor and the pointer-enter/exit surface and stroke swap to a
-	///		thumbnail chip.
+	///		Adds the hand cursor and the pointer-enter/exit surface and stroke swap to a thumbnail chip.
 	/// </summary>
 	/// <param name="border">
 	///		The chip to attach the hover treatment to.
@@ -70,9 +66,7 @@ internal static class PaletteThumb
 	private const double ImageInset = 2;
 
 	/// <summary>
-	///		Builds the empty 48x48 chip both palettes frame their content with: the surface, the
-	///		hairline stroke and the tight corner radius, and nothing that depends on what is
-	///		inside it.
+	///		Builds the empty 48x48 chip both palettes frame their content with: the surface, the hairline stroke and the tight corner radius, and nothing that depends on what is inside it.
 	/// </summary>
 	/// <param name="content">
 	///		The view to place inside the chip.
@@ -102,8 +96,7 @@ internal static class PaletteThumb
 	}
 
 	/// <summary>
-	///		Builds the object thumbnail chip: the shared frame, the object's image or its initial,
-	///		both text alternatives, the tap target and the hover treatment.
+	///		Builds the object thumbnail chip: the shared frame, the object's image or its initial, both text alternatives, the tap target and the hover treatment.
 	/// </summary>
 	/// <param name="kind">
 	///		The object the chip stands for.

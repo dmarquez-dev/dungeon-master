@@ -3,8 +3,7 @@ using DungeonMaster.Application.Common.Results;
 namespace DungeonMaster.App.ViewModels;
 
 /// <summary>
-///		What a child view model needs from the dungeon-detail composition root: which dungeon is
-///		loaded, how to refresh one floor of it or reload all of it, and where to put a failure.
+///		What a child view model needs from the dungeon-detail composition root: which dungeon is loaded, how to refresh one floor of it or reload all of it, and where to put a failure.
 /// </summary>
 /// <remarks>
 ///		<para>
@@ -31,16 +30,14 @@ namespace DungeonMaster.App.ViewModels;
 public interface IDungeonEditingContext
 {
 	/// <summary>
-	///		Gets the identifier of the loaded dungeon, or <see cref="Guid.Empty"/> when none is
-	///		loaded. This is the single source of the dungeon identifier: no command argument
-	///		record carries one, so no caller can hand a command an identifier that disagrees with
-	///		the dungeon actually on screen.
+	///		Gets the identifier of the loaded dungeon, or <see cref="Guid.Empty"/> when none is loaded.
+	///		This is the single source of the dungeon identifier: no command argument record carries one, so no caller can hand a command an identifier that disagrees with the dungeon actually on screen.
 	/// </summary>
 	Guid DungeonId { get; }
 
 	/// <summary>
-	///		Reports whether no dungeon is loaded. When this returns <see langword="true"/> the
-	///		caller must abandon the operation; the error message has already been set.
+	///		Reports whether no dungeon is loaded.
+	///		When this returns <see langword="true"/> the caller must abandon the operation; the error message has already been set.
 	/// </summary>
 	/// <returns>
 	///		<see langword="true"/> when no dungeon is loaded and the operation must not proceed;
@@ -49,9 +46,7 @@ public interface IDungeonEditingContext
 	bool NoDungeonIsLoaded();
 
 	/// <summary>
-	///		Sets the error message from a failed <paramref name="result"/> through
-	///		<c>ResultMessage.ForFailure</c>, which is the single mapping that reads
-	///		<c>ErrorCategory</c>.
+	///		Sets the error message from a failed <paramref name="result"/> through <c>ResultMessage.ForFailure</c>, which is the single mapping that reads <c>ErrorCategory</c>.
 	/// </summary>
 	/// <param name="result">
 	///		The failed result whose message is to be shown.
@@ -59,14 +54,12 @@ public interface IDungeonEditingContext
 	void ReportFailure(Result result);
 
 	/// <summary>
-	///		Clears the error message, so a new operation does not run under the previous
-	///		operation's failure text.
+	///		Clears the error message, so a new operation does not run under the previous operation's failure text.
 	/// </summary>
 	void ClearError();
 
 	/// <summary>
-	///		Re-runs the dungeon detail query for <see cref="DungeonId"/> and repopulates every
-	///		child view model.
+	///		Re-runs the dungeon detail query for <see cref="DungeonId"/> and repopulates every child view model.
 	/// </summary>
 	/// <remarks>
 	///		Only the membership- and header-shaped mutations await this directly, and each states
@@ -80,9 +73,7 @@ public interface IDungeonEditingContext
 	Task ReloadAsync();
 
 	/// <summary>
-	///		Re-reads the one floor identified by <paramref name="floorId"/> and replaces it in
-	///		place, both in the floor list and in the loaded detail projection, leaving every other
-	///		floor untouched.
+	///		Re-reads the one floor identified by <paramref name="floorId"/> and replaces it in place, both in the floor list and in the loaded detail projection, leaving every other floor untouched.
 	/// </summary>
 	/// <remarks>
 	///		Every successful floor-scoped mutation awaits this before returning. When the floor

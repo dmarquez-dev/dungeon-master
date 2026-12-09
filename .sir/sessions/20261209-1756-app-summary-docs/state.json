@@ -1,0 +1,39 @@
+{
+  "session": "20261209-1756-app-summary-docs",
+  "updatedAt": "2026-12-09T19:39:38Z",
+  "worktree": "C:/dm-wt/20261209-1756-app-summary-docs",
+  "branch": "docs/app-summary-docs",
+  "verification": [
+    {
+      "command": "dotnet build C:/dm-wt/20261209-1756-app-summary-docs/src/DungeonMaster.sln",
+      "runnable": true,
+      "probe": "Build succeeded. 0 Warning(s) 0 Error(s), exit=0"
+    },
+    {
+      "command": "dotnet test C:/dm-wt/20261209-1756-app-summary-docs/src/DungeonMaster.sln --no-build",
+      "runnable": true,
+      "probe": "Passed! App.UnitTests 238/238, DungeonMaster.Tests 1065/1065, App.Tests 150/150, exit=0"
+    },
+    {
+      "command": "dotnet build C:/dm-wt/20261209-1756-app-summary-docs/src/DungeonMaster.App/DungeonMaster.App.csproj --no-incremental -p:GenerateDocumentationFile=true -p:TreatWarningsAsErrors=false",
+      "runnable": true,
+      "probe": "exit=0, 93 Warning(s) 0 Error(s); every diagnostic CS1591: 37 distinct sites in DungeonMaster.Domain, 56 in DungeonMaster.App all under obj\\Debug, 0 in App source"
+    }
+  ],
+  "tasks": [
+    { "id": "T1", "status": "done", "startRef": "14c8570f65d6a7144be7eabfd1743fce4c7aa036", "model": "opus", "revisionRounds": 0, "commit": "f0c36dba987577c77b06d7947f13dca72d92ddc5" },
+    { "id": "T2", "status": "done", "startRef": "14c8570f65d6a7144be7eabfd1743fce4c7aa036", "model": "opus", "revisionRounds": 0, "commit": "23ba55a8c8b9632e9ff22533c5816d7c12572155" },
+    { "id": "T3", "status": "done", "startRef": "14c8570f65d6a7144be7eabfd1743fce4c7aa036", "model": "opus", "revisionRounds": 0, "commit": "eb53dae7d5875b025903e19c908d9b515f75e2f9" },
+    { "id": "T4", "status": "done", "startRef": "14c8570f65d6a7144be7eabfd1743fce4c7aa036", "model": "opus", "revisionRounds": 0, "commit": "492a09d40c8b08fa48ed6024d384d6eb3de1f774" },
+    { "id": "T5", "status": "done", "startRef": "14c8570f65d6a7144be7eabfd1743fce4c7aa036", "model": "opus", "revisionRounds": 0, "commit": "d75b6cea546ba271cf39620f5d094632e0557274" },
+    { "id": "T6", "status": "done", "startRef": "14c8570f65d6a7144be7eabfd1743fce4c7aa036", "model": "opus", "revisionRounds": 0, "commit": "d3622d9b54ee79fcc12e0a60f0708067c5bb866d" },
+    { "id": "T7", "status": "done", "startRef": "d3622d9b54ee79fcc12e0a60f0708067c5bb866d", "model": "opus", "revisionRounds": 0 }
+  ],
+  "escalations": [],
+  "amendments": [],
+  "metrics": {
+    "userInteractions": 3,
+    "escalationsRaised": 0,
+    "reviewRounds": 0
+  }
+}

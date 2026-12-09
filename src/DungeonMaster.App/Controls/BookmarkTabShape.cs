@@ -1,8 +1,7 @@
 namespace DungeonMaster.App.Controls;
 
 /// <summary>
-///		An <see cref="IShape"/> that draws a bookmark ribbon: a rectangle with an
-///		upward triangular notch cut into the centre of its bottom edge.
+///		An <see cref="IShape"/> that draws a bookmark ribbon: a rectangle with an upward triangular notch cut into the centre of its bottom edge.
 /// </summary>
 /// <remarks>
 ///		The path is computed from the measured bounds rather than being a fixed

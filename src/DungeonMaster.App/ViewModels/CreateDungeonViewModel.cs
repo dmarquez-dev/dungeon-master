@@ -36,9 +36,7 @@ public partial class CreateDungeonViewModel(
 	public partial string? ErrorMessage { get; set; }
 
 	/// <summary>
-	///		Gets or sets the form's outcome: <see langword="null"/> while the form is still open,
-	///		<see langword="true"/> once a dungeon has been created, and <see langword="false"/>
-	///		once the user has cancelled.
+	///		Gets or sets the form's outcome: <see langword="null"/> while the form is still open, <see langword="true"/> once a dungeon has been created, and <see langword="false"/> once the user has cancelled.
 	/// </summary>
 	/// <remarks>
 	///		This is the form's ONE outcome channel, replacing the pair of events the popup used to
@@ -52,8 +50,7 @@ public partial class CreateDungeonViewModel(
 	private bool CanCreate() => !string.IsNullOrWhiteSpace(Name);
 
 	/// <summary>
-	///		Sends <see cref="CreateDungeonCommand"/> and states <see cref="Outcome"/> as
-	///		<see langword="true"/> on success.
+	///		Sends <see cref="CreateDungeonCommand"/> and states <see cref="Outcome"/> as <see langword="true"/> on success.
 	///		A create clears the previous error when it starts, so a stale message from an earlier failed create is not shown while this one is pending or after it succeeds.
 	/// </summary>
 	[RelayCommand(CanExecute = nameof(CanCreate))]
@@ -78,8 +75,7 @@ public partial class CreateDungeonViewModel(
 	}
 
 	/// <summary>
-	///		States <see cref="Outcome"/> as <see langword="false"/> to signal the popup should be
-	///		closed without saving.
+	///		States <see cref="Outcome"/> as <see langword="false"/> to signal the popup should be closed without saving.
 	/// </summary>
 	[RelayCommand]
 	private void Cancel() =>

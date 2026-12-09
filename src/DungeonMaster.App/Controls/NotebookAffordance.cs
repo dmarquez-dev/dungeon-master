@@ -3,8 +3,7 @@ using DungeonMaster.App.Theme;
 namespace DungeonMaster.App.Controls;
 
 /// <summary>
-///		Paints a sidebar row's notebook button to show whether the entity behind it has authored
-///		content, and writes the matching screen-reader description.
+///		Paints a sidebar row's notebook button to show whether the entity behind it has authored content, and writes the matching screen-reader description.
 /// </summary>
 /// <remarks>
 ///		<para>

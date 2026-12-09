@@ -3,8 +3,7 @@ using DungeonMaster.App.Theme;
 namespace DungeonMaster.App.Controls;
 
 /// <summary>
-///		A draggable parchment notebook for authoring a dungeon, floor, or area's name,
-///		read-aloud description, and DM-only notes.
+///		A draggable parchment notebook for authoring a dungeon, floor, or area's name, read-aloud description, and DM-only notes.
 /// </summary>
 /// <remarks>
 ///		The notebook autosaves: typing marks it unsaved, a short pause commits, and unfocusing
@@ -57,8 +56,7 @@ public partial class NotebookView : ContentView
 	private const float UnselectedFoldFactor = 0.78f;
 
 	/// <summary>
-	///		One ribbon's two fold gradients — selected and unselected — built on first use and
-	///		reused for every later selection change.
+	///		One ribbon's two fold gradients — selected and unselected — built on first use and reused for every later selection change.
 	/// </summary>
 	/// <remarks>
 	///		<para>
@@ -145,8 +143,7 @@ public partial class NotebookView : ContentView
 	private double _dragOriginY;
 
 	/// <summary>
-	///		Gets the identifier of the entity the notebook is currently open on,
-	///		or <see langword="null"/> when the notebook is closed.
+	///		Gets the identifier of the entity the notebook is currently open on, or <see langword="null"/> when the notebook is closed.
 	/// </summary>
 	/// <remarks>
 	///		The host page uses this to close the notebook when its entity disappears after a reload.
@@ -400,8 +397,7 @@ public partial class NotebookView : ContentView
 	}
 
 	/// <summary>
-	///		Moves a ribbon to its new height, sliding when the user drove the change and snapping
-	///		when the notebook is being set up.
+	///		Moves a ribbon to its new height, sliding when the user drove the change and snapping when the notebook is being set up.
 	/// </summary>
 	private static void SetRibbonHeight(Border ribbon, double height, bool animate)
 	{
@@ -425,8 +421,7 @@ public partial class NotebookView : ContentView
 	}
 
 	/// <summary>
-	///		Builds one ribbon's fold gradient from the theme colour named by
-	///		<paramref name="colorKey"/>, darkened toward its foot by <paramref name="foldFactor"/>.
+	///		Builds one ribbon's fold gradient from the theme colour named by <paramref name="colorKey"/>, darkened toward its foot by <paramref name="foldFactor"/>.
 	/// </summary>
 	private static Brush BuildRibbonBrush(string colorKey, float foldFactor)
 	{

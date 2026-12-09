@@ -39,9 +39,8 @@ public partial class DungeonHeaderViewModel(
 	public partial string? DungeonNotes { get; set; }
 
 	/// <summary>
-	///		Sets the three editable fields from a loaded detail projection. Called by the
-	///		composition root during load, before it publishes the projection itself, so a handler
-	///		reacting to the projection reads fields that already carry the new values.
+	///		Sets the three editable fields from a loaded detail projection.
+	///		Called by the composition root during load, before it publishes the projection itself, so a handler reacting to the projection reads fields that already carry the new values.
 	/// </summary>
 	/// <param name="dto">
 	///		The loaded dungeon detail, or <see langword="null"/> when no dungeon is loaded.
@@ -54,8 +53,7 @@ public partial class DungeonHeaderViewModel(
 	}
 
 	/// <summary>
-	///		Persists the current values of <see cref="DungeonName"/>, <see cref="DungeonDescription"/>,
-	///		and <see cref="DungeonNotes"/>, then reloads the dungeon detail.
+	///		Persists the current values of <see cref="DungeonName"/>, <see cref="DungeonDescription"/>, and <see cref="DungeonNotes"/>, then reloads the dungeon detail.
 	/// </summary>
 	/// <remarks>
 	///		WHY THIS RELOADS THE WHOLE DETAIL rather than refreshing one floor: the save changes the

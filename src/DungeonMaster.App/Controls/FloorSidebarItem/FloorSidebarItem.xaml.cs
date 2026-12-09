@@ -6,8 +6,7 @@ using DungeonMaster.App.Theme;
 namespace DungeonMaster.App.Controls;
 
 /// <summary>
-///		A sidebar list item that represents a dungeon floor, supporting inline name editing, area management,
-///		expand/collapse toggling, and drag-and-drop reordering.
+///		A sidebar list item that represents a dungeon floor, supporting inline name editing, area management, expand/collapse toggling, and drag-and-drop reordering.
 /// </summary>
 public partial class FloorSidebarItem : ContentView
 {
@@ -33,10 +32,7 @@ public partial class FloorSidebarItem : ContentView
 
 	/// <summary>
 	///		Identifies the <see cref="IsExpanded"/> bindable property.
-	///		This replaces the private <c>_isExpanded</c> field the appearance used to hang off
-	///		(MASTER-098): a bindable property is a valid binding target, is settable through a style,
-	///		and is monitorable for change, which is what lets the FloorStates group in the XAML own
-	///		the expanded appearance and the three IsVisible bindings own the disclosure.
+	///		This replaces the private <c>_isExpanded</c> field the appearance used to hang off (MASTER-098): a bindable property is a valid binding target, is settable through a style, and is monitorable for change, which is what lets the FloorStates group in the XAML own the expanded appearance and the three IsVisible bindings own the disclosure.
 	/// </summary>
 	public static readonly BindableProperty IsExpandedProperty =
 		BindableProperty.Create(
@@ -128,14 +124,12 @@ public partial class FloorSidebarItem : ContentView
 	public event EventHandler? DragEnded;
 
 	/// <summary>
-	///		Raised on every drag-over of this item's drop zone, carrying the platform's drag
-	///		arguments so the page can read the pointer position and the dragged floor's payload.
+	///		Raised on every drag-over of this item's drop zone, carrying the platform's drag arguments so the page can read the pointer position and the dragged floor's payload.
 	/// </summary>
 	public event EventHandler<DragEventArgs>? DragOverReceived;
 
 	/// <summary>
-	///		Raised first thing on every drop on this item, before the reorder is decided and
-	///		whatever the decision is, so the page can end the drag's visual state.
+	///		Raised first thing on every drop on this item, before the reorder is decided and whatever the decision is, so the page can end the drag's visual state.
 	/// </summary>
 	public event EventHandler? DropReceived;
 
@@ -168,34 +162,26 @@ public partial class FloorSidebarItem : ContentView
 	}
 
 	/// <summary>
-	///		Gets a value indicating whether any focusable descendant of this floor card currently
-	///		holds keyboard focus — the chevron, the notebook and delete buttons, the name entry, or
-	///		anything in the area list below them.
-	///		<para>
-	///		Walked on every read off each descendant's own IsFocused, so it cannot go stale against
-	///		them. A stored copy would be two owners of one fact — the defect MASTER-098 took out of
-	///		this file — and the frontend discipline requires derived values to be computed, never
-	///		stored. DmCard tracks the same fact with a counter fed by Focused/Unfocused events; that
-	///		shape is deliberately NOT copied here, because the counter is the stored copy this
-	///		control must not have.
-	///		</para>
-	///		<para>
-	///		<c>DungeonDetailPage</c> reads this to gate its Ctrl+Up / Ctrl+Down reorder route, which
-	///		fires only while exactly one floor card reports focus. The gate is the CARD and not the
-	///		drag handle because the handle is a Label again (contract C1 amendment A1) and a Label
-	///		takes no keyboard focus on WinUI; MASTER-164 already made every card reachable by Tab
-	///		through ExpandToggle, which is what the route rests on now.
-	///		</para>
+	///		Gets a value indicating whether any focusable descendant of this floor card currently holds keyboard focus — the chevron, the notebook and delete buttons, the name entry, or anything in the area list below them.
 	/// </summary>
+	/// <remarks>
+	///		<para>
+	///		Walked on every read off each descendant's own IsFocused, so it cannot go stale against them.
+	///		A stored copy would be two owners of one fact — the defect MASTER-098 took out of this file — and the frontend discipline requires derived values to be computed, never stored.
+	///		DmCard tracks the same fact with a counter fed by Focused/Unfocused events; that shape is deliberately NOT copied here, because the counter is the stored copy this control must not have.
+	///		</para>
+	///		<para>
+	///		<c>DungeonDetailPage</c> reads this to gate its Ctrl+Up / Ctrl+Down reorder route, which fires only while exactly one floor card reports focus.
+	///		The gate is the CARD and not the drag handle because the handle is a Label again (contract C1 amendment A1) and a Label takes no keyboard focus on WinUI; MASTER-164 already made every card reachable by Tab through ExpandToggle, which is what the route rests on now.
+	///		</para>
+	/// </remarks>
 	public bool ContainsKeyboardFocus => HasFocusedDescendant(this);
 
 	/// <summary>
 	///		Gets or sets a value indicating whether this floor's area list is shown.
-	///		Expanding is the only route to a floor's areas, so this is also what the page means by
-	///		selecting a floor. Nothing in this control writes it: <c>DungeonDetailPage</c>'s floor
-	///		row template binds it one way to whether this floor is the editor state's selected floor,
-	///		and a local write would displace that binding. A tap or a chevron click raises
-	///		<see cref="SelectRequested"/> instead and lets the owner decide.
+	///		Expanding is the only route to a floor's areas, so this is also what the page means by selecting a floor.
+	///		Nothing in this control writes it: <c>DungeonDetailPage</c>'s floor row template binds it one way to whether this floor is the editor state's selected floor, and a local write would displace that binding.
+	///		A tap or a chevron click raises <see cref="SelectRequested"/> instead and lets the owner decide.
 	/// </summary>
 	public bool IsExpanded
 	{
@@ -204,10 +190,8 @@ public partial class FloorSidebarItem : ContentView
 	}
 
 	/// <summary>
-	///		Gets or sets the identifier of the area the editor state has focused, or
-	///		<see langword="null"/> when none is. Each area row's <see cref="AreaSidebarItem.IsSelected"/>
-	///		is bound one way to whether its own area carries this identifier, so this value is the
-	///		only input to that appearance and no method here pushes it into a row.
+	///		Gets or sets the identifier of the area the editor state has focused, or <see langword="null"/> when none is.
+	///		Each area row's <see cref="AreaSidebarItem.IsSelected"/> is bound one way to whether its own area carries this identifier, so this value is the only input to that appearance and no method here pushes it into a row.
 	/// </summary>
 	public Guid? FocusedAreaId
 	{
@@ -217,11 +201,9 @@ public partial class FloorSidebarItem : ContentView
 
 	/// <summary>
 	///		Gets or sets the command each area row invokes with its own area when the user taps it.
-	///		These five commands are what replaced the five Area* events this control used to declare
-	///		(MASTER-099). Each was a pass-through republication of an identically-shaped event on
-	///		<see cref="AreaSidebarItem"/>, re-wired as five closures per child on every
-	///		<see cref="Floor"/> assignment. The area rows now read these straight off this control
-	///		through the item template, so nothing here forwards anything.
+	///		These five commands are what replaced the five Area* events this control used to declare (MASTER-099).
+	///		Each was a pass-through republication of an identically-shaped event on <see cref="AreaSidebarItem"/>, re-wired as five closures per child on every <see cref="Floor"/> assignment.
+	///		The area rows now read these straight off this control through the item template, so nothing here forwards anything.
 	/// </summary>
 	public ICommand? AreaSelectCommand
 	{
@@ -311,27 +293,22 @@ public partial class FloorSidebarItem : ContentView
 	}
 
 	/// <summary>
-	///		Moves keyboard focus to this floor card's reorder affordance — the expand chevron, which
-	///		is the element on this card that reliably takes keyboard focus on WinUI.
-	///		Focus is an ACTION, not appearance state, so it is a method and not a bindable property —
-	///		and the chevron lives inside this control's template, so the page has no other handle on
-	///		it. It is the one public method this control keeps, and it does not reopen MASTER-098,
-	///		whose direction is that APPEARANCE state be bindable rather than driven by imperative
-	///		setters: it moves focus and sets no appearance state.
-	///		<para>
-	///		The page calls this after a keyboard reorder completes. A reorder is a full reload, which
-	///		empties and refills the floor list's templated BindableLayout, so every card is a new
-	///		instance and the element that held focus is destroyed by the very reorder the user just
-	///		performed; without this the route would work exactly once. It worked on repeat in
-	///		observation pass O1 and must not regress.
-	///		</para>
-	///		<para>
-	///		It targets the chevron and NOT the drag handle, which contract C1 amendment A1 reverted
-	///		to a Label. A1 discloses the behaviour change this carries: a user who pressed Ctrl+arrow
-	///		with focus on the delete button lands on the chevron afterwards rather than back on
-	///		delete. Predictable and announced beats focus lost to the top of the page.
-	///		</para>
+	///		Moves keyboard focus to this floor card's reorder affordance — the expand chevron, which is the element on this card that reliably takes keyboard focus on WinUI.
+	///		Focus is an ACTION, not appearance state, so it is a method and not a bindable property — and the chevron lives inside this control's template, so the page has no other handle on it.
+	///		It is the one public method this control keeps, and it does not reopen MASTER-098, whose direction is that APPEARANCE state be bindable rather than driven by imperative setters: it moves focus and sets no appearance state.
 	/// </summary>
+	/// <remarks>
+	///		<para>
+	///		The page calls this after a keyboard reorder completes.
+	///		A reorder is a full reload, which empties and refills the floor list's templated BindableLayout, so every card is a new instance and the element that held focus is destroyed by the very reorder the user just performed; without this the route would work exactly once.
+	///		It worked on repeat in observation pass O1 and must not regress.
+	///		</para>
+	///		<para>
+	///		It targets the chevron and NOT the drag handle, which contract C1 amendment A1 reverted to a Label.
+	///		A1 discloses the behaviour change this carries: a user who pressed Ctrl+arrow with focus on the delete button lands on the chevron afterwards rather than back on delete.
+	///		Predictable and announced beats focus lost to the top of the page.
+	///		</para>
+	/// </remarks>
 	public void FocusReorderAffordance()
 	{
 		// THE TYPE ANNOTATION IS A GUARD, not a style choice, and it is the same guard
@@ -402,9 +379,8 @@ public partial class FloorSidebarItem : ContentView
 	}
 
 	/// <summary>
-	///		Selects the visual state that the current expanded, drag-over and hover flags together
-	///		mean. This method is the ONE owner of that decision: the states themselves say what each
-	///		looks like, and nothing else in this control writes a colour.
+	///		Selects the visual state that the current expanded, drag-over and hover flags together mean.
+	///		This method is the ONE owner of that decision: the states themselves say what each looks like, and nothing else in this control writes a colour.
 	/// </summary>
 	private void UpdateVisualState() =>
 		VisualStateManager.GoToState(

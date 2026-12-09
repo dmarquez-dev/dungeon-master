@@ -8,8 +8,7 @@ namespace DungeonMaster.App.Services.Platform;
 internal static partial class PlatformCanvasCursor
 {
 	/// <summary>
-	///		The non-public <c>Microsoft.UI.Xaml.UIElement.ProtectedCursor</c> property, resolved
-	///		ONCE for the process rather than on every pointer event.
+	///		The non-public <c>Microsoft.UI.Xaml.UIElement.ProtectedCursor</c> property, resolved ONCE for the process rather than on every pointer event.
 	/// </summary>
 	/// <remarks>
 	///		Null when the running WinUI version no longer exposes the member. That is reported by
