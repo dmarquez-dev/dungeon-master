@@ -1,8 +1,7 @@
 namespace DungeonMaster.App.Services.Navigation;
 
 /// <summary>
-///		Shell navigation, behind an interface so a view model can be exercised without a live
-///		Shell.
+///		Shell navigation, behind an interface so a view model can be exercised without a live Shell.
 /// </summary>
 public interface INavigationService
 {

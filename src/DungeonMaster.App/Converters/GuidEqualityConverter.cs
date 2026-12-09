@@ -3,19 +3,14 @@ using System.Globalization;
 namespace DungeonMaster.App.Converters;
 
 /// <summary>
-///		Converts two bound values to a <see cref="bool"/> indicating whether they are the same
-///		<see cref="Guid"/>. Used by the sidebar's multi-bindings that derive a row's expanded or
-///		selected state from the editor state, so that state is computed from its one owner rather
-///		than stored on the row (MASTER-098).
+///		Converts two bound values to a <see cref="bool"/> indicating whether they are the same <see cref="Guid"/>.
+///		Used by the sidebar's multi-bindings that derive a row's expanded or selected state from the editor state, so that state is computed from its one owner rather than stored on the row (MASTER-098).
 /// </summary>
 public sealed class GuidEqualityConverter : IMultiValueConverter
 {
 	/// <summary>
-	///		Converts the bound values to <see langword="true"/> when there are exactly two and both
-	///		are equal <see cref="Guid"/> values; otherwise <see langword="false"/>. A
-	///		<see langword="null"/>, a <see cref="BindableProperty.UnsetValue"/> or any non-Guid value
-	///		is never equal to anything, so an unresolved path or a cleared selection reads as not
-	///		selected.
+	///		Converts the bound values to <see langword="true"/> when there are exactly two and both are equal <see cref="Guid"/> values; otherwise <see langword="false"/>.
+	///		A <see langword="null"/>, a <see cref="BindableProperty.UnsetValue"/> or any non-Guid value is never equal to anything, so an unresolved path or a cleared selection reads as not selected.
 	/// </summary>
 	/// <param name="values">
 	///		The values produced by the child bindings, in declaration order.
@@ -43,8 +38,7 @@ public sealed class GuidEqualityConverter : IMultiValueConverter
 	}
 
 	/// <summary>
-	///		Back-conversion is not meaningful for this converter, which is used only in one-way
-	///		bindings, so it is inert rather than throwing.
+	///		Back-conversion is not meaningful for this converter, which is used only in one-way bindings, so it is inert rather than throwing.
 	/// </summary>
 	/// <param name="value">
 	///		The value produced by the binding target; unused.

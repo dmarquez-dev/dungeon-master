@@ -5,8 +5,8 @@ using Microsoft.Maui.Dispatching;
 namespace DungeonMaster.App.Behaviors;
 
 /// <summary>
-///		<see cref="ILongPressTimer"/> over <c>IDispatcher.CreateTimer()</c>. The tick arrives on the
-///		UI thread, so the pressed flag its consumers guard is written and read on one thread.
+///		<see cref="ILongPressTimer"/> over <c>IDispatcher.CreateTimer()</c>.
+///		The tick arrives on the UI thread, so the pressed flag its consumers guard is written and read on one thread.
 /// </summary>
 /// <remarks>
 ///		<para>
@@ -30,8 +30,7 @@ public sealed class DispatcherLongPressTimer : ILongPressTimer
 	private bool _disposed;
 
 	/// <summary>
-	///		Initializes a new instance of the <see cref="DispatcherLongPressTimer"/> class over the
-	///		supplied dispatcher's timer.
+	///		Initializes a new instance of the <see cref="DispatcherLongPressTimer"/> class over the supplied dispatcher's timer.
 	/// </summary>
 	/// <param name="dispatcher">
 	///		The dispatcher whose thread the tick is delivered on.

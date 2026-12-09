@@ -10,8 +10,7 @@ public class HandCursorBehavior : Behavior<View>
 {
 	/// <summary>
 	///		Selects which system cursor is shown while the pointer is over the attached view.
-	///		Defaults to <see cref="BehaviorCursorShape.Hand"/>; set <see cref="BehaviorCursorShape.IBeam"/>
-	///		for text inputs or <see cref="BehaviorCursorShape.Arrow"/> to show the ordinary arrow.
+	///		Defaults to <see cref="BehaviorCursorShape.Hand"/>; set <see cref="BehaviorCursorShape.IBeam"/> for text inputs or <see cref="BehaviorCursorShape.Arrow"/> to show the ordinary arrow.
 	/// </summary>
 	public BehaviorCursorShape Shape { get; set; } = BehaviorCursorShape.Hand;
 
@@ -112,10 +111,8 @@ public class HandCursorBehavior : Behavior<View>
 
 #if WINDOWS
 	/// <summary>
-	///		The non-public <c>Microsoft.UI.Xaml.UIElement.ProtectedCursor</c> property, resolved once for the
-	///		process rather than on every pointer event. Null when the running WinUI version does not expose it;
-	///		<see cref="SetCursor"/> then returns without setting a cursor, and because the lookup lives here it
-	///		is performed once and never retried per pointer event.
+	///		The non-public <c>Microsoft.UI.Xaml.UIElement.ProtectedCursor</c> property, resolved once for the process rather than on every pointer event.
+	///		Null when the running WinUI version does not expose it; <see cref="SetCursor"/> then returns without setting a cursor, and because the lookup lives here it is performed once and never retried per pointer event.
 	/// </summary>
 	private static readonly System.Reflection.PropertyInfo? ProtectedCursorProperty =
 		typeof(Microsoft.UI.Xaml.UIElement)
@@ -126,9 +123,8 @@ public class HandCursorBehavior : Behavior<View>
 				System.Reflection.BindingFlags.Public);
 
 	/// <summary>
-	///		One system cursor per <see cref="BehaviorCursorShape"/>, created once and shared by every view
-	///		carrying this behavior. System cursors are immutable, process-lifetime resources; they are never
-	///		closed here and the same instance may be assigned to any number of elements.
+	///		One system cursor per <see cref="BehaviorCursorShape"/>, created once and shared by every view carrying this behavior.
+	///		System cursors are immutable, process-lifetime resources; they are never closed here and the same instance may be assigned to any number of elements.
 	/// </summary>
 	private static readonly Microsoft.UI.Input.InputSystemCursor HandCursor =
 		Microsoft.UI.Input.InputSystemCursor.Create(Microsoft.UI.Input.InputSystemCursorShape.Hand);

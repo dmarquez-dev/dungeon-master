@@ -24,9 +24,8 @@ public partial class App : Microsoft.Maui.Controls.Application
 	}
 
 	/// <summary>
-	///		Creates the main application window hosting the <see cref="AppShell"/>. The window
-	///		takes its title from the app's display name (<c>AppInfo.Current.Name</c>, which the
-	///		csproj <c>ApplicationTitle</c> sets).
+	///		Creates the main application window hosting the <see cref="AppShell"/>.
+	///		The window takes its title from the app's display name (<c>AppInfo.Current.Name</c>, which the csproj <c>ApplicationTitle</c> sets).
 	/// </summary>
 	/// <param name="activationState">
 	///		The activation state provided by the platform at startup.

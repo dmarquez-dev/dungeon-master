@@ -16,11 +16,9 @@ namespace DungeonMaster.App;
 public static class MauiProgram
 {
 	/// <summary>
-	///		Overrides, in process, the SQLite file the application migrates and opens. Set before the
-	///		WinUI application starts; read once, inside <see cref="CreateMauiApp"/>. Null, empty or
-	///		whitespace defers to the <see cref="DatabasePathSelection.SwitchName"/> launch switch,
-	///		and the default location under <see cref="Environment.SpecialFolder.LocalApplicationData"/>
-	///		applies only when that switch is absent.
+	///		Overrides, in process, the SQLite file the application migrates and opens.
+	///		Set before the WinUI application starts; read once, inside <see cref="CreateMauiApp"/>.
+	///		Null, empty or whitespace defers to the <see cref="DatabasePathSelection.SwitchName"/> launch switch, and the default location under <see cref="Environment.SpecialFolder.LocalApplicationData"/> applies only when that switch is absent.
 	/// </summary>
 	/// <remarks>
 	///		A process-wide static rather than a parameter because the only call site is
@@ -200,8 +198,7 @@ public static class MauiProgram
 #if WINDOWS
 	/// <summary>
 	///		Applies the <c>DmNativeStyle</c> chrome removal to one WinUI text box.
-	///		It strips the native border, focus ring and background so the themed MAUI
-	///		<c>Border</c> wrapper is the only visible frame.
+	///		It strips the native border, focus ring and background so the themed MAUI <c>Border</c> wrapper is the only visible frame.
 	/// </summary>
 	/// <remarks>
 	///		One body, two callers: the <c>EntryHandler</c> and <c>EditorHandler</c>

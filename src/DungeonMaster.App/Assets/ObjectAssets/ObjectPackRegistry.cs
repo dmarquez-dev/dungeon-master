@@ -23,7 +23,9 @@ public static class ObjectPackRegistry
 	/// <param name="cancellationToken">
 	///		Token passed only to the deserialization of the manifest's JSON, not to the opening of the package file, so it cancels only that deserialization, in which case the method yields <see langword="null"/>.
 	/// </param>
-	public static async Task<PackLoadResult?> LoadPackAsync(string packId, CancellationToken cancellationToken = default)
+	public static async Task<PackLoadResult?> LoadPackAsync(
+		string packId,
+		CancellationToken cancellationToken = default)
 	{
 		var manifestPath = $"packs/{packId}/pack.json";
 		try

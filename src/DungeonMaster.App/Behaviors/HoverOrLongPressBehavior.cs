@@ -3,8 +3,7 @@ using DungeonMaster.App.Core.Timing;
 namespace DungeonMaster.App.Behaviors;
 
 /// <summary>
-///		Raises <see cref="HoverEntered"/> / <see cref="HoverExited"/> for a pointer, and
-///		<see cref="LongPressed"/> for a press held past <see cref="LongPressDelay"/>.
+///		Raises <see cref="HoverEntered"/> / <see cref="HoverExited"/> for a pointer, and <see cref="LongPressed"/> for a press held past <see cref="LongPressDelay"/>.
 /// </summary>
 /// <remarks>
 ///		<para>
@@ -39,9 +38,8 @@ public sealed class HoverOrLongPressBehavior : Behavior<View>
 	private bool _touching;
 
 	/// <summary>
-	///		Initializes a new instance of the <see cref="HoverOrLongPressBehavior"/> class whose
-	///		long-press delay runs on the attached view's dispatcher. This is the constructor XAML and
-	///		<c>DmCard</c> use.
+	///		Initializes a new instance of the <see cref="HoverOrLongPressBehavior"/> class whose long-press delay runs on the attached view's dispatcher.
+	///		This is the constructor XAML and <c>DmCard</c> use.
 	/// </summary>
 	public HoverOrLongPressBehavior()
 		: this(static bindable => new DispatcherLongPressTimer(bindable.Dispatcher))
@@ -49,8 +47,7 @@ public sealed class HoverOrLongPressBehavior : Behavior<View>
 	}
 
 	/// <summary>
-	///		Initializes a new instance of the <see cref="HoverOrLongPressBehavior"/> class over an
-	///		injected timer source, so the press lifecycle can be driven without a wall clock.
+	///		Initializes a new instance of the <see cref="HoverOrLongPressBehavior"/> class over an injected timer source, so the press lifecycle can be driven without a wall clock.
 	/// </summary>
 	/// <param name="timerFactory">
 	///		Produces the timer for a view at the moment the behavior attaches to it.
