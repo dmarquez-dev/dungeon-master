@@ -17,7 +17,8 @@ public partial class CreateDungeonViewModel(
 		: ObservableObject
 {
 	/// <summary>
-	///		Gets or sets the dungeon name entered by the user. Required.
+	///		Gets or sets the dungeon name entered by the user.
+	///		Required.
 	/// </summary>
 	[ObservableProperty]
 	[NotifyCanExecuteChangedFor(nameof(CreateCommand))]

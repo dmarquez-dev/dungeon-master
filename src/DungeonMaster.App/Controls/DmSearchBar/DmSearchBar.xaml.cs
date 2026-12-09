@@ -19,7 +19,8 @@ public partial class DmSearchBar : ContentView
 			BindingMode.TwoWay);
 
 	/// <summary>
-	///		Gets or sets the current search query text. Supports two-way data binding.
+	///		Gets or sets the current search query text.
+	///		Supports two-way data binding.
 	/// </summary>
 	public string SearchText
 	{

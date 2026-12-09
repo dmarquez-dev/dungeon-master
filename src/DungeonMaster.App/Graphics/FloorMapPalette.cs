@@ -70,7 +70,8 @@ public readonly record struct FloorMapPalette(
 	public const float DimmedAlpha = 0.3f;
 
 	/// <summary>
-	///		Reads the live theme. Call this only from the draw path; see the remarks on this type.
+	///		Reads the live theme.
+	///		Call this only from the draw path; see the remarks on this type.
 	/// </summary>
 	public static FloorMapPalette FromTheme()
 	{

@@ -22,7 +22,8 @@ public interface INavigationService
 	Task GoToAsync(string route);
 
 	/// <summary>
-	///		Pops the current page. Implemented as <c>GoToAsync("..")</c>.
+	///		Pops the current page.
+	///		Implemented as <c>GoToAsync("..")</c>.
 	/// </summary>
 	/// <returns>
 	///		A task that completes when the current page has been popped.

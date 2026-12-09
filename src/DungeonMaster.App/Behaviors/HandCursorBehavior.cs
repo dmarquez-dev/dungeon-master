@@ -2,7 +2,8 @@ namespace DungeonMaster.App.Behaviors;
 
 /// <summary>
 ///		A MAUI behavior that changes the mouse cursor when hovering over the attached view.
-///		Defaults to <see cref="BehaviorCursorShape.Hand"/>. Use <see cref="Shape"/> to select IBeam for text inputs.
+///		Defaults to <see cref="BehaviorCursorShape.Hand"/>.
+///		Use <see cref="Shape"/> to select IBeam for text inputs.
 ///		Supported platforms: Windows (WinUI 3 ProtectedCursor), macCatalyst (NSCursor via UIHoverGestureRecognizer).
 ///		On iOS (touch-only devices without a pointer) the behavior attaches silently and does nothing.
 /// </summary>
