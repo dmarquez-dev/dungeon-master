@@ -4,8 +4,7 @@ using Microsoft.Maui.Graphics;
 namespace DungeonMaster.App.Graphics;
 
 /// <summary>
-///		The colours and the one font size a single map frame is painted with, resolved together
-///		rather than read one at a time from the draw path.
+///		The colours and the one font size a single map frame is painted with, resolved together rather than read one at a time from the draw path.
 /// </summary>
 /// <remarks>
 ///		LIFETIME: <see cref="FromTheme"/> reads <see cref="DmTheme"/>, so it must not be called

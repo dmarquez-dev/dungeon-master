@@ -2,10 +2,8 @@ namespace DungeonMaster.App.Theme;
 
 /// <summary>
 ///		Provides typed access to the theme resources defined under Resources/Theme.
-///		Every member resolves its value from the application's merged resource dictionaries
-///		at the moment it is read, so the dictionaries remain the single source of truth.
-///		Resolution throws on a missing or mistyped key rather than falling back, because a
-///		silent fallback would render a transparent brush that is hard to trace to its cause.
+///		Every member resolves its value from the application's merged resource dictionaries at the moment it is read, so the dictionaries remain the single source of truth.
+///		Resolution throws on a missing or mistyped key rather than falling back, because a silent fallback would render a transparent brush that is hard to trace to its cause.
 /// </summary>
 /// <remarks>
 ///		LIFETIME: every member here reads <c>Application.Current.Resources</c>. That object
@@ -29,13 +27,9 @@ public static class DmTheme
 {
 	/// <summary>
 	///		Gets the active tool and focus highlight gold.
-	///		Also used as the hover stroke on object-palette thumbnails and as the WinUI
-	///		scrollbar thumb fill on pointer-over. <see cref="ScrollGoldLight"/> resolves a
-	///		DIFFERENT key holding the same value, so the two can be moved apart by editing
-	///		Tokens.xaml alone. Shares its value with
-	///		<see cref="AreaSelectedBorder"/>, <see cref="DragPlaceholderStroke"/>,
-	///		<see cref="MapAreaStroke"/> and <see cref="MapObjectPlaceholder"/> today; see the
-	///		shared-colour list at the top of Tokens.xaml.
+	///		Also used as the hover stroke on object-palette thumbnails and as the WinUI scrollbar thumb fill on pointer-over.
+	///		<see cref="ScrollGoldLight"/> resolves a DIFFERENT key holding the same value, so the two can be moved apart by editing Tokens.xaml alone.
+	///		Shares its value with <see cref="AreaSelectedBorder"/>, <see cref="DragPlaceholderStroke"/>, <see cref="MapAreaStroke"/> and <see cref="MapObjectPlaceholder"/> today; see the shared-colour list at the top of Tokens.xaml.
 	/// </summary>
 	public static Color Gold =>
 		Resolve<Color>("DmAccentGoldLight");
@@ -54,10 +48,7 @@ public static class DmTheme
 
 	/// <summary>
 	///		Gets the selected area border gold.
-	///		Shares its value with <see cref="Gold"/>, <see cref="ScrollGoldLight"/>,
-	///		<see cref="DragPlaceholderStroke"/>, <see cref="MapAreaStroke"/> and
-	///		<see cref="MapObjectPlaceholder"/> today; see the shared-colour list at the top of
-	///		Tokens.xaml.
+	///		Shares its value with <see cref="Gold"/>, <see cref="ScrollGoldLight"/>, <see cref="DragPlaceholderStroke"/>, <see cref="MapAreaStroke"/> and <see cref="MapObjectPlaceholder"/> today; see the shared-colour list at the top of Tokens.xaml.
 	/// </summary>
 	public static Color AreaSelectedBorder =>
 		Resolve<Color>("DmAreaSelectedBorder");
@@ -100,10 +91,7 @@ public static class DmTheme
 
 	/// <summary>
 	///		Gets the drag-and-drop placeholder stroke colour.
-	///		Shares its value with <see cref="Gold"/>, <see cref="ScrollGoldLight"/>,
-	///		<see cref="AreaSelectedBorder"/>, <see cref="MapAreaStroke"/> and
-	///		<see cref="MapObjectPlaceholder"/> today; see the shared-colour list at the top of
-	///		Tokens.xaml.
+	///		Shares its value with <see cref="Gold"/>, <see cref="ScrollGoldLight"/>, <see cref="AreaSelectedBorder"/>, <see cref="MapAreaStroke"/> and <see cref="MapObjectPlaceholder"/> today; see the shared-colour list at the top of Tokens.xaml.
 	/// </summary>
 	public static Color DragPlaceholderStroke =>
 		Resolve<Color>("DmDragPlaceholderStroke");
@@ -121,31 +109,24 @@ public static class DmTheme
 		Resolve<Color>("DmEditorGlowTint");
 
 	/// <summary>
-	///		Gets the authored-content indicator gold: the notebook icon of an entity that has
-	///		content, and the name label of a floor that has been named.
-	///		Resolves its own key, <c>DmScrollGoldLight</c>, which holds the same VALUE as
-	///		<see cref="Gold"/>'s <c>DmAccentGoldLight</c> and is a different KEY — so the two can
-	///		now be moved apart by editing one line in Tokens.xaml. Also equal in value to
-	///		<see cref="AreaSelectedBorder"/>, <see cref="DragPlaceholderStroke"/>,
-	///		<see cref="MapAreaStroke"/> and <see cref="MapObjectPlaceholder"/> today; see the
-	///		shared-colour list at the top of Tokens.xaml.
+	///		Gets the authored-content indicator gold: the notebook icon of an entity that has content, and the name label of a floor that has been named.
+	///		Resolves its own key, <c>DmScrollGoldLight</c>, which holds the same VALUE as <see cref="Gold"/>'s <c>DmAccentGoldLight</c> and is a different KEY — so the two can now be moved apart by editing one line in Tokens.xaml.
+	///		Also equal in value to <see cref="AreaSelectedBorder"/>, <see cref="DragPlaceholderStroke"/>, <see cref="MapAreaStroke"/> and <see cref="MapObjectPlaceholder"/> today; see the shared-colour list at the top of Tokens.xaml.
 	/// </summary>
 	public static Color ScrollGoldLight =>
 		Resolve<Color>("DmScrollGoldLight");
 
 	/// <summary>
 	///		Gets the muted parchment ink used for de-emphasised glyphs and labels.
-	///		Its uses are the notebook icon when an entity has no authored content, the
-	///		notebook close button at rest, and the object-palette expander ellipsis.
+	///		Its uses are the notebook icon when an entity has no authored content, the notebook close button at rest, and the object-palette expander ellipsis.
 	/// </summary>
 	public static Color InkMuted =>
 		Resolve<Color>("DmTextParchmentMuted");
 
 	/// <summary>
 	///		Gets the dark-tavern primary text gold.
-	///		Also used as the WinUI scrollbar thumb fill in its pressed state, which is the
-	///		brightest step of that control's three-stop ramp. Shares its value with
-	///		<see cref="MapVertex"/> today; see the shared-colour list at the top of Tokens.xaml.
+	///		Also used as the WinUI scrollbar thumb fill in its pressed state, which is the brightest step of that control's three-stop ramp.
+	///		Shares its value with <see cref="MapVertex"/> today; see the shared-colour list at the top of Tokens.xaml.
 	/// </summary>
 	public static Color TextTavern =>
 		Resolve<Color>("DmTextTavern");
@@ -166,15 +147,13 @@ public static class DmTheme
 	// Style="{StaticResource …}", which is checked when the markup is compiled.
 
 	/// <summary>
-	///		Gets the button style for a destructive confirmation, used when
-	///		<c>DmConfirmPopup</c> is opened in destructive mode.
+	///		Gets the button style for a destructive confirmation, used when <c>DmConfirmPopup</c> is opened in destructive mode.
 	/// </summary>
 	public static Style DestructiveButton =>
 		Resolve<Style>("DmDestructiveButton");
 
 	/// <summary>
-	///		Gets the button style for an affirmative confirmation, used when
-	///		<c>DmConfirmPopup</c> is opened in its default mode.
+	///		Gets the button style for an affirmative confirmation, used when <c>DmConfirmPopup</c> is opened in its default mode.
 	/// </summary>
 	public static Style ConfirmButton =>
 		Resolve<Style>("DmConfirmButton");
@@ -229,10 +208,8 @@ public static class DmTheme
 
 	/// <summary>
 	///		Gets the WinUI scrollbar thumb fill.
-	///		Shares its value with <see cref="SurfaceTextSelection"/> today, but is deliberately a
-	///		separate member: the scrollbar thumb and the text-selection wash are independent
-	///		design decisions that a future restyle may want to move apart. Tokens.xaml lists
-	///		the pair under "colours shared across tokens".
+	///		Shares its value with <see cref="SurfaceTextSelection"/> today, but is deliberately a separate member: the scrollbar thumb and the text-selection wash are independent design decisions that a future restyle may want to move apart.
+	///		Tokens.xaml lists the pair under "colours shared across tokens".
 	/// </summary>
 	public static Color ScrollbarThumb =>
 		Resolve<Color>("DmScrollbarThumb");
@@ -245,8 +222,7 @@ public static class DmTheme
 
 	/// <summary>
 	///		Gets the WinUI text selection highlight.
-	///		Shares its value with <see cref="ScrollbarThumb"/> today, but is deliberately a
-	///		separate member for the same reason given there.
+	///		Shares its value with <see cref="ScrollbarThumb"/> today, but is deliberately a separate member for the same reason given there.
 	/// </summary>
 	public static Color SurfaceTextSelection =>
 		Resolve<Color>("DmSurfaceTextSelection");
@@ -301,19 +277,14 @@ public static class DmTheme
 
 	/// <summary>
 	///		Gets the map canvas committed area outline colour.
-	///		Shares its value with <see cref="Gold"/>, <see cref="ScrollGoldLight"/>,
-	///		<see cref="AreaSelectedBorder"/>, <see cref="DragPlaceholderStroke"/> and
-	///		<see cref="MapObjectPlaceholder"/> today, but is deliberately a separate member:
-	///		the map's area colour and the UI accent gold are independent design decisions
-	///		that a future restyle may want to move apart.
+	///		Shares its value with <see cref="Gold"/>, <see cref="ScrollGoldLight"/>, <see cref="AreaSelectedBorder"/>, <see cref="DragPlaceholderStroke"/> and <see cref="MapObjectPlaceholder"/> today, but is deliberately a separate member: the map's area colour and the UI accent gold are independent design decisions that a future restyle may want to move apart.
 	/// </summary>
 	public static Color MapAreaStroke =>
 		Resolve<Color>("DmMapAreaStroke");
 
 	/// <summary>
 	///		Gets the map canvas outline vertex handle colour.
-	///		Shares its value with <see cref="TextTavern"/> today; see the shared-colour list at
-	///		the top of Tokens.xaml.
+	///		Shares its value with <see cref="TextTavern"/> today; see the shared-colour list at the top of Tokens.xaml.
 	/// </summary>
 	public static Color MapVertex =>
 		Resolve<Color>("DmMapVertex");
@@ -332,12 +303,8 @@ public static class DmTheme
 
 	/// <summary>
 	///		Gets the stand-in rendering colour for an object with no drawable image.
-	///		It paints the "?" fallback glyph and outline and the dashed ghost-placement
-	///		outline. Shares its value with <see cref="Gold"/>, <see cref="ScrollGoldLight"/>,
-	///		<see cref="AreaSelectedBorder"/>, <see cref="DragPlaceholderStroke"/> and
-	///		<see cref="MapAreaStroke"/> today, but is deliberately separate because these are
-	///		object-placeholder renderings, not area outlines or UI affordances, and a restyle
-	///		may want to move them apart.
+	///		It paints the "?" fallback glyph and outline and the dashed ghost-placement outline.
+	///		Shares its value with <see cref="Gold"/>, <see cref="ScrollGoldLight"/>, <see cref="AreaSelectedBorder"/>, <see cref="DragPlaceholderStroke"/> and <see cref="MapAreaStroke"/> today, but is deliberately separate because these are object-placeholder renderings, not area outlines or UI affordances, and a restyle may want to move them apart.
 	/// </summary>
 	public static Color MapObjectPlaceholder =>
 		Resolve<Color>("DmMapObjectPlaceholder");
@@ -467,33 +434,27 @@ public static class DmTheme
 
 	/// <summary>
 	///		Gets the tightest corner radius, used by icon buttons and palette thumbnails.
-	///		<para>
-	///		This accessor returns <c>int</c>, not <c>double</c>, because the radius tokens are
-	///		declared <c>x:Int32</c> — <c>Button.CornerRadius</c> is <c>System.Int32</c> and
-	///		silently rejects a double. <see cref="Resolve{T}"/> matches on <c>value is T</c>, so
-	///		widening it back to <c>double</c> makes every read throw. The full reasoning,
-	///		and the measurements behind it, are recorded beside the tokens in Tokens.xaml.
-	///		Assigning it to a <c>CornerRadius</c>-typed property still compiles and still
-	///		renders: C# widens the int to double and then applies CornerRadius's implicit
-	///		conversion.
-	///		</para>
 	/// </summary>
+	/// <remarks>
+	///		<para>
+	///		This accessor returns <c>int</c>, not <c>double</c>, because the radius tokens are declared <c>x:Int32</c> — <c>Button.CornerRadius</c> is <c>System.Int32</c> and silently rejects a double.
+	///		<see cref="Resolve{T}"/> matches on <c>value is T</c>, so widening it back to <c>double</c> makes every read throw.
+	///		The full reasoning, and the measurements behind it, are recorded beside the tokens in Tokens.xaml.
+	///		Assigning it to a <c>CornerRadius</c>-typed property still compiles and still renders: C# widens the int to double and then applies CornerRadius's implicit conversion.
+	///		</para>
+	/// </remarks>
 	public static int RadiusTight =>
 		Resolve<int>("DmRadiusTight");
 
 	/// <summary>
-	///		Gets the lightest weight on the stroke ladder, used for incidental separators and for
-	///		the frame of a palette thumbnail built in code.
-	///		<para>
-	///		This one returns <c>double</c> where <see cref="RadiusTight"/> returns <c>int</c>, and
-	///		the difference is not a style choice: <c>DmStrokeHairline</c> is declared
-	///		<c>x:Double</c> because <c>Border.StrokeThickness</c> and <c>Button.BorderWidth</c> are
-	///		both <c>System.Double</c>, while the radius ladder is <c>x:Int32</c> for
-	///		<c>Button.CornerRadius</c>. <see cref="Resolve{T}"/> matches on <c>value is T</c> and
-	///		does no numeric conversion at all, so <c>Resolve&lt;int&gt;</c> here would throw at
-	///		runtime rather than fail to compile.
-	///		</para>
+	///		Gets the lightest weight on the stroke ladder, used for incidental separators and for the frame of a palette thumbnail built in code.
 	/// </summary>
+	/// <remarks>
+	///		<para>
+	///		This one returns <c>double</c> where <see cref="RadiusTight"/> returns <c>int</c>, and the difference is not a style choice: <c>DmStrokeHairline</c> is declared <c>x:Double</c> because <c>Border.StrokeThickness</c> and <c>Button.BorderWidth</c> are both <c>System.Double</c>, while the radius ladder is <c>x:Int32</c> for <c>Button.CornerRadius</c>.
+	///		<see cref="Resolve{T}"/> matches on <c>value is T</c> and does no numeric conversion at all, so <c>Resolve&lt;int&gt;</c> here would throw at runtime rather than fail to compile.
+	///		</para>
+	/// </remarks>
 	public static double StrokeHairline =>
 		Resolve<double>("DmStrokeHairline");
 
