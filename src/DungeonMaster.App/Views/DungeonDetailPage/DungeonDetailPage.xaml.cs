@@ -22,8 +22,7 @@ namespace DungeonMaster.App.Views;
 
 /// <summary>
 ///		Displays the detail view for a single dungeon, including floors, areas, and the map canvas.
-///		Supports inline editing, floor reordering via drag-and-drop, area management,
-///		and a floor-level editing state machine for drawing and moving area outlines.
+///		Supports inline editing, floor reordering via drag-and-drop, area management, and a floor-level editing state machine for drawing and moving area outlines.
 /// </summary>
 public partial class DungeonDetailPage : ContentPage
 {
@@ -57,8 +56,7 @@ public partial class DungeonDetailPage : ContentPage
 	private const float ZoomStep = 0.1f;
 
 	/// <summary>
-	///		Gets the command every floor row's area rows invoke with their own area when tapped:
-	///		focuses that area, or clears the focus when it is already the focused one.
+	///		Gets the command every floor row's area rows invoke with their own area when tapped: focuses that area, or clears the focus when it is already the focused one.
 	/// </summary>
 	/// <remarks>
 	///		This and the four commands below are read by the floor list's row template
@@ -89,9 +87,8 @@ public partial class DungeonDetailPage : ContentPage
 	public ICommand AreaNotebookCommand { get; }
 
 	/// <summary>
-	///		Initializes a new instance of <see cref="DungeonDetailPage"/>, wires the map drawable,
-	///		and subscribes to view model property changes. The floor list needs no subscription: it
-	///		is a templated BindableLayout over <c>FloorList.Items</c>, declared in the XAML.
+	///		Initializes a new instance of <see cref="DungeonDetailPage"/>, wires the map drawable, and subscribes to view model property changes.
+	///		The floor list needs no subscription: it is a templated BindableLayout over <c>FloorList.Items</c>, declared in the XAML.
 	/// </summary>
 	/// <param name="viewModel">
 	///		The page's view model, which becomes its binding context and supplies the editor state the page reacts to.
@@ -707,8 +704,7 @@ public partial class DungeonDetailPage : ContentPage
 	}
 
 	/// <summary>
-	///		Re-applies the dungeon row's notebook icon colour, matching how the floor and area rows
-	///		colour theirs when they repopulate: gold once the entity has authored text, dim before.
+	///		Re-applies the dungeon row's notebook icon colour, matching how the floor and area rows colour theirs when they repopulate: gold once the entity has authored text, dim before.
 	/// </summary>
 	private void RefreshDungeonNotebookButton()
 	{
@@ -995,8 +991,7 @@ public partial class DungeonDetailPage : ContentPage
 	}
 
 	/// <summary>
-	///		Starts a floor drag's visual state: clears whatever a lost earlier drag left behind,
-	///		then dims the dragged card in its own slot.
+	///		Starts a floor drag's visual state: clears whatever a lost earlier drag left behind, then dims the dragged card in its own slot.
 	/// </summary>
 	/// <remarks>
 	///		The reset runs first because a drag the platform never finished (no drop, no
@@ -1014,8 +1009,7 @@ public partial class DungeonDetailPage : ContentPage
 	}
 
 	/// <summary>
-	///		Ends a floor drag's visual state when the platform reports the drag finished, wherever
-	///		it was released.
+	///		Ends a floor drag's visual state when the platform reports the drag finished, wherever it was released.
 	/// </summary>
 	private void OnFloorDragEnded(object? sender, EventArgs e) =>
 		EndFloorDragVisuals();
@@ -1027,8 +1021,7 @@ public partial class DungeonDetailPage : ContentPage
 		UpdateFloorDropIndicator(e);
 
 	/// <summary>
-	///		Ends a floor drag's visual state as soon as a card receives the drop, before that card
-	///		decides whether the drop reorders anything.
+	///		Ends a floor drag's visual state as soon as a card receives the drop, before that card decides whether the drop reorders anything.
 	/// </summary>
 	/// <remarks>
 	///		It runs for every outcome, including a drop on the dragged card itself, which reorders
@@ -2354,8 +2347,7 @@ public partial class DungeonDetailPage : ContentPage
 	}
 
 	/// <summary>
-	///		Closes the notebook when the entity it is open on no longer exists after a reload,
-	///		so it cannot keep offering to author something that has been deleted.
+	///		Closes the notebook when the entity it is open on no longer exists after a reload, so it cannot keep offering to author something that has been deleted.
 	/// </summary>
 	private void CloseNotebookIfOrphaned()
 	{
@@ -2455,8 +2447,7 @@ public partial class DungeonDetailPage : ContentPage
 	}
 
 	/// <summary>
-	///		Moves keyboard focus to the reorder affordance of the floor card carrying
-	///		<paramref name="floorId"/>, or does nothing if no card carries it.
+	///		Moves keyboard focus to the reorder affordance of the floor card carrying <paramref name="floorId"/>, or does nothing if no card carries it.
 	/// </summary>
 	private void RestoreFloorCardFocus(Guid floorId)
 	{
@@ -2473,8 +2464,7 @@ public partial class DungeonDetailPage : ContentPage
 	// ─── The floor list as a drop target ────────────────────────────────────────
 
 	/// <summary>
-	///		Accepts a floor drag anywhere over the floor list, including the gaps between cards,
-	///		and moves the drop indicator line to the gap the floor would land in.
+	///		Accepts a floor drag anywhere over the floor list, including the gaps between cards, and moves the drop indicator line to the gap the floor would land in.
 	/// </summary>
 	/// <remarks>
 	///		<c>Copy</c> is the only non-<c>None</c> member MAUI's <c>DataPackageOperation</c> has —
@@ -2588,8 +2578,7 @@ public partial class DungeonDetailPage : ContentPage
 	}
 
 	/// <summary>
-	///		The element inside <paramref name="child"/> that actually carries a drop target, or
-	///		<paramref name="child"/> itself when none does.
+	///		The element inside <paramref name="child"/> that actually carries a drop target, or <paramref name="child"/> itself when none does.
 	/// </summary>
 	/// <remarks>
 	///		A floor card is a <c>ContentView</c> 58 DIU tall whose root <c>Border</c> — the element
@@ -2619,8 +2608,7 @@ public partial class DungeonDetailPage : ContentPage
 	// ─── Drag-and-drop indicator ────────────────────────────────────────────────
 
 	/// <summary>
-	///		Measures <c>FloorListContainer</c>'s floor cards into the bands the drop resolvers read,
-	///		with the card each band belongs to at the same index.
+	///		Measures <c>FloorListContainer</c>'s floor cards into the bands the drop resolvers read, with the card each band belongs to at the same index.
 	/// </summary>
 	/// <remarks>
 	///		This is the one place a <see cref="FloorListBand"/> is built, so the list's drop and the
@@ -2657,8 +2645,7 @@ public partial class DungeonDetailPage : ContentPage
 	}
 
 	/// <summary>
-	///		Shows the drop indicator line at the gap a drag over the floor list would land the
-	///		dragged floor in, or hides it when there is no such gap.
+	///		Shows the drop indicator line at the gap a drag over the floor list would land the dragged floor in, or hides it when there is no such gap.
 	/// </summary>
 	/// <param name="e">
 	///		The drag-over, from a floor card or from the list itself.
@@ -2707,8 +2694,7 @@ public partial class DungeonDetailPage : ContentPage
 		FloorDropIndicatorLine.Opacity = 0;
 
 	/// <summary>
-	///		Ends a floor drag's visual state: hides the drop indicator line and draws every floor
-	///		card at full opacity.
+	///		Ends a floor drag's visual state: hides the drop indicator line and draws every floor card at full opacity.
 	/// </summary>
 	/// <remarks>
 	///		The cards are reached by walking <c>FloorListContainer</c>'s children rather than through

@@ -4,8 +4,7 @@ using DungeonMaster.App.Theme;
 namespace DungeonMaster.App.Views.DungeonDetail;
 
 /// <summary>
-///		A single tool chip of the designer's map toolbar: an icon glyph, its keyboard-shortcut
-///		letter, and an outline that lights up while its tool is active.
+///		A single tool chip of the designer's map toolbar: an icon glyph, its keyboard-shortcut letter, and an outline that lights up while its tool is active.
 /// </summary>
 /// <remarks>
 ///		<para>
@@ -84,8 +83,7 @@ public partial class ToolTileView : ContentView
 	}
 
 	/// <summary>
-	///		Gets or sets a value indicating whether this tile's tool is the active one, which
-	///		outlines the tile and lifts both of its Labels from muted gold to full gold.
+	///		Gets or sets a value indicating whether this tile's tool is the active one, which outlines the tile and lifts both of its Labels from muted gold to full gold.
 	/// </summary>
 	public bool IsActive
 	{
@@ -94,8 +92,7 @@ public partial class ToolTileView : ContentView
 	}
 
 	/// <summary>
-	///		Initializes a new instance of <see cref="ToolTileView"/> and wires its tap and cursor
-	///		behaviour.
+	///		Initializes a new instance of <see cref="ToolTileView"/> and wires its tap and cursor behaviour.
 	/// </summary>
 	public ToolTileView()
 	{

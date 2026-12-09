@@ -23,9 +23,7 @@ internal static class ZoomLevelGuard
 
 	/// <summary>
 	///		Returns the zoom level that follows <paramref name="current"/> when <paramref name="raw"/> is requested.
-	///		A non-finite request is rejected and leaves the level where it is, as <c>CanvasPoint</c> and
-	///		<c>FloorReorderNearest.Resolve</c> reject non-finite coordinates: a NaN would otherwise pass
-	///		through the clamp unchanged and an infinity would land on a bound the user never asked for.
+	///		A non-finite request is rejected and leaves the level where it is, as <c>CanvasPoint</c> and <c>FloorReorderNearest.Resolve</c> reject non-finite coordinates: a NaN would otherwise pass through the clamp unchanged and an infinity would land on a bound the user never asked for.
 	/// </summary>
 	/// <param name="current">
 	///		The zoom level the canvas is at now.
