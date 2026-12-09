@@ -1,0 +1,72 @@
+{
+  "session": "20261208-2034-app-param-docs",
+  "updatedAt": "2026-12-09T01:44:33Z",
+  "worktree": "C:/dm-wt/20261208-2034-app-param-docs",
+  "branch": "docs/app-param-docs",
+  "verification": [
+    {
+      "command": "dotnet build C:/dm-wt/20261208-2034-app-param-docs/src/DungeonMaster.sln",
+      "runnable": true,
+      "probe": "Build succeeded. 0 Warning(s) 0 Error(s), exit=0"
+    },
+    {
+      "command": "dotnet test C:/dm-wt/20261208-2034-app-param-docs/src/DungeonMaster.sln --no-build",
+      "runnable": true,
+      "probe": "Passed! App.UnitTests 238/238, DungeonMaster.Tests 1065/1065, App.Tests 150/150, exit=0"
+    },
+    {
+      "command": "dotnet build C:/dm-wt/20261208-2034-app-param-docs/src/DungeonMaster.App/DungeonMaster.App.csproj --no-incremental -p:GenerateDocumentationFile=true",
+      "runnable": false,
+      "probe": "re-probed at Gate 3 at tip 961eff3: 37 Error(s), exit=1, all CS1591 in DungeonMaster.Domain (first: ObjectKind.cs(16,2) 'ObjectKind.DoorWood'), 0 naming DungeonMaster.App.csproj; the global property reaches referenced projects under TreatWarningsAsErrors, so the session's documentation build adds -p:TreatWarningsAsErrors=false"
+    },
+    {
+      "command": "dotnet build C:/dm-wt/20261208-2034-app-param-docs/src/DungeonMaster.App/DungeonMaster.App.csproj --no-incremental -p:GenerateDocumentationFile=true -p:TreatWarningsAsErrors=false",
+      "runnable": true,
+      "probe": "exit=0; App diagnostics: CS1591 only (16 distinct outside obj/), CS1573 0, CS1572 0, CS1570 0; writes bin/Debug/<tfm>/DungeonMaster.App.xml for net10.0, net10.0-maccatalyst and net10.0-windows10.0.19041.0"
+    }
+  ],
+  "tasks": [
+    { "id": "T1", "status": "done", "startRef": "516c6528cb9e8df63ca9193f794ff2c533b9c70e", "model": "opus", "revisionRounds": 0, "commit": "ca07c925b2061d31dfb8e7fcd175e1c7f2dac0bd" },
+    { "id": "T2", "status": "done", "startRef": "ca07c925b2061d31dfb8e7fcd175e1c7f2dac0bd", "model": "opus", "revisionRounds": 0, "commit": "cc6c385bb2406a2f26eef194add96da09affd353" },
+    { "id": "T3", "status": "done", "startRef": "cc6c385bb2406a2f26eef194add96da09affd353", "model": "opus", "revisionRounds": 1, "commit": "af77e73e8312ee93a6a0abd3b20856b053b61083", "note": "Revision round 1 at Gate 3 fixed advisories A1 and A2 (ObjectPackRegistry.cs:18, :24); first commit 81e2c51." },
+    { "id": "T5", "status": "done", "startRef": "81e2c5182586a57552fdcf3199b47ab3f5d55a64", "model": "opus", "revisionRounds": 0, "commit": "961eff33878c601a4de23b6f6c56fa82e8b432d0" },
+    { "id": "T4", "status": "done", "startRef": "961eff33878c601a4de23b6f6c56fa82e8b432d0", "model": "opus", "revisionRounds": 0 }
+  ],
+  "escalations": [
+    {
+      "id": "E1",
+      "taskId": "T2",
+      "question": "T2 criterion 10 says 'The new <param> elements are: screen ...; dispatcher ...; dispatcher and navigation ...; viewModel ...', a list that omits the 8 ConvertBack elements criterion 9 requires; read as exhaustive, criteria 9 and 10 cannot both hold. Amend criterion 10, or keep its text and the reviewer's complementing reading?",
+      "reason": "ambiguous",
+      "options": [
+        {
+          "summary": "Amend criterion 10 to name the list as the elements besides criterion 9's eight ConvertBack elements",
+          "rationale": "Makes the frozen letter true of the work the doc plan required; no code or verdict changes, and the reviewer's 'met' then rests on the letter rather than on a reading.",
+          "evidence": { "kind": "repo", "sources": [".sir/sessions/20261208-2034-app-param-docs/manifest.json", ".sir/sessions/20261208-2034-app-param-docs/contracts/expected.md"] }
+        },
+        {
+          "summary": "Keep the criterion text; record the reviewer's complementing reading as an advisory at Gate 3",
+          "rationale": "Costs nothing now, but leaves a frozen criterion whose letter is false of the committed work, carried as a reading.",
+          "evidence": { "kind": "judgment" }
+        }
+      ],
+      "resolved": true,
+      "answer": "Amend criterion 10 (recommended option): the list now reads as the elements besides criterion 9's eight ConvertBack elements. Applied as amendment A1."
+    }
+  ],
+  "amendments": [
+    {
+      "id": "A1",
+      "escalation": "E1",
+      "artifact": "manifest.json",
+      "before": "T2 criterion 10: \"The new <param> elements are: `screen` on FloorMapDrawable.ScreenToCanvas; ...\"",
+      "after": "T2 criterion 10: \"Besides the eight ConvertBack elements of the criterion above, the new <param> elements are: `screen` on FloorMapDrawable.ScreenToCanvas; ...\"",
+      "inFlight": []
+    }
+  ],
+  "metrics": {
+    "userInteractions": 4,
+    "escalationsRaised": 1,
+    "reviewRounds": 1
+  }
+}

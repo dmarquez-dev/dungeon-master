@@ -1,0 +1,53 @@
+{
+  "id": "20261208-2034-app-param-docs",
+  "name": "app-param-docs",
+  "scope": "standard",
+  "status": "WRAPPED",
+  "integration": "pr",
+  "branchType": "docs",
+  "started": "2026-12-08T20:34:24Z",
+  "ended": "2026-12-09T17:47:37Z",
+  "pushed": true,
+  "brief": "Close .sir/backlog.md row 41 (20261204-2106-app-convention-sweep): bring DungeonMaster.App's parameter documentation to dotnet-format section 9. Reformat the 57 single-line <param> tags in 14 App files onto their own lines (open tag, a tab-tab-indented sentence, close tag). Document the public App members whose parameters lack <param> tags: measured at 516c652 as 8 members, the 6 a census of the generated XML documentation file finds short of tags (two converters' ConvertBack, FloorMapDrawable.ScreenToCanvas and three constructors) plus the undocumented ObjectPackRegistry.LoadPackAsync and PackLoadResult constructor, together with the other undocumented public sites in App source that a documentation-generating build reports as CS1591. Doc comments only: no behaviour change and no build-file change, since the documentation build is a one-off command-line property. Checks: a documentation-generating build reports no CS1573 (with a stripped-param control that must report it), the single-line grep prints nothing at the tip, the census leaves only private and generated members, and the solution builds clean with unchanged test totals.",
+  "parent": null,
+  "children": [],
+  "runs": [
+    {
+      "phase": "discuss",
+      "cc": "5182bb2a-3335-435c-8dda-8cf7386f7fd9",
+      "sir": "1.0.62",
+      "started": "2026-12-08T20:34:24Z",
+      "ended": "2026-12-08T20:38:37Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "spec",
+      "cc": "61db7f1d-ed40-4965-864f-a603ffa63946",
+      "sir": "1.0.62",
+      "started": "2026-12-08T20:41:38Z",
+      "ended": "2026-12-09T00:19:06Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "implement",
+      "cc": "17404558-4e58-41f8-870b-1781beb2cedf",
+      "sir": "1.0.62",
+      "started": "2026-12-09T00:23:07Z",
+      "ended": "2026-12-09T01:24:55Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "review",
+      "cc": "56d4a0de-acce-4a7d-921c-88a2eecce3af",
+      "sir": "1.0.62",
+      "started": "2026-12-09T01:30:54Z",
+      "ended": "2026-12-09T17:47:37Z",
+      "outcome": "complete"
+    }
+  ],
+  "metrics": {
+    "userInteractions": 4,
+    "escalationsRaised": 1,
+    "reviewRounds": 1
+  }
+}
