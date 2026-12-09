@@ -4,8 +4,8 @@ using DungeonMaster.Domain.ValueObjects;
 namespace DungeonMaster.App.ViewModels;
 
 /// <summary>
-///		Arguments for moving, rotating, or rescaling a placed object. There is no dungeon
-///		identifier: the editing context holds the one identifier that is correct.
+///		Arguments for moving, rotating, or rescaling a placed object.
+///		There is no dungeon identifier: the editing context holds the one identifier that is correct.
 /// </summary>
 /// <remarks>
 ///		The two overloads this replaces differed only in whether a scale was supplied, so

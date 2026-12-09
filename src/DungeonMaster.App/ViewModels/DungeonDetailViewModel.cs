@@ -71,8 +71,7 @@ public partial class DungeonDetailViewModel
 	}
 
 	/// <summary>
-	///		Gets the editor's interaction state, including the observable selection facts the
-	///		sidebar rows bind to: which floor is selected and which area is focused.
+	///		Gets the editor's interaction state, including the observable selection facts the sidebar rows bind to: which floor is selected and which area is focused.
 	/// </summary>
 	/// <remarks>
 	///		This is the one instance of the page's lifetime. It is constructed here, is never null
@@ -88,8 +87,7 @@ public partial class DungeonDetailViewModel
 	public partial DungeonDetailDto? Dungeon { get; set; }
 
 	/// <summary>
-	///		Gets or sets the message describing the most recent failed operation, or
-	///		<see langword="null"/> when the most recent operation succeeded.
+	///		Gets or sets the message describing the most recent failed operation, or <see langword="null"/> when the most recent operation succeeded.
 	/// </summary>
 	[ObservableProperty]
 	public partial string? ErrorMessage { get; set; }
@@ -226,8 +224,7 @@ public partial class DungeonDetailViewModel
 	}
 
 	/// <summary>
-	///		Loads the dungeon detail for the specified <paramref name="id"/> and repopulates the
-	///		three children.
+	///		Loads the dungeon detail for the specified <paramref name="id"/> and repopulates the three children.
 	/// </summary>
 	/// <remarks>
 	///		When no dungeon has that identifier, the load does not fall through to an empty page.

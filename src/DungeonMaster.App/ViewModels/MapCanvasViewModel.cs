@@ -16,8 +16,7 @@ using AppDispatcher = DungeonMaster.Application.Common.Dispatch.IDispatcher;
 namespace DungeonMaster.App.ViewModels;
 
 /// <summary>
-///		Canvas content and the tool state the dungeon detail page's gestures drive: the active
-///		tool, the in-progress drawing session, and the area and placed-object commands.
+///		Canvas content and the tool state the dungeon detail page's gestures drive: the active tool, the in-progress drawing session, and the area and placed-object commands.
 /// </summary>
 /// <param name="dispatcher">
 ///		The application dispatcher through which the area and placed-object commands are sent.
@@ -126,8 +125,7 @@ public partial class MapCanvasViewModel(
 	}
 
 	/// <summary>
-	///		Updates the name, description, and notes of an existing area, then refreshes the floor
-	///		that holds it so the cached area projections carry the new values.
+	///		Updates the name, description, and notes of an existing area, then refreshes the floor that holds it so the cached area projections carry the new values.
 	/// </summary>
 	/// <param name="args">
 	///		The floor identifier, area identifier, and the area's new name, description, and notes.
@@ -166,8 +164,7 @@ public partial class MapCanvasViewModel(
 	}
 
 	/// <summary>
-	///		Creates a new area on the specified floor and immediately writes the outline the user
-	///		has just drawn, then refreshes that floor.
+	///		Creates a new area on the specified floor and immediately writes the outline the user has just drawn, then refreshes that floor.
 	/// </summary>
 	/// <remarks>
 	///		Draw-to-spawn is one user operation carried by two commands: the area is created, then
@@ -226,8 +223,8 @@ public partial class MapCanvasViewModel(
 	}
 
 	/// <summary>
-	///		Persists a moved area outline and refreshes the floor that holds it. Placed objects
-	///		belong to the floor and are deliberately not repositioned when an area outline moves.
+	///		Persists a moved area outline and refreshes the floor that holds it.
+	///		Placed objects belong to the floor and are deliberately not repositioned when an area outline moves.
 	/// </summary>
 	/// <param name="args">
 	///		The floor identifier, the area identifier, and the translated outline.
@@ -264,8 +261,7 @@ public partial class MapCanvasViewModel(
 	}
 
 	/// <summary>
-	///		Places a new object with the specified kind, position, rotation, and scale on the
-	///		specified floor and refreshes that floor.
+	///		Places a new object with the specified kind, position, rotation, and scale on the specified floor and refreshes that floor.
 	/// </summary>
 	/// <param name="args">
 	///		The floor identifier and the new object's kind, position, rotation, and scale.
@@ -340,8 +336,7 @@ public partial class MapCanvasViewModel(
 	}
 
 	/// <summary>
-	///		Updates the position, rotation, and scale of a placed object and refreshes the floor
-	///		that holds it.
+	///		Updates the position, rotation, and scale of a placed object and refreshes the floor that holds it.
 	/// </summary>
 	/// <param name="args">
 	///		The floor identifier, the object identifier, and the object's new position, rotation, and scale.
