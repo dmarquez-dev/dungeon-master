@@ -18,8 +18,7 @@ namespace DungeonMaster.App.ViewModels;
 ///		The application dispatcher through which the floor commands are sent.
 /// </param>
 /// <param name="context">
-///		The dungeon-detail composition root, which owns the loaded dungeon identifier, the error
-///		channel, the floor refresh, and the whole-detail reload.
+///		The dungeon-detail composition root, which owns the loaded dungeon identifier, the error channel, the floor refresh, and the whole-detail reload.
 /// </param>
 public partial class FloorListViewModel(
 	AppDispatcher dispatcher,
@@ -36,8 +35,7 @@ public partial class FloorListViewModel(
 	///		composition root during load.
 	/// </summary>
 	/// <param name="dto">
-	///		The loaded dungeon detail, or <see langword="null"/> when no dungeon is loaded, in
-	///		which case the collection is left empty.
+	///		The loaded dungeon detail, or <see langword="null"/> when no dungeon is loaded, in which case the collection is left empty.
 	/// </param>
 	public void Populate(DungeonDetailDto? dto)
 	{

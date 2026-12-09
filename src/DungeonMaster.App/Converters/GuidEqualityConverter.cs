@@ -46,6 +46,18 @@ public sealed class GuidEqualityConverter : IMultiValueConverter
 	///		Back-conversion is not meaningful for this converter, which is used only in one-way
 	///		bindings, so it is inert rather than throwing.
 	/// </summary>
+	/// <param name="value">
+	///		The value produced by the binding target; unused.
+	/// </param>
+	/// <param name="targetTypes">
+	///		The types of the source properties of the child bindings; unused.
+	/// </param>
+	/// <param name="parameter">
+	///		An optional converter parameter; unused.
+	/// </param>
+	/// <param name="culture">
+	///		The culture to use in the converter; unused.
+	/// </param>
 	/// <returns>
 	///		Always <see langword="null"/>.
 	/// </returns>

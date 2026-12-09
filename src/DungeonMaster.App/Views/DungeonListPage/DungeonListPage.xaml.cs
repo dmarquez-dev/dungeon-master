@@ -24,9 +24,8 @@ public partial class DungeonListPage : ContentPage
 	///		The view model that drives the dungeon list.
 	/// </param>
 	/// <param name="createPopup">
-	///		Produces a create-dungeon popup. It is a factory rather than a single instance because
-	///		the popup carries per-session form state and must be new on every click; the page
-	///		declares that one dependency instead of holding the container.
+	///		Produces a create-dungeon popup.
+	///		It is a factory rather than a single instance because the popup carries per-session form state and must be new on every click; the page declares that one dependency instead of holding the container.
 	/// </param>
 	public DungeonListPage(
 		DungeonListViewModel viewModel,

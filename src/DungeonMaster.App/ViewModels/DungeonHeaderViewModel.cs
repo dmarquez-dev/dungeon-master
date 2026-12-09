@@ -13,8 +13,7 @@ namespace DungeonMaster.App.ViewModels;
 ///		The application dispatcher through which the update command is sent.
 /// </param>
 /// <param name="context">
-///		The dungeon-detail composition root, which owns the loaded dungeon identifier, the error
-///		channel, and the whole-detail reload.
+///		The dungeon-detail composition root, which owns the loaded dungeon identifier, the error channel, and the whole-detail reload.
 /// </param>
 public partial class DungeonHeaderViewModel(
 	AppDispatcher dispatcher,

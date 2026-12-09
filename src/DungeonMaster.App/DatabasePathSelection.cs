@@ -28,8 +28,8 @@ public static class DatabasePathSelection
 	///		Selects the database path.
 	/// </summary>
 	/// <param name="inProcessOverride">
-	///		The in-process override. When it is neither null, empty nor whitespace it is returned
-	///		verbatim and <paramref name="commandLineArgs"/> is not inspected.
+	///		The in-process override.
+	///		When it is neither null, empty nor whitespace it is returned verbatim and <paramref name="commandLineArgs"/> is not inspected.
 	/// </param>
 	/// <param name="commandLineArgs">
 	///		The command line exactly as <see cref="Environment.GetCommandLineArgs"/> returns it.

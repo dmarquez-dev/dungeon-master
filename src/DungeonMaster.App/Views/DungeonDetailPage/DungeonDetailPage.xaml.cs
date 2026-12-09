@@ -93,6 +93,9 @@ public partial class DungeonDetailPage : ContentPage
 	///		and subscribes to view model property changes. The floor list needs no subscription: it
 	///		is a templated BindableLayout over <c>FloorList.Items</c>, declared in the XAML.
 	/// </summary>
+	/// <param name="viewModel">
+	///		The page's view model, which becomes its binding context and supplies the editor state the page reacts to.
+	/// </param>
 	public DungeonDetailPage(DungeonDetailViewModel viewModel)
 	{
 		InitializeComponent();
@@ -2658,9 +2661,8 @@ public partial class DungeonDetailPage : ContentPage
 	///		dragged floor in, or hides it when there is no such gap.
 	/// </summary>
 	/// <param name="e">
-	///		The drag-over, from a floor card or from the list itself. The same drag reaches this
-	///		twice when the platform bubbles a card's drag-over up to the list, and the method is
-	///		idempotent so that costs nothing.
+	///		The drag-over, from a floor card or from the list itself.
+	///		The same drag reaches this twice when the platform bubbles a card's drag-over up to the list, and the method is idempotent so that costs nothing.
 	/// </param>
 	/// <remarks>
 	///		The dragged floor is read from the drag's payload rather than remembered from drag

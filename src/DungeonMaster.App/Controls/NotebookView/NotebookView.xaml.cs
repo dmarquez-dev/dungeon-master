@@ -175,7 +175,9 @@ public partial class NotebookView : ContentView
 	/// <summary>
 	///		Opens the notebook on the supplied target, replacing whatever it previously showed.
 	/// </summary>
-	/// <param name="target">The entity to author, and the text to seed the panes with.</param>
+	/// <param name="target">
+	///		The entity to author, and the text to seed the panes with.
+	/// </param>
 	/// <remarks>
 	///		Any uncommitted edits to the previous target are committed first. Skipping that would
 	///		write one entity's text into another the moment the user retargets mid-edit.
@@ -237,7 +239,9 @@ public partial class NotebookView : ContentView
 	/// <summary>
 	///		Updates the displayed name without marking the notebook dirty or scheduling a save.
 	/// </summary>
-	/// <param name="name">The name to display in place of whatever the name editor currently shows.</param>
+	/// <param name="name">
+	///		The name to display in place of whatever the name editor currently shows.
+	/// </param>
 	/// <remarks>
 	///		The host calls this when it substitutes a fallback name for a blank one the notebook sent
 	///		— clearing a name is intentionally not persisted, but the notebook still needs to stop

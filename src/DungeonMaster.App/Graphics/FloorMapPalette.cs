@@ -19,17 +19,39 @@ namespace DungeonMaster.App.Graphics;
 ///		area and per phantom-segment label on every frame (MASTER-097 / UIKIT-009).
 ///		</para>
 /// </remarks>
-/// <param name="Grid">The tile grid stroke.</param>
-/// <param name="AreaOutline">The area outline stroke at full opacity.</param>
-/// <param name="AreaOutlineDimmed">The area outline stroke for areas that are not highlighted.</param>
-/// <param name="ObjectHighlightFill">The hover-glow fill behind a hovered placed object.</param>
-/// <param name="ObjectHighlightStroke">The hover-glow border around a hovered placed object.</param>
-/// <param name="ObjectPlaceholder">The stroke and glyph colour of the missing-object placeholder.</param>
-/// <param name="Vertex">The confirmed in-progress vertex dot fill.</param>
-/// <param name="VertexPath">The stroke joining the confirmed in-progress vertices.</param>
-/// <param name="PhantomSegment">The dashed stroke from the last vertex to the pointer.</param>
-/// <param name="DistanceLabel">The font colour of the phantom segment's distance label.</param>
-/// <param name="DistanceLabelFontSize">The font size of the phantom segment's distance label.</param>
+/// <param name="Grid">
+///		The tile grid stroke.
+/// </param>
+/// <param name="AreaOutline">
+///		The area outline stroke at full opacity.
+/// </param>
+/// <param name="AreaOutlineDimmed">
+///		The area outline stroke for areas that are not highlighted.
+/// </param>
+/// <param name="ObjectHighlightFill">
+///		The hover-glow fill behind a hovered placed object.
+/// </param>
+/// <param name="ObjectHighlightStroke">
+///		The hover-glow border around a hovered placed object.
+/// </param>
+/// <param name="ObjectPlaceholder">
+///		The stroke and glyph colour of the missing-object placeholder.
+/// </param>
+/// <param name="Vertex">
+///		The confirmed in-progress vertex dot fill.
+/// </param>
+/// <param name="VertexPath">
+///		The stroke joining the confirmed in-progress vertices.
+/// </param>
+/// <param name="PhantomSegment">
+///		The dashed stroke from the last vertex to the pointer.
+/// </param>
+/// <param name="DistanceLabel">
+///		The font colour of the phantom segment's distance label.
+/// </param>
+/// <param name="DistanceLabelFontSize">
+///		The font size of the phantom segment's distance label.
+/// </param>
 public readonly record struct FloorMapPalette(
 	Color Grid,
 	Color AreaOutline,

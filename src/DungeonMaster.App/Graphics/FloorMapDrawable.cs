@@ -66,10 +66,9 @@ public sealed class FloorMapDrawable : IDrawable, IDisposable
 	///		loads its object images from the app package.
 	/// </summary>
 	/// <param name="paletteSource">
-	///		Supplies the frame's colours. Declared here and immutable thereafter, so nothing has to
-	///		resolve a theme at a call site. Tests pass a fixed palette because <see cref="DmTheme"/>
-	///		needs an <c>Application.Current</c> that the App.Tests host, which runs outside a MAUI
-	///		host, cannot create.
+	///		Supplies the frame's colours.
+	///		Declared here and immutable thereafter, so nothing has to resolve a theme at a call site.
+	///		Tests pass a fixed palette because <see cref="DmTheme"/> needs an <c>Application.Current</c> that the App.Tests host, which runs outside a MAUI host, cannot create.
 	/// </param>
 	/// <exception cref="ArgumentNullException">
 	///		<paramref name="paletteSource"/> is null.
@@ -85,20 +84,18 @@ public sealed class FloorMapDrawable : IDrawable, IDisposable
 	///		<see cref="PreloadObjectImagesAsync"/>.
 	/// </summary>
 	/// <param name="paletteSource">
-	///		Supplies the frame's colours. Declared here and immutable thereafter, so nothing has to
-	///		resolve a theme at a call site. Tests pass a fixed palette because <see cref="DmTheme"/>
-	///		needs an <c>Application.Current</c> that the App.Tests host, which runs outside a MAUI
-	///		host, cannot create.
+	///		Supplies the frame's colours.
+	///		Declared here and immutable thereafter, so nothing has to resolve a theme at a call site.
+	///		Tests pass a fixed palette because <see cref="DmTheme"/> needs an <c>Application.Current</c> that the App.Tests host, which runs outside a MAUI host, cannot create.
 	/// </param>
 	/// <param name="streamSource">
-	///		Takes an app-package-relative asset path and yields the stream to decode. Defaults to
-	///		<c>FileSystem.OpenAppPackageFileAsync</c>.
+	///		Takes an app-package-relative asset path and yields the stream to decode.
+	///		Defaults to <c>FileSystem.OpenAppPackageFileAsync</c>.
 	/// </param>
 	/// <param name="imageFactory">
-	///		Decodes an open stream into an image the drawable then owns. Defaults to
-	///		<c>PlatformImage.FromStream</c>. Together with <paramref name="streamSource"/> this is what
-	///		makes disposal observable without a MAUI host: a real <c>PlatformImage</c> cannot be asked
-	///		whether it was disposed, and it cannot be decoded at all outside a host.
+	///		Decodes an open stream into an image the drawable then owns.
+	///		Defaults to <c>PlatformImage.FromStream</c>.
+	///		Together with <paramref name="streamSource"/> this is what makes disposal observable without a MAUI host: a real <c>PlatformImage</c> cannot be asked whether it was disposed, and it cannot be decoded at all outside a host.
 	/// </param>
 	/// <exception cref="ArgumentNullException">
 	///		Any argument is null.
@@ -292,8 +289,12 @@ public sealed class FloorMapDrawable : IDrawable, IDisposable
 	///		Records a committed move offset for one area (not yet saved to the database), so the
 	///		area keeps rendering at its new position while the write completes.
 	/// </summary>
-	/// <param name="areaId">The area the offset applies to.</param>
-	/// <param name="offset">The offset in tiles.</param>
+	/// <param name="areaId">
+	///		The area the offset applies to.
+	/// </param>
+	/// <param name="offset">
+	///		The offset in tiles.
+	/// </param>
 	/// <exception cref="ArgumentNullException">
 	///		<paramref name="offset"/> is null.
 	/// </exception>
@@ -318,7 +319,9 @@ public sealed class FloorMapDrawable : IDrawable, IDisposable
 	///		Adds a newly drawn outline that has not yet been persisted, so it is visible from the
 	///		moment it is closed rather than from the reload that follows the write.
 	/// </summary>
-	/// <param name="outline">The closed outline polygon, in tile coordinates.</param>
+	/// <param name="outline">
+	///		The closed outline polygon, in tile coordinates.
+	/// </param>
 	/// <exception cref="ArgumentNullException">
 	///		<paramref name="outline"/> is null.
 	/// </exception>
@@ -343,7 +346,9 @@ public sealed class FloorMapDrawable : IDrawable, IDisposable
 	/// <summary>
 	///		Replaces the confirmed vertices of the in-progress draw with <paramref name="vertices"/>.
 	/// </summary>
-	/// <param name="vertices">The vertices, in the order they were placed.</param>
+	/// <param name="vertices">
+	///		The vertices, in the order they were placed.
+	/// </param>
 	/// <exception cref="ArgumentNullException">
 	///		<paramref name="vertices"/> is null.
 	/// </exception>
@@ -590,6 +595,9 @@ public sealed class FloorMapDrawable : IDrawable, IDisposable
 	/// <summary>
 	///		Converts a screen-space point to canvas-space by inverting the viewport transform.
 	/// </summary>
+	/// <param name="screen">
+	///		The point in screen space, which the current pan offset and zoom level map back to canvas space.
+	/// </param>
 	public PointF ScreenToCanvas(PointF screen) =>
 		new((screen.X - PanOffset.X) / ZoomLevel,
 			(screen.Y - PanOffset.Y) / ZoomLevel);

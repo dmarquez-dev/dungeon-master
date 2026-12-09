@@ -109,10 +109,8 @@ internal static class PaletteThumb
 	///		The object the chip stands for.
 	/// </param>
 	/// <param name="onSelected">
-	///		Invoked with <paramref name="kind"/> when the chip is tapped. The two palettes
-	///		legitimately differ here and only here — the primary palette selects the object
-	///		directly, the secondary one raises an event for its owner — so the callback is a
-	///		parameter rather than something this factory decides.
+	///		Invoked with <paramref name="kind"/> when the chip is tapped.
+	///		The two palettes legitimately differ here and only here — the primary palette selects the object directly, the secondary one raises an event for its owner — so the callback is a parameter rather than something this factory decides.
 	/// </param>
 	internal static Border Build(ObjectKind kind, Action<ObjectKind> onSelected)
 	{

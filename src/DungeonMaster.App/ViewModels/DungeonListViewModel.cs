@@ -12,6 +12,12 @@ namespace DungeonMaster.App.ViewModels;
 /// <summary>
 ///		Provides data and commands for the dungeon list page.
 /// </summary>
+/// <param name="dispatcher">
+///		The application dispatcher that runs the dungeon list query and the delete-dungeon command.
+/// </param>
+/// <param name="navigation">
+///		The navigation service that opens the dungeon detail page for a selected dungeon.
+/// </param>
 public partial class DungeonListViewModel(
 	AppDispatcher dispatcher,
 	INavigationService navigation)

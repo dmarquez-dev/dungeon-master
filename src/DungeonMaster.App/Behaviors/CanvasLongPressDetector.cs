@@ -44,8 +44,8 @@ public sealed class CanvasLongPressDetector : IDisposable
 	///		supplied timer, which it owns and disposes.
 	/// </summary>
 	/// <param name="timer">
-	///		The one-shot delay. In the app this is a <c>DispatcherLongPressTimer</c> built on the
-	///		page's dispatcher; a test passes a hand-driven double instead of waiting on a clock.
+	///		The one-shot delay.
+	///		In the app this is a <c>DispatcherLongPressTimer</c> built on the page's dispatcher; a test passes a hand-driven double instead of waiting on a clock.
 	/// </param>
 	/// <exception cref="ArgumentNullException">
 	///		<paramref name="timer"/> is null.

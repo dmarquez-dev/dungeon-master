@@ -9,6 +9,9 @@ namespace DungeonMaster.App.ViewModels;
 /// <summary>
 ///		Provides data and commands for the create-dungeon popup.
 /// </summary>
+/// <param name="dispatcher">
+///		The application dispatcher that sends the create-dungeon command.
+/// </param>
 public partial class CreateDungeonViewModel(
 	AppDispatcher dispatcher)
 		: ObservableObject

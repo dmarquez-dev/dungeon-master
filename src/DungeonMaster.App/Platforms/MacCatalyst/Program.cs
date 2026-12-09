@@ -3,6 +3,9 @@ using UIKit;
 
 namespace DungeonMaster.App;
 
+/// <summary>
+///		Holds the Mac Catalyst entry point, which starts UIKit with <see cref="AppDelegate"/> as the application delegate.
+/// </summary>
 public class Program
 {
 	// This is the main entry point of the application.

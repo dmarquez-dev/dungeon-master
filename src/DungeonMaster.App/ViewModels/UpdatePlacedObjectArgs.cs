@@ -12,11 +12,21 @@ namespace DungeonMaster.App.ViewModels;
 ///		<paramref name="Scale"/> defaults to <see cref="ObjectScale.Default"/> and the second
 ///		overload is deleted rather than reproduced.
 /// </remarks>
-/// <param name="FloorId">The unique identifier of the floor that owns the object.</param>
-/// <param name="ObjectId">The unique identifier of the object to update.</param>
-/// <param name="Position">The object's new position, in canvas coordinates.</param>
-/// <param name="Rotation">The object's new rotation.</param>
-/// <param name="Scale">The object's new scale; defaults to <see cref="ObjectScale.Default"/>.</param>
+/// <param name="FloorId">
+///		The unique identifier of the floor that owns the object.
+/// </param>
+/// <param name="ObjectId">
+///		The unique identifier of the object to update.
+/// </param>
+/// <param name="Position">
+///		The object's new position, in canvas coordinates.
+/// </param>
+/// <param name="Rotation">
+///		The object's new rotation.
+/// </param>
+/// <param name="Scale">
+///		The object's new scale; defaults to <see cref="ObjectScale.Default"/>.
+/// </param>
 public sealed record UpdatePlacedObjectArgs(
 	Guid FloorId,
 	Guid ObjectId,

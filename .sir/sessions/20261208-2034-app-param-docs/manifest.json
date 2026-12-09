@@ -1,0 +1,194 @@
+{
+  "session": "20261208-2034-app-param-docs",
+  "track": "standard",
+  "baseBranch": "main",
+  "createdAt": "2026-12-09T00:18:32Z",
+  "contracts": [
+    "contracts/param_census.py",
+    "contracts/doc_shape.py",
+    "contracts/expected.md"
+  ],
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "Put the 53 single-line <param> tags in 13 App files in the section 9 form",
+      "agent": "sir-backend-engineer",
+      "domain": "backend",
+      "owns": [
+        "src/DungeonMaster.App/Controls/NotebookView/NotebookSaveArgs.cs",
+        "src/DungeonMaster.App/Controls/NotebookView/NotebookTarget.cs",
+        "src/DungeonMaster.App/Controls/NotebookView/NotebookView.xaml.cs",
+        "src/DungeonMaster.App/Graphics/FloorMapPalette.cs",
+        "src/DungeonMaster.App/ViewModels/AddAreaWithOutlineArgs.cs",
+        "src/DungeonMaster.App/ViewModels/MoveAreaOutlineArgs.cs",
+        "src/DungeonMaster.App/ViewModels/PlaceObjectArgs.cs",
+        "src/DungeonMaster.App/ViewModels/RemoveAreaArgs.cs",
+        "src/DungeonMaster.App/ViewModels/RemovePlacedObjectArgs.cs",
+        "src/DungeonMaster.App/ViewModels/ReorderFloorArgs.cs",
+        "src/DungeonMaster.App/ViewModels/UpdateAreaArgs.cs",
+        "src/DungeonMaster.App/ViewModels/UpdateFloorArgs.cs",
+        "src/DungeonMaster.App/ViewModels/UpdatePlacedObjectArgs.cs"
+      ],
+      "dependsOn": [],
+      "acceptance": [
+        "Section 9 form (dotnet-format section 9, backend.md '## 9. XML Documentation Comments': the description on its own line indented `///` + TAB TAB, a complete sentence ending with a period, the closing tag on its own line): `python -I C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261208-2034-app-param-docs/contracts/doc_shape.py C:/dm-wt/20261208-2034-app-param-docs/src/DungeonMaster.App Controls/NotebookView/NotebookSaveArgs.cs Controls/NotebookView/NotebookTarget.cs Controls/NotebookView/NotebookView.xaml.cs Graphics/FloorMapPalette.cs ViewModels/AddAreaWithOutlineArgs.cs ViewModels/MoveAreaOutlineArgs.cs ViewModels/PlaceObjectArgs.cs ViewModels/RemoveAreaArgs.cs ViewModels/RemovePlacedObjectArgs.cs ViewModels/ReorderFloorArgs.cs ViewModels/UpdateAreaArgs.cs ViewModels/UpdateFloorArgs.cs ViewModels/UpdatePlacedObjectArgs.cs` (the T1 command) prints SINGLE=0 for each of the 13 files, and PARAMS and BLOCKS equal to that file's line in the 'T1, exact' block of section 4 of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261208-2034-app-param-docs/contracts/expected.md (base: SINGLE sums to 53, BLOCKS to 2).",
+        "Doc text unchanged apart from whitespace (lesson 66): the T1 command prints, for each of the 13 files, a DOC value equal to that file's DOC in section 3 of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261208-2034-app-param-docs/contracts/expected.md.",
+        "Code unchanged (no behaviour change; doc comments only): the T1 command prints, for each of the 13 files, a CODE value equal to that file's CODE in section 3 of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261208-2034-app-param-docs/contracts/expected.md.",
+        "Per-file LF-count delta (lesson 66): the T1 command prints, for each of the 13 files, the LF value of that file's line in the 'T1, exact' block of section 4 of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261208-2034-app-param-docs/contracts/expected.md, which is its base LF plus 2 x its base SINGLE (13 files, 106 lines added in all).",
+        "CRLF preserved (lesson 20): the T1 command prints CR equal to LF, LONECR=0 and BOM=0 for each of the 13 files.",
+        "No new documentation diagnostic: the documentation build `dotnet build C:/dm-wt/20261208-2034-app-param-docs/src/DungeonMaster.App/DungeonMaster.App.csproj --no-incremental -p:GenerateDocumentationFile=true -p:TreatWarningsAsErrors=false > <log> 2>&1`, run after the last edit, exits 0, and on its log D2 of section 2 of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261208-2034-app-param-docs/contracts/expected.md (`grep -F 'DungeonMaster.App.csproj' <log> | grep -E '(warning|error) [A-Z]+[0-9]+' | grep -vc 'warning CS1591'`) prints 0.",
+        "The CS1573 check can fire (the row's must-fire control): with the reformat in place, delete the three-line `NewNumber` <param> element from src/DungeonMaster.App/ViewModels/ReorderFloorArgs.cs, run the documentation build above, and its log holds at least one `warning CS1573` line naming `ReorderFloorArgs.cs` and `'NewNumber'`; then restore the element, and the T1 command's ReorderFloorArgs.cs line equals its line in the 'T1, exact' block of section 4 of the expected.md above. The report names the injection site, the command run under it, its CS1573 line, and the read-back after the restore.",
+        "The LF and DOC instruments can fail: on a copy of the finished ReorderFloorArgs.cs in the implementer's scratch directory (never the worktree), duplicating its `NewNumber` description line makes doc_shape.py print LF=15 and a DOC other than 650d61a008b3412b; the report quotes that output line.",
+        "The BLOCKS instrument can fail: on a scratch copy as above, removing the two tabs after `///` on the `NewNumber` description line makes doc_shape.py print BLOCKS=1; the report quotes that output line.",
+        "The CODE instrument can fail: on a scratch copy as above, duplicating the `int NewNumber);` line makes doc_shape.py print a CODE other than c9c61a4e9f875520; the report quotes that output line.",
+        "Every `-` line in the task's diff is one of the 53 base single-line `/// <param name=\"...\">...</param>` lines of the 13 files.",
+        "Every `+` line in the task's diff is a `///` line."
+      ]
+    },
+    {
+      "id": "T2",
+      "title": "Add the missing <param> tags to the 6 public members, reformat FloorMapDrawable's 4 single-line tags, and re-break the 5 non-section-9 <param> elements in its files",
+      "agent": "sir-backend-engineer",
+      "domain": "backend",
+      "owns": [
+        "src/DungeonMaster.App/Graphics/FloorMapDrawable.cs",
+        "src/DungeonMaster.App/Converters/GuidEqualityConverter.cs",
+        "src/DungeonMaster.App/Converters/NotNullConverter.cs",
+        "src/DungeonMaster.App/ViewModels/CreateDungeonViewModel.cs",
+        "src/DungeonMaster.App/ViewModels/DungeonListViewModel.cs",
+        "src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs"
+      ],
+      "dependsOn": [
+        "T1"
+      ],
+      "acceptance": [
+        "Section 9 form (dotnet-format section 9, backend.md '## 9. XML Documentation Comments'): `python -I C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261208-2034-app-param-docs/contracts/doc_shape.py C:/dm-wt/20261208-2034-app-param-docs/src/DungeonMaster.App Graphics/FloorMapDrawable.cs Converters/GuidEqualityConverter.cs Converters/NotNullConverter.cs ViewModels/CreateDungeonViewModel.cs ViewModels/DungeonListViewModel.cs Views/DungeonDetailPage/DungeonDetailPage.xaml.cs` (the T2 command) prints SINGLE=0 for each of the 6 files, and PARAMS and BLOCKS equal to that file's line in the T2 block of section 4 of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261208-2034-app-param-docs/contracts/expected.md (PARAMS 9, 8, 8, 1, 4, 3; BLOCKS 9, 8, 8, 1, 4, 3).",
+        "No <param> element outside the section 9 form is left in its files (dotnet-format section 9, backend.md '## 9. XML Documentation Comments'): the T2 command prints PARAMS equal to BLOCKS plus SINGLE for each of the 6 files (base: FloorMapDrawable.cs 8 vs 0 + 4, DungeonDetailPage.xaml.cs 2 vs 1 + 0, the other 4 files already equal).",
+        "Code unchanged (doc comments only): the T2 command prints, for each of the 6 files, a CODE value equal to that file's CODE in section 3 of the expected.md above.",
+        "Per-file LF count (lesson 66): the T2 command prints, for each of the 6 files, the LF value of its line in the T2 block of section 4 of the expected.md above, plus 1 for each further sentence in a new description; the report names each such sentence, and with none the figures are 863, 72, 71, 87, 115, 2762 (these include the 5 re-breaks of section 7 of that file, which take 17 text lines to 13).",
+        "CRLF preserved (lesson 20): the T2 command prints CR equal to LF, LONECR=0 and BOM=0 for each of the 6 files.",
+        "No new documentation diagnostic: the documentation build `dotnet build C:/dm-wt/20261208-2034-app-param-docs/src/DungeonMaster.App/DungeonMaster.App.csproj --no-incremental -p:GenerateDocumentationFile=true -p:TreatWarningsAsErrors=false > <log> 2>&1`, run after the last edit, exits 0, and D2 of section 2 of the expected.md above prints 0 on its log (no CS1570, CS1572, CS1573 or other non-CS1591 App diagnostic).",
+        "Public members complete: after that build, `python -I C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261208-2034-app-param-docs/contracts/param_census.py C:/dm-wt/20261208-2034-app-param-docs/src/DungeonMaster.App/bin/Debug/net10.0-windows10.0.19041.0/win-x64/DungeonMaster.App.xml` prints a last line beginning `TOTAL=26` (base TOTAL=32) and member lines that are exactly the 26 `M:` lines of section 6 of the expected.md above, order not asserted.",
+        "The census can fire on this task's work: delete the new `screen` <param> element from src/DungeonMaster.App/Graphics/FloorMapDrawable.cs, rerun the documentation build and the census, and the census lists `M:DungeonMaster.App.Graphics.FloorMapDrawable.ScreenToCanvas(Microsoft.Maui.Graphics.PointF)  params=1 tags=0` with TOTAL=27; then restore the element, and the T2 command's FloorMapDrawable.cs line again shows the PARAMS, BLOCKS, CODE and LF of the criteria above. The report names the site, the commands run under it, the census output, and the read-back.",
+        "In each ConvertBack (GuidEqualityConverter.cs, NotNullConverter.cs) the four new <param> elements sit between `/// </summary>` and `/// <returns>`, in declaration order: value, targetTypes or targetType, parameter, culture.",
+        "Besides the eight ConvertBack elements of the criterion above, the new <param> elements are: `screen` on FloorMapDrawable.ScreenToCanvas; `dispatcher` on the CreateDungeonViewModel type doc; `dispatcher` and `navigation` on the DungeonListViewModel type doc; `viewModel` on the DungeonDetailPage constructor doc; each description says what that parameter is or does for that member.",
+        "Every `-` line in the task's diff is one of FloorMapDrawable.cs's 4 base single-line <param> lines (base lines 295, 296, 321, 346) or one of the 17 base text lines of sites 1 to 5 in section 7 of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261208-2034-app-param-docs/contracts/expected.md, and each single-line tag's text appears unchanged on a `///` TAB TAB `+` line.",
+        "Every `+` line in the task's diff is a `///` line.",
+        "Site 1, Graphics/FloorMapDrawable.cs `paletteSource` (base opener line 68): its text lines are exactly the 3 target lines of site 1 in section 7 of the expected.md above, each `///` TAB TAB at the opener's indentation (the base words re-broken one sentence per line); or the report names a rewording, quotes the base text, and the reviewer judges it keeps the base meaning.",
+        "Site 2, Graphics/FloorMapDrawable.cs `paletteSource` (base opener line 87): its text lines are exactly the 3 target lines of site 2 in section 7 of the expected.md above, each `///` TAB TAB at the opener's indentation; or the report names a rewording, quotes the base text, and the reviewer judges it keeps the base meaning.",
+        "Site 3, Graphics/FloorMapDrawable.cs `streamSource` (base opener line 93): its text lines are exactly the 2 target lines of site 3 in section 7 of the expected.md above, each `///` TAB TAB at the opener's indentation; or the report names a rewording, quotes the base text, and the reviewer judges it keeps the base meaning.",
+        "Site 4, Graphics/FloorMapDrawable.cs `imageFactory` (base opener line 97): its text lines are exactly the 3 target lines of site 4 in section 7 of the expected.md above, each `///` TAB TAB at the opener's indentation; or the report names a rewording, quotes the base text, and the reviewer judges it keeps the base meaning.",
+        "Site 5, Views/DungeonDetailPage/DungeonDetailPage.xaml.cs `e` (base opener line 2660): its text lines are exactly the 2 target lines of site 5 in section 7 of the expected.md above, each `///` TAB TAB at the opener's indentation; or the report names a rewording, quotes the base text, and the reviewer judges it keeps the base meaning."
+      ]
+    },
+    {
+      "id": "T3",
+      "title": "Document the 16 undocumented public App sites outside obj",
+      "agent": "sir-backend-engineer",
+      "domain": "backend",
+      "owns": [
+        "src/DungeonMaster.App/Assets/ObjectAssets/ObjectPackRegistry.cs",
+        "src/DungeonMaster.App/Assets/ObjectAssets/PackLoadResult.cs",
+        "src/DungeonMaster.App/Behaviors/BehaviorCursorShape.cs",
+        "src/DungeonMaster.App/Platforms/MacCatalyst/AppDelegate.cs",
+        "src/DungeonMaster.App/Platforms/MacCatalyst/Program.cs",
+        "src/DungeonMaster.App/Platforms/Windows/App.xaml.cs"
+      ],
+      "dependsOn": [
+        "T2"
+      ],
+      "acceptance": [
+        "No CS1591 outside obj: the documentation build `dotnet build C:/dm-wt/20261208-2034-app-param-docs/src/DungeonMaster.App/DungeonMaster.App.csproj --no-incremental -p:GenerateDocumentationFile=true -p:TreatWarningsAsErrors=false > <log> 2>&1`, run after the last edit, exits 0, and D4 of section 2 of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261208-2034-app-param-docs/contracts/expected.md (`grep -F 'DungeonMaster.App.csproj' <log> | grep -E 'warning CS1591' | grep -vF '\\obj\\' | sed -E 's/ \\[.*$//' | sort -u | wc -l`) prints 0 (base 16).",
+        "The obj filter is not blind: on the same log, D5 of section 2 of the expected.md above (`grep -F 'DungeonMaster.App.csproj' <log> | grep -E 'warning CS1591' | grep -F '\\obj\\' | wc -l`) prints a number greater than 0 (base 112).",
+        "No new documentation diagnostic: on the same log, D2 of section 2 of the expected.md above prints 0.",
+        "The CS1591 check can fire on this task's work, on the MacCatalyst TFM: delete the new <summary> element above `public class Program` in src/DungeonMaster.App/Platforms/MacCatalyst/Program.cs, rerun the documentation build, and D4 prints 1, the one site being `'Program'` in `Platforms\\MacCatalyst\\Program.cs`; then restore it, and the T3 command's Program.cs line equals the one in the criteria below. The report names the site, the command run under it, its output, and the read-back.",
+        "Section 9 form (dotnet-format section 9, backend.md '## 9. XML Documentation Comments'): `python -I C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261208-2034-app-param-docs/contracts/doc_shape.py C:/dm-wt/20261208-2034-app-param-docs/src/DungeonMaster.App Assets/ObjectAssets/ObjectPackRegistry.cs Assets/ObjectAssets/PackLoadResult.cs Behaviors/BehaviorCursorShape.cs Platforms/MacCatalyst/AppDelegate.cs Platforms/MacCatalyst/Program.cs Platforms/Windows/App.xaml.cs` (the T3 command) prints SINGLE, PARAMS, BLOCKS, SUMMARIES and SUMBLOCKS equal to each file's line in the T3 block of section 4 of the expected.md above, or to the summary-route figures stated under that block for a CreateMauiApp documented with a <summary> block.",
+        "Code unchanged (doc comments only, the enum's layout aside): the T3 command prints, for each of the 6 files, a CODE value equal to that file's CODE in section 3 of the expected.md above.",
+        "Per-file LF count (lesson 66): the T3 command prints, for each of the 6 files, the LF of its line in the T3 block of section 4 of the expected.md above (67, 24, 22, 13, 18, 212), plus 2 for a CreateMauiApp documented with a <summary> block instead of `/// <inheritdoc/>`, plus 1 for each further sentence in a new description; the report names each such case.",
+        "CRLF preserved (lesson 20): the T3 command prints CR equal to LF, LONECR=0 and BOM=0 for each of the 6 files.",
+        "BehaviorCursorShape.cs has the multi-line enum form of src/DungeonMaster.App/Controls/NotebookView/NotebookKind.cs: `public enum BehaviorCursorShape`, `{`, each of Hand, IBeam, Arrow in that order preceded by its own section 9 <summary> block one tab in, one blank line between members, no trailing comma after Arrow, `}`; each member summary says which cursor that member selects.",
+        "Each of the two `protected override MauiApp CreateMauiApp()` declarations (Platforms/MacCatalyst/AppDelegate.cs, Platforms/Windows/App.xaml.cs) is documented by `/// <inheritdoc/>` (repo precedent src/DungeonMaster.App/Behaviors/HandCursorBehavior.cs:21) or by a section 9 <summary> block.",
+        "After the documentation build, C:/dm-wt/20261208-2034-app-param-docs/src/DungeonMaster.App/bin/Debug/net10.0-windows10.0.19041.0/win-x64/DungeonMaster.App.xml holds a member whose name begins `M:DungeonMaster.App.Assets.ObjectAssets.ObjectPackRegistry.LoadPackAsync(` with exactly two <param> children, named packId and cancellationToken.",
+        "The same XML holds a member whose name begins `M:DungeonMaster.App.Assets.ObjectAssets.PackLoadResult.#ctor(` with exactly four <param> children, named DisplayName, Paths, CategoryOrder and Categories.",
+        "The census still holds: `python -I C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261208-2034-app-param-docs/contracts/param_census.py C:/dm-wt/20261208-2034-app-param-docs/src/DungeonMaster.App/bin/Debug/net10.0-windows10.0.19041.0/win-x64/DungeonMaster.App.xml` prints a last line beginning `TOTAL=26` and member lines that are exactly the 26 `M:` lines of section 6 of the expected.md above.",
+        "The only `-` line in the task's diff is `public enum BehaviorCursorShape { Hand, IBeam, Arrow }`.",
+        "Every `+` line in the task's diff is a `///` line, except the enum's own lines in BehaviorCursorShape.cs: `public enum BehaviorCursorShape`, `{`, `Hand,`, `IBeam,`, `Arrow`, `}` and the two blank lines between members."
+      ]
+    },
+    {
+      "id": "T5",
+      "title": "Re-break the 14 non-section-9 <param> elements in 11 App files no other task owns",
+      "agent": "sir-backend-engineer",
+      "domain": "backend",
+      "owns": [
+        "src/DungeonMaster.App/Behaviors/CanvasLongPressDetector.cs",
+        "src/DungeonMaster.App/Behaviors/DispatcherLongPressTimer.cs",
+        "src/DungeonMaster.App/Behaviors/HoverOrLongPressBehavior.cs",
+        "src/DungeonMaster.App/DatabasePathSelection.cs",
+        "src/DungeonMaster.App/Services/Platform/PlatformCanvasCursor.cs",
+        "src/DungeonMaster.App/ViewModels/DungeonDetailViewModel.cs",
+        "src/DungeonMaster.App/ViewModels/DungeonHeaderViewModel.cs",
+        "src/DungeonMaster.App/ViewModels/FloorListViewModel.cs",
+        "src/DungeonMaster.App/ViewModels/MapCanvasViewModel.cs",
+        "src/DungeonMaster.App/Views/DungeonDetailPage/PaletteThumb.cs",
+        "src/DungeonMaster.App/Views/DungeonListPage/DungeonListPage.xaml.cs"
+      ],
+      "dependsOn": [
+        "T3"
+      ],
+      "acceptance": [
+        "Section 9 form (dotnet-format section 9, backend.md '## 9. XML Documentation Comments': each text line one complete sentence ending with a period, line breaks only at sentence boundaries, `///` + TAB TAB): `python -I C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261208-2034-app-param-docs/contracts/doc_shape.py C:/dm-wt/20261208-2034-app-param-docs/src/DungeonMaster.App Behaviors/CanvasLongPressDetector.cs Behaviors/DispatcherLongPressTimer.cs Behaviors/HoverOrLongPressBehavior.cs DatabasePathSelection.cs Services/Platform/PlatformCanvasCursor.cs ViewModels/DungeonDetailViewModel.cs ViewModels/DungeonHeaderViewModel.cs ViewModels/FloorListViewModel.cs ViewModels/MapCanvasViewModel.cs Views/DungeonDetailPage/PaletteThumb.cs Views/DungeonListPage/DungeonListPage.xaml.cs` (the T5 command) prints SINGLE=0, and PARAMS and BLOCKS equal to that file's line in the 'T5, exact' block of section 4 of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261208-2034-app-param-docs/contracts/expected.md, for each of the 11 files (base: PARAMS sums to 42, BLOCKS to 28).",
+        "No <param> element outside the section 9 form is left in its files: the T5 command prints PARAMS equal to BLOCKS plus SINGLE for each of the 11 files (base: short by 14 in all, 1 each in CanvasLongPressDetector, DispatcherLongPressTimer, HoverOrLongPressBehavior, DatabasePathSelection, PlatformCanvasCursor, DungeonHeaderViewModel, PaletteThumb, DungeonListPage, 2 each in DungeonDetailViewModel, FloorListViewModel, MapCanvasViewModel).",
+        "Doc text unchanged apart from whitespace (meaning preserved; lesson 66): the T5 command prints, for each of the 11 files, a DOC value equal to that file's DOC in section 3 of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261208-2034-app-param-docs/contracts/expected.md, except in a file whose report names a rewording under the site criteria below.",
+        "Code unchanged (doc comments only): the T5 command prints, for each of the 11 files, a CODE value equal to that file's CODE in section 3 of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261208-2034-app-param-docs/contracts/expected.md.",
+        "Per-file LF count (lesson 66): the T5 command prints, for each of the 11 files, the LF of its line in the 'T5, exact' block of section 4 of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261208-2034-app-param-docs/contracts/expected.md (111, 101, 169, 139, 31, 286, 98, 269, 382, 159, 186; 11 lines fewer than base in all), adjusted only by a named rewording that changes a site's sentence count.",
+        "CRLF preserved (lesson 20): the T5 command prints CR equal to LF, LONECR=0 and BOM=0 for each of the 11 files.",
+        "No new documentation diagnostic: the documentation build `dotnet build C:/dm-wt/20261208-2034-app-param-docs/src/DungeonMaster.App/DungeonMaster.App.csproj --no-incremental -p:GenerateDocumentationFile=true -p:TreatWarningsAsErrors=false > <log> 2>&1`, run after the last edit, exits 0, and D2 of section 2 of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261208-2034-app-param-docs/contracts/expected.md prints 0 on its log.",
+        "The BLOCKS instrument catches a sentence broken across lines: on a copy of the finished ViewModels/MapCanvasViewModel.cs in the implementer's scratch directory (never the worktree), splitting the text line `The floor identifier, the object identifier, and the object's new position, rotation, and scale.` after `identifier,` onto two `///` TAB TAB lines makes doc_shape.py print PARAMS=10 BLOCKS=9 for it; the report quotes that output line.",
+        "Every `-` line in the task's diff is one of the 34 base text lines of sites 6 to 19 in section 7 of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261208-2034-app-param-docs/contracts/expected.md.",
+        "Every `+` line in the task's diff is a `///` line.",
+        "Site 6, Behaviors/CanvasLongPressDetector.cs `timer` (base opener line 46): its text lines are exactly the 2 target lines of site 6 in section 7 of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261208-2034-app-param-docs/contracts/expected.md, each `///` TAB TAB at the opener's indentation (the base words re-broken one sentence per line); or the report names a rewording, quotes the base text, and the reviewer judges it keeps the base meaning.",
+        "Site 7, Behaviors/DispatcherLongPressTimer.cs `dispatcher` (base opener line 36): its text lines are exactly the 2 target lines of site 7 in section 7 of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261208-2034-app-param-docs/contracts/expected.md, each `///` TAB TAB at the opener's indentation (the base words re-broken one sentence per line); or the report names a rewording, quotes the base text, and the reviewer judges it keeps the base meaning.",
+        "Site 8, Behaviors/HoverOrLongPressBehavior.cs `timerFactory` (base opener line 55): its text lines are exactly the 2 target lines of site 8 in section 7 of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261208-2034-app-param-docs/contracts/expected.md, each `///` TAB TAB at the opener's indentation (the base words re-broken one sentence per line); or the report names a rewording, quotes the base text, and the reviewer judges it keeps the base meaning.",
+        "Site 9, DatabasePathSelection.cs `inProcessOverride` (base opener line 30): its text lines are exactly the 2 target lines of site 9 in section 7 of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261208-2034-app-param-docs/contracts/expected.md, each `///` TAB TAB at the opener's indentation (the base words re-broken one sentence per line); or the report names a rewording, quotes the base text, and the reviewer judges it keeps the base meaning.",
+        "Site 10, Services/Platform/PlatformCanvasCursor.cs `platformView` (base opener line 23): its text lines are exactly the 2 target lines of site 10 in section 7 of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261208-2034-app-param-docs/contracts/expected.md, each `///` TAB TAB at the opener's indentation (the base words re-broken one sentence per line); or the report names a rewording, quotes the base text, and the reviewer judges it keeps the base meaning.",
+        "Site 11, ViewModels/DungeonDetailViewModel.cs `dispatcher` (base opener line 47): its text lines are exactly the 1 target line of site 11 in section 7 of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261208-2034-app-param-docs/contracts/expected.md, each `///` TAB TAB at the opener's indentation (the base words re-broken one sentence per line); or the report names a rewording, quotes the base text, and the reviewer judges it keeps the base meaning.",
+        "Site 12, ViewModels/DungeonDetailViewModel.cs `navigation` (base opener line 51): its text lines are exactly the 1 target line of site 12 in section 7 of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261208-2034-app-param-docs/contracts/expected.md, each `///` TAB TAB at the opener's indentation (the base words re-broken one sentence per line); or the report names a rewording, quotes the base text, and the reviewer judges it keeps the base meaning.",
+        "Site 13, ViewModels/DungeonHeaderViewModel.cs `context` (base opener line 15): its text lines are exactly the 1 target line of site 13 in section 7 of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261208-2034-app-param-docs/contracts/expected.md, each `///` TAB TAB at the opener's indentation (the base words re-broken one sentence per line); or the report names a rewording, quotes the base text, and the reviewer judges it keeps the base meaning.",
+        "Site 14, ViewModels/FloorListViewModel.cs `context` (base opener line 20): its text lines are exactly the 1 target line of site 14 in section 7 of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261208-2034-app-param-docs/contracts/expected.md, each `///` TAB TAB at the opener's indentation (the base words re-broken one sentence per line); or the report names a rewording, quotes the base text, and the reviewer judges it keeps the base meaning.",
+        "Site 15, ViewModels/FloorListViewModel.cs `dto` (base opener line 38): its text lines are exactly the 1 target line of site 15 in section 7 of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261208-2034-app-param-docs/contracts/expected.md, each `///` TAB TAB at the opener's indentation (the base words re-broken one sentence per line); or the report names a rewording, quotes the base text, and the reviewer judges it keeps the base meaning.",
+        "Site 16, ViewModels/MapCanvasViewModel.cs `context` (base opener line 25): its text lines are exactly the 2 target lines of site 16 in section 7 of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261208-2034-app-param-docs/contracts/expected.md, each `///` TAB TAB at the opener's indentation (the base words re-broken one sentence per line); or the report names a rewording, quotes the base text, and the reviewer judges it keeps the base meaning.",
+        "Site 17, ViewModels/MapCanvasViewModel.cs `args` (base opener line 347): its text lines are exactly the 2 target lines of site 17 in section 7 of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261208-2034-app-param-docs/contracts/expected.md, each `///` TAB TAB at the opener's indentation (the base words re-broken one sentence per line); or the report names a rewording, quotes the base text, and the reviewer judges it keeps the base meaning.",
+        "Site 18, Views/DungeonDetailPage/PaletteThumb.cs `onSelected` (base opener line 111): its text lines are exactly the 2 target lines of site 18 in section 7 of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261208-2034-app-param-docs/contracts/expected.md, each `///` TAB TAB at the opener's indentation (the base words re-broken one sentence per line); or the report names a rewording, quotes the base text, and the reviewer judges it keeps the base meaning.",
+        "Site 19, Views/DungeonListPage/DungeonListPage.xaml.cs `createPopup` (base opener line 26): its text lines are exactly the 2 target lines of site 19 in section 7 of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261208-2034-app-param-docs/contracts/expected.md, each `///` TAB TAB at the opener's indentation (the base words re-broken one sentence per line); or the report names a rewording, quotes the base text, and the reviewer judges it keeps the base meaning."
+      ]
+    },
+    {
+      "id": "T4",
+      "title": "Verify the row at the tip: grep, section 9 form tree-wide, documentation build, census, regression gates",
+      "agent": "sir-backend-engineer",
+      "domain": "backend",
+      "owns": [],
+      "dependsOn": [
+        "T5"
+      ],
+      "acceptance": [
+        "The row's grep prints nothing: `grep -r -h -E '/// <param name=\"[^\"]*\">.*</param>' --include='*.cs' --exclude-dir=obj --exclude-dir=bin C:/dm-wt/20261208-2034-app-param-docs/src/DungeonMaster.App | wc -l` prints 0 (base 57).",
+        "The grep reads the files (its control): `grep -r -h -E '/// <param name=\"[^\"]*\">$' --include='*.cs' --exclude-dir=obj --exclude-dir=bin C:/dm-wt/20261208-2034-app-param-docs/src/DungeonMaster.App | wc -l` prints 171 (base 95: plus 57 reformatted, 13 added by T2, 6 added by T3).",
+        "The 13 T1 files are as frozen: `python -I C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261208-2034-app-param-docs/contracts/doc_shape.py C:/dm-wt/20261208-2034-app-param-docs/src/DungeonMaster.App` with the 13 relative paths of the 'T1, exact' block of section 4 of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261208-2034-app-param-docs/contracts/expected.md prints exactly the 13 lines of that block.",
+        "The 12 T2 and T3 files hold their shape: the same instrument over the 12 relative paths of the T2 and T3 blocks of section 4 of the expected.md above prints, for each file, every field of that block's line (DOC is not asserted) with LF adjusted by exactly the further sentences and summary-route CreateMauiApp cases the T2 and T3 reports named.",
+        "The 11 T5 files are as frozen: the same instrument over the 11 relative paths of the 'T5, exact' block of section 4 of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261208-2034-app-param-docs/contracts/expected.md prints exactly the 11 lines of that block, except where the T5 report named a rewording (DOC, and LF by a changed sentence count, for that file only).",
+        "Section 9 form tree-wide (dotnet-format section 9, backend.md '## 9. XML Documentation Comments'): T-WIDE of section 3 of C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261208-2034-app-param-docs/contracts/expected.md (`find C:/dm-wt/20261208-2034-app-param-docs/src/DungeonMaster.App -name '*.cs' -not -path '*/obj/*' -not -path '*/bin/*' -printf '%P\\n' | xargs python -I C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261208-2034-app-param-docs/contracts/doc_shape.py C:/dm-wt/20261208-2034-app-param-docs/src/DungeonMaster.App | awk '{for(i=2;i<=NF;i++){split($i,a,\"=\");s[a[1]]+=a[2]}} END {print \"FILES=\"NR, \"PARAMS=\"s[\"PARAMS\"], \"BLOCKS=\"s[\"BLOCKS\"], \"SINGLE=\"s[\"SINGLE\"]}'`) prints `FILES=79 PARAMS=171 BLOCKS=171 SINGLE=0` (base `FILES=79 PARAMS=152 BLOCKS=76 SINGLE=57`).",
+        "T-WIDE can fail: with the tip ViewModels/MapCanvasViewModel.cs copied alone into `<scratch>/ViewModels/` (the implementer's own scratch directory, never the worktree) and its text line `The floor identifier, the object identifier, and the object's new position, rotation, and scale.` split after `identifier,` onto two `///` TAB TAB lines, T-WIDE run with `<scratch>` in place of both worktree paths prints `FILES=1 PARAMS=10 BLOCKS=9 SINGLE=0`; the report quotes it.",
+        "No CS1573 at the tip: the documentation build `dotnet build C:/dm-wt/20261208-2034-app-param-docs/src/DungeonMaster.App/DungeonMaster.App.csproj --no-incremental -p:GenerateDocumentationFile=true -p:TreatWarningsAsErrors=false > <log> 2>&1` exits 0 and D3 of section 2 of the expected.md above (`grep -F 'DungeonMaster.App.csproj' <log> | grep -c 'warning CS1573'`) prints 0.",
+        "reviewer-reproduced: inject the CS1573 control at src/DungeonMaster.App/ViewModels/ReorderFloorArgs.cs (T1's file): delete its three-line `NewNumber` <param> element, rerun the documentation build, and D3 prints at least 1 with a line naming `'NewNumber'`; then restore it, and doc_shape.py's ReorderFloorArgs.cs line equals its line in the 'T1, exact' block of section 4 of the expected.md above.",
+        "No App diagnostic other than CS1591 at the tip: on the same log, D2 of section 2 of the expected.md above prints 0.",
+        "No CS1591 outside obj at the tip: on the same log, D4 of section 2 of the expected.md above prints 0 (base 16).",
+        "The obj filter is not blind at the tip: on the same log, D5 of section 2 of the expected.md above prints a number greater than 0 (base 112).",
+        "Census at the tip: `python -I C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261208-2034-app-param-docs/contracts/param_census.py C:/dm-wt/20261208-2034-app-param-docs/src/DungeonMaster.App/bin/Debug/net10.0-windows10.0.19041.0/win-x64/DungeonMaster.App.xml` prints a last line beginning `TOTAL=26` and member lines that are exactly the 26 `M:` lines of section 6 of the expected.md above (22 private, 4 generated).",
+        "Solution build, run after the documentation build: `dotnet build C:/dm-wt/20261208-2034-app-param-docs/src/DungeonMaster.sln` prints `Build succeeded.`, `    0 Warning(s)` and `    0 Error(s)` (base: the same three lines).",
+        "Tests unchanged, run after the solution build: `dotnet test C:/dm-wt/20261208-2034-app-param-docs/src/DungeonMaster.sln --no-build` prints `Failed:     0, Passed:   238` for DungeonMaster.App.UnitTests, `Failed:     0, Passed:  1065` for DungeonMaster.Tests and `Failed:     0, Passed:   150` for DungeonMaster.App.Tests (base: the same three)."
+      ]
+    }
+  ]
+}

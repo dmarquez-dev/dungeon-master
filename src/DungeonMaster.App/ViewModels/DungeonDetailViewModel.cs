@@ -45,12 +45,10 @@ public partial class DungeonDetailViewModel
 	///		Initialises the composition root and constructs its three children.
 	/// </summary>
 	/// <param name="dispatcher">
-	///		The application dispatcher, handed to each child so every command in the page's
-	///		editing surface goes through one pipeline.
+	///		The application dispatcher, handed to each child so every command in the page's editing surface goes through one pipeline.
 	/// </param>
 	/// <param name="navigation">
-	///		Route navigation behind an interface, so this type can be exercised without a live
-	///		navigation host and never reads a static ambient accessor.
+	///		Route navigation behind an interface, so this type can be exercised without a live navigation host and never reads a static ambient accessor.
 	/// </param>
 	public DungeonDetailViewModel(
 		AppDispatcher dispatcher,

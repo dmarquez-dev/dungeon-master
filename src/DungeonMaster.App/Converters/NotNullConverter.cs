@@ -45,6 +45,18 @@ public sealed class NotNullConverter : IValueConverter
 	///		Back-conversion is not meaningful for this converter, which is used only in one-way
 	///		bindings, so it is inert rather than throwing.
 	/// </summary>
+	/// <param name="value">
+	///		The value produced by the binding target; unused.
+	/// </param>
+	/// <param name="targetType">
+	///		The type of the binding source property; unused.
+	/// </param>
+	/// <param name="parameter">
+	///		An optional converter parameter; unused.
+	/// </param>
+	/// <param name="culture">
+	///		The culture to use in the converter; unused.
+	/// </param>
 	/// <returns>
 	///		Always <see langword="null"/>.
 	/// </returns>
