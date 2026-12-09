@@ -15,13 +15,13 @@ public static class ObjectPackRegistry
 		[("2_Minute_Tabletop", "2 Minute Tabletop")];
 
 	/// <summary>
-	///		Reads the named pack's manifest from the app package and resolves its object asset paths and categories, or yields <see langword="null"/> when the manifest cannot be read or parsed.
+	///		Reads the named pack's manifest from the app package and resolves its object asset paths and categories, or yields <see langword="null"/> when the manifest deserializes to <see langword="null"/> or any exception, cancellation included, is thrown while opening, deserializing or resolving it.
 	/// </summary>
 	/// <param name="packId">
 	///		The pack's identifier, which names its folder under <c>packs</c> in the app package.
 	/// </param>
 	/// <param name="cancellationToken">
-	///		Token used to cancel reading the manifest, in which case the method yields <see langword="null"/>.
+	///		Token passed only to the deserialization of the manifest's JSON, not to the opening of the package file, so it cancels only that deserialization, in which case the method yields <see langword="null"/>.
 	/// </param>
 	public static async Task<PackLoadResult?> LoadPackAsync(string packId, CancellationToken cancellationToken = default)
 	{
