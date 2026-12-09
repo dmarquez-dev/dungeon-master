@@ -1,0 +1,53 @@
+{
+  "id": "20261209-1949-summary-sentences-handler-check",
+  "name": "summary-sentences-handler-check",
+  "scope": "standard",
+  "status": "WRAPPED",
+  "brief": "Clears two backlog rows on main at 9fc34d5. Row 1: the 23 <summary> text lines in 7 src/DungeonMaster.App files that hold two or more sentences are split to one sentence per ///+two-tab line, words unchanged (24 lines added), proven by the backlog row's own count and an independent second count at 0, word and code hashes equal to base, and exact target bytes per contract C1. Row 2: MauiProgram gains an internal BuildMauiApp(configureServices) seam that CreateMauiApp returns with null, and a #if DEBUG block right after builder.Build() that runs ValidateHandlerRegistrations on a scope of the built container, outside the startup try/catch, so a missing or duplicated command handler stops a Debug launch with InvalidOperationException. Two App.Tests tests drive the real startup body with a handler removed and added, with a removal-of-the-check injection proving they discriminate; Release is shown to compile the check and the tests out by name counts on the Release assemblies. Three tasks: T1 (summaries) and T2 (startup check) in parallel, T3 verification after both.",
+  "integration": "pr",
+  "branchType": "chore",
+  "started": "2026-12-09T19:49:15Z",
+  "parent": null,
+  "children": [],
+  "runs": [
+    {
+      "phase": "discuss",
+      "cc": "23f250dc-f970-4ccd-b38a-a6c2d7e65559",
+      "sir": "1.0.62",
+      "started": "2026-12-09T19:49:15Z",
+      "ended": "2026-12-09T19:52:10Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "spec",
+      "cc": "604f2e8a-10e5-45a0-8ddd-38c8ebba333f",
+      "sir": "1.0.62",
+      "started": "2026-12-09T19:53:35Z",
+      "ended": "2026-12-09T20:46:54Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "implement",
+      "cc": "2c310fce-c216-4e62-92c7-8530d6a0abfc",
+      "sir": "1.0.62",
+      "started": "2026-12-09T20:49:27Z",
+      "ended": "2026-12-09T21:12:16Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "review",
+      "cc": "458e95a3-fa82-4300-a884-610857bfc68c",
+      "sir": "1.0.62",
+      "started": "2026-12-09T21:14:23Z",
+      "ended": "2026-12-09T21:24:26Z",
+      "outcome": "complete"
+    }
+  ],
+  "metrics": {
+    "userInteractions": 3,
+    "escalationsRaised": 0,
+    "reviewRounds": 0
+  },
+  "pushed": true,
+  "ended": "2026-12-09T21:24:26Z"
+}
