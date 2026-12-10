@@ -14,10 +14,7 @@ using AppDispatcher = DungeonMaster.Application.Common.Dispatch.IDispatcher;
 namespace DungeonMaster.App.UnitTests.ViewModels;
 
 /// <summary>
-///		Pins what a successful mutation leaves behind on the dungeon detail page (MASTER-094): the
-///		nine floor-scoped commands refresh their own floor in place, the four membership- and
-///		header-shaped commands keep the full reload, a failed command refreshes nothing, and the
-///		composition root owns the one <c>MapEditorState</c> of the page's lifetime (MASTER-098).
+///		Pins what a successful mutation leaves behind on the dungeon detail page (MASTER-094): the nine floor-scoped commands refresh their own floor in place, the four membership- and header-shaped commands keep the full reload, a failed command refreshes nothing, and the composition root owns the one <c>MapEditorState</c> of the page's lifetime (MASTER-098).
 /// </summary>
 /// <remarks>
 ///		THIS CLASS JOINS NO COLLECTION. The view models under test derive from
@@ -230,9 +227,7 @@ public class FloorScopedRefreshTests
 	}
 
 	/// <summary>
-	///		Reaches the refresh with <c>Dungeon</c> null by loading three floors and then assigning
-	///		<see langword="null"/> through the projection's public setter, so the floor list still
-	///		holds the floor being refreshed and only the missing projection can trigger the fallback.
+	///		Reaches the refresh with <c>Dungeon</c> null by loading three floors and then assigning <see langword="null"/> through the projection's public setter, so the floor list still holds the floor being refreshed and only the missing projection can trigger the fallback.
 	/// </summary>
 	[Fact]
 	public async Task Refresh_WhenNoDungeonProjectionIsLoaded_FallsBackToTheWholeDetailQueryAndRaisesNoReplace()
@@ -344,9 +339,7 @@ public class FloorScopedRefreshTests
 	}
 
 	/// <summary>
-	///		A <see cref="DungeonDetailViewModel"/> over a substituted dispatcher that serves a
-	///		three-floor detail, accepts every command, and answers the floor-scoped read with
-	///		<see cref="RefreshedFloor"/>: the middle floor with a changed name.
+	///		A <see cref="DungeonDetailViewModel"/> over a substituted dispatcher that serves a three-floor detail, accepts every command, and answers the floor-scoped read with <see cref="RefreshedFloor"/>: the middle floor with a changed name.
 	/// </summary>
 	private sealed class Scenario
 	{

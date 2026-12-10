@@ -3,9 +3,7 @@ using FluentAssertions;
 namespace DungeonMaster.App.UnitTests;
 
 /// <summary>
-///		Pins each selection rule of <see cref="DatabasePathSelection.Select"/>: the override, the
-///		<c>--database-path</c> launch switch, the default, and every malformed switch that must fail
-///		startup rather than fall back to the real database.
+///		Pins each selection rule of <see cref="DatabasePathSelection.Select"/>: the override, the <c>--database-path</c> launch switch, the default, and every malformed switch that must fail startup rather than fall back to the real database.
 /// </summary>
 public sealed class DatabasePathSelectionTests
 {
@@ -31,8 +29,7 @@ public sealed class DatabasePathSelectionTests
 		Path.Combine(Path.GetTempPath(), "DungeonMaster switch test", "dungeon-master.db");
 
 	/// <summary>
-	///		The prefix forms of the switch, each a single argument that starts with the switch name
-	///		without equalling it.
+	///		The prefix forms of the switch, each a single argument that starts with the switch name without equalling it.
 	/// </summary>
 	public static TheoryData<string> PrefixForms => new()
 	{

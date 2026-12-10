@@ -14,15 +14,13 @@ namespace DungeonMaster.App.UnitTests.Fixtures;
 public static class AppTestCollection
 {
 	/// <summary>
-	///		The collection name, used by both <c>[CollectionDefinition]</c> and every
-	///		<c>[Collection]</c> attribute in this assembly.
+	///		The collection name, used by both <c>[CollectionDefinition]</c> and every <c>[Collection]</c> attribute in this assembly.
 	/// </summary>
 	public const string Name = "app-unit-tests";
 }
 
 /// <summary>
-///		Declares <see cref="AppFixture"/> as the collection fixture for
-///		<see cref="AppTestCollection.Name"/>.
+///		Declares <see cref="AppFixture"/> as the collection fixture for <see cref="AppTestCollection.Name"/>.
 /// </summary>
 [CollectionDefinition(AppTestCollection.Name)]
 public sealed class AppTestCollectionDefinition : ICollectionFixture<AppFixture>;
