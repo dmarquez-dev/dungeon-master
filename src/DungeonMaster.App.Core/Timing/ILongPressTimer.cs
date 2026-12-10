@@ -25,8 +25,8 @@ public interface ILongPressTimer : IDisposable
 	event EventHandler? Elapsed;
 
 	/// <summary>
-	///		Starts, or restarts, the delay. A call while a delay is running cancels that delay and
-	///		begins a new one, so only the last <see cref="Start"/> can produce an <see cref="Elapsed"/>.
+	///		Starts, or restarts, the delay.
+	///		A call while a delay is running cancels that delay and begins a new one, so only the last <see cref="Start"/> can produce an <see cref="Elapsed"/>.
 	/// </summary>
 	/// <param name="delay">How long to wait before raising <see cref="Elapsed"/>.</param>
 	/// <exception cref="ArgumentOutOfRangeException">
@@ -38,9 +38,9 @@ public interface ILongPressTimer : IDisposable
 	void Start(TimeSpan delay);
 
 	/// <summary>
-	///		Cancels a running delay. A no-op if none is running, and a no-op rather than a throw
-	///		after the timer has been disposed. Once this returns on the owning thread, the pending
-	///		tick will not be delivered.
+	///		Cancels a running delay.
+	///		A no-op if none is running, and a no-op rather than a throw after the timer has been disposed.
+	///		Once this returns on the owning thread, the pending tick will not be delivered.
 	/// </summary>
 	void Stop();
 }

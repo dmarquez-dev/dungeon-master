@@ -1,8 +1,8 @@
 namespace DungeonMaster.App.Core.Editor;
 
 /// <summary>
-///		What a keyboard reorder keystroke means. Returned by <see cref="FloorReorderKeys.Decide"/> so
-///		the decision is testable in this project while the MAUI-touching work stays in the view.
+///		What a keyboard reorder keystroke means.
+///		Returned by <see cref="FloorReorderKeys.Decide"/> so the decision is testable in this project while the MAUI-touching work stays in the view.
 /// </summary>
 /// <param name="ShouldReorder">
 ///		True only when the keystroke moves the focused floor to a different position. False is every

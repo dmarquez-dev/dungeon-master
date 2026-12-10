@@ -1,9 +1,8 @@
 namespace DungeonMaster.App.Core.Editor;
 
 /// <summary>
-///		Describes what the view must do as a result of a tool change. It is returned by
-///		<see cref="MapEditorState.SetActiveTool"/> so the decision is testable in this project
-///		while the MAUI-touching work stays in the page.
+///		Describes what the view must do as a result of a tool change.
+///		It is returned by <see cref="MapEditorState.SetActiveTool"/> so the decision is testable in this project while the MAUI-touching work stays in the page.
 /// </summary>
 /// <param name="AbortInProgressDraw">
 ///		True when a draw was in progress and the new tool ends it. The page aborts the draw.

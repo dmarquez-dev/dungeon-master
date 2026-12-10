@@ -7,8 +7,8 @@ namespace DungeonMaster.App.Core.Editor;
 public enum FloorListBandKind
 {
 	/// <summary>
-	///		A floor card. It carries a <c>DropGestureRecognizer</c> of its own AND it is a thing a
-	///		reorder can name as its target.
+	///		A floor card.
+	///		It carries a <c>DropGestureRecognizer</c> of its own AND it is a thing a reorder can name as its target.
 	/// </summary>
 	FloorCard,
 }
@@ -19,8 +19,8 @@ public enum FloorListBandKind
 public enum FloorDropOwner
 {
 	/// <summary>
-	///		Nobody. There is no band to resolve to, so the drop means nothing and stays silent —
-	///		the same shape as contract C1 section 1's four silent returns.
+	///		Nobody.
+	///		There is no band to resolve to, so the drop means nothing and stays silent — the same shape as contract C1 section 1's four silent returns.
 	/// </summary>
 	None,
 
@@ -31,8 +31,8 @@ public enum FloorDropOwner
 	ExistingTarget,
 
 	/// <summary>
-	///		The point missed every drop target. The list owns it, and resolves it to the floor card
-	///		named by <see cref="FloorDropResolution.BandIndex"/>.
+	///		The point missed every drop target.
+	///		The list owns it, and resolves it to the floor card named by <see cref="FloorDropResolution.BandIndex"/>.
 	/// </summary>
 	FloorList,
 }
