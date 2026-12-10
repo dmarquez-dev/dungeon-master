@@ -7,7 +7,8 @@ namespace DungeonMaster.App.UnitTests.Fixtures;
 
 /// <summary>
 ///		Ambient MAUI state a XAML-declared control needs in order to construct, with no MAUI host
-///		and no WinUI. Constructed once per test collection.
+///		and no WinUI.
+///		Constructed once per test collection.
 /// </summary>
 /// <remarks>
 ///		<para>
@@ -44,8 +45,10 @@ public sealed class AppFixture : IDisposable
 	}
 
 	/// <summary>
-	///		The constructed <see cref="DungeonMaster.App.App"/>. Non-null for the fixture's whole
-	///		lifetime. <c>Application.Current</c> is this instance while the fixture is alive.
+	///		The constructed <see cref="DungeonMaster.App.App"/>.
+	///		Non-null for the fixture's whole
+	///		lifetime.
+	///		<c>Application.Current</c> is this instance while the fixture is alive.
 	/// </summary>
 	public Microsoft.Maui.Controls.Application Application { get; }
 

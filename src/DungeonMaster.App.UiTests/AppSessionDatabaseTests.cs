@@ -26,7 +26,8 @@ public sealed class AppSessionDatabaseTests
 
 	/// <summary>
 	/// Values <see cref="AppSession.DatabaseArguments"/> cannot put inside double quotes unchanged:
-	/// a blank value, one containing a double quote, and one ending in a backslash. Built here rather
+	/// a blank value, one containing a double quote, and one ending in a backslash.
+	/// Built here rather
 	/// than written as literals so the separator is the platform's own.
 	/// </summary>
 	public static TheoryData<string> UnquotableValues => new()
@@ -248,7 +249,8 @@ public sealed class AppSessionDatabaseTests
 	}
 
 	/// <summary>
-	/// One session directory a test owns. Removes it on dispose, and the session database root too
+	/// One session directory a test owns.
+	/// Removes it on dispose, and the session database root too
 	/// when this instance found it missing and leaves it empty.
 	/// </summary>
 	private sealed class SessionDirectory : IDisposable

@@ -1,8 +1,7 @@
 namespace DungeonMaster.App.Core.Editor;
 
 /// <summary>
-///		What a vertical slice of the floor list is, for the purpose of deciding who owns a drop
-///		that landed on it.
+///		What a vertical slice of the floor list is, for the purpose of deciding who owns a drop that landed on it.
 /// </summary>
 public enum FloorListBandKind
 {
@@ -25,8 +24,7 @@ public enum FloorDropOwner
 	None,
 
 	/// <summary>
-	///		The point landed INSIDE an element that carries its own <c>DropGestureRecognizer</c>,
-	///		so that element's handler owns this drop and the list must not act on it.
+	///		The point landed INSIDE an element that carries its own <c>DropGestureRecognizer</c>, so that element's handler owns this drop and the list must not act on it.
 	/// </summary>
 	ExistingTarget,
 

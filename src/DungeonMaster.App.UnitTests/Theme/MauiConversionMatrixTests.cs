@@ -38,7 +38,8 @@ public class MauiConversionMatrixTests
 	private const int Probe = 7;
 
 	/// <summary>
-	///		The conversions the table records as ACCEPTED, other than the identity. Restated from
+	///		The conversions the table records as ACCEPTED, other than the identity.
+	///		Restated from
 	///		<c>TokenTypeMatchesTargetPropertyTests.WideningConversions</c>.
 	/// </summary>
 	private static readonly string[] AcceptedConversions =
@@ -54,7 +55,8 @@ public class MauiConversionMatrixTests
 
 	/// <summary>
 	///		The conversions the table's own doc comment records as DROPPED — the deliberate
-	///		absences from <c>WideningConversions</c>. An absence nothing re-measures is a claim,
+	///		absences from <c>WideningConversions</c>.
+	///		An absence nothing re-measures is a claim,
 	///		not a measurement.
 	/// </summary>
 	private static readonly string[] DroppedConversions =
@@ -68,7 +70,8 @@ public class MauiConversionMatrixTests
 	];
 
 	/// <summary>
-	///		The colour the <c>Color-&gt;Brush</c> probe uses. Not a named colour, so that reading
+	///		The colour the <c>Color-&gt;Brush</c> probe uses.
+	///		Not a named colour, so that reading
 	///		back some other brush cannot pass by coincidence.
 	/// </summary>
 	private static readonly Color ProbeColor = Color.FromRgb(
@@ -167,11 +170,14 @@ public class MauiConversionMatrixTests
 	///		<para>
 	///		THE COMPARISON IS AGAINST THE VALUE READ BEFORE THE SET, NOT AGAINST
 	///		<c>BindableProperty.DefaultValue</c>, AND THAT IS A MEASUREMENT RATHER THAN A
-	///		PREFERENCE. Under <c>AppFixture</c> the application's merged theme dictionaries are
+	///		PREFERENCE.
+	///		Under <c>AppFixture</c> the application's merged theme dictionaries are
 	///		live, so the implicit <c>Button</c> style in <c>Implicit.xaml</c> has already set
 	///		<c>CornerRadius</c> to <c>DmRadiusLoose</c> (4) on a freshly constructed
-	///		<c>Button</c>; the MAUI default of <c>-1</c> is never observed here. Asserting the
-	///		default would fail over correct behaviour. "Unchanged" is also the stronger claim: it
+	///		<c>Button</c>; the MAUI default of <c>-1</c> is never observed here.
+	///		Asserting the
+	///		default would fail over correct behaviour.
+	///		"Unchanged" is also the stronger claim: it
 	///		is what "the value is dropped" actually means.
 	///		</para>
 	/// </summary>
@@ -344,7 +350,8 @@ public class MauiConversionMatrixTests
 
 	/// <summary>
 	///		<c>Frame</c> is obsolete, so its bindable property is reached by reflection rather than
-	///		by a symbol reference that would fail the build under TreatWarningsAsErrors. It stays
+	///		by a symbol reference that would fail the build under TreatWarningsAsErrors.
+	///		It stays
 	///		in the matrix because <c>Frame.CornerRadius</c> is <c>System.Single</c> and is the rest
 	///		of the trap class the transcribed table records.
 	/// </summary>
@@ -380,8 +387,10 @@ public class MauiConversionMatrixTests
 
 	/// <summary>
 	///		Returns a fresh MAUI instance carrying the property that stands for the named target
-	///		type. Every instance comes through <see cref="AppFixture.Construct{T}"/>, so a
-	///		construction failure is reported as the resource or element it could not resolve. A
+	///		type.
+	///		Every instance comes through <see cref="AppFixture.Construct{T}"/>, so a
+	///		construction failure is reported as the resource or element it could not resolve.
+	///		A
 	///		fresh instance per probe is what lets the dropped half compare against the default.
 	/// </summary>
 	private BindableObject OwnerFor(string target)

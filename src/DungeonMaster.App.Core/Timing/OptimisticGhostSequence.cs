@@ -1,8 +1,7 @@
 namespace DungeonMaster.App.Core.Timing;
 
 /// <summary>
-///		The tail of an optimistic-visual cycle: the placeholder is torn down only after the
-///		refresh that replaces it has completed.
+///		The tail of an optimistic-visual cycle: the placeholder is torn down only after the refresh that replaces it has completed.
 /// </summary>
 /// <remarks>
 ///		<para>
@@ -23,8 +22,7 @@ namespace DungeonMaster.App.Core.Timing;
 public static class OptimisticGhostSequence
 {
 	/// <summary>
-	///		Awaits <paramref name="refreshAsync"/> to completion and only then runs
-	///		<paramref name="clearPlaceholder"/>.
+	///		Awaits <paramref name="refreshAsync"/> to completion and only then runs <paramref name="clearPlaceholder"/>.
 	/// </summary>
 	/// <param name="refreshAsync">
 	///		Reloads the persisted state and repaints from it.

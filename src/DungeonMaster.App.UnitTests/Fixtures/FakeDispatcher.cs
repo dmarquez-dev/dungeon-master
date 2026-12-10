@@ -82,7 +82,8 @@ internal sealed class FakeDispatcherTimer : IDispatcherTimer
 	public bool IsRunning { get; private set; }
 
 	/// <summary>
-	///		Never raised. See the remarks on <see cref="FakeDispatcherTimer"/>.
+	///		Never raised.
+	///		See the remarks on <see cref="FakeDispatcherTimer"/>.
 	/// </summary>
 	public event EventHandler? Tick;
 
@@ -94,7 +95,8 @@ internal sealed class FakeDispatcherTimer : IDispatcherTimer
 
 	/// <summary>
 	///		Raises <see cref="Tick"/>, so the event has a caller and the compiler does not report it
-	///		as never raised. No fixture code calls this; a test that wants a tick calls it itself.
+	///		as never raised.
+	///		No fixture code calls this; a test that wants a tick calls it itself.
 	/// </summary>
 	internal void RaiseTick() => Tick?.Invoke(this, EventArgs.Empty);
 }

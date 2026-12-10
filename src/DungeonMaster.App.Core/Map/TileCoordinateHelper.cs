@@ -3,8 +3,7 @@ using DungeonMaster.Domain.ValueObjects;
 namespace DungeonMaster.App.Core.Map;
 
 /// <summary>
-///		Provides static utility methods for converting between tile-grid coordinates and pixel positions,
-///		and for snapping raw pixel positions to the nearest grid point.
+///		Provides static utility methods for converting between tile-grid coordinates and pixel positions, and for snapping raw pixel positions to the nearest grid point.
 /// </summary>
 public static class TileCoordinateHelper
 {

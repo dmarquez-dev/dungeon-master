@@ -24,12 +24,14 @@ namespace DungeonMaster.App.UiTests;
 public sealed class DungeonListPageInteractionTests
 {
 	/// <summary>
-	///		The floating action button on the dungeon list page. Declared in DungeonListPage.xaml.
+	///		The floating action button on the dungeon list page.
+	///		Declared in DungeonListPage.xaml.
 	/// </summary>
 	private const string CreateDungeonButtonId = "CreateDungeonButton";
 
 	/// <summary>
-	///		The title label inside the shared popup chrome. Declared in DmPopup.xaml.
+	///		The title label inside the shared popup chrome.
+	///		Declared in DmPopup.xaml.
 	/// </summary>
 	private const string PopupTitleId = "PopupTitle";
 

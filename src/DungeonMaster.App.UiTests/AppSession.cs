@@ -69,7 +69,8 @@ internal sealed class AppSession : IDisposable
 	}
 
 	/// <summary>
-	///		The session id the server issued. Non-null once the session is open.
+	///		The session id the server issued.
+	///		Non-null once the session is open.
 	/// </summary>
 	internal string SessionId =>
 		_driver.SessionId?.ToString() ?? throw new InvalidOperationException("The driver has no session id.");
@@ -93,7 +94,8 @@ internal sealed class AppSession : IDisposable
 
 	/// <summary>
 	/// A new database path for one session: <c>dungeon-master.db</c> in a directory of its own under
-	/// <see cref="SessionDatabaseRoot"/>. Creates nothing on disk.
+	/// <see cref="SessionDatabaseRoot"/>.
+	/// Creates nothing on disk.
 	/// </summary>
 	internal static string CreateDatabasePath() =>
 		Path.Combine(SessionDatabaseRoot, Guid.NewGuid().ToString("N"), "dungeon-master.db");
@@ -295,7 +297,8 @@ internal sealed class AppSession : IDisposable
 
 	/// <summary>
 	/// Finds the element carrying <paramref name="automationId"/>, waiting on its appearance up to
-	/// <see cref="ElementTimeout"/>. The wait is the driver's implicit wait — a condition wait on
+	/// <see cref="ElementTimeout"/>.
+	/// The wait is the driver's implicit wait — a condition wait on
 	/// the server, not a fixed delay.
 	/// </summary>
 	internal AppiumElement WaitForElement(string automationId) =>
