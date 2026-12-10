@@ -4,8 +4,7 @@ using System.IO;
 namespace DungeonMaster.App.UiTests;
 
 /// <summary>
-/// Locates the two things every session in this project needs: the Appium server endpoint and
-/// the unpackaged <c>DungeonMaster.App.exe</c> under test.
+///		Locates the two things every session in this project needs: the Appium server endpoint and the unpackaged <c>DungeonMaster.App.exe</c> under test.
 /// </summary>
 /// <remarks>
 /// The app is unpackaged (<c>WindowsPackageType</c> is <c>None</c>), so it has no package
@@ -54,7 +53,7 @@ internal static class UiTestEnvironment
 	}
 
 	/// <summary>
-	/// Absolute path to the built <c>DungeonMaster.App.exe</c>.
+	///		Absolute path to the built <c>DungeonMaster.App.exe</c>.
 	/// </summary>
 	/// <exception cref="InvalidOperationException">
 	/// The executable is not where the repository layout puts it. The message names the path that
@@ -92,8 +91,7 @@ internal static class UiTestEnvironment
 	}
 
 	/// <summary>
-	/// Walks upward from the test assembly until it finds an ancestor carrying BOTH a
-	/// <c>.git</c> entry and a <c>src/DungeonMaster.App</c> directory.
+	///		Walks upward from the test assembly until it finds an ancestor carrying BOTH a <c>.git</c> entry and a <c>src/DungeonMaster.App</c> directory.
 	/// </summary>
 	/// <remarks>
 	/// Both conditions are required for the reason <c>RepoPaths</c> in DungeonMaster.Tests records:

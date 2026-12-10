@@ -5,7 +5,7 @@ using Xunit.Abstractions;
 namespace DungeonMaster.App.UiTests;
 
 /// <summary>
-/// Drives the dungeon list page, which is the app's start route, through a real Appium session.
+///		Drives the dungeon list page, which is the app's start route, through a real Appium session.
 /// </summary>
 /// <remarks>
 /// <para>
