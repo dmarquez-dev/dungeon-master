@@ -18,7 +18,8 @@ public sealed class Dispatcher(
 	private static readonly ConcurrentDictionary<Type, object> Invokers = new();
 
 	/// <summary>
-	///		Gets the single invoker cache, keyed on the concrete request type. Exposed for tests that assert the memoisation and single-cache invariants.
+	///		Gets the single invoker cache, keyed on the concrete request type.
+	///		Exposed for tests that assert the memoisation and single-cache invariants.
 	/// </summary>
 	internal static IReadOnlyDictionary<Type, object> InvokerCache =>
 		Invokers;
@@ -79,7 +80,8 @@ public sealed class Dispatcher(
 	}
 
 	/// <summary>
-	///		Folds the registered behaviors around the handler, first-registered outermost. This is the only place the chain is built, so the ordering cannot differ between the three request paths.
+	///		Folds the registered behaviors around the handler, first-registered outermost.
+	///		This is the only place the chain is built, so the ordering cannot differ between the three request paths.
 	/// </summary>
 	private static Func<Task<TResponse>> BuildPipeline<TRequest, TResponse>(
 		IServiceProvider serviceProvider,

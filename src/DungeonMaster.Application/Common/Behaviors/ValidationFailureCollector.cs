@@ -9,7 +9,8 @@ namespace DungeonMaster.Application.Common.Behaviors;
 internal static class ValidationFailureCollector
 {
 	/// <summary>
-	///		Runs each validator in turn and returns every failure, in validator order then rule order. An empty list means the command is valid.
+	///		Runs each validator in turn and returns every failure, in validator order then rule order.
+	///		An empty list means the command is valid.
 	/// </summary>
 	/// <typeparam name="TCommand">
 	///		The command type being validated.

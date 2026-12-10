@@ -31,7 +31,8 @@ public sealed record Result
 	public ErrorCategory? ErrorCategory { get; private init; }
 
 	/// <summary>
-	///		Gets the individual validation failures. This is never <see langword="null"/>, and is empty unless the operation failed validation.
+	///		Gets the individual validation failures.
+	///		This is never <see langword="null"/>, and is empty unless the operation failed validation.
 	/// </summary>
 	public IReadOnlyList<ValidationError> ValidationErrors { get; private init; } = [];
 
