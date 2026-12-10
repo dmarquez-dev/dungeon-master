@@ -6,8 +6,8 @@ namespace DungeonMaster.Domain.Entities;
 public enum MutationOutcome
 {
 	/// <summary>
-	///		No outcome was reported. No aggregate mutation ever returns this member, and the
-	///		Application layer's mapping onto its result type rejects it.
+	///		No outcome was reported.
+	///		No aggregate mutation ever returns this member, and the Application layer's mapping onto its result type rejects it.
 	/// </summary>
 	None,
 

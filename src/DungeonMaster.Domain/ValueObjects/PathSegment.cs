@@ -32,8 +32,8 @@ public record PathSegment(
 	TilePoint? Ctrl2)
 {
 	/// <summary>
-	///		The geometric kind of this segment. Redeclared so that the primary constructor validates the control
-	///		points against it: a positional record has no constructor body, so the initializer is the only hook.
+	///		The geometric kind of this segment.
+	///		Redeclared so that the primary constructor validates the control points against it: a positional record has no constructor body, so the initializer is the only hook.
 	/// </summary>
 	public PathSegmentKind Kind { get; init; } = ValidateControlPoints(Kind, Ctrl1, Ctrl2);
 

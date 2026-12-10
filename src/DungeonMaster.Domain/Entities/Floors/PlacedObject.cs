@@ -57,7 +57,8 @@ public sealed partial class PlacedObject : Entity
 	public ObjectRotation Rotation { get; private set; }
 
 	/// <summary>
-	///		Gets the scale multiplier applied to this object. Default is 1.0.
+	///		Gets the scale multiplier applied to this object.
+	///		Default is 1.0.
 	/// </summary>
 	public float Scale { get; private set; } = ObjectScale.Default;
 }
