@@ -56,7 +56,8 @@ public class DmThemeResolutionTests
 	}
 
 	/// <summary>
-	///		Guards the accessor scan every fact below it depends on. Reading zero accessors passes
+	///		Guards the accessor scan every fact below it depends on.
+	///		Reading zero accessors passes
 	///		every enumeration in this class while resolving nothing at all.
 	/// </summary>
 	[Fact]
@@ -70,7 +71,8 @@ public class DmThemeResolutionTests
 	}
 
 	/// <summary>
-	///		Guards the live merged dictionaries. Every comparison below is against a key the fixture
+	///		Guards the live merged dictionaries.
+	///		Every comparison below is against a key the fixture
 	///		found there, so a fixture that merged nothing would make them all vacuous.
 	/// </summary>
 	[Fact]
@@ -276,7 +278,8 @@ public class DmThemeResolutionTests
 	}
 
 	/// <summary>
-	///		Every public static property <c>DmTheme</c> exposes. Each one is a call site of the
+	///		Every public static property <c>DmTheme</c> exposes.
+	///		Each one is a call site of the
 	///		private <c>Resolve&lt;T&gt;</c> with a fixed key and a fixed <c>T</c>, so reading them
 	///		all is how this assembly reaches the resolver.
 	/// </summary>

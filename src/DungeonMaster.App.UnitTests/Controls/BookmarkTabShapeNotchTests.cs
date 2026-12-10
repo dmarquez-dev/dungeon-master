@@ -52,7 +52,8 @@ public class BookmarkTabShapeNotchTests
 
 	/// <summary>
 	///		Asserts that the production default is still the value these facts were written
-	///		against. Every height below is chosen relative to it, so a changed default would move
+	///		against.
+	///		Every height below is chosen relative to it, so a changed default would move
 	///		each case into a different branch of the clamp without failing anything.
 	/// </summary>
 	[Fact]
@@ -65,11 +66,13 @@ public class BookmarkTabShapeNotchTests
 
 	/// <summary>
 	///		At every height below twice the default notch depth of 10 the half-height clamp binds,
-	///		and the apex must stay strictly below the top edge. Height 10 is the case MASTER-148 is
+	///		and the apex must stay strictly below the top edge.
+	///		Height 10 is the case MASTER-148 is
 	///		about, and the only one of these three the old clamp reached: there it yielded a notch
 	///		of exactly 10, equal to the height, and the apex landed exactly on <c>bounds.Top</c>.
 	///		At 15 and 19 the old clamp yielded 10 as well, leaving the apex at 5 and at 9, both
-	///		strictly below the top edge, so neither of those cases discriminates against it. Only
+	///		strictly below the top edge, so neither of those cases discriminates against it.
+	///		Only
 	///		height 10 does.
 	/// </summary>
 	/// <param name="height">

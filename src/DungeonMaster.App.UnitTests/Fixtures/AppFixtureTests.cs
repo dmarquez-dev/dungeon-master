@@ -18,7 +18,8 @@ namespace DungeonMaster.App.UnitTests.Fixtures;
 public class AppFixtureTests
 {
 	/// <summary>
-	///		A key no theme dictionary declares. Deliberately not a plausible token name, so that
+	///		A key no theme dictionary declares.
+	///		Deliberately not a plausible token name, so that
 	///		adding a real token can never accidentally define it.
 	/// </summary>
 	private const string UndeclaredKey = "DmKeyThatIsDeclaredNowhere_AppFixtureNegativeControl";

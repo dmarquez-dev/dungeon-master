@@ -44,7 +44,8 @@ public class MauiPropertyTypeTests
 {
 	/// <summary>
 	///		Properties whose declared type depends on the element that owns them — the trap class
-	///		the whole guard exists for. Restated from
+	///		the whole guard exists for.
+	///		Restated from
 	///		<c>TokenTypeMatchesTargetPropertyTests.PropertyTypesByElement</c>.
 	/// </summary>
 	private static readonly Dictionary<string, string> PropertyTypesByElement =
@@ -59,7 +60,8 @@ public class MauiPropertyTypeTests
 		};
 
 	/// <summary>
-	///		Properties whose declared type is the same whatever element carries them. Restated from
+	///		Properties whose declared type is the same whatever element carries them.
+	///		Restated from
 	///		<c>TokenTypeMatchesTargetPropertyTests.PropertyTypesByName</c>.
 	/// </summary>
 	private static readonly Dictionary<string, string> PropertyTypesByName =
@@ -126,7 +128,8 @@ public class MauiPropertyTypeTests
 
 	/// <summary>
 	///		The <c>Microsoft.Maui.Controls</c> assembly as actually resolved at run time, which is
-	///		the thing being read. Nothing here trusts a version literal.
+	///		the thing being read.
+	///		Nothing here trusts a version literal.
 	/// </summary>
 	private static Assembly MauiControls =>
 		typeof(BindableProperty).Assembly;
@@ -285,7 +288,8 @@ public class MauiPropertyTypeTests
 	///		Every <c>BindableProperty</c> the application declares reports a name, a return type
 	///		and a declaring type.
 	///		<para>
-	///		This is MASTER-109's behavioural half, satisfied inside this assembly. It reads the
+	///		This is MASTER-109's behavioural half, satisfied inside this assembly.
+	///		It reads the
 	///		real declarations rather than their spelling, so it holds under any behaviour-
 	///		preserving edit to the source text — which is precisely what a regular expression over
 	///		that source text cannot claim.
@@ -350,10 +354,12 @@ public class MauiPropertyTypeTests
 	///		The types a themed XAML binding can actually target: the MAUI object model proper and
 	///		its shapes.
 	///		<para>
-	///		MEASURED, not assumed. Sweeping every exported type instead reports
+	///		MEASURED, not assumed.
+	///		Sweeping every exported type instead reports
 	///		<c>Microsoft.Maui.Controls.Internals.GIFHeader.BackgroundColor</c>, an
 	///		<c>System.Int32</c> field of a GIF decoder, as a counterexample to
-	///		"<c>BackgroundColor</c> is a <c>Color</c>". Nothing in <c>Internals</c> is an element a
+	///		"<c>BackgroundColor</c> is a <c>Color</c>".
+	///		Nothing in <c>Internals</c> is an element a
 	///		<c>{StaticResource Dm…}</c> can bind onto, so it is not part of the claim the table
 	///		makes.
 	///		</para>
@@ -406,7 +412,8 @@ public class MauiPropertyTypeTests
 	}
 
 	/// <summary>
-	///		Returns every declaration of a property name in the resolved MAUI assembly. A dotted
+	///		Returns every declaration of a property name in the resolved MAUI assembly.
+	///		A dotted
 	///		name is an attached property and is resolved against its named owner only; a bare name
 	///		is swept across every exported type that declares it, which is what makes the "same
 	///		type whatever element carries it" claim checkable rather than assumed.
