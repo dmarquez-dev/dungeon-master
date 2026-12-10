@@ -16,9 +16,7 @@ public sealed class DungeonReadRepository(
 		: IDungeonReadRepository
 {
 	/// <summary>
-	///		The one projection of a floor to a <see cref="FloorDto"/>, shared by <see cref="GetDetailAsync"/> and
-	///		<see cref="GetFloorDetailAsync"/> so a floor read on its own cannot drift from the same floor read as part
-	///		of the full dungeon detail.
+	///		The one projection of a floor to a <see cref="FloorDto"/>, shared by <see cref="GetDetailAsync"/> and <see cref="GetFloorDetailAsync"/> so a floor read on its own cannot drift from the same floor read as part of the full dungeon detail.
 	/// </summary>
 	private static readonly Expression<Func<Floor, FloorDto>> FloorProjection =
 		floor =>

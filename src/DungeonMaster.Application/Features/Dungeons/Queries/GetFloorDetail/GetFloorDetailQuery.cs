@@ -4,8 +4,7 @@ using DungeonMaster.Application.Features.Dungeons.Queries.GetDungeonDetail;
 namespace DungeonMaster.Application.Features.Dungeons.Queries.GetFloorDetail;
 
 /// <summary>
-///		Query that retrieves the projection of a single floor of a dungeon, so a mutation that changes one floor can
-///		refresh that floor without reloading the whole dungeon detail.
+///		Query that retrieves the projection of a single floor of a dungeon, so a mutation that changes one floor can refresh that floor without reloading the whole dungeon detail.
 /// </summary>
 /// <param name="DungeonId">
 ///		The unique identifier of the dungeon that owns the floor.
