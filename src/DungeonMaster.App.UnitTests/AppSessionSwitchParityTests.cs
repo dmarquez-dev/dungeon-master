@@ -31,8 +31,7 @@ public sealed class AppSessionSwitchParityTests
 		Path.Combine("src", "DungeonMaster.App.UiTests", "AppSession.cs");
 
 	/// <summary>
-	///		Asserts that the string literal assigned to the harness's <c>DatabasePathSwitch</c>
-	///		const equals <see cref="DatabasePathSelection.SwitchName"/>, compared ordinally.
+	///		Asserts that the string literal assigned to the harness's <c>DatabasePathSwitch</c> const equals <see cref="DatabasePathSelection.SwitchName"/>, compared ordinally.
 	/// </summary>
 	[Fact]
 	public void TheHarnessDatabasePathSwitchLiteralEqualsTheAppSwitchName()
@@ -70,9 +69,7 @@ public sealed class AppSessionSwitchParityTests
 	}
 
 	/// <summary>
-	///		Returns the repository root: the first ancestor of <see cref="AppContext.BaseDirectory"/>
-	///		holding both a <c>.git</c> entry, a directory in a clone or a file in a linked worktree,
-	///		and a <c>src/DungeonMaster.App</c> directory.
+	///		Returns the repository root: the first ancestor of <see cref="AppContext.BaseDirectory"/> holding both a <c>.git</c> entry, a directory in a clone or a file in a linked worktree, and a <c>src/DungeonMaster.App</c> directory.
 	/// </summary>
 	private static string RepositoryRoot()
 	{

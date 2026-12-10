@@ -6,9 +6,7 @@ using FluentAssertions;
 namespace DungeonMaster.App.UnitTests.Assets.ObjectAssets;
 
 /// <summary>
-///		Guards <see cref="ObjectKindInfo"/>: every method rejects <see cref="ObjectKind.None"/> and
-///		values outside the declared members, and every real kind keeps the output it had before
-///		that guard existed.
+///		Guards <see cref="ObjectKindInfo"/>: every method rejects <see cref="ObjectKind.None"/> and values outside the declared members, and every real kind keeps the output it had before that guard existed.
 /// </summary>
 /// <remarks>
 ///		<para>
@@ -34,8 +32,7 @@ public class ObjectKindInfoTests
 	private const ObjectKind UndefinedKind = (ObjectKind)999;
 
 	/// <summary>
-	///		The pinned output of every method for every defined kind except
-	///		<see cref="ObjectKind.None"/>, as the code at fd429e3 produced it.
+	///		The pinned output of every method for every defined kind except <see cref="ObjectKind.None"/>, as the code at fd429e3 produced it.
 	/// </summary>
 	private static readonly ExpectedOutput[] Expected =
 	[

@@ -1,0 +1,53 @@
+{
+  "id": "20261210-1842-unit-ui-test-summary-shape",
+  "name": "unit-ui-test-summary-shape",
+  "scope": "standard",
+  "status": "WRAPPED",
+  "integration": "pr",
+  "branchType": "docs",
+  "started": "2026-12-10T18:42:25Z",
+  "ended": "2026-12-10T22:53:13Z",
+  "parent": null,
+  "children": [],
+  "runs": [
+    {
+      "phase": "discuss",
+      "cc": "2ae70387-f70c-4a84-ba09-3ac70d865c89",
+      "sir": "1.0.62",
+      "started": "2026-12-10T18:42:25Z",
+      "ended": "2026-12-10T18:46:45Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "spec",
+      "cc": "2a33e8a9-7b0c-4665-b48d-6093b835019a",
+      "sir": "1.0.62",
+      "started": "2026-12-10T18:49:05Z",
+      "ended": "2026-12-10T19:32:31Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "implement",
+      "cc": "9d84be2b-6d07-4d58-97b9-d6ead6c65fb0",
+      "sir": "1.0.62",
+      "started": "2026-12-10T20:13:45Z",
+      "ended": "2026-12-10T20:34:43Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "review",
+      "cc": "d25d329f-e301-4559-be8d-09459ebdd831",
+      "sir": "1.0.62",
+      "started": "2026-12-10T20:38:01Z",
+      "ended": "2026-12-10T22:53:13Z",
+      "outcome": "complete"
+    }
+  ],
+  "metrics": {
+    "userInteractions": 3,
+    "escalationsRaised": 1,
+    "reviewRounds": 0
+  },
+  "pushed": true,
+  "brief": "Bring the 103 out-of-form <summary> elements in src/DungeonMaster.App.UnitTests (62 in 13 files) and src/DungeonMaster.App.UiTests (41 in 6 files), as summary_shape.py census counts them at fe3c111, into dotnet-format section 9 form with words unchanged: tags on their own lines, text indented two tabs from ///, one complete sentence per line and no sentence across /// lines. Only /// lines move; CRLF, tabs and every code line stay byte-identical. One doc-only task per project, then a verify task that re-runs the census against frozen expected figures, builds the solution fresh, runs every suite and the documentation builds. At Gate 3 the summary-shape backlog row is narrowed to DungeonMaster.Tests and App.Tests."
+}

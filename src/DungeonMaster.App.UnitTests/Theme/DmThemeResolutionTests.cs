@@ -10,8 +10,7 @@ using Microsoft.Maui.Controls;
 namespace DungeonMaster.App.UnitTests.Theme;
 
 /// <summary>
-///		Exercises <c>DmTheme</c> against the LIVE merged <c>Application.Current.Resources</c> the
-///		running application reads, rather than against the text of the source that reads them.
+///		Exercises <c>DmTheme</c> against the LIVE merged <c>Application.Current.Resources</c> the running application reads, rather than against the text of the source that reads them.
 /// </summary>
 /// <remarks>
 ///		<para>
@@ -57,8 +56,7 @@ public class DmThemeResolutionTests
 
 	/// <summary>
 	///		Guards the accessor scan every fact below it depends on.
-	///		Reading zero accessors passes
-	///		every enumeration in this class while resolving nothing at all.
+	///		Reading zero accessors passes every enumeration in this class while resolving nothing at all.
 	/// </summary>
 	[Fact]
 	public void TheDmThemeAccessorScanReachesAtLeastOneAccessor()
@@ -72,8 +70,7 @@ public class DmThemeResolutionTests
 
 	/// <summary>
 	///		Guards the live merged dictionaries.
-	///		Every comparison below is against a key the fixture
-	///		found there, so a fixture that merged nothing would make them all vacuous.
+	///		Every comparison below is against a key the fixture found there, so a fixture that merged nothing would make them all vacuous.
 	/// </summary>
 	[Fact]
 	public void TheLiveMergedResourcesReachAtLeastOneDmKey()
@@ -86,8 +83,7 @@ public class DmThemeResolutionTests
 	}
 
 	/// <summary>
-	///		Asserts that every public <c>DmTheme</c> accessor resolves, and that what it returns is
-	///		a value the live merged dictionaries actually hold under a <c>Dm</c> key.
+	///		Asserts that every public <c>DmTheme</c> accessor resolves, and that what it returns is a value the live merged dictionaries actually hold under a <c>Dm</c> key.
 	/// </summary>
 	/// <remarks>
 	///		This is the behavioural replacement for
@@ -180,8 +176,7 @@ public class DmThemeResolutionTests
 	}
 
 	/// <summary>
-	///		Asserts that the two accessors whose generic arguments differ only by numeric width
-	///		resolve to their declared types and not to each other's.
+	///		Asserts that the two accessors whose generic arguments differ only by numeric width resolve to their declared types and not to each other's.
 	/// </summary>
 	/// <remarks>
 	///		<c>DmRadiusTight</c> is an <c>x:Int32</c> because <c>Button.CornerRadius</c> is
@@ -219,8 +214,7 @@ public class DmThemeResolutionTests
 	}
 
 	/// <summary>
-	///		The negative control: an accessor whose key is not declared anywhere throws, naming the
-	///		key.
+	///		The negative control: an accessor whose key is not declared anywhere throws, naming the key.
 	/// </summary>
 	/// <remarks>
 	///		Without this, a resolver that returned a default for everything would pass every
@@ -279,9 +273,7 @@ public class DmThemeResolutionTests
 
 	/// <summary>
 	///		Every public static property <c>DmTheme</c> exposes.
-	///		Each one is a call site of the
-	///		private <c>Resolve&lt;T&gt;</c> with a fixed key and a fixed <c>T</c>, so reading them
-	///		all is how this assembly reaches the resolver.
+	///		Each one is a call site of the private <c>Resolve&lt;T&gt;</c> with a fixed key and a fixed <c>T</c>, so reading them all is how this assembly reaches the resolver.
 	/// </summary>
 	private static IReadOnlyList<PropertyInfo> Accessors()
 	{
@@ -297,9 +289,7 @@ public class DmThemeResolutionTests
 	}
 
 	/// <summary>
-	///		Every <c>Dm</c>-prefixed key the live merged <c>Application.Current.Resources</c> holds,
-	///		flattened across the merged dictionaries with the first declaration winning, which is
-	///		the one the resolver would find.
+	///		Every <c>Dm</c>-prefixed key the live merged <c>Application.Current.Resources</c> holds, flattened across the merged dictionaries with the first declaration winning, which is the one the resolver would find.
 	/// </summary>
 	/// <remarks>
 	///		MEASURED, NOT ASSUMED: a <c>ResourceDictionary</c> loaded from a <c>Source</c> — which

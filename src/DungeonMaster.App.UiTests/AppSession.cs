@@ -12,7 +12,7 @@ using OpenQA.Selenium.Appium.Windows;
 namespace DungeonMaster.App.UiTests;
 
 /// <summary>
-/// One Appium session against one freshly launched <c>DungeonMaster.App.exe</c>.
+///		One Appium session against one freshly launched <c>DungeonMaster.App.exe</c>.
 /// </summary>
 /// <remarks>
 /// <para>
@@ -37,7 +37,7 @@ internal sealed class AppSession : IDisposable
 	internal static readonly TimeSpan ElementTimeout = TimeSpan.FromSeconds(15);
 
 	/// <summary>
-	/// The launch switch whose following argument is the database file the app opens.
+	///		The launch switch whose following argument is the database file the app opens.
 	/// </summary>
 	/// <remarks>
 	/// This mirrors <c>DatabasePathSelection.SwitchName</c> in <c>DungeonMaster.App</c>, the
@@ -49,8 +49,7 @@ internal sealed class AppSession : IDisposable
 	internal const string DatabasePathSwitch = "--database-path";
 
 	/// <summary>
-	/// The directory every session's database directory is created under: a folder named for this
-	/// project inside the system temp directory.
+	///		The directory every session's database directory is created under: a folder named for this project inside the system temp directory.
 	/// </summary>
 	internal static readonly string SessionDatabaseRoot = Path.Combine(Path.GetTempPath(), "DungeonMaster.App.UiTests");
 
@@ -76,7 +75,7 @@ internal sealed class AppSession : IDisposable
 		_driver.SessionId?.ToString() ?? throw new InvalidOperationException("The driver has no session id.");
 
 	/// <summary>
-	/// The database file this session's app was launched against, through <see cref="DatabasePathSwitch"/>.
+	///		The database file this session's app was launched against, through <see cref="DatabasePathSwitch"/>.
 	/// </summary>
 	internal string DatabasePath { get; }
 
@@ -93,16 +92,14 @@ internal sealed class AppSession : IDisposable
 		};
 
 	/// <summary>
-	/// A new database path for one session: <c>dungeon-master.db</c> in a directory of its own under
-	/// <see cref="SessionDatabaseRoot"/>.
-	/// Creates nothing on disk.
+	///		A new database path for one session: <c>dungeon-master.db</c> in a directory of its own under <see cref="SessionDatabaseRoot"/>.
+	///		Creates nothing on disk.
 	/// </summary>
 	internal static string CreateDatabasePath() =>
 		Path.Combine(SessionDatabaseRoot, Guid.NewGuid().ToString("N"), "dungeon-master.db");
 
 	/// <summary>
-	/// The app's launch arguments that select <paramref name="databasePath"/>: the switch, one space,
-	/// then the path in double quotes.
+	///		The app's launch arguments that select <paramref name="databasePath"/>: the switch, one space, then the path in double quotes.
 	/// </summary>
 	/// <remarks>
 	/// The two refused shapes are the ones the Windows argument-splitting rules would change inside
@@ -128,7 +125,7 @@ internal sealed class AppSession : IDisposable
 	}
 
 	/// <summary>
-	/// Deletes a session database and its SQLite side files, then its directory if that is left empty.
+	///		Deletes a session database and its SQLite side files, then its directory if that is left empty.
 	/// </summary>
 	/// <remarks>
 	/// <para>
@@ -236,7 +233,7 @@ internal sealed class AppSession : IDisposable
 	}
 
 	/// <summary>
-	/// Launches the app under Appium and returns the open session.
+	///		Launches the app under Appium and returns the open session.
 	/// </summary>
 	/// <remarks>
 	/// The capability spelling is the one the installed <c>appium-windows-driver@6.1.1</c>
@@ -296,16 +293,14 @@ internal sealed class AppSession : IDisposable
 	}
 
 	/// <summary>
-	/// Finds the element carrying <paramref name="automationId"/>, waiting on its appearance up to
-	/// <see cref="ElementTimeout"/>.
-	/// The wait is the driver's implicit wait — a condition wait on
-	/// the server, not a fixed delay.
+	///		Finds the element carrying <paramref name="automationId"/>, waiting on its appearance up to <see cref="ElementTimeout"/>.
+	///		The wait is the driver's implicit wait — a condition wait on the server, not a fixed delay.
 	/// </summary>
 	internal AppiumElement WaitForElement(string automationId) =>
 		(AppiumElement)_driver.FindElement(MobileBy.AccessibilityId(automationId));
 
 	/// <summary>
-	/// How many elements currently carry <paramref name="automationId"/>, with no waiting at all.
+	///		How many elements currently carry <paramref name="automationId"/>, with no waiting at all.
 	/// </summary>
 	/// <remarks>
 	/// The implicit wait is dropped to zero for the duration and restored afterwards. Without that,
@@ -339,13 +334,12 @@ internal sealed class AppSession : IDisposable
 	}
 
 	/// <summary>
-	/// How long a condition wait keeps re-reading before it gives up.
+	///		How long a condition wait keeps re-reading before it gives up.
 	/// </summary>
 	internal static readonly TimeSpan ConditionTimeout = TimeSpan.FromSeconds(10);
 
 	/// <summary>
-	/// Every element carrying <paramref name="automationId"/>, in tree order, waiting for the
-	/// first one to appear.
+	///		Every element carrying <paramref name="automationId"/>, in tree order, waiting for the first one to appear.
 	/// </summary>
 	/// <remarks>
 	/// The page's floor list is a templated BindableLayout over FloorList.Items, which builds one
@@ -372,8 +366,7 @@ internal sealed class AppSession : IDisposable
 		(AppiumElement)_driver.FindElement(By.XPath(xpath));
 
 	/// <summary>
-	/// The current UIA page source, re-read on a transient server failure until
-	/// <see cref="ConditionTimeout"/> elapses.
+	///		The current UIA page source, re-read on a transient server failure until <see cref="ConditionTimeout"/> elapses.
 	/// </summary>
 	/// <remarks>
 	/// The retry is not a wait for the UI to settle. A source read was MEASURED failing once
@@ -411,7 +404,7 @@ internal sealed class AppSession : IDisposable
 	internal string FocusedAutomationId() => UiaFocus.FocusedAutomationId(PageSource);
 
 	/// <summary>
-	/// Presses Tab once, by sending the key to the application window element.
+	///		Presses Tab once, by sending the key to the application window element.
 	/// </summary>
 	/// <remarks>
 	/// The key goes to an ELEMENT rather than through a W3C action chain because this
@@ -431,8 +424,7 @@ internal sealed class AppSession : IDisposable
 	internal string? ReadAppWindowNativeWindowHandle() => FindByXPath("/*").GetAttribute("NativeWindowHandle");
 
 	/// <summary>
-	/// Re-evaluates <paramref name="condition"/> until it holds or
-	/// <see cref="ConditionTimeout"/> elapses; returns whether it came to hold.
+	///		Re-evaluates <paramref name="condition"/> until it holds or <see cref="ConditionTimeout"/> elapses; returns whether it came to hold.
 	/// </summary>
 	/// <remarks>
 	/// This is what the no-sleeping rule asks for: the test waits on the condition it cares
@@ -492,8 +484,7 @@ internal sealed class AppSession : IDisposable
 	}
 
 	/// <summary>
-	/// Ends the session, which closes the application window it launched, then deletes the
-	/// session's database.
+	///		Ends the session, which closes the application window it launched, then deletes the session's database.
 	/// </summary>
 	/// <remarks>
 	///		A session already ended through <see cref="EndKeepingDatabase"/> is already disposed, so this deletes nothing for it: its database belongs to the session opened on it next.

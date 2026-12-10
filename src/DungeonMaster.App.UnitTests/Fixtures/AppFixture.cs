@@ -6,8 +6,7 @@ using Xunit.Sdk;
 namespace DungeonMaster.App.UnitTests.Fixtures;
 
 /// <summary>
-///		Ambient MAUI state a XAML-declared control needs in order to construct, with no MAUI host
-///		and no WinUI.
+///		Ambient MAUI state a XAML-declared control needs in order to construct, with no MAUI host and no WinUI.
 ///		Constructed once per test collection.
 /// </summary>
 /// <remarks>
@@ -30,8 +29,7 @@ public sealed class AppFixture : IDisposable
 	private bool _disposed;
 
 	/// <summary>
-	///		Initializes the fixture: registers the dispatcher provider, then constructs the
-	///		application.
+	///		Initializes the fixture: registers the dispatcher provider, then constructs the application.
 	/// </summary>
 	/// <remarks>
 	///		The order is load-bearing. <c>new App()</c> runs <c>InitializeComponent</c>, which
@@ -46,8 +44,7 @@ public sealed class AppFixture : IDisposable
 
 	/// <summary>
 	///		The constructed <see cref="DungeonMaster.App.App"/>.
-	///		Non-null for the fixture's whole
-	///		lifetime.
+	///		Non-null for the fixture's whole lifetime.
 	///		<c>Application.Current</c> is this instance while the fixture is alive.
 	/// </summary>
 	public Microsoft.Maui.Controls.Application Application { get; }

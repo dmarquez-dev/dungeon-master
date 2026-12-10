@@ -9,10 +9,7 @@ using Microsoft.Maui.Controls;
 namespace DungeonMaster.App.UnitTests.Theme;
 
 /// <summary>
-///		Re-establishes, by reflection over the resolved <c>Microsoft.Maui.Controls</c> assembly,
-///		the property-type tables that
-///		<c>DungeonMaster.Tests.App.Theme.TokenTypeMatchesTargetPropertyTests</c> carries as
-///		hand-transcribed literals.
+///		Re-establishes, by reflection over the resolved <c>Microsoft.Maui.Controls</c> assembly, the property-type tables that <c>DungeonMaster.Tests.App.Theme.TokenTypeMatchesTargetPropertyTests</c> carries as hand-transcribed literals.
 /// </summary>
 /// <remarks>
 ///		<para>
@@ -43,10 +40,8 @@ namespace DungeonMaster.App.UnitTests.Theme;
 public class MauiPropertyTypeTests
 {
 	/// <summary>
-	///		Properties whose declared type depends on the element that owns them — the trap class
-	///		the whole guard exists for.
-	///		Restated from
-	///		<c>TokenTypeMatchesTargetPropertyTests.PropertyTypesByElement</c>.
+	///		Properties whose declared type depends on the element that owns them — the trap class the whole guard exists for.
+	///		Restated from <c>TokenTypeMatchesTargetPropertyTests.PropertyTypesByElement</c>.
 	/// </summary>
 	private static readonly Dictionary<string, string> PropertyTypesByElement =
 		new(StringComparer.Ordinal)
@@ -61,8 +56,7 @@ public class MauiPropertyTypeTests
 
 	/// <summary>
 	///		Properties whose declared type is the same whatever element carries them.
-	///		Restated from
-	///		<c>TokenTypeMatchesTargetPropertyTests.PropertyTypesByName</c>.
+	///		Restated from <c>TokenTypeMatchesTargetPropertyTests.PropertyTypesByName</c>.
 	/// </summary>
 	private static readonly Dictionary<string, string> PropertyTypesByName =
 		new(StringComparer.Ordinal)
@@ -112,9 +106,7 @@ public class MauiPropertyTypeTests
 		};
 
 	/// <summary>
-	///		The six corner-radius-bearing pairs the table calls the trap class, named here so that
-	///		dropping one from <see cref="PropertyTypesByElement"/> fails rather than shrinking the
-	///		guard in silence.
+	///		The six corner-radius-bearing pairs the table calls the trap class, named here so that dropping one from <see cref="PropertyTypesByElement"/> fails rather than shrinking the guard in silence.
 	/// </summary>
 	private static readonly string[] TrapClassPairs =
 	[
@@ -127,8 +119,7 @@ public class MauiPropertyTypeTests
 	];
 
 	/// <summary>
-	///		The <c>Microsoft.Maui.Controls</c> assembly as actually resolved at run time, which is
-	///		the thing being read.
+	///		The <c>Microsoft.Maui.Controls</c> assembly as actually resolved at run time, which is the thing being read.
 	///		Nothing here trusts a version literal.
 	/// </summary>
 	private static Assembly MauiControls =>
@@ -210,8 +201,7 @@ public class MauiPropertyTypeTests
 	}
 
 	/// <summary>
-	///		Every element-independent entry states the type the resolved assembly declares, on
-	///		every type that declares it — which is the table's actual claim.
+	///		Every element-independent entry states the type the resolved assembly declares, on every type that declares it — which is the table's actual claim.
 	/// </summary>
 	[Fact]
 	public void EveryElementIndependentPropertyTypeMatchesTheResolvedMauiAssembly()
@@ -285,16 +275,14 @@ public class MauiPropertyTypeTests
 	}
 
 	/// <summary>
-	///		Every <c>BindableProperty</c> the application declares reports a name, a return type
-	///		and a declaring type.
+	///		Every <c>BindableProperty</c> the application declares reports a name, a return type and a declaring type.
+	/// </summary>
+	/// <remarks>
 	///		<para>
 	///		This is MASTER-109's behavioural half, satisfied inside this assembly.
-	///		It reads the
-	///		real declarations rather than their spelling, so it holds under any behaviour-
-	///		preserving edit to the source text — which is precisely what a regular expression over
-	///		that source text cannot claim.
+	///		It reads the real declarations rather than their spelling, so it holds under any behaviour-preserving edit to the source text — which is precisely what a regular expression over that source text cannot claim.
 	///		</para>
-	/// </summary>
+	/// </remarks>
 	[Fact]
 	public void EveryBindablePropertyTheApplicationDeclaresReportsItsNameTypeAndOwner()
 	{
@@ -330,8 +318,7 @@ public class MauiPropertyTypeTests
 	}
 
 	/// <summary>
-	///		Returns every <c>BindableProperty</c> the application assembly declares as a public or
-	///		non-public static field, with the field's qualified name for reporting.
+	///		Returns every <c>BindableProperty</c> the application assembly declares as a public or non-public static field, with the field's qualified name for reporting.
 	/// </summary>
 	private static IReadOnlyList<(string Field, BindableProperty Property)> ApplicationBindableProperties()
 	{
@@ -351,19 +338,15 @@ public class MauiPropertyTypeTests
 	}
 
 	/// <summary>
-	///		The types a themed XAML binding can actually target: the MAUI object model proper and
-	///		its shapes.
+	///		The types a themed XAML binding can actually target: the MAUI object model proper and its shapes.
+	/// </summary>
+	/// <remarks>
 	///		<para>
 	///		MEASURED, not assumed.
-	///		Sweeping every exported type instead reports
-	///		<c>Microsoft.Maui.Controls.Internals.GIFHeader.BackgroundColor</c>, an
-	///		<c>System.Int32</c> field of a GIF decoder, as a counterexample to
-	///		"<c>BackgroundColor</c> is a <c>Color</c>".
-	///		Nothing in <c>Internals</c> is an element a
-	///		<c>{StaticResource Dm…}</c> can bind onto, so it is not part of the claim the table
-	///		makes.
+	///		Sweeping every exported type instead reports <c>Microsoft.Maui.Controls.Internals.GIFHeader.BackgroundColor</c>, an <c>System.Int32</c> field of a GIF decoder, as a counterexample to "<c>BackgroundColor</c> is a <c>Color</c>".
+	///		Nothing in <c>Internals</c> is an element a <c>{StaticResource Dm…}</c> can bind onto, so it is not part of the claim the table makes.
 	///		</para>
-	/// </summary>
+	/// </remarks>
 	private static IEnumerable<Type> XamlObjectModelTypes()
 	{
 		return MauiControls
@@ -386,8 +369,7 @@ public class MauiPropertyTypeTests
 	}
 
 	/// <summary>
-	///		Returns the declared type of a property on a specific owner, preferring the CLR
-	///		property and falling back to the attached <c>BindableProperty</c>'s return type.
+	///		Returns the declared type of a property on a specific owner, preferring the CLR property and falling back to the attached <c>BindableProperty</c>'s return type.
 	/// </summary>
 	private static Type? DeclaredPropertyType(
 		Type owner,
@@ -413,10 +395,7 @@ public class MauiPropertyTypeTests
 
 	/// <summary>
 	///		Returns every declaration of a property name in the resolved MAUI assembly.
-	///		A dotted
-	///		name is an attached property and is resolved against its named owner only; a bare name
-	///		is swept across every exported type that declares it, which is what makes the "same
-	///		type whatever element carries it" claim checkable rather than assumed.
+	///		A dotted name is an attached property and is resolved against its named owner only; a bare name is swept across every exported type that declares it, which is what makes the "same type whatever element carries it" claim checkable rather than assumed.
 	/// </summary>
 	private static IReadOnlyList<(string Owner, Type Declared)> DeclarationsOf(string name)
 	{

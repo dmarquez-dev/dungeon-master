@@ -1,0 +1,62 @@
+{
+  "session": "20261210-1842-unit-ui-test-summary-shape",
+  "updatedAt": "2026-12-10T20:40:02Z",
+  "worktree": "C:/dm-wt/20261210-1842-unit-ui-test-summary-shape",
+  "branch": "docs/unit-ui-test-summary-shape",
+  "verification": [
+    {
+      "command": "dotnet build C:/dm-wt/20261210-1842-unit-ui-test-summary-shape/src/DungeonMaster.sln",
+      "runnable": true,
+      "probe": "Build succeeded. 0 Warning(s) 0 Error(s), exit=0; git status --porcelain printed nothing afterwards"
+    },
+    {
+      "command": "dotnet test C:/dm-wt/20261210-1842-unit-ui-test-summary-shape/src/DungeonMaster.sln --no-build",
+      "runnable": true,
+      "probe": "Passed! App.UnitTests 238/238, DungeonMaster.Tests 1065/1065, App.Tests 152/152, exit=0"
+    },
+    {
+      "command": "dotnet build C:/dm-wt/20261210-1842-unit-ui-test-summary-shape/src/DungeonMaster.App.UiTests/DungeonMaster.App.UiTests.csproj",
+      "runnable": true,
+      "probe": "Build succeeded. 0 Warning(s) 0 Error(s), exit=0 (App.UiTests is not in DungeonMaster.sln; its Appium tests are not run by the solution test command); git status --porcelain printed nothing afterwards"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T1",
+      "status": "done",
+      "revisionRounds": 0,
+      "commit": "f3eaa8387ae927dbf48e4ca0d5931d0e0f993f2a",
+      "startRef": "fe3c1111da3ef744c4e271d576aa277b9bfffbcf",
+      "model": "opus"
+    },
+    {
+      "id": "T2",
+      "status": "done",
+      "revisionRounds": 0,
+      "commit": "1ff6fe2687444f90129b8e4f9f596b5a75603356",
+      "startRef": "fe3c1111da3ef744c4e271d576aa277b9bfffbcf",
+      "model": "opus"
+    },
+    {
+      "id": "T3",
+      "status": "done",
+      "revisionRounds": 0,
+      "startRef": "1ff6fe2687444f90129b8e4f9f596b5a75603356",
+      "model": "opus"
+    }
+  ],
+  "escalations": [
+    {
+      "id": "E1",
+      "question": "Which slice of the summary-shape backlog row (.sir/backlog.md line 43, the 581 out-of-form summaries in the four test projects) does this session take?",
+      "reason": "ambiguous",
+      "resolved": true,
+      "answer": "App.UnitTests and App.UiTests together: all 103 out-of-form summaries (62 in 13 files, 41 in 6) into section 9 form; DungeonMaster.Tests and App.Tests stay on the row, which Gate 3 rewrites to those two projects. Asked at Gate 1 in the discuss phase (discussion.md D2, log.md lines 2 and 4); entered here at Gate 3 because the spec phase did not carry it into state.json."
+    }
+  ],
+  "metrics": {
+    "userInteractions": 3,
+    "escalationsRaised": 1,
+    "reviewRounds": 0
+  }
+}

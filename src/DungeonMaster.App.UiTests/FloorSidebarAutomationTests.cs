@@ -9,7 +9,7 @@ using Xunit.Abstractions;
 namespace DungeonMaster.App.UiTests;
 
 /// <summary>
-/// Drives the floor sidebar on <c>DungeonDetailPage</c> through a real Appium session.
+///		Drives the floor sidebar on <c>DungeonDetailPage</c> through a real Appium session.
 /// </summary>
 /// <remarks>
 /// <para>
@@ -152,10 +152,8 @@ public sealed class FloorSidebarAutomationTests
 	private const string AddAreaButtonId = "AddAreaButton";
 
 	/// <summary>
-	/// The sidebar's scroll viewport: the parent of the first floor card.
-	/// It declares no
-	/// AutomationId and is not given one — contract C2 section 1's table is frozen and this
-	/// project adds nothing to it — so it is reached structurally and identified by ClassName.
+	///		The sidebar's scroll viewport: the parent of the first floor card.
+	///		It declares no AutomationId and is not given one — contract C2 section 1's table is frozen and this project adds nothing to it — so it is reached structurally and identified by ClassName.
 	/// </summary>
 	private const string ScrollViewportXPath = "//*[@AutomationId='FloorCard'][1]/..";
 
@@ -165,42 +163,25 @@ public sealed class FloorSidebarAutomationTests
 	private const string ScrollViewportClassName = "ScrollViewer";
 
 	/// <summary>
-	/// The smallest edge, in device-independent units, Microsoft's touch minimum sets.
-	/// It still
-	/// holds the expand toggle's HEIGHT, which the implicit Button style's 44 minimum height
-	/// keeps, and both edges of the notebook control.
-	/// The toggle's WIDTH is no longer held to it:
-	/// the toggle overrides the style's 44 minimum width with 0 at the user's choice, to remove
-	/// the space around the chevron.
-	/// Compared with a measurement converted to DIU; see the class
-	/// remarks on units.
+	///		The smallest edge, in device-independent units, Microsoft's touch minimum sets.
+	///		It still holds the expand toggle's HEIGHT, which the implicit Button style's 44 minimum height keeps, and both edges of the notebook control.
+	///		The toggle's WIDTH is no longer held to it: the toggle overrides the style's 44 minimum width with 0 at the user's choice, to remove the space around the chevron.
+	///		Compared with a measurement converted to DIU; see the class remarks on units.
 	/// </summary>
 	internal const int MinimumToggleEdge = 23;
 
 	/// <summary>
-	/// The widest, in device-independent units (DIU), the expand toggle may measure now that its
-	/// minimum width is overridden.
-	/// It is 32 because that is the 40 pixels the bound allowed when
-	/// it was compared with pixels, at this display's measured 1.25 scale, so on that display the
-	/// move to DIU neither loosened nor tightened it.
-	/// Before the override the implicit Button
-	/// style's 44-DIU minimum width sized the toggle, and it measured 55 pixels at 1.25 scale on
-	/// 2026-09-14, which is 44 DIU; that exceeds this bound at any scale, so losing the override
-	/// reddens the fact.
-	/// After it, the toggle measured 21x55 pixels at 1.25 scale on 2026-12-01,
-	/// 16.8 DIU wide, well inside the bound.
-	/// The predicted composition is the 14-DIU chevron glyph
-	/// plus 2 + 2 DIU of padding, at most 18 DIU even if the glyph's advance were the full em;
-	/// that is 45 pixels at a 2.5 scale, which the old 40-pixel bound refused.
-	/// A measured width
-	/// cannot separate the glyph from the padding or native Button chrome, so that composition
-	/// stays predicted.
+	///		The widest, in device-independent units (DIU), the expand toggle may measure now that its minimum width is overridden.
+	///		It is 32 because that is the 40 pixels the bound allowed when it was compared with pixels, at this display's measured 1.25 scale, so on that display the move to DIU neither loosened nor tightened it.
+	///		Before the override the implicit Button style's 44-DIU minimum width sized the toggle, and it measured 55 pixels at 1.25 scale on 2026-09-14, which is 44 DIU; that exceeds this bound at any scale, so losing the override reddens the fact.
+	///		After it, the toggle measured 21x55 pixels at 1.25 scale on 2026-12-01, 16.8 DIU wide, well inside the bound.
+	///		The predicted composition is the 14-DIU chevron glyph plus 2 + 2 DIU of padding, at most 18 DIU even if the glyph's advance were the full em; that is 45 pixels at a 2.5 scale, which the old 40-pixel bound refused.
+	///		A measured width cannot separate the glyph from the padding or native Button chrome, so that composition stays predicted.
 	/// </summary>
 	internal const int MaximumToggleWidth = 32;
 
 	/// <summary>
-	/// How far the drag handle's right edge must sit left of the scroll viewport's right edge,
-	/// in device-independent units.
+	///		How far the drag handle's right edge must sit left of the scroll viewport's right edge, in device-independent units.
 	/// </summary>
 	/// <remarks>
 	/// 14 is T3's recorded handoff figure and it is DELIBERATELY not the measurement. T3 measured
@@ -215,7 +196,7 @@ public sealed class FloorSidebarAutomationTests
 	internal const int MinimumHandleClearance = 14;
 
 	/// <summary>
-	/// How many Tab presses the walk allows before it gives up looking for the expand toggle.
+	///		How many Tab presses the walk allows before it gives up looking for the expand toggle.
 	/// </summary>
 	/// <remarks>
 	/// Generous on purpose: the walk's assertion is that the toggle APPEARS in the tab ring, not
@@ -231,10 +212,8 @@ public sealed class FloorSidebarAutomationTests
 	// ---------------------------------------------------------------- controls
 
 	/// <summary>
-	/// THE APPARATUS CONTROL for every other fact in this class.
-	/// If this reddens, nothing else in this
-	/// class means anything: the session did not reach a detail page carrying floors, so every
-	/// other failure here is a broken apparatus rather than a detected defect.
+	///		THE APPARATUS CONTROL for every other fact in this class.
+	///		If this reddens, nothing else in this class means anything: the session did not reach a detail page carrying floors, so every other failure here is a broken apparatus rather than a detected defect.
 	/// </summary>
 	[Fact]
 	public void ControlASessionOpensAndTheFirstDungeonDetailPageShowsAtLeastOneFloorCard()
@@ -249,15 +228,9 @@ public sealed class FloorSidebarAutomationTests
 	}
 
 	/// <summary>
-	/// CONTROL for the pixel-to-DIU conversion in
-	/// <see cref="ControlFloorNotebookButtonMeasuresAtLeast23By23"/>,
-	/// <see cref="FloorExpandToggleMeasuresAtLeast23HighAndAtMost32Wide"/> and
-	/// <see cref="FloorDragHandleRightEdgeClearsTheScrollViewportRightEdgeByAtLeast14"/>.
-	/// It reads
-	/// the app window's scale exactly as they do and holds its factor between 1.0 and 5.0, a
-	/// display scale of 100% to 500%.
-	/// If this reddens, the scale was not read, or read a value outside
-	/// that range, and every DIU comparison in those facts means nothing.
+	///		CONTROL for the pixel-to-DIU conversion in <see cref="ControlFloorNotebookButtonMeasuresAtLeast23By23"/>, <see cref="FloorExpandToggleMeasuresAtLeast23HighAndAtMost32Wide"/> and <see cref="FloorDragHandleRightEdgeClearsTheScrollViewportRightEdgeByAtLeast14"/>.
+	///		It reads the app window's scale exactly as they do and holds its factor between 1.0 and 5.0, a display scale of 100% to 500%.
+	///		If this reddens, the scale was not read, or read a value outside that range, and every DIU comparison in those facts means nothing.
 	/// </summary>
 	[Fact]
 	public void ControlTheAppWindowDisplayScaleIsAtLeast1AndAtMost5()
@@ -271,12 +244,9 @@ public sealed class FloorSidebarAutomationTests
 	}
 
 	/// <summary>
-	/// CONTROL for <see cref="TabbingFromTheDetailPageEntryReachesFloorExpandToggle"/>.
-	/// It
-	/// establishes only that the keyboard channel moves focus AT ALL.
-	/// If the walk reddens while
-	/// this stays green, the toggle is genuinely missing from the tab ring; if both redden, Tab
-	/// is not being delivered and the walk has detected nothing.
+	///		CONTROL for <see cref="TabbingFromTheDetailPageEntryReachesFloorExpandToggle"/>.
+	///		It establishes only that the keyboard channel moves focus AT ALL.
+	///		If the walk reddens while this stays green, the toggle is genuinely missing from the tab ring; if both redden, Tab is not being delivered and the walk has detected nothing.
 	/// </summary>
 	[Fact]
 	public void ControlOneTabPressFromPageEntryMovesFocusOffTheEntryElement()
@@ -296,14 +266,10 @@ public sealed class FloorSidebarAutomationTests
 	}
 
 	/// <summary>
-	/// CONTROL for <see cref="FloorExpandToggleMeasuresAtLeast23HighAndAtMost32Wide"/>.
-	/// The
-	/// notebook button sits in the same header row and was not touched this session, so it reads
-	/// the same rectangle channel against an unchanged control.
-	/// If both reddens, the measurement
-	/// channel is broken; if only the toggle reddens, the toggle's own footprint has regressed.
-	/// Its own control, for the conversion of its pixels to DIU, is
-	/// <see cref="ControlTheAppWindowDisplayScaleIsAtLeast1AndAtMost5"/>.
+	///		CONTROL for <see cref="FloorExpandToggleMeasuresAtLeast23HighAndAtMost32Wide"/>.
+	///		The notebook button sits in the same header row and was not touched this session, so it reads the same rectangle channel against an unchanged control.
+	///		If both reddens, the measurement channel is broken; if only the toggle reddens, the toggle's own footprint has regressed.
+	///		Its own control, for the conversion of its pixels to DIU, is <see cref="ControlTheAppWindowDisplayScaleIsAtLeast1AndAtMost5"/>.
 	/// </summary>
 	[Fact]
 	public void ControlFloorNotebookButtonMeasuresAtLeast23By23()
@@ -325,13 +291,9 @@ public sealed class FloorSidebarAutomationTests
 	}
 
 	/// <summary>
-	/// CONTROL for
-	/// <see cref="FloorDragHandleRightEdgeClearsTheScrollViewportRightEdgeByAtLeast14"/>.
-	/// It
-	/// establishes that the element the clearance is measured AGAINST is the sidebar's scroll
-	/// viewport and not some other ancestor a tree change redirected the lookup to.
-	/// If the
-	/// clearance fact reddens while this stays green, the gutter reservation has genuinely gone.
+	///		CONTROL for <see cref="FloorDragHandleRightEdgeClearsTheScrollViewportRightEdgeByAtLeast14"/>.
+	///		It establishes that the element the clearance is measured AGAINST is the sidebar's scroll viewport and not some other ancestor a tree change redirected the lookup to.
+	///		If the clearance fact reddens while this stays green, the gutter reservation has genuinely gone.
 	/// </summary>
 	[Fact]
 	public void ControlTheSidebarScrollViewportResolvesAsAScrollViewerWiderThanAFloorCard()
@@ -351,10 +313,8 @@ public sealed class FloorSidebarAutomationTests
 	}
 
 	/// <summary>
-	/// CONTROL for
-	/// <see cref="AddAreaButtonIsAbsentWhileTheFloorIsCollapsedAndPresentAfterTheExpandToggleIsActivated"/>.
-	/// A sibling control of the collapsed card IS present, which is what distinguishes "the add-area
-	/// button is not shown" from "this session is looking at nothing".
+	///		CONTROL for <see cref="AddAreaButtonIsAbsentWhileTheFloorIsCollapsedAndPresentAfterTheExpandToggleIsActivated"/>.
+	///		A sibling control of the collapsed card IS present, which is what distinguishes "the add-area button is not shown" from "this session is looking at nothing".
 	/// </summary>
 	[Fact]
 	public void ControlFloorDeleteButtonIsPresentWhileTheFloorIsCollapsed()
@@ -371,9 +331,8 @@ public sealed class FloorSidebarAutomationTests
 	// ---------------------------------------------------------------- facts
 
 	/// <summary>
-	/// Fact (a) of contract C2 section 3's assertable set.
-	/// Control:
-	/// <see cref="ControlOneTabPressFromPageEntryMovesFocusOffTheEntryElement"/>.
+	///		Fact (a) of contract C2 section 3's assertable set.
+	///		Control: <see cref="ControlOneTabPressFromPageEntryMovesFocusOffTheEntryElement"/>.
 	/// </summary>
 	/// <remarks>
 	/// The walk starts at a freshly launched app, navigates to the detail page, and then presses
@@ -411,11 +370,9 @@ public sealed class FloorSidebarAutomationTests
 	}
 
 	/// <summary>
-	/// Fact (b) of contract C2 section 3's assertable set.
-	/// Control:
-	/// <see cref="ControlFloorNotebookButtonMeasuresAtLeast23By23"/>.
-	/// Control for the conversion
-	/// of its pixels to DIU: <see cref="ControlTheAppWindowDisplayScaleIsAtLeast1AndAtMost5"/>.
+	///		Fact (b) of contract C2 section 3's assertable set.
+	///		Control: <see cref="ControlFloorNotebookButtonMeasuresAtLeast23By23"/>.
+	///		Control for the conversion of its pixels to DIU: <see cref="ControlTheAppWindowDisplayScaleIsAtLeast1AndAtMost5"/>.
 	/// </summary>
 	/// <remarks>
 	/// The implicit Button style gives every Button a 44x44 minimum, and that minimum, not the
@@ -448,11 +405,9 @@ public sealed class FloorSidebarAutomationTests
 	}
 
 	/// <summary>
-	/// Fact (c) of contract C2 section 3's assertable set — the MASTER-163 ratchet.
-	/// Control:
-	/// <see cref="ControlTheSidebarScrollViewportResolvesAsAScrollViewerWiderThanAFloorCard"/>.
-	/// Control for the conversion of its pixels to DIU:
-	/// <see cref="ControlTheAppWindowDisplayScaleIsAtLeast1AndAtMost5"/>.
+	///		Fact (c) of contract C2 section 3's assertable set — the MASTER-163 ratchet.
+	///		Control: <see cref="ControlTheSidebarScrollViewportResolvesAsAScrollViewerWiderThanAFloorCard"/>.
+	///		Control for the conversion of its pixels to DIU: <see cref="ControlTheAppWindowDisplayScaleIsAtLeast1AndAtMost5"/>.
 	/// </summary>
 	/// <remarks>
 	/// Before T3's fix the handle occupied X 284-291 of a 300-DIU viewport while the overlay band
@@ -489,9 +444,8 @@ public sealed class FloorSidebarAutomationTests
 	}
 
 	/// <summary>
-	/// Fact (d) of contract C2 section 3's assertable set.
-	/// Control:
-	/// <see cref="ControlFloorDeleteButtonIsPresentWhileTheFloorIsCollapsed"/>.
+	///		Fact (d) of contract C2 section 3's assertable set.
+	///		Control: <see cref="ControlFloorDeleteButtonIsPresentWhileTheFloorIsCollapsed"/>.
 	/// </summary>
 	/// <remarks>
 	/// This is the state change that makes the chevron a control rather than an ornament, and it

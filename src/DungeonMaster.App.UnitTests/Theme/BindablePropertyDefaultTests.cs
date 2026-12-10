@@ -11,10 +11,7 @@ namespace DungeonMaster.App.UnitTests.Theme;
 
 /// <summary>
 ///		Drift guard for the bindable properties whose C# defaults mirror a typography token.
-///		XAML
-///		cannot supply a <c>{StaticResource}</c> as a bindable property's default value, so the size
-///		or family name is duplicated in code-behind; these facts fail if either side of the pair
-///		moves without the other.
+///		XAML cannot supply a <c>{StaticResource}</c> as a bindable property's default value, so the size or family name is duplicated in code-behind; these facts fail if either side of the pair moves without the other.
 /// </summary>
 /// <remarks>
 ///		<para>
@@ -62,9 +59,7 @@ public class BindablePropertyDefaultTests
 
 	/// <summary>
 	///		The numeric bindable defaults under guard.
-	///		The declaring type is a <see cref="Type"/>
-	///		rather than a source path: the fact reads the compiled declaration, so there is nothing
-	///		for a file name to point at.
+	///		The declaring type is a <see cref="Type"/> rather than a source path: the fact reads the compiled declaration, so there is nothing for a file name to point at.
 	/// </summary>
 	private static readonly MirroredDefault[] NumericMirroredDefaults =
 	[
@@ -74,9 +69,7 @@ public class BindablePropertyDefaultTests
 
 	/// <summary>
 	///		The font-family bindable defaults under guard.
-	///		A family default drifts exactly the way a
-	///		size default does — the string is a second copy of a token's value with nothing tying
-	///		the two together — so it wants the same guard rather than a new mechanism.
+	///		A family default drifts exactly the way a size default does — the string is a second copy of a token's value with nothing tying the two together — so it wants the same guard rather than a new mechanism.
 	/// </summary>
 	private static readonly MirroredDefault[] FamilyMirroredDefaults =
 	[
@@ -97,10 +90,7 @@ public class BindablePropertyDefaultTests
 
 	/// <summary>
 	///		Guards the numeric case set.
-	///		A <c>[Theory]</c> whose <c>MemberData</c> returned nothing
-	///		runs zero cases and reports green, and a case whose <c>BindableProperty</c> field no
-	///		longer resolves would be a single red case rather than a shrunken guard — so the reached
-	///		count is DERIVED here by resolving every case, and compared against the case count.
+	///		A <c>[Theory]</c> whose <c>MemberData</c> returned nothing runs zero cases and reports green, and a case whose <c>BindableProperty</c> field no longer resolves would be a single red case rather than a shrunken guard — so the reached count is DERIVED here by resolving every case, and compared against the case count.
 	/// </summary>
 	[Fact]
 	public void TheNumericBindableDefaultCaseSetReachesEveryPropertyItNames()
@@ -138,8 +128,7 @@ public class BindablePropertyDefaultTests
 	}
 
 	/// <summary>
-	///		Asserts that the numeric default the real <c>BindableProperty</c> carries equals the
-	///		value of the typography token it mirrors, as the live merged dictionaries hold it.
+	///		Asserts that the numeric default the real <c>BindableProperty</c> carries equals the value of the typography token it mirrors, as the live merged dictionaries hold it.
 	/// </summary>
 	/// <param name="declaringType">
 	///		The type that declares the bindable property.
@@ -200,8 +189,7 @@ public class BindablePropertyDefaultTests
 	}
 
 	/// <summary>
-	///		Asserts that the font-family string the real <c>BindableProperty</c> carries equals the
-	///		value of the typography token it mirrors, as the live merged dictionaries hold it.
+	///		Asserts that the font-family string the real <c>BindableProperty</c> carries equals the value of the typography token it mirrors, as the live merged dictionaries hold it.
 	/// </summary>
 	/// <param name="declaringType">
 	///		The type that declares the bindable property.
@@ -261,8 +249,7 @@ public class BindablePropertyDefaultTests
 	}
 
 	/// <summary>
-	///		Asserts that <c>DefaultValue</c> reports what was registered rather than a value that
-	///		merely happens to agree.
+	///		Asserts that <c>DefaultValue</c> reports what was registered rather than a value that merely happens to agree.
 	/// </summary>
 	/// <remarks>
 	///		The whole comparison above rests on <c>BindableProperty.DefaultValue</c> being genuinely
@@ -297,8 +284,7 @@ public class BindablePropertyDefaultTests
 	}
 
 	/// <summary>
-	///		Returns the <c>BindableProperty</c> a type declares for a property name, failing with a
-	///		message that names the field it looked for when the declaration is not there.
+	///		Returns the <c>BindableProperty</c> a type declares for a property name, failing with a message that names the field it looked for when the declaration is not there.
 	/// </summary>
 	private static BindableProperty BindablePropertyOf(
 		Type declaringType,
@@ -318,8 +304,7 @@ public class BindablePropertyDefaultTests
 	}
 
 	/// <summary>
-	///		Returns the static field that identifies a bindable property, or <see langword="null"/>
-	///		when the type declares none.
+	///		Returns the static field that identifies a bindable property, or <see langword="null"/> when the type declares none.
 	/// </summary>
 	private static FieldInfo? BindablePropertyField(
 		Type declaringType,
@@ -335,8 +320,7 @@ public class BindablePropertyDefaultTests
 	}
 
 	/// <summary>
-	///		Returns how many of a case set's named properties actually resolve to a
-	///		<c>BindableProperty</c> field.
+	///		Returns how many of a case set's named properties actually resolve to a <c>BindableProperty</c> field.
 	///		Derived by resolving them, never counted from the table.
 	/// </summary>
 	private static int ReachedProperties(IReadOnlyList<MirroredDefault> cases)

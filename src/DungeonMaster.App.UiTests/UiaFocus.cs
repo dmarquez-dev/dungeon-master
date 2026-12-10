@@ -4,7 +4,7 @@ using System.Text.RegularExpressions;
 namespace DungeonMaster.App.UiTests;
 
 /// <summary>
-/// Reads which element holds the keyboard focus out of a UIA page source document.
+///		Reads which element holds the keyboard focus out of a UIA page source document.
 /// </summary>
 /// <remarks>
 /// <para>
@@ -36,7 +36,7 @@ internal static partial class UiaFocus
 	internal const string NoFocus = "<none>";
 
 	/// <summary>
-	/// The <c>AutomationId</c> of the deepest node flagged <c>HasKeyboardFocus="True"</c>.
+	///		The <c>AutomationId</c> of the deepest node flagged <c>HasKeyboardFocus="True"</c>.
 	/// </summary>
 	/// <param name="pageSource">A UIA page source document, as the driver returns it.</param>
 	/// <returns>

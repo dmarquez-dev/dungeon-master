@@ -22,8 +22,7 @@ namespace DungeonMaster.App.UnitTests.Fixtures;
 internal sealed class FakeDispatcher : IDispatcher
 {
 	/// <summary>
-	///		Always <see langword="false"/>: every thread is the dispatcher's thread here, so
-	///		nothing ever needs marshalling.
+	///		Always <see langword="false"/>: every thread is the dispatcher's thread here, so nothing ever needs marshalling.
 	/// </summary>
 	public bool IsDispatchRequired => false;
 
@@ -94,8 +93,7 @@ internal sealed class FakeDispatcherTimer : IDispatcherTimer
 	public void Stop() => IsRunning = false;
 
 	/// <summary>
-	///		Raises <see cref="Tick"/>, so the event has a caller and the compiler does not report it
-	///		as never raised.
+	///		Raises <see cref="Tick"/>, so the event has a caller and the compiler does not report it as never raised.
 	///		No fixture code calls this; a test that wants a tick calls it itself.
 	/// </summary>
 	internal void RaiseTick() => Tick?.Invoke(this, EventArgs.Empty);

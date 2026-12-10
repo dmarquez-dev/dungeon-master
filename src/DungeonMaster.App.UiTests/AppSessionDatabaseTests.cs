@@ -6,8 +6,7 @@ using FluentAssertions;
 namespace DungeonMaster.App.UiTests;
 
 /// <summary>
-/// The facts about a session's own database that need no Appium server: how its path is chosen,
-/// how it is passed to the app, and what is deleted when the session ends.
+///		The facts about a session's own database that need no Appium server: how its path is chosen, how it is passed to the app, and what is deleted when the session ends.
 /// </summary>
 /// <remarks>
 /// <para>
@@ -25,10 +24,8 @@ public sealed class AppSessionDatabaseTests
 	private const string DatabaseFileName = "dungeon-master.db";
 
 	/// <summary>
-	/// Values <see cref="AppSession.DatabaseArguments"/> cannot put inside double quotes unchanged:
-	/// a blank value, one containing a double quote, and one ending in a backslash.
-	/// Built here rather
-	/// than written as literals so the separator is the platform's own.
+	///		Values <see cref="AppSession.DatabaseArguments"/> cannot put inside double quotes unchanged: a blank value, one containing a double quote, and one ending in a backslash.
+	///		Built here rather than written as literals so the separator is the platform's own.
 	/// </summary>
 	public static TheoryData<string> UnquotableValues => new()
 	{
@@ -249,9 +246,8 @@ public sealed class AppSessionDatabaseTests
 	}
 
 	/// <summary>
-	/// One session directory a test owns.
-	/// Removes it on dispose, and the session database root too
-	/// when this instance found it missing and leaves it empty.
+	///		One session directory a test owns.
+	///		Removes it on dispose, and the session database root too when this instance found it missing and leaves it empty.
 	/// </summary>
 	private sealed class SessionDirectory : IDisposable
 	{

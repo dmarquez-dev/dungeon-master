@@ -5,8 +5,7 @@ using FluentAssertions;
 namespace DungeonMaster.App.UnitTests.Fixtures;
 
 /// <summary>
-///		Establishes each guarantee <see cref="AppFixture"/> makes, so that a consumer's failure can
-///		be read as a failure of the consumer rather than of the fixture underneath it.
+///		Establishes each guarantee <see cref="AppFixture"/> makes, so that a consumer's failure can be read as a failure of the consumer rather than of the fixture underneath it.
 /// </summary>
 /// <remarks>
 ///		These are not tests of MAUI. They are the fixture's own contract: an application is current,
@@ -19,8 +18,7 @@ public class AppFixtureTests
 {
 	/// <summary>
 	///		A key no theme dictionary declares.
-	///		Deliberately not a plausible token name, so that
-	///		adding a real token can never accidentally define it.
+	///		Deliberately not a plausible token name, so that adding a real token can never accidentally define it.
 	/// </summary>
 	private const string UndeclaredKey = "DmKeyThatIsDeclaredNowhere_AppFixtureNegativeControl";
 
@@ -86,8 +84,7 @@ public class AppFixtureTests
 	}
 
 	/// <summary>
-	///		A XAML-declared control constructs through the fixture, inflates its content, and its
-	///		bindable properties work.
+	///		A XAML-declared control constructs through the fixture, inflates its content, and its bindable properties work.
 	/// </summary>
 	[Fact]
 	public void ConstructInflatesAXamlControlAndItsBindableProperties()
