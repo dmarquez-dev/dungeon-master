@@ -10,7 +10,8 @@ public sealed class UpdatePlacedObjectCommandValidator
 	: AbstractValidator<UpdatePlacedObjectCommand>
 {
 	/// <summary>
-	///		Initializes a new instance of <see cref="UpdatePlacedObjectCommandValidator"/> with rules for all command fields. The scale bounds reference <see cref="ObjectScale"/> so that this validator cannot drift from the domain guard.
+	///		Initializes a new instance of <see cref="UpdatePlacedObjectCommandValidator"/> with rules for all command fields.
+	///		The scale bounds reference <see cref="ObjectScale"/> so that this validator cannot drift from the domain guard.
 	/// </summary>
 	public UpdatePlacedObjectCommandValidator()
 	{

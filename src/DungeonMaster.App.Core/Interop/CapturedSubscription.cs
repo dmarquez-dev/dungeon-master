@@ -38,8 +38,8 @@ public sealed class CapturedSubscription<T>
 	private readonly Action<T> _unsubscribe;
 
 	/// <summary>
-	///		The target <see cref="Attach"/> subscribed to, held until <see cref="Detach"/> releases
-	///		it. This reference, and not a fresh resolution, is what the unsubscribe runs against.
+	///		The target <see cref="Attach"/> subscribed to, held until <see cref="Detach"/> releases it.
+	///		This reference, and not a fresh resolution, is what the unsubscribe runs against.
 	/// </summary>
 	private T? _capturedTarget;
 
@@ -67,9 +67,8 @@ public sealed class CapturedSubscription<T>
 	}
 
 	/// <summary>
-	///		Resolves a target and subscribes to it, capturing it for the later detach. A no-op if a
-	///		subscription is already held - so a caller that attaches twice subscribes once - and a
-	///		no-op if the target does not resolve.
+	///		Resolves a target and subscribes to it, capturing it for the later detach.
+	///		A no-op if a subscription is already held - so a caller that attaches twice subscribes once - and a no-op if the target does not resolve.
 	/// </summary>
 	public void Attach()
 	{
@@ -88,8 +87,8 @@ public sealed class CapturedSubscription<T>
 	}
 
 	/// <summary>
-	///		Unsubscribes from the captured target and releases it. A no-op if no subscription is
-	///		held, so a second call unsubscribes nothing.
+	///		Unsubscribes from the captured target and releases it.
+	///		A no-op if no subscription is held, so a second call unsubscribes nothing.
 	/// </summary>
 	/// <remarks>
 	///		The resolver is deliberately not consulted here. Re-resolving is the defect UI-018

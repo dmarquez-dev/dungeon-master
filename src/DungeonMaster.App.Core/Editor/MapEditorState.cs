@@ -37,8 +37,8 @@ public sealed class MapEditorState : INotifyPropertyChanged
 	private Guid? _focusedAreaId;
 
 	/// <summary>
-	///		Raised after <see cref="SelectedFloorId"/> or <see cref="FocusedAreaId"/> changes to a
-	///		different value. Setting either to the value it already holds raises nothing.
+	///		Raised after <see cref="SelectedFloorId"/> or <see cref="FocusedAreaId"/> changes to a different value.
+	///		Setting either to the value it already holds raises nothing.
 	/// </summary>
 	public event PropertyChangedEventHandler? PropertyChanged;
 
@@ -92,8 +92,8 @@ public sealed class MapEditorState : INotifyPropertyChanged
 	// -- Drawing -----------------------------------------------------------------------------
 
 	/// <summary>
-	///		Gets the state of the outline-drawing interaction. Only <see cref="SetActiveTool"/> and
-	///		<see cref="ResetDrawState"/> change it.
+	///		Gets the state of the outline-drawing interaction.
+	///		Only <see cref="SetActiveTool"/> and <see cref="ResetDrawState"/> change it.
 	/// </summary>
 	/// <remarks>
 	///		Replaces <c>DungeonDetailPage</c>'s former private field <c>_drawState</c>.
@@ -319,7 +319,8 @@ public sealed class MapEditorState : INotifyPropertyChanged
 	}
 
 	/// <summary>
-	///		Ends an area move drag. Calling it when no drag is in progress is a no-op, not an error.
+	///		Ends an area move drag.
+	///		Calling it when no drag is in progress is a no-op, not an error.
 	/// </summary>
 	public void EndMoveDrag()
 	{

@@ -11,8 +11,8 @@ using PlacedObjectItem = DungeonMaster.App.Core.Presentation.PlacedObjectItem;
 namespace DungeonMaster.App.Core.Map;
 
 /// <summary>
-///		Provides hit testing over the presentation shapes the map canvas draws. No MAUI type
-///		appears in this file.
+///		Provides hit testing over the presentation shapes the map canvas draws.
+///		No MAUI type appears in this file.
 /// </summary>
 public static class MapHitTester
 {

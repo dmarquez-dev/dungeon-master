@@ -1,8 +1,8 @@
 namespace DungeonMaster.App.Core.Editor;
 
 /// <summary>
-///		Represents an axis-aligned rectangle in canvas pixels. It exists because the MAUI graphics
-///		rectangle type is unavailable to this project, which takes no dependency on MAUI.
+///		Represents an axis-aligned rectangle in canvas pixels.
+///		It exists because the MAUI graphics rectangle type is unavailable to this project, which takes no dependency on MAUI.
 /// </summary>
 /// <param name="X">
 ///		The horizontal pixel position of the rectangle's left edge.

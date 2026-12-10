@@ -8,7 +8,8 @@ namespace DungeonMaster.App.Core.Map;
 public enum DrawSessionResult
 {
 	/// <summary>
-	///		No placement attempt was made. Never returned by <see cref="MapDrawingSession.PlaceVertex"/>.
+	///		No placement attempt was made.
+	///		Never returned by <see cref="MapDrawingSession.PlaceVertex"/>.
 	/// </summary>
 	None,
 

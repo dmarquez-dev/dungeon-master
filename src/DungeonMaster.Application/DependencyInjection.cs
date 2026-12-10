@@ -166,7 +166,8 @@ public static class ApplicationServiceCollectionExtensions
 			.ToList();
 
 	/// <summary>
-	///		Returns a message naming the type when it implements more than one request marker, or <see langword="null"/> when it implements zero or one. Exposed for the test that proves this branch of the self-check fires.
+	///		Returns a message naming the type when it implements more than one request marker, or <see langword="null"/> when it implements zero or one.
+	///		Exposed for the test that proves this branch of the self-check fires.
 	/// </summary>
 	internal static string? MarkerViolationFor(Type requestType)
 	{

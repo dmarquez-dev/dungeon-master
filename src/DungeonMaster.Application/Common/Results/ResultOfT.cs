@@ -24,7 +24,8 @@ public sealed record Result<T>
 		!IsSuccess;
 
 	/// <summary>
-	///		Gets the value returned by the operation. A failed result carries <see langword="default"/> of <typeparamref name="T"/>, because the failure factories never assign this property.
+	///		Gets the value returned by the operation.
+	///		A failed result carries <see langword="default"/> of <typeparamref name="T"/>, because the failure factories never assign this property.
 	/// </summary>
 	/// <remarks>
 	///		<para>
@@ -49,7 +50,8 @@ public sealed record Result<T>
 	public ErrorCategory? ErrorCategory { get; private init; }
 
 	/// <summary>
-	///		Gets the individual validation failures. This is never <see langword="null"/>, and is empty unless the operation failed validation.
+	///		Gets the individual validation failures.
+	///		This is never <see langword="null"/>, and is empty unless the operation failed validation.
 	/// </summary>
 	public IReadOnlyList<ValidationError> ValidationErrors { get; private init; } = [];
 
@@ -114,7 +116,8 @@ public sealed record Result<T>
 			};
 
 	/// <summary>
-	///		Converts a <see cref="Result{T}"/> into a valueless <see cref="Result"/>, discarding only the value. The summary message, the category and every individual validation error are carried across, so a caller that reports the converted result still has the per-field validation text to show.
+	///		Converts a <see cref="Result{T}"/> into a valueless <see cref="Result"/>, discarding only the value.
+	///		The summary message, the category and every individual validation error are carried across, so a caller that reports the converted result still has the per-field validation text to show.
 	/// </summary>
 	/// <param name="result">
 	///		The result whose outcome is to be carried across.

@@ -21,15 +21,11 @@ public static class MauiProgram
 	///		Null, empty or whitespace defers to the <see cref="DatabasePathSelection.SwitchName"/> launch switch, and the default location under <see cref="Environment.SpecialFolder.LocalApplicationData"/> applies only when that switch is absent.
 	/// </summary>
 	/// <remarks>
-	///		A process-wide static rather than a parameter because the only production call site is
-	///		<c>MauiWinUIApplication.CreateMauiApp()</c>, which takes none. Single-writer: the test
-	///		host fixture sets it before <c>Application.Start</c> and nothing writes it afterwards.
-	///		When it is set it wins and the command line is not read, so the test host's own
-	///		arguments cannot redirect the database. The out-of-process route is the launch switch
-	///		<c>--database-path</c>, followed by a fully qualified path, which a process starting the
-	///		application (the UI test harness) passes on its command line; see
-	///		<see cref="DatabasePathSelection"/>. Either route is a declared configuration value, not
-	///		one inferred from an environment name or an environment variable.
+	///		A process-wide static rather than a parameter because the production callers of <see cref="CreateMauiApp"/> are the two platform entry points, the <c>CreateMauiApp()</c> overrides in <c>Platforms/Windows/App.xaml.cs</c> and <c>Platforms/MacCatalyst/AppDelegate.cs</c>, which take none.
+	///		Single-writer: the test host fixture sets it before <c>Application.Start</c> and nothing writes it afterwards.
+	///		When it is set it wins and the command line is not read, so the test host's own arguments cannot redirect the database.
+	///		The out-of-process route is the launch switch <c>--database-path</c>, followed by a fully qualified path, which a process starting the application (the UI test harness) passes on its command line; see <see cref="DatabasePathSelection"/>.
+	///		Either route is a declared configuration value, not one inferred from an environment name or an environment variable.
 	/// </remarks>
 	public static string? DatabasePathOverride { get; set; }
 

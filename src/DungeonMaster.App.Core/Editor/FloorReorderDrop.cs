@@ -1,8 +1,8 @@
 namespace DungeonMaster.App.Core.Editor;
 
 /// <summary>
-///		What a drop onto a floor card means. Returned by <see cref="FloorReorderDrop.Decide"/> so the
-///		decision is testable in this project while the MAUI-touching work stays in the view.
+///		What a drop onto a floor card means.
+///		Returned by <see cref="FloorReorderDrop.Decide"/> so the decision is testable in this project while the MAUI-touching work stays in the view.
 /// </summary>
 /// <param name="ShouldReorder">
 ///		True only when the payload named a floor other than the target. False is the four silent
@@ -55,9 +55,8 @@ public readonly record struct FloorReorderDecision(
 public static class FloorReorderDrop
 {
 	/// <summary>
-	///		The one property key the floor drag payload carries, holding the DRAGGED floor's
-	///		identifier as an invariant "D"-format <see cref="System.Guid"/> string. Frozen by
-	///		contract C1 section 1.
+	///		The one property key the floor drag payload carries, holding the DRAGGED floor's identifier as an invariant "D"-format <see cref="System.Guid"/> string.
+	///		Frozen by contract C1 section 1.
 	/// </summary>
 	public const string FloorIdKey = "FloorId";
 

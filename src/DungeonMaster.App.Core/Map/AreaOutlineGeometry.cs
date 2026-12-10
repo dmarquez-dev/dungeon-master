@@ -3,12 +3,14 @@ using DungeonMaster.Domain.ValueObjects;
 namespace DungeonMaster.App.Core.Map;
 
 /// <summary>
-///		Provides pure geometry over an area outline: translation, closed-polygon construction, point containment and area. No MAUI type appears in this file.
+///		Provides pure geometry over an area outline: translation, closed-polygon construction, point containment and area.
+///		No MAUI type appears in this file.
 /// </summary>
 public static class AreaOutlineGeometry
 {
 	/// <summary>
-	///		Returns a new outline in which the end point and both control points of every segment are offset by the given tile delta. Null control points stay null.
+	///		Returns a new outline in which the end point and both control points of every segment are offset by the given tile delta.
+	///		Null control points stay null.
 	/// </summary>
 	/// <param name="outline">
 	///		The ordered segments of the outline to translate. An empty outline returns an empty list.

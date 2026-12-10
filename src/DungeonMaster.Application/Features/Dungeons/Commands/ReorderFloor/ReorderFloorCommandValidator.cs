@@ -3,7 +3,8 @@ using FluentValidation;
 namespace DungeonMaster.Application.Features.Dungeons.Commands.ReorderFloor;
 
 /// <summary>
-///		Validates a <see cref="ReorderFloorCommand"/> before it is handled. The upper bound on the new floor number depends on how many floors the dungeon holds and belongs to the aggregate, so only the lower bound is checked here.
+///		Validates a <see cref="ReorderFloorCommand"/> before it is handled.
+///		The upper bound on the new floor number depends on how many floors the dungeon holds and belongs to the aggregate, so only the lower bound is checked here.
 /// </summary>
 public sealed class ReorderFloorCommandValidator
 	: AbstractValidator<ReorderFloorCommand>
