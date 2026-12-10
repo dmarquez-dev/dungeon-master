@@ -1,8 +1,7 @@
 namespace DungeonMaster.App.Core.Interop;
 
 /// <summary>
-///		Holds an event subscription against the exact target it was made on, so that unsubscribing
-///		never depends on that target still being resolvable.
+///		Holds an event subscription against the exact target it was made on, so that unsubscribing never depends on that target still being resolvable.
 /// </summary>
 /// <typeparam name="T">
 ///		The type of the object the subscription is made on - in the app, a native platform view

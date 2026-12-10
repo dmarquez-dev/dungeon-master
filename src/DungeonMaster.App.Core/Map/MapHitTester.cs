@@ -17,8 +17,7 @@ namespace DungeonMaster.App.Core.Map;
 public static class MapHitTester
 {
 	/// <summary>
-	///		Returns the area whose outline polygon contains the given pixel point, preferring the
-	///		smallest such area, or null when none does.
+	///		Returns the area whose outline polygon contains the given pixel point, preferring the smallest such area, or null when none does.
 	/// </summary>
 	/// <param name="areas">
 	///		The floor's areas. An area with an empty outline is skipped.
@@ -103,8 +102,7 @@ public static class MapHitTester
 	}
 
 	/// <summary>
-	///		Returns the placed object whose axis-aligned bounding box contains the given
-	///		floor-absolute canvas point, preferring the smallest such object, or null when none does.
+	///		Returns the placed object whose axis-aligned bounding box contains the given floor-absolute canvas point, preferring the smallest such object, or null when none does.
 	/// </summary>
 	/// <param name="objects">
 	///		The floor's placed objects.

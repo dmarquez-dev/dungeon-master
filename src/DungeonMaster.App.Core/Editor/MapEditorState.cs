@@ -24,8 +24,7 @@ namespace DungeonMaster.App.Core.Editor;
 public sealed class MapEditorState : INotifyPropertyChanged
 {
 	/// <summary>
-	///		The distance in device-independent units a pointer must travel before a press on an
-	///		object becomes a drag.
+	///		The distance in device-independent units a pointer must travel before a press on an object becomes a drag.
 	/// </summary>
 	/// <remarks>
 	///		Replaces <c>DungeonDetailPage</c>'s former <c>private const float ObjectDragThreshold = 6f</c>.
@@ -45,8 +44,7 @@ public sealed class MapEditorState : INotifyPropertyChanged
 	// -- Selection ---------------------------------------------------------------------------
 
 	/// <summary>
-	///		Gets or sets the identifier of the floor currently selected in the sidebar, or null when
-	///		no floor is selected.
+	///		Gets or sets the identifier of the floor currently selected in the sidebar, or null when no floor is selected.
 	/// </summary>
 	/// <remarks>
 	///		A change raises <see cref="PropertyChanged"/> once, after the new value is stored.
@@ -119,8 +117,7 @@ public sealed class MapEditorState : INotifyPropertyChanged
 	public Guid? DraggingAreaId { get; private set; }
 
 	/// <summary>
-	///		Gets the tile the pointer grabbed the dragged area by, or null when no drag is in
-	///		progress.
+	///		Gets the tile the pointer grabbed the dragged area by, or null when no drag is in progress.
 	/// </summary>
 	/// <remarks>
 	///		Replaces <c>DungeonDetailPage</c>'s former private field <c>_moveGrabTile</c>.
@@ -130,8 +127,7 @@ public sealed class MapEditorState : INotifyPropertyChanged
 	// -- Pan and ghost -----------------------------------------------------------------------
 
 	/// <summary>
-	///		Gets or sets the screen point a pan gesture started from, or null when no pan is in
-	///		progress.
+	///		Gets or sets the screen point a pan gesture started from, or null when no pan is in progress.
 	/// </summary>
 	/// <remarks>
 	///		Replaces <c>DungeonDetailPage</c>'s former private field <c>PointF? _panAnchorScreen</c>.
@@ -149,8 +145,7 @@ public sealed class MapEditorState : INotifyPropertyChanged
 	// -- Object interaction ------------------------------------------------------------------
 
 	/// <summary>
-	///		Gets or sets the identifier of the object under the cursor — the canvas highlight that
-	///		follows it — or null when the cursor is over no object.
+	///		Gets or sets the identifier of the object under the cursor — the canvas highlight that follows it — or null when the cursor is over no object.
 	/// </summary>
 	/// <remarks>
 	///		Replaces <c>DungeonDetailPage</c>'s former private field <c>_hoveredObjectId</c>.
@@ -158,8 +153,7 @@ public sealed class MapEditorState : INotifyPropertyChanged
 	public Guid? HoveredObjectId { get; set; }
 
 	/// <summary>
-	///		Gets or sets the identifier of the selected object, the popup target set on click or
-	///		long press, or null when nothing is selected.
+	///		Gets or sets the identifier of the selected object, the popup target set on click or long press, or null when nothing is selected.
 	/// </summary>
 	/// <remarks>
 	///		Replaces <c>DungeonDetailPage</c>'s former private field <c>_selectedObjectId</c>.
@@ -183,8 +177,7 @@ public sealed class MapEditorState : INotifyPropertyChanged
 	public CanvasPoint? LastTouchPoint { get; set; }
 
 	/// <summary>
-	///		Gets the identifier of the object pressed but not yet disambiguated into a click or a
-	///		drag, or null when no press is pending.
+	///		Gets the identifier of the object pressed but not yet disambiguated into a click or a drag, or null when no press is pending.
 	/// </summary>
 	/// <remarks>
 	///		Replaces <c>DungeonDetailPage</c>'s former private field <c>_pendingObjectClickId</c>.
@@ -192,8 +185,7 @@ public sealed class MapEditorState : INotifyPropertyChanged
 	public Guid? PendingObjectClickId { get; private set; }
 
 	/// <summary>
-	///		Gets the screen point the pending object press started from, or null when no press is
-	///		pending.
+	///		Gets the screen point the pending object press started from, or null when no press is pending.
 	/// </summary>
 	/// <remarks>
 	///		Replaces <c>DungeonDetailPage</c>'s former private field <c>PointF _objectDragAnchorScreen</c>.
@@ -209,8 +201,7 @@ public sealed class MapEditorState : INotifyPropertyChanged
 	public bool IsObjectDragConfirmed { get; private set; }
 
 	/// <summary>
-	///		Gets or sets the floor-absolute pixel position the dragged object is being previewed at,
-	///		or null when no drag preview is showing.
+	///		Gets or sets the floor-absolute pixel position the dragged object is being previewed at, or null when no drag preview is showing.
 	/// </summary>
 	/// <remarks>
 	///		Replaces <c>DungeonDetailPage</c>'s former private field <c>_objectDragTargetCanvas</c>.
@@ -218,8 +209,7 @@ public sealed class MapEditorState : INotifyPropertyChanged
 	public CanvasPoint? ObjectDragTargetCanvas { get; set; }
 
 	/// <summary>
-	///		Gets or sets a value indicating whether a long press has already been handled, which
-	///		prevents the end of the interaction re-triggering a click.
+	///		Gets or sets a value indicating whether a long press has already been handled, which prevents the end of the interaction re-triggering a click.
 	/// </summary>
 	/// <remarks>
 	///		Replaces <c>DungeonDetailPage</c>'s former private field <c>_objectLongPressHandled</c>.
@@ -351,8 +341,7 @@ public sealed class MapEditorState : INotifyPropertyChanged
 	}
 
 	/// <summary>
-	///		Promotes a pending object press to a confirmed drag once the pointer has moved further
-	///		than <see cref="ObjectDragThreshold"/> from the anchor.
+	///		Promotes a pending object press to a confirmed drag once the pointer has moved further than <see cref="ObjectDragThreshold"/> from the anchor.
 	/// </summary>
 	/// <param name="screenPoint">
 	///		The current screen point of the pointer.

@@ -1,8 +1,7 @@
 namespace DungeonMaster.App.Core.Timing;
 
 /// <summary>
-///		A one-shot delay whose <see cref="Elapsed"/> event is raised on the same thread that
-///		called <see cref="Start"/>.
+///		A one-shot delay whose <see cref="Elapsed"/> event is raised on the same thread that called <see cref="Start"/>.
 /// </summary>
 /// <remarks>
 ///		<para>
