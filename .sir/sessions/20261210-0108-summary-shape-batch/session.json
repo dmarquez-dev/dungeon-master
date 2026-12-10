@@ -1,0 +1,53 @@
+{
+  "id": "20261210-0108-summary-shape-batch",
+  "name": "summary-shape-batch",
+  "scope": "standard",
+  "status": "WRAPPED",
+  "integration": "pr",
+  "branchType": "docs",
+  "brief": "Clear the next slice of the dotnet-format section 9 summary-shape backlog, words unchanged. Production: bring every out-of-form <summary> element into section 9 form (App.Core 20 in 7 files, Application 1, Infrastructure 1 at 19bee2d), closing backlog line 42. Tests: split each of the 69 two-sentence <summary> text lines in App.UnitTests (33, 8 files) and App.UiTests (36, 4 files) one sentence per ///<TAB><TAB> line, leaving their other out-of-form summaries alone; backlog line 41 is then rewritten to DungeonMaster.Tests 325 and App.Tests 56. One doc-only task per project, then a verify task: per-project census against frozen expected files, a fresh Debug solution build, the App.UiTests build, a documentation build and every suite. CRLF, tabs and code lines are byte-checked unchanged.",
+  "started": "2026-12-10T01:08:00Z",
+  "ended": "2026-12-10T18:33:49Z",
+  "parent": null,
+  "children": [],
+  "runs": [
+    {
+      "phase": "discuss",
+      "cc": "37d69448-9293-4a47-8793-c95f43cb2ffe",
+      "sir": "1.0.62",
+      "started": "2026-12-10T01:08:00Z",
+      "ended": "2026-12-10T01:11:32Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "spec",
+      "cc": "9041458e-7989-43cc-a84a-7236c190b386",
+      "sir": "1.0.62",
+      "started": "2026-12-10T01:12:48Z",
+      "ended": "2026-12-10T17:48:10Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "implement",
+      "cc": "106f4090-13e3-43c2-b02f-ea2431552aa2",
+      "sir": "1.0.62",
+      "started": "2026-12-10T17:50:03Z",
+      "ended": "2026-12-10T18:18:57Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "review",
+      "cc": "3b5307d4-1e31-4822-91d2-ab95facb8447",
+      "sir": "1.0.62",
+      "started": "2026-12-10T18:20:46Z",
+      "ended": "2026-12-10T18:33:49Z",
+      "outcome": "complete"
+    }
+  ],
+  "pushed": true,
+  "metrics": {
+    "userInteractions": 3,
+    "escalationsRaised": 1,
+    "reviewRounds": 0
+  }
+}
