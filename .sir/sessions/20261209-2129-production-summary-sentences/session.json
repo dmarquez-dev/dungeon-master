@@ -1,0 +1,53 @@
+{
+  "id": "20261209-2129-production-summary-sentences",
+  "name": "production-summary-sentences",
+  "scope": "standard",
+  "status": "WRAPPED",
+  "integration": "pr",
+  "branchType": "docs",
+  "brief": "Clear two documentation backlog rows. First, the production slice of the two-sentence summary row: the 35 <summary> text lines holding two or more sentences in DungeonMaster.App.Core (21), DungeonMaster.Application (11) and DungeonMaster.Domain (3), held in 34 elements across 22 files, are rebuilt one sentence per ///<TAB><TAB> line per dotnet-format section 9, words unchanged; 18 of those elements already wrap a sentence across lines and are reflowed. Second, the <remarks> on MauiProgram.DatabasePathOverride is corrected to name both platform entry points (Platforms/Windows/App.xaml.cs and Platforms/MacCatalyst/AppDelegate.cs) instead of a non-existent single call site, keeping its reason, one sentence per line. Four parallel doc-only tasks, one per project plus the remark, then a verify task that runs the row count, per-project censuses, a fresh Debug solution build, the documentation build and every test suite. The four test projects' 450 lines stay on the backlog.",
+  "started": "2026-12-09T21:29:43Z",
+  "ended": "2026-12-10T01:02:30Z",
+  "parent": null,
+  "children": [],
+  "runs": [
+    {
+      "phase": "discuss",
+      "cc": "5d1a74c4-4f21-40cd-be55-7c3ac6c2ec30",
+      "sir": "1.0.62",
+      "started": "2026-12-09T21:29:43Z",
+      "ended": "2026-12-09T21:33:52Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "spec",
+      "cc": "363ac9f5-6b32-4257-ba68-744aa4d44af1",
+      "sir": "1.0.62",
+      "started": "2026-12-09T21:36:47Z",
+      "ended": "2026-12-10T00:24:15Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "implement",
+      "cc": "77c7fb93-fe29-437b-935a-2019996d80a9",
+      "sir": "1.0.62",
+      "started": "2026-12-10T00:26:14Z",
+      "ended": "2026-12-10T00:47:24Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "review",
+      "cc": "11ee6d1d-528e-41ef-9663-72423ffe9c94",
+      "sir": "1.0.62",
+      "started": "2026-12-10T00:51:50Z",
+      "ended": "2026-12-10T01:02:30Z",
+      "outcome": "complete"
+    }
+  ],
+  "pushed": true,
+  "metrics": {
+    "userInteractions": 3,
+    "escalationsRaised": 0,
+    "reviewRounds": 0
+  }
+}
