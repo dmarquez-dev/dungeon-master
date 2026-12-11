@@ -16,17 +16,16 @@ namespace DungeonMaster.App.UiTests;
 /// </summary>
 /// <remarks>
 /// <para>
-/// Each test opens and disposes its own session, so no test can be handed a window another test
-/// left in a state it did not create. That is more expensive than sharing one session and it is
-/// what makes the tests order-independent.
+///		Each test opens and disposes its own session, so no test can be handed a window another test left in a state it did not create.
+///		That is more expensive than sharing one session and it is what makes the tests order-independent.
 /// </para>
 /// <para>
 ///		A test may open two sessions in sequence over one database: the first ends through <see cref="EndKeepingDatabase"/> and keeps its database, and the second is opened on that path through <see cref="Open(string)"/>.
 ///		The database still belongs to that one test, and the second session's <see cref="Dispose"/> deletes it.
 /// </para>
 /// <para>
-/// Driver lifetime here is an ordinary <see cref="IDisposable"/> owned by the test method. This
-/// project uses xunit, so there is no framework-scoped setup class holding a static driver.
+///		Driver lifetime here is an ordinary <see cref="IDisposable"/> owned by the test method.
+///		This project uses xunit, so there is no framework-scoped setup class holding a static driver.
 /// </para>
 /// </remarks>
 internal sealed class AppSession : IDisposable
@@ -40,11 +39,9 @@ internal sealed class AppSession : IDisposable
 	///		The launch switch whose following argument is the database file the app opens.
 	/// </summary>
 	/// <remarks>
-	/// This mirrors <c>DatabasePathSelection.SwitchName</c> in <c>DungeonMaster.App</c>, the
-	/// declaration the app parses. This project has no reference to the app's assembly, so the value
-	/// is restated here once. <c>AppSessionSwitchParityTests</c> in <c>DungeonMaster.App.UnitTests</c>
-	/// reads this declaration from source and fails when the two differ, so a rename of the app's
-	/// switch cannot silently send Appium runs back to the real database.
+	///		This mirrors <c>DatabasePathSelection.SwitchName</c> in <c>DungeonMaster.App</c>, the declaration the app parses.
+	///		This project has no reference to the app's assembly, so the value is restated here once.
+	///		<c>AppSessionSwitchParityTests</c> in <c>DungeonMaster.App.UnitTests</c> reads this declaration from source and fails when the two differ, so a rename of the app's switch cannot silently send Appium runs back to the real database.
 	/// </remarks>
 	internal const string DatabasePathSwitch = "--database-path";
 
@@ -102,13 +99,11 @@ internal sealed class AppSession : IDisposable
 	///		The app's launch arguments that select <paramref name="databasePath"/>: the switch, one space, then the path in double quotes.
 	/// </summary>
 	/// <remarks>
-	/// The two refused shapes are the ones the Windows argument-splitting rules would change inside
-	/// a quoted value: a <c>"</c> ends the quote, and a backslash before the closing quote escapes
-	/// it. A Windows path cannot contain <c>"</c>, and a path to a file never ends in a backslash.
+	///		The two refused shapes are the ones the Windows argument-splitting rules would change inside a quoted value: a <c>"</c> ends the quote, and a backslash before the closing quote escapes it.
+	///		A Windows path cannot contain <c>"</c>, and a path to a file never ends in a backslash.
 	/// </remarks>
 	/// <exception cref="ArgumentException">
-	/// <paramref name="databasePath"/> is null, empty or whitespace, contains <c>"</c>, or ends with a
-	/// backslash.
+	///		<paramref name="databasePath"/> is null, empty or whitespace, contains <c>"</c>, or ends with a backslash.
 	/// </exception>
 	internal static string DatabaseArguments(string databasePath)
 	{
@@ -129,14 +124,12 @@ internal sealed class AppSession : IDisposable
 	/// </summary>
 	/// <remarks>
 	/// <para>
-	/// Only a path whose directory's parent is <see cref="SessionDatabaseRoot"/> is accepted, so this
-	/// cannot be pointed at the real database. Exactly four files are deleted: the database and its
-	/// <c>-journal</c>, <c>-wal</c> and <c>-shm</c> files. No other file is touched, and the
-	/// directory is removed only when nothing else is in it.
+	///		Only a path whose directory's parent is <see cref="SessionDatabaseRoot"/> is accepted, so this cannot be pointed at the real database.
+	///		Exactly four files are deleted: the database and its <c>-journal</c>, <c>-wal</c> and <c>-shm</c> files.
+	///		No other file is touched, and the directory is removed only when nothing else is in it.
 	/// </para>
 	/// <para>
-	/// A file the app still holds open is retried through <see cref="WaitUntil"/>, bounded by
-	/// <see cref="ConditionTimeout"/>.
+	///		A file the app still holds open is retried through <see cref="WaitUntil"/>, bounded by <see cref="ConditionTimeout"/>.
 	/// </para>
 	/// </remarks>
 	/// <returns>Whether all four named files are absent on return.</returns>
@@ -236,14 +229,11 @@ internal sealed class AppSession : IDisposable
 	///		Launches the app under Appium and returns the open session.
 	/// </summary>
 	/// <remarks>
-	/// The capability spelling is the one the installed <c>appium-windows-driver@6.1.1</c>
-	/// documents in its own README: <c>platformName</c> <c>windows</c>, <c>appium:automationName</c>
-	/// <c>windows</c>, and <c>appium:app</c> set to the full path of a classic app. No AUMID form is
-	/// used, because the app has no package identity.
+	///		The capability spelling is the one the installed <c>appium-windows-driver@6.1.1</c> documents in its own README: <c>platformName</c> <c>windows</c>, <c>appium:automationName</c> <c>windows</c>, and <c>appium:app</c> set to the full path of a classic app.
+	///		No AUMID form is used, because the app has no package identity.
 	/// <para>
-	/// The app is launched against a database of this session's own, through
-	/// <c>appium:appArguments</c>, which the same README documents as a single string. The real
-	/// local database is never opened.
+	///		The app is launched against a database of this session's own, through <c>appium:appArguments</c>, which the same README documents as a single string.
+	///		The real local database is never opened.
 	/// </para>
 	/// </remarks>
 	internal static AppSession Open() => Open(CreateDatabasePath());
@@ -303,9 +293,8 @@ internal sealed class AppSession : IDisposable
 	///		How many elements currently carry <paramref name="automationId"/>, with no waiting at all.
 	/// </summary>
 	/// <remarks>
-	/// The implicit wait is dropped to zero for the duration and restored afterwards. Without that,
-	/// asking whether something is ABSENT would block for the full timeout before answering, and
-	/// the answer would be the same.
+	///		The implicit wait is dropped to zero for the duration and restored afterwards.
+	///		Without that, asking whether something is ABSENT would block for the full timeout before answering, and the answer would be the same.
 	/// </remarks>
 	internal int CountElements(string automationId) =>
 		CountMatches(MobileBy.AccessibilityId(automationId));
@@ -342,10 +331,8 @@ internal sealed class AppSession : IDisposable
 	///		Every element carrying <paramref name="automationId"/>, in tree order, waiting for the first one to appear.
 	/// </summary>
 	/// <remarks>
-	/// The page's floor list is a templated BindableLayout over FloorList.Items, which builds one
-	/// FloorSidebarItem per floor from its row template, so every id contract C2 section 1
-	/// tables appears ONCE PER FLOOR in the UIA tree. Nothing in this project may assume a
-	/// unique match; a card's own controls are reached positionally within the card's index.
+	///		The page's floor list is a templated BindableLayout over FloorList.Items, which builds one FloorSidebarItem per floor from its row template, so every id contract C2 section 1 tables appears ONCE PER FLOOR in the UIA tree.
+	///		Nothing in this project may assume a unique match; a card's own controls are reached positionally within the card's index.
 	/// </remarks>
 	internal IReadOnlyList<AppiumElement> FindAllElements(string automationId)
 	{
@@ -357,10 +344,8 @@ internal sealed class AppSession : IDisposable
 	///		Finds one element by XPath over the UIA tree.
 	/// </summary>
 	/// <remarks>
-	/// Used for the sidebar's scroll viewport, which declares no AutomationId. It is NOT given
-	/// one: contract C2 section 1 freezes the id table and this project adds none, so the
-	/// viewport is reached as the floor card's parent and its ClassName is asserted at the point
-	/// of use rather than trusted.
+	///		Used for the sidebar's scroll viewport, which declares no AutomationId.
+	///		It is NOT given one: contract C2 section 1 freezes the id table and this project adds none, so the viewport is reached as the floor card's parent and its ClassName is asserted at the point of use rather than trusted.
 	/// </remarks>
 	internal AppiumElement FindByXPath(string xpath) =>
 		(AppiumElement)_driver.FindElement(By.XPath(xpath));
@@ -369,9 +354,8 @@ internal sealed class AppSession : IDisposable
 	///		The current UIA page source, re-read on a transient server failure until <see cref="ConditionTimeout"/> elapses.
 	/// </summary>
 	/// <remarks>
-	/// The retry is not a wait for the UI to settle. A source read was MEASURED failing once
-	/// mid-transition on 2026-09-14 while every read either side of it succeeded, so a single
-	/// failed read must not be reported as a failed assertion.
+	///		The retry is not a wait for the UI to settle.
+	///		A source read was MEASURED failing once mid-transition on 2026-09-14 while every read either side of it succeeded, so a single failed read must not be reported as a failed assertion.
 	/// </remarks>
 	internal string PageSource
 	{
@@ -407,10 +391,8 @@ internal sealed class AppSession : IDisposable
 	///		Presses Tab once, by sending the key to the application window element.
 	/// </summary>
 	/// <remarks>
-	/// The key goes to an ELEMENT rather than through a W3C action chain because this
-	/// server/driver pair rejects a key input source outright — measured 2026-09-14, see
-	/// <see cref="UiaFocus"/>. The window element is the recipient because the key is meant for
-	/// whatever holds focus, not for a particular control.
+	///		The key goes to an ELEMENT rather than through a W3C action chain because this server/driver pair rejects a key input source outright — measured 2026-09-14, see <see cref="UiaFocus"/>.
+	///		The window element is the recipient because the key is meant for whatever holds focus, not for a particular control.
 	/// </remarks>
 	internal void PressTab() => FindByXPath("/*").SendKeys(Keys.Tab);
 
@@ -427,8 +409,7 @@ internal sealed class AppSession : IDisposable
 	///		Re-evaluates <paramref name="condition"/> until it holds or <see cref="ConditionTimeout"/> elapses; returns whether it came to hold.
 	/// </summary>
 	/// <remarks>
-	/// This is what the no-sleeping rule asks for: the test waits on the condition it cares
-	/// about with a bounded timeout, instead of guessing a duration the UI will have settled in.
+	///		This is what the no-sleeping rule asks for: the test waits on the condition it cares about with a bounded timeout, instead of guessing a duration the UI will have settled in.
 	/// </remarks>
 	internal static bool WaitUntil(Func<bool> condition)
 	{
