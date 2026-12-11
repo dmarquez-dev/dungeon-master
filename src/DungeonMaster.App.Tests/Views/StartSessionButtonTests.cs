@@ -7,10 +7,8 @@ using DungeonMaster.Application.Features.Dungeons.Queries.GetDungeons;
 namespace DungeonMaster.App.Tests.Views;
 
 /// <summary>
-///		Pins A3: the unwired <c>StartSessionButton</c> on <c>DungeonDetailPage</c> and on each
-///		<c>DungeonListPage</c> card is disabled and dimmed for every floor count, not only for a
-///		dungeon with no floors. Sessions do not exist yet, so a button enabled by a first floor was an
-///		affordance with nothing behind it.
+///		Pins A3: the unwired <c>StartSessionButton</c> on <c>DungeonDetailPage</c> and on each <c>DungeonListPage</c> card is disabled and dimmed for every floor count, not only for a dungeon with no floors.
+///		Sessions do not exist yet, so a button enabled by a first floor was an affordance with nothing behind it.
 /// </summary>
 /// <remarks>
 ///		<para>
@@ -128,8 +126,7 @@ public sealed class StartSessionButtonTests(MauiHostFixture host)
 	}
 
 	/// <summary>
-	///		Resolves a real <c>DungeonDetailPage</c>, gives its view model a dungeon with
-	///		<paramref name="floorCount"/> floors, and returns the page's start-session button.
+	///		Resolves a real <c>DungeonDetailPage</c>, gives its view model a dungeon with <paramref name="floorCount"/> floors, and returns the page's start-session button.
 	/// </summary>
 	private Button DetailPageButton(int floorCount)
 	{
@@ -151,9 +148,7 @@ public sealed class StartSessionButtonTests(MauiHostFixture host)
 	}
 
 	/// <summary>
-	///		Resolves a real <c>DungeonListPage</c>, creates one item of its dungeon list's template
-	///		bound to a dungeon with <paramref name="floorCount"/> floors, and returns that item's
-	///		start-session button.
+	///		Resolves a real <c>DungeonListPage</c>, creates one item of its dungeon list's template bound to a dungeon with <paramref name="floorCount"/> floors, and returns that item's start-session button.
 	/// </summary>
 	private Button ListPageButton(int floorCount)
 	{

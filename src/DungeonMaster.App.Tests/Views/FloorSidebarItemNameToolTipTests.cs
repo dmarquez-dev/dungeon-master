@@ -6,8 +6,7 @@ using FluentAssertions;
 namespace DungeonMaster.App.Tests.Views;
 
 /// <summary>
-///		Pins that the floor name in <see cref="FloorSidebarItem"/> carries a tooltip holding exactly
-///		the text the label shows, so a name the label tail-truncates can still be read in full.
+///		Pins that the floor name in <see cref="FloorSidebarItem"/> carries a tooltip holding exactly the text the label shows, so a name the label tail-truncates can still be read in full.
 /// </summary>
 /// <remarks>
 ///		The label is pinned to one line, and a name longer than its column is cut off. The tooltip

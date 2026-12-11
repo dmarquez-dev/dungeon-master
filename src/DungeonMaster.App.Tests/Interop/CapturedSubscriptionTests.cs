@@ -3,8 +3,7 @@ using DungeonMaster.App.Core.Interop;
 namespace DungeonMaster.App.Tests.Interop;
 
 /// <summary>
-///		Pins the unsubscribe UI-018 / MASTER-055 records: the detach runs against the object the
-///		attach subscribed to, not against whatever a fresh resolution yields at teardown time.
+///		Pins the unsubscribe UI-018 / MASTER-055 records: the detach runs against the object the attach subscribed to, not against whatever a fresh resolution yields at teardown time.
 /// </summary>
 /// <remarks>
 ///		<para>
@@ -18,9 +17,8 @@ namespace DungeonMaster.App.Tests.Interop;
 public sealed class CapturedSubscriptionTests
 {
 	/// <summary>
-	///		The defect's exact shape: by teardown the resolver yields null, and an unsubscribe that
-	///		re-resolved would do nothing while the still-live target kept the handler. Detaching from
-	///		the captured reference removes it.
+	///		The defect's exact shape: by teardown the resolver yields null, and an unsubscribe that re-resolved would do nothing while the still-live target kept the handler.
+	///		Detaching from the captured reference removes it.
 	/// </summary>
 	[Fact]
 	public void DetachUnsubscribesFromTheCapturedTargetOnceEvenWhenTheResolverNowYieldsNull()
@@ -66,8 +64,8 @@ public sealed class CapturedSubscriptionTests
 	}
 
 	/// <summary>
-	///		Attaching twice subscribes once. The page runs a detach/attach pair every time the canvas
-	///		handler changes, and a second subscribe would deliver every scroll notch twice.
+	///		Attaching twice subscribes once.
+	///		The page runs a detach/attach pair every time the canvas handler changes, and a second subscribe would deliver every scroll notch twice.
 	/// </summary>
 	[Fact]
 	public void AttachingTwiceWithoutADetachSubscribesOnlyOnce()
@@ -87,9 +85,7 @@ public sealed class CapturedSubscriptionTests
 	}
 
 	/// <summary>
-	///		After a detach the seam is reusable: the next attach resolves again and subscribes to
-	///		whatever the resolver now yields, which is how the page rehooks a recreated canvas
-	///		handler.
+	///		After a detach the seam is reusable: the next attach resolves again and subscribes to whatever the resolver now yields, which is how the page rehooks a recreated canvas handler.
 	/// </summary>
 	[Fact]
 	public void AttachAfterADetachSubscribesToTheTargetTheResolverNowYields()
@@ -116,8 +112,7 @@ public sealed class CapturedSubscriptionTests
 	}
 
 	/// <summary>
-	///		Attaching while the resolver yields nothing subscribes to nothing and leaves the seam
-	///		unattached, so the following detach has nothing to unsubscribe from.
+	///		Attaching while the resolver yields nothing subscribes to nothing and leaves the seam unattached, so the following detach has nothing to unsubscribe from.
 	/// </summary>
 	[Fact]
 	public void AttachWhileTheResolverYieldsNullSubscribesToNothing()

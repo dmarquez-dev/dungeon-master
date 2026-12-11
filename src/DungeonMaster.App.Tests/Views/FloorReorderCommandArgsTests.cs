@@ -17,13 +17,8 @@ using AppDispatcher = DungeonMaster.Application.Common.Dispatch.IDispatcher;
 namespace DungeonMaster.App.Tests.Views;
 
 /// <summary>
-///		Closes the last hop of the floor-reorder path: what <c>ReorderFloorCommand</c> actually
-///		receives. The decision is covered in <c>DungeonMaster.Tests</c> and the control's
-///		<c>ReorderRequested</c> is covered in <c>FloorReorderDropRoundTripTests</c>; between the two
-///		sat the line that builds <c>ReorderFloorArgs</c> from the raised tuple
-///		(<c>DungeonDetailPage.xaml.cs</c>, the <c>item.ReorderRequested</c> handler, post-edit
-///		<c>:860-861</c>, and the placeholder drop closure at post-edit <c>:2283-2284</c>), where an
-///		index-for-number slip was caught by nothing.
+///		Closes the last hop of the floor-reorder path: what <c>ReorderFloorCommand</c> actually receives.
+///		The decision is covered in <c>DungeonMaster.Tests</c> and the control's <c>ReorderRequested</c> is covered in <c>FloorReorderDropRoundTripTests</c>; between the two sat the line that builds <c>ReorderFloorArgs</c> from the raised tuple (<c>DungeonDetailPage.xaml.cs</c>, the <c>item.ReorderRequested</c> handler, post-edit <c>:860-861</c>, and the placeholder drop closure at post-edit <c>:2283-2284</c>), where an index-for-number slip was caught by nothing.
 /// </summary>
 /// <remarks>
 ///		<para>
@@ -52,9 +47,7 @@ public sealed class FloorReorderCommandArgsTests(MauiHostFixture host)
 			.Invoke(item, [null, args]);
 
 	/// <summary>
-	///		A drop of floor 3 onto floor 7 reaches <c>ReorderFloorCommand</c> carrying the DRAGGED
-	///		floor's id and the TARGET FLOOR'S 1-BASED NUMBER, together with the dungeon id the
-	///		editing context owns.
+	///		A drop of floor 3 onto floor 7 reaches <c>ReorderFloorCommand</c> carrying the DRAGGED floor's id and the TARGET FLOOR'S 1-BASED NUMBER, together with the dungeon id the editing context owns.
 	/// </summary>
 	[Fact]
 	public async Task DroppingAFloorOnAnotherSendsTheReorderCommandWithTheTargetsNumberNotItsIndex()

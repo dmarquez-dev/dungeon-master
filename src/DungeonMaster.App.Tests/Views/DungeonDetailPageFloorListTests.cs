@@ -9,9 +9,7 @@ using DungeonMaster.Application.Features.Dungeons.Queries.GetDungeonDetail;
 namespace DungeonMaster.App.Tests.Views;
 
 /// <summary>
-///		Pins the templated floor list of <c>DungeonDetailPage</c> (MASTER-108 / UI-016) and the
-///		bindings that make <c>DungeonDetailViewModel.Editor</c> the one owner of which floor is
-///		expanded and which area is selected (MASTER-098 / UIKIT-011).
+///		Pins the templated floor list of <c>DungeonDetailPage</c> (MASTER-108 / UI-016) and the bindings that make <c>DungeonDetailViewModel.Editor</c> the one owner of which floor is expanded and which area is selected (MASTER-098 / UIKIT-011).
 /// </summary>
 /// <remarks>
 ///		<para>
@@ -39,9 +37,7 @@ public sealed class DungeonDetailPageFloorListTests(MauiHostFixture host)
 		DateTimeKind.Utc);
 
 	/// <summary>
-	///		After <c>Populate</c> of a three-floor detail, the container holds exactly three children,
-	///		each a <see cref="FloorSidebarItem"/> whose <c>Floor</c> is the very instance
-	///		<c>FloorList.Items</c> holds at the same index.
+	///		After <c>Populate</c> of a three-floor detail, the container holds exactly three children, each a <see cref="FloorSidebarItem"/> whose <c>Floor</c> is the very instance <c>FloorList.Items</c> holds at the same index.
 	/// </summary>
 	[Fact]
 	public void Populate_WithThreeFloors_BuildsOneRowPerFloorBoundToTheSameItem()
@@ -83,8 +79,7 @@ public sealed class DungeonDetailPageFloorListTests(MauiHostFixture host)
 	}
 
 	/// <summary>
-	///		Replacing the floor at index 1 touches only that row: rows 0 and 2 are the same
-	///		instances as before, and row 1 is a row bound to the replacement.
+	///		Replacing the floor at index 1 touches only that row: rows 0 and 2 are the same instances as before, and row 1 is a row bound to the replacement.
 	/// </summary>
 	/// <remarks>
 	///		Whether row 1 is a new instance or the old one re-bound is the framework's choice and is
@@ -112,8 +107,8 @@ public sealed class DungeonDetailPageFloorListTests(MauiHostFixture host)
 	}
 
 	/// <summary>
-	///		A second <c>Populate</c>, the shape every full reload has, replaces every row with a new
-	///		instance. <c>ReorderFocusedFloorAsync</c> restores keyboard focus for exactly this reason.
+	///		A second <c>Populate</c>, the shape every full reload has, replaces every row with a new instance.
+	///		<c>ReorderFocusedFloorAsync</c> restores keyboard focus for exactly this reason.
 	/// </summary>
 	[Fact]
 	public void PopulatingAgain_ReplacesEveryRowInstance()
@@ -181,8 +176,7 @@ public sealed class DungeonDetailPageFloorListTests(MauiHostFixture host)
 	}
 
 	/// <summary>
-	///		With the second floor selected, replacing it leaves the second row, now bound to the
-	///		replacement, expanded.
+	///		With the second floor selected, replacing it leaves the second row, now bound to the replacement, expanded.
 	/// </summary>
 	[Fact]
 	public void ReplacingTheSelectedFloor_LeavesItsRowBoundToTheReplacementExpanded()
@@ -205,8 +199,7 @@ public sealed class DungeonDetailPageFloorListTests(MauiHostFixture host)
 	}
 
 	/// <summary>
-	///		With the two-area floor selected, focusing its first area on the editor state selects
-	///		that area's row and leaves the second unselected.
+	///		With the two-area floor selected, focusing its first area on the editor state selects that area's row and leaves the second unselected.
 	/// </summary>
 	[Fact]
 	public void FocusingAnAreaOnTheEditor_SelectsOnlyThatAreaRow()
@@ -231,8 +224,7 @@ public sealed class DungeonDetailPageFloorListTests(MauiHostFixture host)
 	}
 
 	/// <summary>
-	///		The chevron of a collapsed row selects that row's floor on the editor and expands the
-	///		row: the template's <c>SelectRequested</c> wiring reaches the page.
+	///		The chevron of a collapsed row selects that row's floor on the editor and expands the row: the template's <c>SelectRequested</c> wiring reaches the page.
 	/// </summary>
 	[Fact]
 	public void ChevronOnACollapsedRow_SelectsItsFloorAndExpandsIt()
@@ -257,8 +249,7 @@ public sealed class DungeonDetailPageFloorListTests(MauiHostFixture host)
 	}
 
 	/// <summary>
-	///		The chevron of the row that is already selected clears the editor's selected floor and
-	///		collapses the row: the toggle-off branch.
+	///		The chevron of the row that is already selected clears the editor's selected floor and collapses the row: the toggle-off branch.
 	/// </summary>
 	[Fact]
 	public void ChevronOnTheSelectedRow_ClearsTheSelectionAndCollapsesIt()

@@ -1,8 +1,7 @@
 namespace DungeonMaster.App.Tests.Hosting;
 
 /// <summary>
-///		Proves that <see cref="MauiHostFixture.HandledExceptions"/> records an exception raised on
-///		the WinUI dispatcher, and that the host keeps serving work after it.
+///		Proves that <see cref="MauiHostFixture.HandledExceptions"/> records an exception raised on the WinUI dispatcher, and that the host keeps serving work after it.
 /// </summary>
 /// <remarks>
 ///		<para>
@@ -22,18 +21,14 @@ namespace DungeonMaster.App.Tests.Hosting;
 public sealed class HandledExceptionsRecorderTests(MauiHostFixture host)
 {
 	/// <summary>
-	///		How long the fact waits for its exception to be recorded before failing. Wall-clock only
-	///		as a failure bound: the wait ends as soon as the recorder grows.
+	///		How long the fact waits for its exception to be recorded before failing.
+	///		Wall-clock only as a failure bound: the wait ends as soon as the recorder grows.
 	/// </summary>
 	private static readonly TimeSpan RecordedTimeout = TimeSpan.FromSeconds(30);
 
 	/// <summary>
-	///		An exception thrown from a <c>Microsoft.UI.Xaml.DispatcherTimer</c> <c>Tick</c> handler is
-	///		recorded in <see cref="MauiHostFixture.HandledExceptions"/> exactly once, as the exception
-	///		that was thrown, and the host still runs work dispatched through
-	///		<see cref="MauiHostFixture.Invoke{T}(Func{T})"/> afterwards. Deleting the fixture's
-	///		<c>Enqueue</c> turns this fact red; deleting its <c>args.Handled = true</c> crashes the
-	///		test host.
+	///		An exception thrown from a <c>Microsoft.UI.Xaml.DispatcherTimer</c> <c>Tick</c> handler is recorded in <see cref="MauiHostFixture.HandledExceptions"/> exactly once, as the exception that was thrown, and the host still runs work dispatched through <see cref="MauiHostFixture.Invoke{T}(Func{T})"/> afterwards.
+	///		Deleting the fixture's <c>Enqueue</c> turns this fact red; deleting its <c>args.Handled = true</c> crashes the test host.
 	/// </summary>
 	[Fact]
 	public void AThrowingDispatcherTimerTickIsRecordedAsHandledAndTheHostStillServesInvoke()

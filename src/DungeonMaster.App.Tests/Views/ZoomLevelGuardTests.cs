@@ -3,7 +3,8 @@ using DungeonMaster.App.Views.DungeonDetail;
 namespace DungeonMaster.App.Tests.Views;
 
 /// <summary>
-///		Executes <see cref="ZoomLevelGuard"/> directly. The guard derives from nothing and touches no MAUI type, so it runs without an application host, as <see cref="KeyChordTests"/> already does.
+///		Executes <see cref="ZoomLevelGuard"/> directly.
+///		The guard derives from nothing and touches no MAUI type, so it runs without an application host, as <see cref="KeyChordTests"/> already does.
 /// </summary>
 /// <remarks>
 ///		<see cref="CurrentLevel"/> is neither 1.0, <see cref="ZoomLevelGuard.MinimumZoom"/> nor <see cref="ZoomLevelGuard.MaximumZoom"/>, so a non-finite request that slipped past the finiteness check and reached the snap or the clamp could not coincide with it.
@@ -13,7 +14,8 @@ public class ZoomLevelGuardTests
 	private const float CurrentLevel = 1.5f;
 
 	/// <summary>
-	///		A NaN request leaves the level unchanged. Unguarded, NaN fails the snap comparison and passes through the clamp as NaN.
+	///		A NaN request leaves the level unchanged.
+	///		Unguarded, NaN fails the snap comparison and passes through the clamp as NaN.
 	/// </summary>
 	[Fact]
 	public void Next_WithNaN_ReturnsTheCurrentLevel()
@@ -24,7 +26,8 @@ public class ZoomLevelGuardTests
 	}
 
 	/// <summary>
-	///		A positive-infinity request leaves the level unchanged. Unguarded, it clamps to the maximum.
+	///		A positive-infinity request leaves the level unchanged.
+	///		Unguarded, it clamps to the maximum.
 	/// </summary>
 	[Fact]
 	public void Next_WithPositiveInfinity_ReturnsTheCurrentLevel()
@@ -35,7 +38,8 @@ public class ZoomLevelGuardTests
 	}
 
 	/// <summary>
-	///		A negative-infinity request leaves the level unchanged. Unguarded, it clamps to the minimum.
+	///		A negative-infinity request leaves the level unchanged.
+	///		Unguarded, it clamps to the minimum.
 	/// </summary>
 	[Fact]
 	public void Next_WithNegativeInfinity_ReturnsTheCurrentLevel()

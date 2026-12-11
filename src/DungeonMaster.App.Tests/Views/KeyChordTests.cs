@@ -4,7 +4,8 @@ using Plugin.Maui.KeyListener;
 namespace DungeonMaster.App.Tests.Views;
 
 /// <summary>
-///		Executes <see cref="KeyChord"/> directly. The predicate derives from nothing and touches no MAUI type, so it runs without an application host, as <see cref="DrawSessionResultGuardTests"/> already does.
+///		Executes <see cref="KeyChord"/> directly.
+///		The predicate derives from nothing and touches no MAUI type, so it runs without an application host, as <see cref="DrawSessionResultGuardTests"/> already does.
 /// </summary>
 /// <remarks>
 ///		The modifier members are enumerated with <see cref="Enum.GetValues{TEnum}()"/> rather than hand-listed, so a member the plugin adds later is covered without editing this file.
