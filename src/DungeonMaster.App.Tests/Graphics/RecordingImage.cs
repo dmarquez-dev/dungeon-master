@@ -15,20 +15,19 @@ namespace DungeonMaster.App.Tests.Graphics;
 internal sealed class RecordingImage : IImage
 {
 	/// <summary>
-	///		The label this image was created under, so a fact can say WHICH image was disposed
-	///		rather than only how many were.
+	///		The label this image was created under, so a fact can say WHICH image was disposed rather than only how many were.
 	/// </summary>
 	public required string Label { get; init; }
 
 	/// <summary>
-	///		How many times <see cref="Dispose"/> has been called. A fact asserts 1 for a released
-	///		handle and 0 for a stranded one; more than 1 would be a double release.
+	///		How many times <see cref="Dispose"/> has been called.
+	///		A fact asserts 1 for a released handle and 0 for a stranded one; more than 1 would be a double release.
 	/// </summary>
 	public int DisposeCount { get; private set; }
 
 	/// <summary>
-	///		Whether <see cref="Dispose"/> should throw. Set on one image to prove that a failing
-	///		native release does not strand the remaining handles.
+	///		Whether <see cref="Dispose"/> should throw.
+	///		Set on one image to prove that a failing native release does not strand the remaining handles.
 	/// </summary>
 	public bool ThrowOnDispose { get; set; }
 

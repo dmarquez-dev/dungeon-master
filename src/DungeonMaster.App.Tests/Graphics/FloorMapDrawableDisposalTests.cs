@@ -7,8 +7,7 @@ using Microsoft.Maui.Graphics;
 namespace DungeonMaster.App.Tests.Graphics;
 
 /// <summary>
-///		Pins the lifetime of the object images <see cref="FloorMapDrawable"/> decodes and owns:
-///		who releases them, when, and what happens to a handle whose load fails half way.
+///		Pins the lifetime of the object images <see cref="FloorMapDrawable"/> decodes and owns: who releases them, when, and what happens to a handle whose load fails half way.
 /// </summary>
 /// <remarks>
 ///		<para>
@@ -55,8 +54,7 @@ public class FloorMapDrawableDisposalTests
 	}
 
 	/// <summary>
-	///		A floor carrying one placed object of a kind the fake pack declares, so the draw path
-	///		reaches the image cache rather than only the grid.
+	///		A floor carrying one placed object of a kind the fake pack declares, so the draw path reaches the image cache rather than only the grid.
 	/// </summary>
 	private static FloorItem FloorWithOneBed() =>
 		new(
@@ -76,8 +74,7 @@ public class FloorMapDrawableDisposalTests
 			]);
 
 	/// <summary>
-	///		A null palette source is rejected by name, so a caller that forgot one is told which
-	///		argument it forgot.
+	///		A null palette source is rejected by name, so a caller that forgot one is told which argument it forgot.
 	/// </summary>
 	[Fact]
 	public void Constructor_WithANullPaletteSource_ThrowsNamingThatParameter()
@@ -119,8 +116,7 @@ public class FloorMapDrawableDisposalTests
 	}
 
 	/// <summary>
-	///		A drawable that has not been disposed says so, which is the signal the owning page's
-	///		teardown fact reads.
+	///		A drawable that has not been disposed says so, which is the signal the owning page's teardown fact reads.
 	/// </summary>
 	[Fact]
 	public void IsDisposed_BeforeDispose_IsFalse()
@@ -131,9 +127,8 @@ public class FloorMapDrawableDisposalTests
 	}
 
 	/// <summary>
-	///		Disposing the drawable releases EVERY image it decoded, including the kinds no frame ever
-	///		drew, and reports itself disposed. Preload fills one entry per kind the pack declares,
-	///		not one per kind drawn, so the never-drawn ones are the bulk of what leaked.
+	///		Disposing the drawable releases EVERY image it decoded, including the kinds no frame ever drew, and reports itself disposed.
+	///		Preload fills one entry per kind the pack declares, not one per kind drawn, so the never-drawn ones are the bulk of what leaked.
 	/// </summary>
 	[Fact]
 	public async Task Dispose_ReleasesEveryCachedImageIncludingKindsNeverDrawn()
@@ -154,8 +149,7 @@ public class FloorMapDrawableDisposalTests
 	}
 
 	/// <summary>
-	///		A second Dispose releases nothing further and does not throw, so a page torn down twice
-	///		cannot double-release a native handle.
+	///		A second Dispose releases nothing further and does not throw, so a page torn down twice cannot double-release a native handle.
 	/// </summary>
 	[Fact]
 	public async Task Dispose_CalledTwice_ReleasesNothingFurtherAndDoesNotThrow()
@@ -174,8 +168,7 @@ public class FloorMapDrawableDisposalTests
 	}
 
 	/// <summary>
-	///		One image failing to release does not strand the others, and the failure does not reach
-	///		the caller: teardown has nowhere to report it and one dead handle must not cost the rest.
+	///		One image failing to release does not strand the others, and the failure does not reach the caller: teardown has nowhere to report it and one dead handle must not cost the rest.
 	/// </summary>
 	[Fact]
 	public async Task Dispose_WhenOneImageThrowsOnRelease_StillReleasesTheOthersAndDoesNotThrow()
@@ -195,8 +188,7 @@ public class FloorMapDrawableDisposalTests
 	}
 
 	/// <summary>
-	///		Clearing the cache on a pack change releases each cached image but leaves the drawable
-	///		alive, because the next pack's images are about to be loaded into it.
+	///		Clearing the cache on a pack change releases each cached image but leaves the drawable alive, because the next pack's images are about to be loaded into it.
 	/// </summary>
 	[Fact]
 	public async Task ClearObjectImageCache_ReleasesEachCachedImageAndLeavesTheDrawableNotDisposed()
@@ -214,8 +206,7 @@ public class FloorMapDrawableDisposalTests
 	}
 
 	/// <summary>
-	///		A preload after a cache clear loads every kind again, which is what a pack change is: the
-	///		clear released the old images and left an empty cache to refill.
+	///		A preload after a cache clear loads every kind again, which is what a pack change is: the clear released the old images and left an empty cache to refill.
 	/// </summary>
 	[Fact]
 	public async Task PreloadObjectImagesAsync_AfterClearObjectImageCache_RefillsTheCache()
@@ -245,10 +236,9 @@ public class FloorMapDrawableDisposalTests
 	}
 
 	/// <summary>
-	///		MASTER-160. When a stream throws as it is closed, after it has already handed back a
-	///		decoded image, that image is released before the entry becomes null — so no live handle
-	///		is ever overwritten. The later Dispose finds nothing to release for that kind, which is
-	///		how a fact can tell "released and dropped" from "still held".
+	///		MASTER-160.
+	///		When a stream throws as it is closed, after it has already handed back a decoded image, that image is released before the entry becomes null — so no live handle is ever overwritten.
+	///		The later Dispose finds nothing to release for that kind, which is how a fact can tell "released and dropped" from "still held".
 	/// </summary>
 	[Fact]
 	public async Task PreloadObjectImagesAsync_WhenTheStreamThrowsOnCloseAfterDecoding_ReleasesTheDecodedImageRatherThanStrandingIt()
@@ -268,8 +258,8 @@ public class FloorMapDrawableDisposalTests
 	}
 
 	/// <summary>
-	///		A kind whose asset cannot be opened at all costs only that kind: every other kind the
-	///		pack declares still loads. The shipped pack declares 29 kinds, so 28 load.
+	///		A kind whose asset cannot be opened at all costs only that kind: every other kind the pack declares still loads.
+	///		The shipped pack declares 29 kinds, so 28 load.
 	/// </summary>
 	[Fact]
 	public async Task PreloadObjectImagesAsync_WhenOneKindsStreamCannotBeOpened_StillLoadsEveryOtherKind()
@@ -284,9 +274,8 @@ public class FloorMapDrawableDisposalTests
 	}
 
 	/// <summary>
-	///		A preload after teardown loads nothing and does not throw. The framework can drive a
-	///		drawable after the page that owned it is gone, and an ObjectDisposedException there would
-	///		turn a leak into a crash.
+	///		A preload after teardown loads nothing and does not throw.
+	///		The framework can drive a drawable after the page that owned it is gone, and an ObjectDisposedException there would turn a leak into a crash.
 	/// </summary>
 	[Fact]
 	public async Task PreloadObjectImagesAsync_AfterDispose_LoadsNothingAndDoesNotThrow()
@@ -300,8 +289,7 @@ public class FloorMapDrawableDisposalTests
 	}
 
 	/// <summary>
-	///		A frame drawn after teardown paints the missing-object placeholder rather than throwing
-	///		or reaching for a released handle, for the same reason.
+	///		A frame drawn after teardown paints the missing-object placeholder rather than throwing or reaching for a released handle, for the same reason.
 	/// </summary>
 	[Fact]
 	public async Task Draw_AfterDispose_PaintsTheFrameWithoutThrowing()

@@ -5,8 +5,7 @@ using DungeonMaster.App.Tests.Hosting;
 namespace DungeonMaster.App.Tests.Behaviors;
 
 /// <summary>
-///		Pins the teardown UIKIT-003 / MASTER-006 records: every gesture recogniser the behavior adds
-///		is taken back out of the view when the behavior detaches.
+///		Pins the teardown UIKIT-003 / MASTER-006 records: every gesture recogniser the behavior adds is taken back out of the view when the behavior detaches.
 /// </summary>
 /// <remarks>
 ///		<para>
@@ -24,8 +23,7 @@ namespace DungeonMaster.App.Tests.Behaviors;
 public sealed class HoverOrLongPressBehaviorTeardownTests(MauiHostFixture host)
 {
 	/// <summary>
-	///		Attaching adds exactly the pointer and the pan recogniser, and detaching removes both -
-	///		leaving nothing of the behavior behind in the view's collection to keep it alive.
+	///		Attaching adds exactly the pointer and the pan recogniser, and detaching removes both - leaving nothing of the behavior behind in the view's collection to keep it alive.
 	/// </summary>
 	[Fact]
 	public void DetachingTheBehaviorRemovesEveryGestureRecogniserItAdded()
@@ -52,8 +50,7 @@ public sealed class HoverOrLongPressBehaviorTeardownTests(MauiHostFixture host)
 
 	/// <summary>
 	///		Re-attaching the same behavior instance to the same view leaves 2 recognizers, not 3.
-	///		UIKIT-003 names this consequence directly: a re-attach adds a second pan recogniser on top
-	///		of the first, and both would arm the long-press timer for one gesture.
+	///		UIKIT-003 names this consequence directly: a re-attach adds a second pan recogniser on top of the first, and both would arm the long-press timer for one gesture.
 	/// </summary>
 	[Fact]
 	public void ReAttachingTheSameBehaviorLeavesTwoRecognisersRatherThanThree()
@@ -74,8 +71,7 @@ public sealed class HoverOrLongPressBehaviorTeardownTests(MauiHostFixture host)
 	}
 
 	/// <summary>
-	///		Detaching disposes the timer the attach created, so a behavior that outlives its view does
-	///		not keep a dispatcher timer armed behind it.
+	///		Detaching disposes the timer the attach created, so a behavior that outlives its view does not keep a dispatcher timer armed behind it.
 	/// </summary>
 	[Fact]
 	public void DetachingDisposesTheTimerTheAttachCreated()
@@ -98,8 +94,8 @@ public sealed class HoverOrLongPressBehaviorTeardownTests(MauiHostFixture host)
 }
 
 /// <summary>
-///		Drives the real pan lifecycle through the attached recogniser and pins what the long-press
-///		timer does at each step. This is MASTER-062's behavior half.
+///		Drives the real pan lifecycle through the attached recogniser and pins what the long-press timer does at each step.
+///		This is MASTER-062's behavior half.
 /// </summary>
 /// <remarks>
 ///		<para>
@@ -130,7 +126,8 @@ public sealed class HoverOrLongPressBehaviorLongPressTests(MauiHostFixture host)
 	private const int GestureId = 1;
 
 	/// <summary>
-	///		A press beginning arms the delay. Without this the long press could never fire at all.
+	///		A press beginning arms the delay.
+	///		Without this the long press could never fire at all.
 	/// </summary>
 	[Fact]
 	public void APanStartingStartsTheLongPressTimer()
@@ -147,8 +144,7 @@ public sealed class HoverOrLongPressBehaviorLongPressTests(MauiHostFixture host)
 	}
 
 	/// <summary>
-	///		A press held past the delay raises <c>LongPressed</c> exactly once, on the thread that
-	///		started the delay - no marshalling hop, and no repeat.
+	///		A press held past the delay raises <c>LongPressed</c> exactly once, on the thread that started the delay - no marshalling hop, and no repeat.
 	/// </summary>
 	[Fact]
 	public void APressHeldPastTheDelayRaisesLongPressedOnceOnTheStartingThread()
@@ -178,8 +174,8 @@ public sealed class HoverOrLongPressBehaviorLongPressTests(MauiHostFixture host)
 	}
 
 	/// <summary>
-	///		A press released before the delay elapses raises nothing. This is the user-visible bug the
-	///		guard exists to prevent: a long-press menu for a tap the user already finished.
+	///		A press released before the delay elapses raises nothing.
+	///		This is the user-visible bug the guard exists to prevent: a long-press menu for a tap the user already finished.
 	/// </summary>
 	[Fact]
 	public void APressReleasedBeforeTheDelayElapsesRaisesNothing()
@@ -202,9 +198,8 @@ public sealed class HoverOrLongPressBehaviorLongPressTests(MauiHostFixture host)
 	}
 
 	/// <summary>
-	///		The released-press guard holds even for a tick the stop could not cancel - the case a
-	///		cancellation race would produce. The delay is re-armed after the release to stand in for a
-	///		tick already in flight; the behavior must still raise nothing, because the press is over.
+	///		The released-press guard holds even for a tick the stop could not cancel - the case a cancellation race would produce.
+	///		The delay is re-armed after the release to stand in for a tick already in flight; the behavior must still raise nothing, because the press is over.
 	/// </summary>
 	[Fact]
 	public void ATickArrivingAfterThePressWasReleasedRaisesNothing()
@@ -255,8 +250,7 @@ public sealed class HoverOrLongPressBehaviorLongPressTests(MauiHostFixture host)
 	}
 
 	/// <summary>
-	///		Attaches a behavior over <paramref name="timer"/> to a fresh <c>BoxView</c> and hands back
-	///		the view, the attached pan recogniser as its gesture controller, and the behavior.
+	///		Attaches a behavior over <paramref name="timer"/> to a fresh <c>BoxView</c> and hands back the view, the attached pan recogniser as its gesture controller, and the behavior.
 	/// </summary>
 	private static BoxView AttachTo(
 		ILongPressTimer timer,

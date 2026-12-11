@@ -5,8 +5,7 @@ using DungeonMaster.App.Tests.Hosting;
 namespace DungeonMaster.App.Tests.Behaviors;
 
 /// <summary>
-///		Pins every guarantee and every error case the <c>ILongPressTimer</c> contract states, through
-///		the test double its consumers share.
+///		Pins every guarantee and every error case the <c>ILongPressTimer</c> contract states, through the test double its consumers share.
 /// </summary>
 /// <remarks>
 ///		<para>
@@ -25,8 +24,7 @@ public sealed class LongPressTimerTests
 	private static readonly TimeSpan Delay = TimeSpan.FromMilliseconds(450);
 
 	/// <summary>
-	///		One-shot: a single <c>Start</c> yields at most one <c>Elapsed</c>, however many times the
-	///		delay is driven afterwards.
+	///		One-shot: a single <c>Start</c> yields at most one <c>Elapsed</c>, however many times the delay is driven afterwards.
 	/// </summary>
 	[Fact]
 	public void ASingleStartRaisesElapsedOnceHoweverManyTimesTheTimerIsTicked()
@@ -45,8 +43,8 @@ public sealed class LongPressTimerTests
 	}
 
 	/// <summary>
-	///		A press released before the delay elapses must not fire. This is the whole point of the
-	///		abstraction for its consumers.
+	///		A press released before the delay elapses must not fire.
+	///		This is the whole point of the abstraction for its consumers.
 	/// </summary>
 	[Fact]
 	public void StoppingBeforeTheDelayElapsesRaisesNoElapsed()
@@ -65,8 +63,7 @@ public sealed class LongPressTimerTests
 	}
 
 	/// <summary>
-	///		A <c>Start</c> while running replaces the pending delay rather than queueing beside it,
-	///		so two starts still yield exactly one <c>Elapsed</c> - only the last start can elapse.
+	///		A <c>Start</c> while running replaces the pending delay rather than queueing beside it, so two starts still yield exactly one <c>Elapsed</c> - only the last start can elapse.
 	/// </summary>
 	[Fact]
 	public void StartingWhileRunningRestartsSoOnlyTheLastStartCanElapse()
@@ -85,8 +82,7 @@ public sealed class LongPressTimerTests
 	}
 
 	/// <summary>
-	///		Starting a disposed timer is a consumer bug - a behavior or detector arming a press after
-	///		its own teardown - and surfaces rather than silently doing nothing.
+	///		Starting a disposed timer is a consumer bug - a behavior or detector arming a press after its own teardown - and surfaces rather than silently doing nothing.
 	/// </summary>
 	[Fact]
 	public void StartingAfterDisposeThrowsObjectDisposedException()
@@ -99,8 +95,8 @@ public sealed class LongPressTimerTests
 	}
 
 	/// <summary>
-	///		Stopping a disposed timer is not a bug: a teardown path that stops before it disposes, or
-	///		twice, is ordinary. It is a no-op and does not throw.
+	///		Stopping a disposed timer is not a bug: a teardown path that stops before it disposes, or twice, is ordinary.
+	///		It is a no-op and does not throw.
 	/// </summary>
 	[Fact]
 	public void StoppingAfterDisposeIsANoOpAndDoesNotThrow()
@@ -124,8 +120,7 @@ public sealed class LongPressTimerTests
 	}
 
 	/// <summary>
-	///		A negative delay is rejected at the call, naming the parameter, rather than becoming a
-	///		delay that never elapses.
+	///		A negative delay is rejected at the call, naming the parameter, rather than becoming a delay that never elapses.
 	/// </summary>
 	[Fact]
 	public void ANegativeDelayThrowsArgumentOutOfRangeExceptionNamingDelay()
@@ -139,8 +134,7 @@ public sealed class LongPressTimerTests
 	}
 
 	/// <summary>
-	///		A subscriber that throws must not be swallowed: the timer is not an error boundary, and a
-	///		handler failing silently would hide a broken long-press gesture entirely.
+	///		A subscriber that throws must not be swallowed: the timer is not an error boundary, and a handler failing silently would hide a broken long-press gesture entirely.
 	/// </summary>
 	[Fact]
 	public void AnElapsedHandlerThatThrowsPropagatesToTheCallerRatherThanBeingSwallowed()
@@ -158,8 +152,7 @@ public sealed class LongPressTimerTests
 }
 
 /// <summary>
-///		Pins the one guarantee of <see cref="DispatcherLongPressTimer"/> that only a real dispatcher
-///		can show: the tick arrives on the thread that started the delay.
+///		Pins the one guarantee of <see cref="DispatcherLongPressTimer"/> that only a real dispatcher can show: the tick arrives on the thread that started the delay.
 /// </summary>
 /// <remarks>
 ///		<para>
@@ -182,14 +175,14 @@ public sealed class LongPressTimerTests
 public sealed class DispatcherLongPressTimerTests(MauiHostFixture host)
 {
 	/// <summary>
-	///		How long the fact waits for the tick before failing. Wall-clock only as a failure bound:
-	///		the fact completes as soon as the handler runs, and never sleeps for a fixed duration.
+	///		How long the fact waits for the tick before failing.
+	///		Wall-clock only as a failure bound: the fact completes as soon as the handler runs, and never sleeps for a fixed duration.
 	/// </summary>
 	private static readonly TimeSpan ElapsedTimeout = TimeSpan.FromSeconds(10);
 
 	/// <summary>
-	///		A null dispatcher is rejected at construction, naming the parameter. No host is needed to
-	///		reach this: the guard runs before anything MAUI-typed is touched.
+	///		A null dispatcher is rejected at construction, naming the parameter.
+	///		No host is needed to reach this: the guard runs before anything MAUI-typed is touched.
 	/// </summary>
 	[Fact]
 	public void ANullDispatcherThrowsArgumentNullExceptionNamingDispatcher()
@@ -201,8 +194,8 @@ public sealed class DispatcherLongPressTimerTests(MauiHostFixture host)
 	}
 
 	/// <summary>
-	///		The tick is delivered on the thread that called <c>Start</c>. Both thread ids are captured
-	///		at the moments that matter - one at the start call, one inside the handler - and compared.
+	///		The tick is delivered on the thread that called <c>Start</c>.
+	///		Both thread ids are captured at the moments that matter - one at the start call, one inside the handler - and compared.
 	/// </summary>
 	[Fact]
 	public async Task TheDispatcherTimerRaisesElapsedOnTheThreadThatCalledStart()

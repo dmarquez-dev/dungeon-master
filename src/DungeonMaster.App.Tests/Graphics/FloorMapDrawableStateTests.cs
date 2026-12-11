@@ -42,8 +42,7 @@ public class FloorMapDrawableStateTests
 	}
 
 	/// <summary>
-	///		Recording a pending move offset asks for a redraw, because the area it names now paints
-	///		somewhere else.
+	///		Recording a pending move offset asks for a redraw, because the area it names now paints somewhere else.
 	/// </summary>
 	[Fact]
 	public void SetPendingMoveOffset_RequestsARedraw() =>
@@ -53,8 +52,7 @@ public class FloorMapDrawableStateTests
 				harness.Drawable.SetPendingMoveOffset(MapTestScene.AreaId(0), new TilePoint(1, 1))));
 
 	/// <summary>
-	///		Dropping the pending move offsets asks for a redraw, because every area they named
-	///		snaps back to the position the floor reports.
+	///		Dropping the pending move offsets asks for a redraw, because every area they named snaps back to the position the floor reports.
 	/// </summary>
 	[Fact]
 	public void ClearPendingMoveOffsets_RequestsARedraw() =>
@@ -104,8 +102,7 @@ public class FloorMapDrawableStateTests
 				harness.Drawable.ClearInProgressVertices()));
 
 	/// <summary>
-	///		The vertices handed to <c>SetInProgressVertices</c> are the ones the next frame paints,
-	///		and a later call replaces them rather than appending to them.
+	///		The vertices handed to <c>SetInProgressVertices</c> are the ones the next frame paints, and a later call replaces them rather than appending to them.
 	/// </summary>
 	[Fact]
 	public void SetInProgressVertices_ReplacesThePreviousVerticesRatherThanAppending()
@@ -142,8 +139,7 @@ public class FloorMapDrawableStateTests
 	}
 
 	/// <summary>
-	///		Clearing the ghost areas leaves nothing for the next frame to paint, so an optimistic
-	///		outline does not survive the reload that replaced it with a real area.
+	///		Clearing the ghost areas leaves nothing for the next frame to paint, so an optimistic outline does not survive the reload that replaced it with a real area.
 	/// </summary>
 	[Fact]
 	public void ClearGhostAreas_LeavesNoGhostOutlineToPaint()
@@ -178,8 +174,7 @@ public class FloorMapDrawableStateTests
 	}
 
 	/// <summary>
-	///		A drawable constructed without a palette source is rejected rather than failing on the
-	///		first frame, so the fault is reported where the mistake was made.
+	///		A drawable constructed without a palette source is rejected rather than failing on the first frame, so the fault is reported where the mistake was made.
 	/// </summary>
 	[Fact]
 	public void NullPaletteSource_IsRejectedAtConstruction() =>

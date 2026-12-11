@@ -52,8 +52,7 @@ internal static class MapTestScene
 			Palette);
 
 	/// <summary>
-	///		A square outline of four line segments whose top-left corner is at
-	///		(<paramref name="col"/>, <paramref name="row"/>).
+	///		A square outline of four line segments whose top-left corner is at (<paramref name="col"/>, <paramref name="row"/>).
 	/// </summary>
 	public static IReadOnlyList<PathSegment> Square(int col, int row, int size = 2) =>
 	[
@@ -110,8 +109,7 @@ internal static class MapTestScene
 		new(index + 1, 0, 0, [0, 0, 0, 0, 0, 0, 0, 0]);
 
 	/// <summary>
-	///		A floor big enough to stand in for a real one in an allocation measurement: twenty
-	///		areas of twelve segments each, two of them curved, plus six placed objects.
+	///		A floor big enough to stand in for a real one in an allocation measurement: twenty areas of twelve segments each, two of them curved, plus six placed objects.
 	/// </summary>
 	public static FloorItem RepresentativeFloor()
 	{

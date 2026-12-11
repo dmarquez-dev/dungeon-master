@@ -5,9 +5,7 @@ using DungeonMaster.App.Assets.ObjectAssets;
 namespace DungeonMaster.App.Tests.Graphics;
 
 /// <summary>
-///		Holds <see cref="ObjectCatalogueScope.ShippedPackKinds"/> to the pack manifest the app ships,
-///		so that a kind added to or removed from either side reddens a fact instead of leaving the
-///		disposal facts exercising a catalogue the running app no longer loads.
+///		Holds <see cref="ObjectCatalogueScope.ShippedPackKinds"/> to the pack manifest the app ships, so that a kind added to or removed from either side reddens a fact instead of leaving the disposal facts exercising a catalogue the running app no longer loads.
 /// </summary>
 /// <remarks>
 ///		<para>
@@ -29,9 +27,7 @@ namespace DungeonMaster.App.Tests.Graphics;
 public sealed class ShippedPackKindsTests
 {
 	/// <summary>
-	///		The kinds the shipped pack's <c>pack.json</c> lists under <c>objects[].kind</c> are
-	///		exactly the kinds of <see cref="ObjectCatalogueScope.ShippedPackKinds"/>, compared as
-	///		multisets: order is ignored, a repeat on either side counts.
+	///		The kinds the shipped pack's <c>pack.json</c> lists under <c>objects[].kind</c> are exactly the kinds of <see cref="ObjectCatalogueScope.ShippedPackKinds"/>, compared as multisets: order is ignored, a repeat on either side counts.
 	/// </summary>
 	[Fact]
 	public void WhenTheShippedPackManifestIsReadItsObjectKindsEqualTheShippedPackKindsLiteral()
@@ -58,8 +54,7 @@ public sealed class ShippedPackKindsTests
 	}
 
 	/// <summary>
-	///		The members of <paramref name="left"/> left over after removing one occurrence for each
-	///		member of <paramref name="right"/>, in <paramref name="left"/>'s order.
+	///		The members of <paramref name="left"/> left over after removing one occurrence for each member of <paramref name="right"/>, in <paramref name="left"/>'s order.
 	/// </summary>
 	private static List<string> MultisetExcept(IEnumerable<string> left, IEnumerable<string> right)
 	{

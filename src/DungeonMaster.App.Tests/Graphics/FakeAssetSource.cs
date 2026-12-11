@@ -5,8 +5,7 @@ using IImage = Microsoft.Maui.Graphics.IImage;
 namespace DungeonMaster.App.Tests.Graphics;
 
 /// <summary>
-///		Stands in for the app package that <c>FloorMapDrawable</c> loads object images from: it opens
-///		the streams and decodes them, and it can be told to fail either half for one named kind.
+///		Stands in for the app package that <c>FloorMapDrawable</c> loads object images from: it opens the streams and decodes them, and it can be told to fail either half for one named kind.
 /// </summary>
 /// <remarks>
 ///		This is the test side of the drawable's two load seams. The real ones —
@@ -23,19 +22,20 @@ internal sealed class FakeAssetSource
 	public List<RecordingImage> Decoded { get; } = [];
 
 	/// <summary>
-	///		The kind whose stream cannot be opened at all, or null for none. Stands for an asset
-	///		missing from the pack.
+	///		The kind whose stream cannot be opened at all, or null for none.
+	///		Stands for an asset missing from the pack.
 	/// </summary>
 	public ObjectKind? StreamFailsFor { get; set; }
 
 	/// <summary>
-	///		The kind whose stream decodes successfully and then throws when it is closed, or null for
-	///		none. This is MASTER-160's trigger, and the only one.
+	///		The kind whose stream decodes successfully and then throws when it is closed, or null for none.
+	///		This is MASTER-160's trigger, and the only one.
 	/// </summary>
 	public ObjectKind? StreamThrowsOnCloseFor { get; set; }
 
 	/// <summary>
-	///		Opens the stream for one asset path. Wired to the drawable's <c>streamSource</c> seam.
+	///		Opens the stream for one asset path.
+	///		Wired to the drawable's <c>streamSource</c> seam.
 	/// </summary>
 	public Task<Stream> OpenAsync(string path)
 	{
@@ -49,8 +49,8 @@ internal sealed class FakeAssetSource
 	}
 
 	/// <summary>
-	///		Decodes an open stream into a recording image. Wired to the drawable's
-	///		<c>imageFactory</c> seam.
+	///		Decodes an open stream into a recording image.
+	///		Wired to the drawable's <c>imageFactory</c> seam.
 	/// </summary>
 	public IImage Decode(Stream stream)
 	{
@@ -67,8 +67,8 @@ internal sealed class FakeAssetSource
 		Decoded.SingleOrDefault(image => image.Label == PathFor(kind));
 
 	/// <summary>
-	///		The asset path this source uses for a kind. Its shape does not matter to anything under
-	///		test; only that kind and path map onto each other one to one.
+	///		The asset path this source uses for a kind.
+	///		Its shape does not matter to anything under test; only that kind and path map onto each other one to one.
 	/// </summary>
 	public static string PathFor(ObjectKind kind) =>
 		$"fake-pack/Objects/{kind}.png";
@@ -98,8 +98,7 @@ internal sealed class FakeAssetSource
 }
 
 /// <summary>
-///		Points <see cref="ObjectAssetCatalogue"/> at a chosen set of kinds for the duration of one
-///		fact, and puts back whatever was there before.
+///		Points <see cref="ObjectAssetCatalogue"/> at a chosen set of kinds for the duration of one fact, and puts back whatever was there before.
 /// </summary>
 /// <remarks>
 ///		<para>
