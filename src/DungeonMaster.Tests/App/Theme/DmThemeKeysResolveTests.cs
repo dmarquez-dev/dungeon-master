@@ -4,9 +4,8 @@ using FluentAssertions;
 namespace DungeonMaster.Tests.App.Theme;
 
 /// <summary>
-///		Guards <c>DmTheme</c>, the C# accessor over the theme dictionaries. Every key it resolves
-///		is a string literal, so a typo or a deleted token fails at runtime rather than at build;
-///		this fact turns that into a test failure instead.
+///		Guards <c>DmTheme</c>, the C# accessor over the theme dictionaries.
+///		Every key it resolves is a string literal, so a typo or a deleted token fails at runtime rather than at build; this fact turns that into a test failure instead.
 /// </summary>
 /// <remarks>
 ///		<para>
@@ -63,17 +62,15 @@ public class DmThemeKeysResolveTests
 			RegexOptions.Compiled);
 
 	/// <summary>
-	///		The XAML element each <c>Resolve&lt;T&gt;</c> generic argument requires the declaring
-	///		token to be. <c>Resolve&lt;T&gt;</c> returns only when <c>value is T</c>, and otherwise
-	///		throws with a message naming the two causes that are NOT this one — a missing key, or a
-	///		read that ran before <c>Application.Current.Resources</c> existed. A token whose element
-	///		is changed under a call site therefore fails at runtime with a message that points away
-	///		from the fault.
-	///		<para>
-	///		The values are the spelling <c>ThemeSource.QualifiedElementName</c> produces, so the
-	///		table is compared against the parsed document with no translation layer.
-	///		</para>
+	///		The XAML element each <c>Resolve&lt;T&gt;</c> generic argument requires the declaring token to be.
+	///		<c>Resolve&lt;T&gt;</c> returns only when <c>value is T</c>, and otherwise throws with a message naming the two causes that are NOT this one — a missing key, or a read that ran before <c>Application.Current.Resources</c> existed.
+	///		A token whose element is changed under a call site therefore fails at runtime with a message that points away from the fault.
 	/// </summary>
+	/// <remarks>
+	///		<para>
+	///		The values are the spelling <c>ThemeSource.QualifiedElementName</c> produces, so the table is compared against the parsed document with no translation layer.
+	///		</para>
+	/// </remarks>
 	private static readonly Dictionary<string, string> ExpectedDeclaringElement =
 		new(StringComparer.Ordinal)
 		{
@@ -91,10 +88,8 @@ public class DmThemeKeysResolveTests
 		};
 
 	/// <summary>
-	///		Guards the <c>DmTheme.cs</c> source scan every fact below it depends on. The scan is a
-	///		regular expression over application C#, so an edit that changes how a
-	///		<c>Resolve&lt;T&gt;</c> call is written stops it matching; without this fact, a scan that
-	///		matched nothing would let both key facts pass while examining nothing at all.
+	///		Guards the <c>DmTheme.cs</c> source scan every fact below it depends on.
+	///		The scan is a regular expression over application C#, so an edit that changes how a <c>Resolve&lt;T&gt;</c> call is written stops it matching; without this fact, a scan that matched nothing would let both key facts pass while examining nothing at all.
 	/// </summary>
 	[Fact]
 	public void TheDmThemeSourceScanReachesAtLeastOneResolveCall()
@@ -105,10 +100,8 @@ public class DmThemeKeysResolveTests
 	}
 
 	/// <summary>
-	///		Guards the theme-dictionary keyed-element scan every fact below it depends on. It is
-	///		strictly downstream of <c>ThemeSource.ThemeDocuments()</c>, which asserts nothing and may
-	///		return an empty list, so an empty scan yields an empty declaration set and every
-	///		comparison against it succeeds vacuously.
+	///		Guards the theme-dictionary keyed-element scan every fact below it depends on.
+	///		It is strictly downstream of <c>ThemeSource.ThemeDocuments()</c>, which asserts nothing and may return an empty list, so an empty scan yields an empty declaration set and every comparison against it succeeds vacuously.
 	/// </summary>
 	[Fact]
 	public void TheThemeDictionaryKeyedElementScanReachesAtLeastOneDeclaration()
@@ -137,12 +130,8 @@ public class DmThemeKeysResolveTests
 	}
 
 	/// <summary>
-	///		Asserts that every key <c>DmTheme</c> resolves is declared by the XAML element the
-	///		generic argument requires. The sibling fact above proves only that a key EXISTS; its
-	///		call pattern discards the type, so a token converted from <c>&lt;Color&gt;</c> to
-	///		<c>&lt;SolidColorBrush&gt;</c> — or a <c>&lt;x:Double&gt;</c> retyped as an
-	///		<c>&lt;x:String&gt;</c> — leaves the whole suite green and throws on first read at
-	///		runtime, with a message that blames a missing key or a startup ordering fault.
+	///		Asserts that every key <c>DmTheme</c> resolves is declared by the XAML element the generic argument requires.
+	///		The sibling fact above proves only that a key EXISTS; its call pattern discards the type, so a token converted from <c>&lt;Color&gt;</c> to <c>&lt;SolidColorBrush&gt;</c> — or a <c>&lt;x:Double&gt;</c> retyped as an <c>&lt;x:String&gt;</c> — leaves the whole suite green and throws on first read at runtime, with a message that blames a missing key or a startup ordering fault.
 	///		This is the fact that reads the type.
 	/// </summary>
 	[Fact]
@@ -186,19 +175,10 @@ public class DmThemeKeysResolveTests
 
 	/// <summary>
 	///		Asserts that no static field initialiser in the application reads <c>DmTheme</c>.
-	///		A field initialiser runs at type-initialisation time, which can precede
-	///		<c>Application.Current.Resources</c>; <c>DmTheme</c> throws when those resources are
-	///		absent, and the message reads like a missing key when the real fault is the ordering.
-	///		This class of bug was hit twice during the theme migration, so it is guarded rather
-	///		than merely commented.
-	///		Four eager shapes are caught, one per alternative plus the wrapped form of each: a
-	///		static field initialiser (including one split across lines per dotnet-format.md §3),
-	///		a <c>BindableProperty.Create</c> positional default, a static auto-property
-	///		initialiser (<c>static Color X { get; } = …</c>, which the compiler emits as a
-	///		backing-field initialiser and which therefore runs at type-init time), and a static
-	///		constructor body. Two lazy shapes are deliberately left alone: an expression-bodied
-	///		member, and a lambda such as <c>defaultValueCreator</c> that sits inside a static
-	///		field initialiser but does not run with it.
+	///		A field initialiser runs at type-initialisation time, which can precede <c>Application.Current.Resources</c>; <c>DmTheme</c> throws when those resources are absent, and the message reads like a missing key when the real fault is the ordering.
+	///		This class of bug was hit twice during the theme migration, so it is guarded rather than merely commented.
+	///		Four eager shapes are caught, one per alternative plus the wrapped form of each: a static field initialiser (including one split across lines per dotnet-format.md §3), a <c>BindableProperty.Create</c> positional default, a static auto-property initialiser (<c>static Color X { get; } = …</c>, which the compiler emits as a backing-field initialiser and which therefore runs at type-init time), and a static constructor body.
+	///		Two lazy shapes are deliberately left alone: an expression-bodied member, and a lambda such as <c>defaultValueCreator</c> that sits inside a static field initialiser but does not run with it.
 	/// </summary>
 	/// <remarks>
 	///		DISPOSITION UNDER MASTER-109: KEPT, AS A DOCUMENTED SOURCE-TEXT LINT. It is a
@@ -268,8 +248,7 @@ public class DmThemeKeysResolveTests
 	}
 
 	/// <summary>
-	///		Returns every inline <c>Resolve&lt;T&gt;("DmKey")</c> call in <c>DmTheme.cs</c>,
-	///		asserting nothing — including when it finds none.
+	///		Returns every inline <c>Resolve&lt;T&gt;("DmKey")</c> call in <c>DmTheme.cs</c>, asserting nothing — including when it finds none.
 	///		<see cref="TheDmThemeSourceScanReachesAtLeastOneResolveCall"/> is the guard.
 	/// </summary>
 	private static IReadOnlyList<ResolveCall> ResolveCalls()
@@ -290,18 +269,14 @@ public class DmThemeKeysResolveTests
 	}
 
 	/// <summary>
-	///		Returns the first declaration of each <c>x:Key</c> in the theme dictionaries, read from
-	///		the parsed XAML object model rather than from a regular expression over the file text,
-	///		asserting nothing — including when it finds none.
-	///		<see cref="TheThemeDictionaryKeyedElementScanReachesAtLeastOneDeclaration"/> is the
-	///		guard.
-	///		<para>
-	///		<c>ThemeSource.KeyedElements()</c> returns EVERY declaration so that a consumer can
-	///		report a duplicate key; this fact's question is "what element declares this key", for
-	///		which the first declaration is the answer the resolver would find, so the later ones are
-	///		dropped here rather than in the shared scan.
-	///		</para>
+	///		Returns the first declaration of each <c>x:Key</c> in the theme dictionaries, read from the parsed XAML object model rather than from a regular expression over the file text, asserting nothing — including when it finds none.
+	///		<see cref="TheThemeDictionaryKeyedElementScanReachesAtLeastOneDeclaration"/> is the guard.
 	/// </summary>
+	/// <remarks>
+	///		<para>
+	///		<c>ThemeSource.KeyedElements()</c> returns EVERY declaration so that a consumer can report a duplicate key; this fact's question is "what element declares this key", for which the first declaration is the answer the resolver would find, so the later ones are dropped here rather than in the shared scan.
+	///		</para>
+	/// </remarks>
 	private static Dictionary<string, KeyDeclaration> KeyedElementsInThemeDictionaries()
 	{
 		var declarations = new Dictionary<string, KeyDeclaration>(StringComparer.Ordinal);

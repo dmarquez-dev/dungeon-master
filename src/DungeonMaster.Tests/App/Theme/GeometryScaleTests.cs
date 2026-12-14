@@ -6,60 +6,46 @@ using FluentAssertions;
 namespace DungeonMaster.Tests.App.Theme;
 
 /// <summary>
-///		Ratchets guarding the spacing scale, the padding roles, the radius tokens and the stroke
-///		scale introduced by <c>docs/superpowers/specs/2026-08-07-design-system-completion-design.md</c>
-///		§3, plus margin and the touch-target minimum, neither of which §3 named and both of which
-///		move the same pixels.
+///		Ratchets guarding the spacing scale, the padding roles, the radius tokens and the stroke scale introduced by <c>docs/superpowers/specs/2026-08-07-design-system-completion-design.md</c> §3, plus margin and the touch-target minimum, neither of which §3 named and both of which move the same pixels.
+/// </summary>
+/// <remarks>
 ///		<para>
-///		Each fact carries its own allow-list, seeded with every file that offended when the
-///		ratchet was written. A migrating wave removes its own entries and converts the sites;
-///		<see cref="EveryGeometryAllowListEntryStillOffends"/> makes an entry that no longer bites
-///		a failure, so nothing can be parked and forgotten and no wave can "remove its entry" and
-///		see green because the entry never mattered.
+///		Each fact carries its own allow-list, seeded with every file that offended when the ratchet was written.
+///		A migrating wave removes its own entries and converts the sites; <see cref="EveryGeometryAllowListEntryStillOffends"/> makes an entry that no longer bites a failure, so nothing can be parked and forgotten and no wave can "remove its entry" and see green because the entry never mattered.
 ///		</para>
 ///		<para>
-///		Only <c>Tokens.xaml</c> and <c>Typography.xaml</c> are out of scope: those are where the
-///		scales are DECLARED, so a literal there is the definition rather than a call site. The
-///		rest of <c>Resources/Theme/</c> is IN scope. <c>Controls.*.xaml</c> and
-///		<c>Implicit.xaml</c> are not definitions — they are the highest-fanout call sites in the
-///		application, since adopting those styles is the mechanism by which every control reaches
-///		the scale. Excluding the whole directory exempted exactly the files where one bare
-///		literal reaches the most screens.
+///		Only <c>Tokens.xaml</c> and <c>Typography.xaml</c> are out of scope: those are where the scales are DECLARED, so a literal there is the definition rather than a call site.
+///		The rest of <c>Resources/Theme/</c> is IN scope.
+///		<c>Controls.*.xaml</c> and <c>Implicit.xaml</c> are not definitions — they are the highest-fanout call sites in the application, since adopting those styles is the mechanism by which every control reaches the scale.
+///		Excluding the whole directory exempted exactly the files where one bare literal reaches the most screens.
 ///		</para>
 ///		<para>
 ///		THE TWO HALVES OF EVERY FACT READ DIFFERENT MODELS, AND THAT SPLIT IS THE BOUNDARY.
-///		The <c>*.xaml</c> half reads <c>ThemeSource.AppDocuments()</c> — the parsed
-///		<c>XDocument</c> tree — so a geometry literal is found as an ATTRIBUTE with a name and a
-///		value rather than as the characters <c>Padding="</c>. contracts/theme-source.md §3.5
-///		measured the two readers against ten synthetic cases and they disagreed once, in the
-///		object model's favour. Two consequences are worth stating because they replace machinery
-///		this class used to carry: prose in an XML comment is not markup, so nothing has to mask
-///		comments before matching; and an attached-property spelling such as
-///		<c>Grid.Padding</c> is the same property under a prefix rather than a lookbehind case.
+///		The <c>*.xaml</c> half reads <c>ThemeSource.AppDocuments()</c> — the parsed <c>XDocument</c> tree — so a geometry literal is found as an ATTRIBUTE with a name and a value rather than as the characters <c>Padding="</c>.
+///		contracts/theme-source.md §3.5 measured the two readers against ten synthetic cases and they disagreed once, in the object model's favour.
+///		Two consequences are worth stating because they replace machinery this class used to carry: prose in an XML comment is not markup, so nothing has to mask comments before matching; and an attached-property spelling such as <c>Grid.Padding</c> is the same property under a prefix rather than a lookbehind case.
 ///		The <c>*.cs</c> half stays a raw-text scan, because <c>XDocument</c> cannot parse C#.
 ///		That is definitional, not a preference.
 ///		</para>
-/// </summary>
+/// </remarks>
 public class GeometryScaleTests
 {
 	/// <summary>
 	///		How many lines above a padding are searched for the comment that documents it.
 	///		A padding no role token can express survives only WITH such a comment.
-	///		<para>
-	///		Eight, because that is the real shape of the thing being matched: XAML in this
-	///		project puts one attribute per line, so a comment closing above an element whose
-	///		<c>Padding</c> is its fifth attribute already sits six or seven lines up. Six was
-	///		tried first and rejected a genuinely documented padding in
-	///		<c>FloorSidebarItem.xaml</c> by one line. It is a window rather than "anywhere in the
-	///		file" on purpose: a comment eight lines up is plausibly about this element, and one
-	///		thirty lines up is not.
-	///		</para>
 	/// </summary>
+	/// <remarks>
+	///		<para>
+	///		Eight, because that is the real shape of the thing being matched: XAML in this project puts one attribute per line, so a comment closing above an element whose <c>Padding</c> is its fifth attribute already sits six or seven lines up.
+	///		Six was tried first and rejected a genuinely documented padding in <c>FloorSidebarItem.xaml</c> by one line.
+	///		It is a window rather than "anywhere in the file" on purpose: a comment eight lines up is plausibly about this element, and one thirty lines up is not.
+	///		</para>
+	/// </remarks>
 	private const int DocumentationWindowLines = 8;
 
 	/// <summary>
-	///		The one value that is never a scale step. Zero means "none" — the absence of a
-	///		spacing, padding or radius — so it stays a literal by design rather than by omission.
+	///		The one value that is never a scale step.
+	///		Zero means "none" — the absence of a spacing, padding or radius — so it stays a literal by design rather than by omission.
 	/// </summary>
 	private const string ZeroMeansNone = "0";
 
@@ -189,11 +175,8 @@ public class GeometryScaleTests
 	];
 
 	/// <summary>
-	///		The string form of <c>StrokeShape</c>, whose converter parses "RoundRectangle 3" out
-	///		of one attribute value. It stays a pattern because it is a pattern over a VALUE rather
-	///		than over markup syntax, and the object model hands it exactly that value — which is
-	///		also why it no longer reads a control's own prose: the "RoundRectangle 4" written in
-	///		the comment above Controls.Base.xaml's setter is a comment, not an attribute.
+	///		The string form of <c>StrokeShape</c>, whose converter parses "RoundRectangle 3" out of one attribute value.
+	///		It stays a pattern because it is a pattern over a VALUE rather than over markup syntax, and the object model hands it exactly that value — which is also why it no longer reads a control's own prose: the "RoundRectangle 4" written in the comment above Controls.Base.xaml's setter is a comment, not an attribute.
 	/// </summary>
 	private static readonly Regex RoundRectangleValuePattern =
 		new(
@@ -221,11 +204,9 @@ public class GeometryScaleTests
 	];
 
 	/// <summary>
-	///		Files still carrying a literal <c>Spacing</c>, <c>RowSpacing</c>, <c>ColumnSpacing</c>
-	///		or <c>ItemSpacing</c>. Empty: the C# resolver this list was waiting for now exists as
-	///		<c>DmTheme.Space*</c>, so code-behind that builds layout imperatively reads the same
-	///		scale the markup does. Kept rather than deleted so the fact keeps the same shape as
-	///		its two siblings and a future regression has an obvious place to be recorded.
+	///		Files still carrying a literal <c>Spacing</c>, <c>RowSpacing</c>, <c>ColumnSpacing</c> or <c>ItemSpacing</c>.
+	///		Empty: the C# resolver this list was waiting for now exists as <c>DmTheme.Space*</c>, so code-behind that builds layout imperatively reads the same scale the markup does.
+	///		Kept rather than deleted so the fact keeps the same shape as its two siblings and a future regression has an obvious place to be recorded.
 	/// </summary>
 	private static readonly HashSet<string> SpacingPendingMigration =
 		new(StringComparer.OrdinalIgnoreCase)
@@ -233,10 +214,9 @@ public class GeometryScaleTests
 		};
 
 	/// <summary>
-	///		Files still carrying a literal <c>Padding</c>. Empty: every padding in the application
-	///		is now a <c>DmPadding*</c> role, a documented asymmetric exception, or a zero. It is
-	///		kept rather than deleted so the fact keeps the same shape as its two siblings and a
-	///		future regression has an obvious place to be recorded and then removed.
+	///		Files still carrying a literal <c>Padding</c>.
+	///		Empty: every padding in the application is now a <c>DmPadding*</c> role, a documented asymmetric exception, or a zero.
+	///		It is kept rather than deleted so the fact keeps the same shape as its two siblings and a future regression has an obvious place to be recorded and then removed.
 	/// </summary>
 	private static readonly HashSet<string> PaddingPendingMigration =
 		new(StringComparer.OrdinalIgnoreCase)
@@ -244,12 +224,9 @@ public class GeometryScaleTests
 		};
 
 	/// <summary>
-	///		Files still carrying a literal <c>CornerRadius</c> or a string-form
-	///		<c>RoundRectangle N</c>. Empty: the two palette views build their thumbnails with
-	///		<c>DmTheme.RadiusTight</c>, and the map page's code-behind lost its last radius literal
-	///		when the floor drag placeholder it built was deleted. It is kept rather than deleted so
-	///		the fact keeps the same shape as its siblings and a future regression has an obvious
-	///		place to be recorded.
+	///		Files still carrying a literal <c>CornerRadius</c> or a string-form <c>RoundRectangle N</c>.
+	///		Empty: the two palette views build their thumbnails with <c>DmTheme.RadiusTight</c>, and the map page's code-behind lost its last radius literal when the floor drag placeholder it built was deleted.
+	///		It is kept rather than deleted so the fact keeps the same shape as its siblings and a future regression has an obvious place to be recorded.
 	/// </summary>
 	private static readonly HashSet<string> RadiusPendingMigration =
 		new(StringComparer.OrdinalIgnoreCase)
@@ -257,14 +234,13 @@ public class GeometryScaleTests
 		};
 
 	/// <summary>
-	///		The radius literals that are geometry rather than style, listed by file AND value so
-	///		the exemption cannot leak to another site that happens to share the number.
-	///		<para>
-	///		<c>DungeonListPage.xaml</c> <c>26</c> is the floating action button's pill: it is
-	///		exactly half of the 52px circle it rounds, so it is derived from the button's own
-	///		height and would stop being a circle the moment a shared token moved.
-	///		</para>
+	///		The radius literals that are geometry rather than style, listed by file AND value so the exemption cannot leak to another site that happens to share the number.
 	/// </summary>
+	/// <remarks>
+	///		<para>
+	///		<c>DungeonListPage.xaml</c> <c>26</c> is the floating action button's pill: it is exactly half of the 52px circle it rounds, so it is derived from the button's own height and would stop being a circle the moment a shared token moved.
+	///		</para>
+	/// </remarks>
 	private static readonly (string Relative, string Value)[] RadiusGeometryExceptions =
 	[
 		(Relative("Views", "DungeonListPage", "DungeonListPage.xaml"), "26"),
@@ -281,8 +257,7 @@ public class GeometryScaleTests
 
 	/// <summary>
 	///		Padding literals that no role token can express, listed by file AND value AND reason.
-	///		This is the explicit form the spec asked for: an exemption that names the exact value
-	///		it exempts cannot leak to the next literal that lands in the same file.
+	///		This is the explicit form the spec asked for: an exemption that names the exact value it exempts cannot leak to the next literal that lands in the same file.
 	/// </summary>
 	private static readonly (string Relative, string Value, string Reason)[] PaddingScaleExceptions =
 	[
@@ -298,18 +273,15 @@ public class GeometryScaleTests
 	];
 
 	/// <summary>
-	///		Files still carrying a literal <c>Margin</c>. Margin sits on the same geometry scale as
-	///		padding and spacing and was ratcheted by nothing at all, so the whole class of literal
-	///		survived the migration untouched — this list is the census taken when the ratchet was
-	///		added, not a set of approvals. Each entry is a conversion still to do, and
-	///		<see cref="EveryGeometryAllowListEntryStillOffends"/> makes an entry that no longer
-	///		bites a failure, so the list can only shrink.
-	///		<para>
-	///		It is a file list rather than a (file, value) list because the offenders are dozens of
-	///		nudges of one, two and three rather than a handful of measured shapes; naming every
-	///		value would be a transcription of the tree rather than a decision about it.
-	///		</para>
+	///		Files still carrying a literal <c>Margin</c>.
+	///		Margin sits on the same geometry scale as padding and spacing and was ratcheted by nothing at all, so the whole class of literal survived the migration untouched — this list is the census taken when the ratchet was added, not a set of approvals.
+	///		Each entry is a conversion still to do, and <see cref="EveryGeometryAllowListEntryStillOffends"/> makes an entry that no longer bites a failure, so the list can only shrink.
 	/// </summary>
+	/// <remarks>
+	///		<para>
+	///		It is a file list rather than a (file, value) list because the offenders are dozens of nudges of one, two and three rather than a handful of measured shapes; naming every value would be a transcription of the tree rather than a decision about it.
+	///		</para>
+	/// </remarks>
 	private static readonly HashSet<string> MarginPendingMigration =
 		new(StringComparer.OrdinalIgnoreCase)
 		{
@@ -325,35 +297,23 @@ public class GeometryScaleTests
 		};
 
 	/// <summary>
-	///		Files still carrying a literal <c>StrokeThickness</c> or <c>BorderWidth</c>. This is
-	///		the census taken when the ratchet was added, not a set of approvals: the stroke scale
-	///		was defined by spec §3 and then guarded by nothing at all in either language, so every
-	///		literal below came through the whole migration unexamined.
+	///		Files still carrying a literal <c>StrokeThickness</c> or <c>BorderWidth</c>.
+	///		This is the census taken when the ratchet was added, not a set of approvals: the stroke scale was defined by spec §3 and then guarded by nothing at all in either language, so every literal below came through the whole migration unexamined.
+	/// </summary>
+	/// <remarks>
 	///		<para>
-	///		ONE entry, and it is XAML; no C# entry remains. This comment has been wrong about that
-	///		number three times already. It said "the four C# entries" of a list that had four
-	///		ENTRIES, three of them C#; it was corrected to "THREE entries, of which TWO are C#";
-	///		that went stale when <c>AreaSidebarItem.xaml.cs</c> left, and its replacement, "TWO
-	///		entries, of which ONE is C#", went stale when <c>DungeonDetailPage.xaml.cs</c> left.
-	///		Counted from the initialiser below as it stands rather than carried over from the last
-	///		version of this sentence: one <c>Relative(</c> call, naming a <c>.xaml</c> file.
+	///		ONE entry, and it is XAML; no C# entry remains.
+	///		This comment has been wrong about that number three times already.
+	///		It said "the four C# entries" of a list that had four ENTRIES, three of them C#; it was corrected to "THREE entries, of which TWO are C#"; that went stale when <c>AreaSidebarItem.xaml.cs</c> left, and its replacement, "TWO entries, of which ONE is C#", went stale when <c>DungeonDetailPage.xaml.cs</c> left.
+	///		Counted from the initialiser below as it stands rather than carried over from the last version of this sentence: one <c>Relative(</c> call, naming a <c>.xaml</c> file.
 	///		Recount it here on the way past whenever an entry leaves.
 	///		</para>
 	///		<para>
-	///		The entry is <c>DungeonDetailPage.xaml</c>, whose map-object glyphs are stroked at
-	///		<c>1.25</c> and <c>1.45</c> — values off the 1 / 1.5 / 2 ladder entirely, and the two
-	///		that most need a human decision rather than a mechanical snap.
-	///		<c>PaletteThumb.cs</c>, <c>AreaSidebarItem.xaml.cs</c> and
-	///		<c>DungeonDetailPage.xaml.cs</c> all left this list the same way, and had to:
-	///		<see cref="EveryGeometryAllowListEntryStillOffends"/> requires the entry and the literal
-	///		to leave in the same change. PaletteThumb went when <c>DmTheme.StrokeHairline</c> was
-	///		added; AreaSidebarItem went when its selected-border stroke moved out of
-	///		<c>SetEditing</c> and into a VisualStateManager setter reading <c>DmStrokeHairline</c>,
-	///		which left the file with no non-zero stroke literal at all; the map page's code-behind
-	///		went when the floor drag placeholder, the only thing in it carrying a stroke literal,
-	///		was deleted.
+	///		The entry is <c>DungeonDetailPage.xaml</c>, whose map-object glyphs are stroked at <c>1.25</c> and <c>1.45</c> — values off the 1 / 1.5 / 2 ladder entirely, and the two that most need a human decision rather than a mechanical snap.
+	///		<c>PaletteThumb.cs</c>, <c>AreaSidebarItem.xaml.cs</c> and <c>DungeonDetailPage.xaml.cs</c> all left this list the same way, and had to: <see cref="EveryGeometryAllowListEntryStillOffends"/> requires the entry and the literal to leave in the same change.
+	///		PaletteThumb went when <c>DmTheme.StrokeHairline</c> was added; AreaSidebarItem went when its selected-border stroke moved out of <c>SetEditing</c> and into a VisualStateManager setter reading <c>DmStrokeHairline</c>, which left the file with no non-zero stroke literal at all; the map page's code-behind went when the floor drag placeholder, the only thing in it carrying a stroke literal, was deleted.
 	///		</para>
-	/// </summary>
+	/// </remarks>
 	private static readonly HashSet<string> StrokePendingMigration =
 		new(StringComparer.OrdinalIgnoreCase)
 		{
@@ -361,28 +321,21 @@ public class GeometryScaleTests
 		};
 
 	/// <summary>
-	///		Files still carrying a literal <c>MinimumHeightRequest</c> or
-	///		<c>MinimumWidthRequest</c>. This is the census taken when the touch-target ratchet was
-	///		added, not a set of approvals.
-	///		<para>
-	///		WHY THESE ARE A CENSUS AND NOT EXEMPTIONS, stated plainly because the distinction
-	///		matters here more than on the other lists. Every one of the four is a minimum that is
-	///		a LAYOUT DIMENSION rather than a touch target — a popup's minimum width, the notebook
-	///		editors' minimum height, a palette column's minimum width — and none of them is 44.
-	///		A scan cannot tell those two meanings apart from a number, and neither can this list:
-	///		deciding whether each is a measured shape that should stay a literal, a shape that
-	///		wants a token of its own, or drift, is a human decision that has not been taken. The
-	///		entries record that it has not been taken; they do not pretend it has.
-	///		</para>
-	///		<para>
-	///		Four files, six literals as counted on 2026-08-28 with
-	///		<c>grep -rn 'Minimum\(Height\|Width\)Request' --include=*.xaml --include=*.cs</c> from
-	///		<c>src/DungeonMaster.App</c>: <c>DmPopup.xaml</c> 300, <c>NotebookView.xaml</c> 24 and
-	///		150 twice, <c>DungeonDetailPage.xaml</c> 22, <c>ObjectPaletteView.xaml</c> 204.
-	///		<see cref="EveryGeometryAllowListEntryStillOffends"/> makes an entry that no longer
-	///		bites a failure, so the list can only shrink.
-	///		</para>
+	///		Files still carrying a literal <c>MinimumHeightRequest</c> or <c>MinimumWidthRequest</c>.
+	///		This is the census taken when the touch-target ratchet was added, not a set of approvals.
 	/// </summary>
+	/// <remarks>
+	///		<para>
+	///		WHY THESE ARE A CENSUS AND NOT EXEMPTIONS, stated plainly because the distinction matters here more than on the other lists.
+	///		Every one of the four is a minimum that is a LAYOUT DIMENSION rather than a touch target — a popup's minimum width, the notebook editors' minimum height, a palette column's minimum width — and none of them is 44.
+	///		A scan cannot tell those two meanings apart from a number, and neither can this list: deciding whether each is a measured shape that should stay a literal, a shape that wants a token of its own, or drift, is a human decision that has not been taken.
+	///		The entries record that it has not been taken; they do not pretend it has.
+	///		</para>
+	///		<para>
+	///		Four files, six literals as counted on 2026-08-28 with <c>grep -rn 'Minimum\(Height\|Width\)Request' --include=*.xaml --include=*.cs</c> from <c>src/DungeonMaster.App</c>: <c>DmPopup.xaml</c> 300, <c>NotebookView.xaml</c> 24 and 150 twice, <c>DungeonDetailPage.xaml</c> 22, <c>ObjectPaletteView.xaml</c> 204.
+	///		<see cref="EveryGeometryAllowListEntryStillOffends"/> makes an entry that no longer bites a failure, so the list can only shrink.
+	///		</para>
+	/// </remarks>
 	private static readonly HashSet<string> MinimumSizePendingMigration =
 		new(StringComparer.OrdinalIgnoreCase)
 		{
@@ -400,10 +353,8 @@ public class GeometryScaleTests
 		};
 
 	/// <summary>
-	///		The four names <see cref="UniformGeometryRatchets"/> must carry, written out
-	///		INDEPENDENTLY of that list. Deriving them from the list would make the cardinality
-	///		guard agree with whatever the list happens to say, which is the vacuity it exists to
-	///		prevent.
+	///		The four names <see cref="UniformGeometryRatchets"/> must carry, written out INDEPENDENTLY of that list.
+	///		Deriving them from the list would make the cardinality guard agree with whatever the list happens to say, which is the vacuity it exists to prevent.
 	/// </summary>
 	private static readonly string[] ExpectedUniformGeometryRatchetNames =
 	[
@@ -415,40 +366,30 @@ public class GeometryScaleTests
 
 	/// <summary>
 	///		The four geometry ratchets whose pipeline is uniform, as data.
-	///		<para>
-	///		Spacing, Margin, Stroke and MinimumSize ran four copies of one method: scan the
-	///		markup, concatenate the code-behind scan, drop the zero, describe, sort, and require
-	///		the result to be empty. They differ only in what they probe for, what they still
-	///		excuse, and the sentence they fail with, so they are rows.
-	///		</para>
-	///		<para>
-	///		Padding and Radius are deliberately NOT here and stay facts of their own. Padding adds
-	///		a scale-exception filter and a shaping-versus-scale projection; Radius adds a geometry
-	///		exception filter. Neither runs this pipeline, and folding either in would mean putting
-	///		the difference back as a conditional.
-	///		</para>
-	///		<para>
-	///		MARGIN, STROKE AND MINIMUM SIZE CONVERT NOTHING; THEY PIN A CENSUS. Margin is the same
-	///		geometry as padding measured from the other side of the border, and the spec defined
-	///		scales for spacing, padding, radius and stroke and simply did not name it, so an
-	///		entire class of literal came through the migration untouched and unmeasured. Stroke
-	///		was one of the spec's four scales and the one never ratcheted — the gap was recorded
-	///		in a comment beside the padding patterns rather than closed, which is the same shape
-	///		as every other defect that branch found: a note asserting a guard is not a guard. The
-	///		touch target, 44, was the one shared geometry value in this theme with no token at
-	///		all, restated as a bare literal at twelve sites; all twelve now name
-	///		<c>DmTouchTargetMinimum</c>. Each of the three takes the census, pins it, and makes
-	///		the next one a failure.
-	///		</para>
-	///		<para>
-	///		DROPPING A ROW HERE SILENTLY RETIRES A WHOLE RATCHET and every remaining test in this
-	///		class still passes, because xUnit errors only on a COMPLETELY empty theory source and
-	///		never on a short one.
-	///		<see cref="TheUniformGeometryRatchetSetIsExactlyTheFourUniformProperties"/> is what
-	///		makes that a failure. The two scan guards above cannot: they protect the FILE SCAN,
-	///		not the ROW SET.
-	///		</para>
 	/// </summary>
+	/// <remarks>
+	///		<para>
+	///		Spacing, Margin, Stroke and MinimumSize ran four copies of one method: scan the markup, concatenate the code-behind scan, drop the zero, describe, sort, and require the result to be empty.
+	///		They differ only in what they probe for, what they still excuse, and the sentence they fail with, so they are rows.
+	///		</para>
+	///		<para>
+	///		Padding and Radius are deliberately NOT here and stay facts of their own.
+	///		Padding adds a scale-exception filter and a shaping-versus-scale projection; Radius adds a geometry exception filter.
+	///		Neither runs this pipeline, and folding either in would mean putting the difference back as a conditional.
+	///		</para>
+	///		<para>
+	///		MARGIN, STROKE AND MINIMUM SIZE CONVERT NOTHING; THEY PIN A CENSUS.
+	///		Margin is the same geometry as padding measured from the other side of the border, and the spec defined scales for spacing, padding, radius and stroke and simply did not name it, so an entire class of literal came through the migration untouched and unmeasured.
+	///		Stroke was one of the spec's four scales and the one never ratcheted — the gap was recorded in a comment beside the padding patterns rather than closed, which is the same shape as every other defect that branch found: a note asserting a guard is not a guard.
+	///		The touch target, 44, was the one shared geometry value in this theme with no token at all, restated as a bare literal at twelve sites; all twelve now name <c>DmTouchTargetMinimum</c>.
+	///		Each of the three takes the census, pins it, and makes the next one a failure.
+	///		</para>
+	///		<para>
+	///		DROPPING A ROW HERE SILENTLY RETIRES A WHOLE RATCHET and every remaining test in this class still passes, because xUnit errors only on a COMPLETELY empty theory source and never on a short one.
+	///		<see cref="TheUniformGeometryRatchetSetIsExactlyTheFourUniformProperties"/> is what makes that a failure.
+	///		The two scan guards above cannot: they protect the FILE SCAN, not the ROW SET.
+	///		</para>
+	/// </remarks>
 	private static readonly IReadOnlyList<UniformGeometryRatchet> UniformGeometryRatchets =
 	[
 		new(
@@ -484,14 +425,13 @@ public class GeometryScaleTests
 
 	/// <summary>
 	///		Gets the name of each uniform geometry ratchet, one theory row apiece.
-	///		<para>
-	///		The row carries the NAME rather than the ratchet, so the theory's display name says
-	///		which ratchet failed and xUnit has nothing to serialise but a string. The theory looks
-	///		the row up in <see cref="UniformGeometryRatchets"/>, which is the single list the
-	///		cardinality guard also reads, so the guard cannot pass over a set the theory does not
-	///		run.
-	///		</para>
 	/// </summary>
+	/// <remarks>
+	///		<para>
+	///		The row carries the NAME rather than the ratchet, so the theory's display name says which ratchet failed and xUnit has nothing to serialise but a string.
+	///		The theory looks the row up in <see cref="UniformGeometryRatchets"/>, which is the single list the cardinality guard also reads, so the guard cannot pass over a set the theory does not run.
+	///		</para>
+	/// </remarks>
 	public static TheoryData<string> UniformGeometryRatchetNames
 	{
 		get
@@ -508,16 +448,14 @@ public class GeometryScaleTests
 	}
 
 	/// <summary>
-	///		Asserts that the markup half of every geometry ratchet reaches application sources at
-	///		all.
-	///		<para>
-	///		This assertion used to live inside <c>Scan(...)</c>, where a scan that had stopped
-	///		reaching anything was reported against whichever fact called the helper first. It is a
-	///		named fact of its own so the failure names its own cause; contracts/anti-vacuity.md
-	///		section 2 is the rule, and it is one fact per search pattern because a guard with two
-	///		reasons to fail is two guards.
-	///		</para>
+	///		Asserts that the markup half of every geometry ratchet reaches application sources at all.
 	/// </summary>
+	/// <remarks>
+	///		<para>
+	///		This assertion used to live inside <c>Scan(...)</c>, where a scan that had stopped reaching anything was reported against whichever fact called the helper first.
+	///		It is a named fact of its own so the failure names its own cause; contracts/anti-vacuity.md section 2 is the rule, and it is one fact per search pattern because a guard with two reasons to fail is two guards.
+	///		</para>
+	/// </remarks>
 	[Fact]
 	public void TheGeometryXamlScanReachesAtLeastOneApplicationSource()
 	{
@@ -528,8 +466,8 @@ public class GeometryScaleTests
 	}
 
 	/// <summary>
-	///		Asserts that the code-behind half of every geometry ratchet reaches application
-	///		sources at all. See <see cref="TheGeometryXamlScanReachesAtLeastOneApplicationSource"/>.
+	///		Asserts that the code-behind half of every geometry ratchet reaches application sources at all.
+	///		See <see cref="TheGeometryXamlScanReachesAtLeastOneApplicationSource"/>.
 	/// </summary>
 	[Fact]
 	public void TheGeometryCSharpScanReachesAtLeastOneApplicationSource()
@@ -541,18 +479,16 @@ public class GeometryScaleTests
 	}
 
 	/// <summary>
-	///		Asserts that the uniform geometry theory runs over exactly the four ratchets whose
-	///		pipeline is uniform, and no fewer.
-	///		<para>
-	///		This is a CARDINALITY guard, not a non-emptiness one, and the difference is the whole
-	///		point. The two scan guards above protect the file scan; nothing protected the ROW SET.
-	///		Deleting a row from <see cref="UniformGeometryRatchets"/> retires an entire ratchet
-	///		while every other test in this class stays green, because xUnit reports an error only
-	///		for a completely empty theory source and never for a short one. An offenders list is
-	///		empty both when everything is correct and when nothing was examined, and
-	///		contracts/anti-vacuity.md section 5 forbids letting those two states look alike.
-	///		</para>
+	///		Asserts that the uniform geometry theory runs over exactly the four ratchets whose pipeline is uniform, and no fewer.
 	/// </summary>
+	/// <remarks>
+	///		<para>
+	///		This is a CARDINALITY guard, not a non-emptiness one, and the difference is the whole point.
+	///		The two scan guards above protect the file scan; nothing protected the ROW SET.
+	///		Deleting a row from <see cref="UniformGeometryRatchets"/> retires an entire ratchet while every other test in this class stays green, because xUnit reports an error only for a completely empty theory source and never for a short one.
+	///		An offenders list is empty both when everything is correct and when nothing was examined, and contracts/anti-vacuity.md section 5 forbids letting those two states look alike.
+	///		</para>
+	/// </remarks>
 	[Fact]
 	public void TheUniformGeometryRatchetSetIsExactlyTheFourUniformProperties()
 	{
@@ -568,14 +504,13 @@ public class GeometryScaleTests
 	}
 
 	/// <summary>
-	///		Asserts that no literal geometry value survives outside the theme dictionaries, for
-	///		each of the four ratchets whose pipeline is uniform.
-	///		<para>
-	///		The row set is guarded by
-	///		<see cref="TheUniformGeometryRatchetSetIsExactlyTheFourUniformProperties"/>; the two
-	///		scans this reads are guarded by the two facts above.
-	///		</para>
+	///		Asserts that no literal geometry value survives outside the theme dictionaries, for each of the four ratchets whose pipeline is uniform.
 	/// </summary>
+	/// <remarks>
+	///		<para>
+	///		The row set is guarded by <see cref="TheUniformGeometryRatchetSetIsExactlyTheFourUniformProperties"/>; the two scans this reads are guarded by the two facts above.
+	///		</para>
+	/// </remarks>
 	/// <param name="ratchetName">
 	///		The name of the ratchet to run, from <see cref="UniformGeometryRatchetNames"/>.
 	/// </param>
@@ -609,13 +544,13 @@ public class GeometryScaleTests
 
 	/// <summary>
 	///		Asserts that no literal padding survives outside the theme dictionaries.
-	///		<para>
-	///		A padding that no role token can express — one with four components, or one with a
-	///		zero component, which is an inset deliberately suppressed on one edge — survives ONLY
-	///		when a comment within <see cref="DocumentationWindowLines"/> lines above it says what
-	///		it is shaping. An undocumented one is reported, because the spec calls it a defect.
-	///		</para>
 	/// </summary>
+	/// <remarks>
+	///		<para>
+	///		A padding that no role token can express — one with four components, or one with a zero component, which is an inset deliberately suppressed on one edge — survives ONLY when a comment within <see cref="DocumentationWindowLines"/> lines above it says what it is shaping.
+	///		An undocumented one is reported, because the spec calls it a defect.
+	///		</para>
+	/// </remarks>
 	[Fact]
 	public void NoBarePaddingValues()
 	{
@@ -656,10 +591,8 @@ public class GeometryScaleTests
 	}
 
 	/// <summary>
-	///		Asserts that no literal corner radius survives outside the theme dictionaries, in
-	///		either the <c>CornerRadius</c> attribute form or the string form of
-	///		<c>StrokeShape</c>. The element form binds a token in attribute position and is the
-	///		replacement for the latter.
+	///		Asserts that no literal corner radius survives outside the theme dictionaries, in either the <c>CornerRadius</c> attribute form or the string form of <c>StrokeShape</c>.
+	///		The element form binds a token in attribute position and is the replacement for the latter.
 	/// </summary>
 	[Fact]
 	public void NoBareRadiusValues()
@@ -693,10 +626,8 @@ public class GeometryScaleTests
 	}
 
 	/// <summary>
-	///		Asserts that every allow-listed path names a file that exists and still carries the
-	///		literal its list exempts. Without this the three ratchets are not self-checking as
-	///		they shrink: a stale or mistyped entry exempts nothing, and the wave that "removed its
-	///		entry" would see green from a guard that never bit it.
+	///		Asserts that every allow-listed path names a file that exists and still carries the literal its list exempts.
+	///		Without this the three ratchets are not self-checking as they shrink: a stale or mistyped entry exempts nothing, and the wave that "removed its entry" would see green from a guard that never bit it.
 	/// </summary>
 	[Fact]
 	public void EveryGeometryAllowListEntryStillOffends()
@@ -747,16 +678,14 @@ public class GeometryScaleTests
 	}
 
 	/// <summary>
-	///		The (file, value) exception lists are self-checking on the same terms as the file
-	///		lists: the file must exist and the exact value must still be present in it. Without
-	///		this an exception outlives the literal it excuses and silently covers the next one
-	///		that happens to share the number.
-	///		<para>
-	///		The value is looked for in the markup's own attribute values and element text rather
-	///		than anywhere in the file's bytes, so an exemption is no longer kept alive by its own
-	///		explanatory comment mentioning the number it exempts.
-	///		</para>
+	///		The (file, value) exception lists are self-checking on the same terms as the file lists: the file must exist and the exact value must still be present in it.
+	///		Without this an exception outlives the literal it excuses and silently covers the next one that happens to share the number.
 	/// </summary>
+	/// <remarks>
+	///		<para>
+	///		The value is looked for in the markup's own attribute values and element text rather than anywhere in the file's bytes, so an exemption is no longer kept alive by its own explanatory comment mentioning the number it exempts.
+	///		</para>
+	/// </remarks>
 	private static IEnumerable<string> StaleValueExceptions()
 	{
 		var entries = RadiusGeometryExceptions
@@ -859,8 +788,7 @@ public class GeometryScaleTests
 	}
 
 	/// <summary>
-	///		The parsed markup this class examines: every application document except the two
-	///		dictionaries that DECLARE the scales.
+	///		The parsed markup this class examines: every application document except the two dictionaries that DECLARE the scales.
 	/// </summary>
 	private static IReadOnlyList<ThemeDocument> ScannedXamlDocuments()
 	{
@@ -872,8 +800,8 @@ public class GeometryScaleTests
 	}
 
 	/// <summary>
-	///		The code-behind this class examines, as paths relative to the application project
-	///		root. There is no object model to read these with; see the class remarks.
+	///		The code-behind this class examines, as paths relative to the application project root.
+	///		There is no object model to read these with; see the class remarks.
 	/// </summary>
 	private static IReadOnlyList<string> ScannedCSharpFiles()
 	{
@@ -1067,9 +995,8 @@ public class GeometryScaleTests
 	}
 
 	/// <summary>
-	///		Returns whether a padding expresses a shape rather than a role: four components, or
-	///		any component suppressed to zero. Neither can be written with a two-value role token,
-	///		so both survive as exceptions — but only documented ones.
+	///		Returns whether a padding expresses a shape rather than a role: four components, or any component suppressed to zero.
+	///		Neither can be written with a two-value role token, so both survive as exceptions — but only documented ones.
 	/// </summary>
 	private static bool IsShapingPadding(string value)
 	{
@@ -1081,9 +1008,8 @@ public class GeometryScaleTests
 	}
 
 	/// <summary>
-	///		Whether a file DECLARES the scales rather than calling them. Only the two foundation
-	///		dictionaries do; <c>Controls.*.xaml</c> and <c>Implicit.xaml</c> are call sites and are
-	///		scanned like any other markup.
+	///		Whether a file DECLARES the scales rather than calling them.
+	///		Only the two foundation dictionaries do; <c>Controls.*.xaml</c> and <c>Implicit.xaml</c> are call sites and are scanned like any other markup.
 	/// </summary>
 	private static bool IsTokenDeclaration(string relative)
 	{
@@ -1091,8 +1017,7 @@ public class GeometryScaleTests
 	}
 
 	/// <summary>
-	///		Whether a comment closing within <see cref="DocumentationWindowLines"/> lines above the
-	///		match actually documents THIS literal.
+	///		Whether a comment closing within <see cref="DocumentationWindowLines"/> lines above the match actually documents THIS literal.
 	/// </summary>
 	/// <remarks>
 	///		The original test was only whether the string <c>--&gt;</c> appeared in the window,
@@ -1160,9 +1085,8 @@ public class GeometryScaleTests
 	}
 
 	/// <summary>
-	///		The text a XAML file's own markup carries — attribute values and element text. It
-	///		deliberately excludes comments: prose is not markup, and that is the whole reason this
-	///		class no longer masks anything before matching.
+	///		The text a XAML file's own markup carries — attribute values and element text.
+	///		It deliberately excludes comments: prose is not markup, and that is the whole reason this class no longer masks anything before matching.
 	/// </summary>
 	/// <param name="document">
 	///		The parsed document to read.
@@ -1197,8 +1121,8 @@ public class GeometryScaleTests
 	}
 
 	/// <summary>
-	///		The property a XAML name denotes, with any attached-property prefix removed, so that
-	///		<c>Grid.Padding</c> is a Padding. Null in, null out.
+	///		The property a XAML name denotes, with any attached-property prefix removed, so that <c>Grid.Padding</c> is a Padding.
+	///		Null in, null out.
 	/// </summary>
 	/// <param name="name">
 	///		The attribute name, or a <c>Setter</c>'s <c>Property</c> value.
@@ -1218,8 +1142,8 @@ public class GeometryScaleTests
 	}
 
 	/// <summary>
-	///		Whether an attribute value is a literal geometry rather than a token reference. A
-	///		<c>{StaticResource DmSpaceTight}</c> starts with a brace, not a digit.
+	///		Whether an attribute value is a literal geometry rather than a token reference.
+	///		A <c>{StaticResource DmSpaceTight}</c> starts with a brace, not a digit.
 	/// </summary>
 	private static bool IsLiteral(string value)
 	{
@@ -1249,9 +1173,7 @@ public class GeometryScaleTests
 	}
 
 	/// <summary>
-	///		One ratchet's markup shape: the properties whose bare value it forbids, and an
-	///		optional pattern applied to attribute VALUES for the one literal that is spelled
-	///		inside a value rather than assigned to a property.
+	///		One ratchet's markup shape: the properties whose bare value it forbids, and an optional pattern applied to attribute VALUES for the one literal that is spelled inside a value rather than assigned to a property.
 	/// </summary>
 	/// <param name="Properties">
 	///		The property names, compared after any attached-property prefix, in both the attribute
