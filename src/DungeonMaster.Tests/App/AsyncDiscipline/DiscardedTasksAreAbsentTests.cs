@@ -4,21 +4,19 @@ using FluentAssertions;
 namespace DungeonMaster.Tests.App.AsyncDiscipline;
 
 /// <summary>
-///		Rule G2 of the session contract: no non-comment line in the application source has a trimmed
-///		form starting with the discard-assignment token <c>_ = </c>, the form the contract counts its
-///		population with. A switch expression discard arm, <c>_ =&gt; value</c>, is excluded — see
-///		<see cref="AsyncDisciplineScanner.ScanG2"/>.
+///		Rule G2 of the session contract: no non-comment line in the application source has a trimmed form starting with the discard-assignment token <c>_ = </c>, the form the contract counts its population with.
+///		A switch expression discard arm, <c>_ =&gt; value</c>, is excluded — see <see cref="AsyncDisciplineScanner.ScanG2"/>.
+/// </summary>
+/// <remarks>
 ///		<para>
-///		These tests READ application source text from disk and NEVER execute application code. The
-///		test project targets <c>net10.0</c> and cannot reference the multi-targeted
-///		<c>DungeonMaster.App</c> project (audit entry XCUT-002 / MASTER-026, Session 6 work).
+///		These tests READ application source text from disk and NEVER execute application code.
+///		The test project targets <c>net10.0</c> and cannot reference the multi-targeted <c>DungeonMaster.App</c> project (audit entry XCUT-002 / MASTER-026, Session 6 work).
 ///		</para>
 ///		<para>
 ///		They are therefore evidence about what the source STATES, not about runtime behaviour.
-///		A source with no discard token still proves nothing about whether a faulted task is
-///		observed at run time, and nothing here shows a leak, a race or a crash path is absent.
+///		A source with no discard token still proves nothing about whether a faulted task is observed at run time, and nothing here shows a leak, a race or a crash path is absent.
 ///		</para>
-/// </summary>
+/// </remarks>
 public class DiscardedTasksAreAbsentTests
 {
 	private const string SourceDiscardingATask =
@@ -119,9 +117,8 @@ public class DiscardedTasksAreAbsentTests
 	}
 
 	/// <summary>
-	///		A switch expression discard ARM is not a discarded task and is not reported. The
-	///		application source states six of these, none of which can be rewritten, so a rule that
-	///		reported them could never go green.
+	///		A switch expression discard ARM is not a discarded task and is not reported.
+	///		The application source states six of these, none of which can be rewritten, so a rule that reported them could never go green.
 	/// </summary>
 	[Fact]
 	public void ScanG2ReportsNothingForASwitchExpressionDiscardArm()
@@ -139,7 +136,8 @@ public class DiscardedTasksAreAbsentTests
 	}
 
 	/// <summary>
-	///		Applies G2 to the application source text on disk. This asserts what the files SAY.
+	///		Applies G2 to the application source text on disk.
+	///		This asserts what the files SAY.
 	/// </summary>
 	[Fact]
 	public void NoAppSourceLineStatesADiscardedTask()

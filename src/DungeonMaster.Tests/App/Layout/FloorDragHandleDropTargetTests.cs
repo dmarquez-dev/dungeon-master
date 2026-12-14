@@ -4,8 +4,7 @@ using FluentAssertions;
 namespace DungeonMaster.Tests.App.Layout;
 
 /// <summary>
-///		The seam that ends the silent discard: which floor card a drop that missed every drop
-///		target resolves to — escalation E6.
+///		The seam that ends the silent discard: which floor card a drop that missed every drop target resolves to — escalation E6.
 /// </summary>
 /// <remarks>
 ///		<para>
@@ -83,8 +82,7 @@ public class FloorDragHandleDropTargetTests
 	}
 
 	/// <summary>
-	///		A drop on the seam between two cards resolves to a card instead of vanishing, and an
-	///		exact tie keeps the upper one.
+	///		A drop on the seam between two cards resolves to a card instead of vanishing, and an exact tie keeps the upper one.
 	/// </summary>
 	[Theory]
 	[InlineData(54, 0)]

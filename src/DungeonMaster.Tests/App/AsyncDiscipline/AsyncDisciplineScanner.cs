@@ -3,22 +3,19 @@ using System.Text.RegularExpressions;
 namespace DungeonMaster.Tests.App.AsyncDiscipline;
 
 /// <summary>
-///		Line scanners for rules G1, G2, G3 and G4 of the session contract
-///		<c>contracts/async-discipline-rules.md</c>.
-///		<para>
-///		Every rule is a function over a line list, never over a fixed path, so the same code runs
-///		against an inline fixture and against a real application file. The scanners read source
-///		TEXT and never execute application code: the test project targets <c>net10.0</c> and cannot
-///		reference the multi-targeted <c>DungeonMaster.App</c> project (audit entry XCUT-002 /
-///		MASTER-026, Session 6 work). What they report is therefore a statement about what the
-///		source text says, and never a statement about what happens at run time.
-///		</para>
+///		Line scanners for rules G1, G2, G3 and G4 of the session contract <c>contracts/async-discipline-rules.md</c>.
 /// </summary>
+/// <remarks>
+///		<para>
+///		Every rule is a function over a line list, never over a fixed path, so the same code runs against an inline fixture and against a real application file.
+///		The scanners read source TEXT and never execute application code: the test project targets <c>net10.0</c> and cannot reference the multi-targeted <c>DungeonMaster.App</c> project (audit entry XCUT-002 / MASTER-026, Session 6 work).
+///		What they report is therefore a statement about what the source text says, and never a statement about what happens at run time.
+///		</para>
+/// </remarks>
 public static partial class AsyncDisciplineScanner
 {
 	/// <summary>
-	///		Splits source text into lines, so a fixture written as one string can be scanned by the
-	///		same functions that scan <see cref="File.ReadAllLines(string)"/> output.
+	///		Splits source text into lines, so a fixture written as one string can be scanned by the same functions that scan <see cref="File.ReadAllLines(string)"/> output.
 	/// </summary>
 	public static IReadOnlyList<string> ToLines(string source) =>
 		source
@@ -26,8 +23,8 @@ public static partial class AsyncDisciplineScanner
 			.Split('\n');
 
 	/// <summary>
-	///		Reports whether a line is a comment line, meaning its trimmed form starts with
-	///		<c>//</c> — which also covers <c>///</c>. Comment lines are excluded from every rule.
+	///		Reports whether a line is a comment line, meaning its trimmed form starts with <c>//</c> — which also covers <c>///</c>.
+	///		Comment lines are excluded from every rule.
 	/// </summary>
 	public static bool IsCommentLine(string line) =>
 		line
@@ -36,9 +33,8 @@ public static partial class AsyncDisciplineScanner
 
 	/// <summary>
 	///		G1 — every async void unit opens a <c>try</c> before its first <c>await</c>.
-	///		An async void unit is a non-comment method declaration matching the async-void pattern or
-	///		a non-comment event-handler lambda subscription. A unit whose body contains no
-	///		<c>await </c> line cannot leave an unobserved exception behind and is not reported.
+	///		An async void unit is a non-comment method declaration matching the async-void pattern or a non-comment event-handler lambda subscription.
+	///		A unit whose body contains no <c>await </c> line cannot leave an unobserved exception behind and is not reported.
 	/// </summary>
 	public static IReadOnlyList<Violation> ScanG1(IReadOnlyList<string> lines, string origin)
 	{
@@ -90,17 +86,15 @@ public static partial class AsyncDisciplineScanner
 	}
 
 	/// <summary>
-	///		G2 — no non-comment line has a trimmed form starting with the discard-assignment token
-	///		<c>_ = </c>.
-	///		<para>
-	///		The contract states the token as <c>_ =</c> and counts the population with
-	///		<c>grep -rn "_ = "</c>, which has a trailing space. The two disagree: a switch expression
-	///		discard arm, <c>_ =&gt; value</c>, also starts with <c>_ =</c> and the application source
-	///		states six of them, none of which discards a task and none of which can be rewritten. The
-	///		grep is followed and the arrow form is excluded, so this rule reports the sixteen task
-	///		discards the contract enumerates and nothing else.
-	///		</para>
+	///		G2 — no non-comment line has a trimmed form starting with the discard-assignment token <c>_ = </c>.
 	/// </summary>
+	/// <remarks>
+	///		<para>
+	///		The contract states the token as <c>_ =</c> and counts the population with <c>grep -rn "_ = "</c>, which has a trailing space.
+	///		The two disagree: a switch expression discard arm, <c>_ =&gt; value</c>, also starts with <c>_ =</c> and the application source states six of them, none of which discards a task and none of which can be rewritten.
+	///		The grep is followed and the arrow form is excluded, so this rule reports the sixteen task discards the contract enumerates and nothing else.
+	///		</para>
+	/// </remarks>
 	public static IReadOnlyList<Violation> ScanG2(IReadOnlyList<string> lines, string origin) =>
 		NonCommentLines(lines)
 			.Where(entry =>
@@ -118,9 +112,8 @@ public static partial class AsyncDisciplineScanner
 			.ToList();
 
 	/// <summary>
-	///		G3 — every async void METHOD DECLARATION either carries <c> override </c> on its
-	///		declaration line or names a method matching <c>^On[A-Z]</c>. Event-handler lambdas are
-	///		not method declarations and are outside this rule.
+	///		G3 — every async void METHOD DECLARATION either carries <c> override </c> on its declaration line or names a method matching <c>^On[A-Z]</c>.
+	///		Event-handler lambdas are not method declarations and are outside this rule.
 	/// </summary>
 	public static IReadOnlyList<Violation> ScanG3(IReadOnlyList<string> lines, string origin)
 	{
@@ -160,9 +153,7 @@ public static partial class AsyncDisciplineScanner
 
 	/// <summary>
 	///		G4 — no non-comment line contains <c>GetAwaiter().GetResult()</c> or <c>.Wait()</c>.
-	///		<c>.Result</c> is deliberately outside this rule: <c>NavigationExtensions.cs</c> reads
-	///		<c>IPopupResult</c>.<c>Result</c>, an ordinary property a source scan cannot tell apart
-	///		from <c>Task.Result</c>.
+	///		<c>.Result</c> is deliberately outside this rule: <c>NavigationExtensions.cs</c> reads <c>IPopupResult</c>.<c>Result</c>, an ordinary property a source scan cannot tell apart from <c>Task.Result</c>.
 	/// </summary>
 	public static IReadOnlyList<Violation> ScanG4(IReadOnlyList<string> lines, string origin) =>
 		NonCommentLines(lines)
@@ -190,10 +181,8 @@ public static partial class AsyncDisciplineScanner
 			.ToList();
 
 	/// <summary>
-	///		Locates every async void unit and the extent of its body. A unit starts at its
-	///		declaration line and ends at the first following line whose leading-tab count is less
-	///		than or equal to the declaration line count and whose trimmed form is <c>}</c> or
-	///		<c>};</c>.
+	///		Locates every async void unit and the extent of its body.
+	///		A unit starts at its declaration line and ends at the first following line whose leading-tab count is less than or equal to the declaration line count and whose trimmed form is <c>}</c> or <c>};</c>.
 	/// </summary>
 	public static IReadOnlyList<AsyncVoidUnit> AsyncVoidUnits(IReadOnlyList<string> lines)
 	{

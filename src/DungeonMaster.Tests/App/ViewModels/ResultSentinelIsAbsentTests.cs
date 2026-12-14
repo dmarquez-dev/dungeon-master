@@ -5,21 +5,17 @@ using FluentAssertions;
 namespace DungeonMaster.Tests.App.ViewModels;
 
 /// <summary>
-///		Source-scanning fact that pins the ABSENCE of a defect: a view model must never try to
-///		detect a rejected dispatch by comparing the result's <c>Value</c> against
-///		<c>Guid.Empty</c> or <c>default</c> (MASTER-044 / CORE-005).
-///		<para>
-///		Such a comparison is unreachable dead code in the failure direction — the
-///		<c>IsFailure</c> branch above it has already returned — and it is wrong in the success
-///		direction, because <c>default(Guid)</c> is a legal success value. <c>IsSuccess</c> and
-///		<c>IsFailure</c> are the only failure signals a result carries.
-///		</para>
-///		<para>
-///		The test project targets <c>net10.0</c> and cannot reference the multi-targeted
-///		application project, so this reads the view-model sources from disk through
-///		<see cref="RepoPaths"/>, exactly as <see cref="FailureIsSurfacedTests"/> does.
-///		</para>
+///		Source-scanning fact that pins the ABSENCE of a defect: a view model must never try to detect a rejected dispatch by comparing the result's <c>Value</c> against <c>Guid.Empty</c> or <c>default</c> (MASTER-044 / CORE-005).
 /// </summary>
+/// <remarks>
+///		<para>
+///		Such a comparison is unreachable dead code in the failure direction — the <c>IsFailure</c> branch above it has already returned — and it is wrong in the success direction, because <c>default(Guid)</c> is a legal success value.
+///		<c>IsSuccess</c> and <c>IsFailure</c> are the only failure signals a result carries.
+///		</para>
+///		<para>
+///		The test project targets <c>net10.0</c> and cannot reference the multi-targeted application project, so this reads the view-model sources from disk through <see cref="RepoPaths"/>, exactly as <see cref="FailureIsSurfacedTests"/> does.
+///		</para>
+/// </remarks>
 public class ResultSentinelIsAbsentTests
 {
 	// The must-match case: the exact sentinel form removed from MapCanvasViewModel by this
@@ -61,8 +57,7 @@ public class ResultSentinelIsAbsentTests
 			RegexOptions.Compiled);
 
 	/// <summary>
-	///		Asserts that none of the four dungeon-detail view models compares a dispatch result's
-	///		<c>Value</c> against <c>Guid.Empty</c> or <c>default</c>.
+	///		Asserts that none of the four dungeon-detail view models compares a dispatch result's <c>Value</c> against <c>Guid.Empty</c> or <c>default</c>.
 	/// </summary>
 	/// <remarks>
 	///		The read is guarded against vacuity by <see cref="RepoPaths.ReadAppSourceFile(string)"/>
@@ -90,8 +85,8 @@ public class ResultSentinelIsAbsentTests
 	}
 
 	/// <summary>
-	///		Asserts that the predicate FLAGS the sentinel form this session removed. Without this,
-	///		the scan above could pass because the predicate matches nothing at all.
+	///		Asserts that the predicate FLAGS the sentinel form this session removed.
+	///		Without this, the scan above could pass because the predicate matches nothing at all.
 	/// </summary>
 	[Fact]
 	public void TheDetectorFlagsTheRemovedSentinelForm()
@@ -106,8 +101,8 @@ public class ResultSentinelIsAbsentTests
 	}
 
 	/// <summary>
-	///		Asserts that the predicate does NOT flag a result value that is merely read and passed
-	///		on. This form survives in MapCanvasViewModel and is correct there.
+	///		Asserts that the predicate does NOT flag a result value that is merely read and passed on.
+	///		This form survives in MapCanvasViewModel and is correct there.
 	/// </summary>
 	[Fact]
 	public void TheDetectorDoesNotFlagABareResultValueRead()
@@ -122,8 +117,7 @@ public class ResultSentinelIsAbsentTests
 	}
 
 	/// <summary>
-	///		Asserts that the predicate does NOT flag a <c>Guid.Empty</c> comparison against
-	///		something that is not a result value.
+	///		Asserts that the predicate does NOT flag a <c>Guid.Empty</c> comparison against something that is not a result value.
 	/// </summary>
 	[Fact]
 	public void TheDetectorDoesNotFlagAGuidEmptyComparisonOnANonResultValue()
@@ -138,8 +132,7 @@ public class ResultSentinelIsAbsentTests
 	}
 
 	/// <summary>
-	///		Asserts that the predicate does NOT flag a line where <c>.Value</c> appears only as a
-	///		substring of a longer identifier.
+	///		Asserts that the predicate does NOT flag a line where <c>.Value</c> appears only as a substring of a longer identifier.
 	/// </summary>
 	[Fact]
 	public void TheDetectorDoesNotFlagValueAsASubstringOfAnUnrelatedIdentifier()
@@ -154,8 +147,7 @@ public class ResultSentinelIsAbsentTests
 	}
 
 	/// <summary>
-	///		The detector: a predicate over text, reachable without touching the filesystem so that it
-	///		can be exercised against constructed input as well as against the real checkout.
+	///		The detector: a predicate over text, reachable without touching the filesystem so that it can be exercised against constructed input as well as against the real checkout.
 	/// </summary>
 	/// <param name="fileName">
 	///		The name reported alongside each finding.

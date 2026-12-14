@@ -4,19 +4,17 @@ using FluentAssertions;
 namespace DungeonMaster.Tests.App.AsyncDiscipline;
 
 /// <summary>
-///		Rule G3 of the session contract: every async void METHOD DECLARATION in the application
-///		source either carries <c>override</c> on its declaration line or names a method matching
-///		<c>^On[A-Z]</c>, so async void appears only where a signature forces it.
-///		<para>
-///		These tests READ application source text from disk and NEVER execute application code. The
-///		test project targets <c>net10.0</c> and cannot reference the multi-targeted
-///		<c>DungeonMaster.App</c> project (audit entry XCUT-002 / MASTER-026, Session 6 work).
-///		</para>
-///		<para>
-///		They are therefore evidence about what the source STATES, not about runtime behaviour, and
-///		nothing here shows that a leak, a race or a crash path is absent.
-///		</para>
+///		Rule G3 of the session contract: every async void METHOD DECLARATION in the application source either carries <c>override</c> on its declaration line or names a method matching <c>^On[A-Z]</c>, so async void appears only where a signature forces it.
 /// </summary>
+/// <remarks>
+///		<para>
+///		These tests READ application source text from disk and NEVER execute application code.
+///		The test project targets <c>net10.0</c> and cannot reference the multi-targeted <c>DungeonMaster.App</c> project (audit entry XCUT-002 / MASTER-026, Session 6 work).
+///		</para>
+///		<para>
+///		They are therefore evidence about what the source STATES, not about runtime behaviour, and nothing here shows that a leak, a race or a crash path is absent.
+///		</para>
+/// </remarks>
 public class AsyncVoidIsSignatureForcedTests
 {
 	private const string SourceWithAnUnforcedAsyncVoid =
@@ -111,7 +109,8 @@ public class AsyncVoidIsSignatureForcedTests
 	}
 
 	/// <summary>
-	///		Applies G3 to the application source text on disk. This asserts what the files SAY.
+	///		Applies G3 to the application source text on disk.
+	///		This asserts what the files SAY.
 	/// </summary>
 	[Fact]
 	public void EveryAsyncVoidMethodDeclaredInAppSourceIsAnOverrideOrAnOnHandler()
