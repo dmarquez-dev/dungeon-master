@@ -4,8 +4,7 @@ using FluentAssertions;
 namespace DungeonMaster.Tests.App.Theme;
 
 /// <summary>
-///		Drives every branch of <see cref="TrueTypeCmap"/> against hand-built subtables with known
-///		expected answers.
+///		Drives every branch of <see cref="TrueTypeCmap"/> against hand-built subtables with known expected answers.
 /// </summary>
 /// <remarks>
 ///		<para>
@@ -25,15 +24,13 @@ namespace DungeonMaster.Tests.App.Theme;
 public class TrueTypeCmapTests
 {
 	/// <summary>
-	///		The sfnt header plus one 16-byte table record — the offset every synthetic font's
-	///		single table starts at.
+	///		The sfnt header plus one 16-byte table record — the offset every synthetic font's single table starts at.
 	/// </summary>
 	private const int TableDirectoryLength = 28;
 
 	/// <summary>
-	///		The codepoint set each synthetic subtable is built to cover. Hoisted to fields because
-	///		CA1861 rejects a constant array argument, and named so a failure reads as a disagreement
-	///		about a format rather than about a literal.
+	///		The codepoint set each synthetic subtable is built to cover.
+	///		Hoisted to fields because CA1861 rejects a constant array argument, and named so a failure reads as a disagreement about a format rather than about a literal.
 	/// </summary>
 	private static readonly int[] Format0Expected = [0x20, 0x41, 0xFF];
 
@@ -254,10 +251,10 @@ public class TrueTypeCmapTests
 	}
 
 	/// <summary>
-	///		The format 4 subtable every format 4 test is built from. Four segments, each present
-	///		for a reason a shifted array would break:
+	///		The format 4 subtable every format 4 test is built from.
 	/// </summary>
 	/// <remarks>
+	///		Four segments, each present for a reason a shifted array would break:
 	///		<para>
 	///		U+0041–U+0043 through <c>idDelta</c> — the arm the real font takes.
 	///		</para>

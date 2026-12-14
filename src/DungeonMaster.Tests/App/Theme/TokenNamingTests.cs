@@ -5,29 +5,26 @@ namespace DungeonMaster.Tests.App.Theme;
 
 /// <summary>
 ///		Guards the token naming rule settled on 2026-08-07 and written at the top of Tokens.xaml.
-///		<para>
-///		THE RULE, IN ONE SENTENCE. A colour token is either STRUCTURAL — a shared surface family,
-///		named category-first as <c>Dm(Surface|Border|Text)&lt;Family&gt;&lt;Variant&gt;</c> — or
-///		SEMANTIC — a named role or drawn part, named role-first as
-///		<c>Dm&lt;Role&gt;&lt;Qualifier&gt;</c>. It is deliberately NOT "category-first everywhere":
-///		that mechanical reading produces <c>DmTextConfirm</c> and <c>DmSurfaceScrollbarThumb</c>,
-///		which are worse than the names they replace, and the fact below is what stops a later pass
-///		from applying it.
-///		</para>
-///		<para>
-///		WHAT THIS FACT CAN AND CANNOT DO, STATED PLAINLY. It checks VOCABULARY and ORDER, which
-///		are mechanical. It cannot check that a name is TRUE of the colour — that
-///		<c>DmMapAreaStroke</c> really is a stroke — because that lives in the drawing code, not in
-///		the name. So <c>DmMapFillGrid</c> would pass: every word is declared and the order is
-///		legal. That is the honest limit of a name-shaped guard, and it is not papered over here.
-///		What it does catch is the two failures that actually happened: a token invented with a
-///		word nobody registered, and a token written in the other family's order.
-///		</para>
-///		<para>
-///		The vocabularies below are CLOSED. A new family, role or qualifier must be added here
-///		deliberately, and adding it is the moment to ask which family the token belongs to.
-///		</para>
 /// </summary>
+/// <remarks>
+///		<para>
+///		THE RULE, IN ONE SENTENCE.
+///		A colour token is either STRUCTURAL — a shared surface family, named category-first as <c>Dm(Surface|Border|Text)&lt;Family&gt;&lt;Variant&gt;</c> — or SEMANTIC — a named role or drawn part, named role-first as <c>Dm&lt;Role&gt;&lt;Qualifier&gt;</c>.
+///		It is deliberately NOT "category-first everywhere": that mechanical reading produces <c>DmTextConfirm</c> and <c>DmSurfaceScrollbarThumb</c>, which are worse than the names they replace, and the fact below is what stops a later pass from applying it.
+///		</para>
+///		<para>
+///		WHAT THIS FACT CAN AND CANNOT DO, STATED PLAINLY.
+///		It checks VOCABULARY and ORDER, which are mechanical.
+///		It cannot check that a name is TRUE of the colour — that <c>DmMapAreaStroke</c> really is a stroke — because that lives in the drawing code, not in the name.
+///		So <c>DmMapFillGrid</c> would pass: every word is declared and the order is legal.
+///		That is the honest limit of a name-shaped guard, and it is not papered over here.
+///		What it does catch is the two failures that actually happened: a token invented with a word nobody registered, and a token written in the other family's order.
+///		</para>
+///		<para>
+///		The vocabularies below are CLOSED.
+///		A new family, role or qualifier must be added here deliberately, and adding it is the moment to ask which family the token belongs to.
+///		</para>
+/// </remarks>
 public class TokenNamingTests
 {
 	/// <summary>
@@ -36,9 +33,8 @@ public class TokenNamingTests
 	private const string TokensDictionaryName = "Tokens.xaml";
 
 	/// <summary>
-	///		Matches a keyed colour token. <c>SolidColorBrush</c> is included because a brush alias
-	///		is a colour token by another element name and obeys the same rule; the <c>Brush</c>
-	///		suffix is stripped before the name is parsed.
+	///		Matches a keyed colour token.
+	///		<c>SolidColorBrush</c> is included because a brush alias is a colour token by another element name and obeys the same rule; the <c>Brush</c> suffix is stripped before the name is parsed.
 	/// </summary>
 	private static readonly Regex ColourTokenPattern =
 		new(
@@ -64,8 +60,8 @@ public class TokenNamingTests
 	];
 
 	/// <summary>
-	///		The surface families a structural token may qualify. Longest match wins, so
-	///		"TextSelection" is read as one family rather than as the head "Text" twice.
+	///		The surface families a structural token may qualify.
+	///		Longest match wins, so "TextSelection" is read as one family rather than as the head "Text" twice.
 	/// </summary>
 	private static readonly string[] SurfaceFamilies =
 	[
@@ -74,7 +70,8 @@ public class TokenNamingTests
 	];
 
 	/// <summary>
-	///		The roles a SEMANTIC token may lead with. Longest match wins.
+	///		The roles a SEMANTIC token may lead with.
+	///		Longest match wins.
 	/// </summary>
 	private static readonly string[] SemanticRoles =
 	[
@@ -90,8 +87,7 @@ public class TokenNamingTests
 	];
 
 	/// <summary>
-	///		Every word that may follow a family or a role: categories, states, weights and the
-	///		names of the parts a drawn element is made of.
+	///		Every word that may follow a family or a role: categories, states, weights and the names of the parts a drawn element is made of.
 	/// </summary>
 	private static readonly string[] Qualifiers =
 	[
@@ -109,8 +105,8 @@ public class TokenNamingTests
 	];
 
 	/// <summary>
-	///		The words that make a token's category explicit. A semantic token carrying none of
-	///		them must be registered in <see cref="CategorylessByDesign"/>.
+	///		The words that make a token's category explicit.
+	///		A semantic token carrying none of them must be registered in <see cref="CategorylessByDesign"/>.
 	/// </summary>
 	private static readonly string[] CategoryWords =
 	[
@@ -118,8 +114,8 @@ public class TokenNamingTests
 	];
 
 	/// <summary>
-	///		Structural tokens whose word after the category is not a surface family, with the
-	///		reason each is allowed. Exactly one today.
+	///		Structural tokens whose word after the category is not a surface family, with the reason each is allowed.
+	///		Exactly one today.
 	/// </summary>
 	private static readonly Dictionary<string, string> StructuralQualifierExceptions =
 		new(StringComparer.Ordinal)
@@ -131,10 +127,8 @@ public class TokenNamingTests
 		};
 
 	/// <summary>
-	///		Semantic tokens that deliberately carry no category word, with the reason each is
-	///		allowed. Two reasons only, and they are different reasons:
-	///		a ROLE HUE may paint a fill, a label or a stroke as the site requires, and a
-	///		SINGLE-PART ELEMENT has only one thing to paint.
+	///		Semantic tokens that deliberately carry no category word, with the reason each is allowed.
+	///		Two reasons only, and they are different reasons: a ROLE HUE may paint a fill, a label or a stroke as the site requires, and a SINGLE-PART ELEMENT has only one thing to paint.
 	/// </summary>
 	private static readonly Dictionary<string, string> CategorylessByDesign =
 		new(StringComparer.Ordinal)
@@ -183,21 +177,17 @@ public class TokenNamingTests
 
 	/// <summary>
 	///		Asserts that the file scan this class is built on reaches at least one dictionary.
-	///		<para>
-	///		Until T3 landed, the only thing standing between this class and passing while examining
-	///		nothing was an assertion inside <c>ThemeSource.ThemeFiles()</c> — an Arrange helper,
-	///		which reports a broken scan against whichever fact called it first and names the wrong
-	///		test. That assertion is gone, and contracts/anti-vacuity.md section 2 says the
-	///		protection MOVES to a named fact in the consuming file rather than disappearing. This
-	///		is that fact.
-	///		</para>
-	///		<para>
-	///		It asserts on <see cref="ScannedThemeFiles"/>, this class's own scan source, rather than
-	///		on <c>ThemeSource.ThemeFiles()</c> directly, so that redirecting the scan is a one-line
-	///		edit inside this file and the guard can be demonstrated red without touching a file this
-	///		task does not own.
-	///		</para>
 	/// </summary>
+	/// <remarks>
+	///		<para>
+	///		Until T3 landed, the only thing standing between this class and passing while examining nothing was an assertion inside <c>ThemeSource.ThemeFiles()</c> — an Arrange helper, which reports a broken scan against whichever fact called it first and names the wrong test.
+	///		That assertion is gone, and contracts/anti-vacuity.md section 2 says the protection MOVES to a named fact in the consuming file rather than disappearing.
+	///		This is that fact.
+	///		</para>
+	///		<para>
+	///		It asserts on <see cref="ScannedThemeFiles"/>, this class's own scan source, rather than on <c>ThemeSource.ThemeFiles()</c> directly, so that redirecting the scan is a one-line edit inside this file and the guard can be demonstrated red without touching a file this task does not own.
+	///		</para>
+	/// </remarks>
 	[Fact]
 	public void TheTokenNamingScanReachesAtLeastOneThemeDictionary()
 	{
@@ -209,16 +199,14 @@ public class TokenNamingTests
 	}
 
 	/// <summary>
-	///		Asserts that every colour token in Tokens.xaml parses under exactly one of the two
-	///		families, using only declared vocabulary.
-	///		<para>
-	///		This is the fact that fires when a token drifts into the other family's order. It was
-	///		proved by construction on 2026-08-07 by renaming <c>DmSurfaceTavern</c> to
-	///		<c>DmTavernSurface</c> in Tokens.xaml, reading the file back off disk to confirm the
-	///		edit had actually landed — a proof run earlier in this project passed because a CRLF
-	///		mismatch meant the violation was never written — and watching this fact report it.
-	///		</para>
+	///		Asserts that every colour token in Tokens.xaml parses under exactly one of the two families, using only declared vocabulary.
 	/// </summary>
+	/// <remarks>
+	///		<para>
+	///		This is the fact that fires when a token drifts into the other family's order.
+	///		It was proved by construction on 2026-08-07 by renaming <c>DmSurfaceTavern</c> to <c>DmTavernSurface</c> in Tokens.xaml, reading the file back off disk to confirm the edit had actually landed — a proof run earlier in this project passed because a CRLF mismatch meant the violation was never written — and watching this fact report it.
+	///		</para>
+	/// </remarks>
 	[Fact]
 	public void EveryColourTokenObeysTheNamingRule()
 	{
@@ -249,14 +237,13 @@ public class TokenNamingTests
 	}
 
 	/// <summary>
-	///		Asserts that both exception registers are exactly as long as they need to be — every
-	///		entry names a token that still exists AND still offends.
-	///		<para>
-	///		Both halves are checked, because a register that keeps entries for tokens which no
-	///		longer offend is how an exemption silently becomes a licence: the next token to be
-	///		given that name inherits an exemption nobody granted it.
-	///		</para>
+	///		Asserts that both exception registers are exactly as long as they need to be — every entry names a token that still exists AND still offends.
 	/// </summary>
+	/// <remarks>
+	///		<para>
+	///		Both halves are checked, because a register that keeps entries for tokens which no longer offend is how an exemption silently becomes a licence: the next token to be given that name inherits an exemption nobody granted it.
+	///		</para>
+	/// </remarks>
 	[Fact]
 	public void EveryRegisteredExceptionStillExistsAndStillOffends()
 	{
@@ -309,9 +296,7 @@ public class TokenNamingTests
 	}
 
 	/// <summary>
-	///		Asserts that every entry in both exception registers,
-	///		<see cref="StructuralQualifierExceptions"/> and <see cref="CategorylessByDesign"/>,
-	///		carries a non-blank reason.
+	///		Asserts that every entry in both exception registers, <see cref="StructuralQualifierExceptions"/> and <see cref="CategorylessByDesign"/>, carries a non-blank reason.
 	/// </summary>
 	[Fact]
 	public void EveryRegisteredExceptionStatesAReason()
@@ -327,9 +312,7 @@ public class TokenNamingTests
 	}
 
 	/// <summary>
-	///		Asserts that the colour-token scan
-	///		<see cref="EveryRegisteredExceptionStillExistsAndStillOffends"/> resolves both
-	///		registers against reaches at least one token.
+	///		Asserts that the colour-token scan <see cref="EveryRegisteredExceptionStillExistsAndStillOffends"/> resolves both registers against reaches at least one token.
 	/// </summary>
 	[Fact]
 	public void TheColourTokenScanReachesAtLeastOneToken()
@@ -346,17 +329,15 @@ public class TokenNamingTests
 	}
 
 	/// <summary>
-	///		Asserts that a keyed <c>Style</c> carries the <c>Style</c> suffix if and only if a
-	///		colour token of the same base name exists.
-	///		<para>
-	///		§5 of the design spec called <c>DmBorderTavernStyle</c> "the only style key with a
-	///		Style suffix" and asked for it to be renamed. It is not the only one —
-	///		<c>DmBorderParchmentStyle</c> has one too — and those two are exactly the two style
-	///		keys that would collide with a colour token without it. The suffix is doing real work,
-	///		so this fact holds it in BOTH directions: a colliding style must carry it, and a
-	///		non-colliding style must not.
-	///		</para>
+	///		Asserts that a keyed <c>Style</c> carries the <c>Style</c> suffix if and only if a colour token of the same base name exists.
 	/// </summary>
+	/// <remarks>
+	///		<para>
+	///		§5 of the design spec called <c>DmBorderTavernStyle</c> "the only style key with a Style suffix" and asked for it to be renamed.
+	///		It is not the only one — <c>DmBorderParchmentStyle</c> has one too — and those two are exactly the two style keys that would collide with a colour token without it.
+	///		The suffix is doing real work, so this fact holds it in BOTH directions: a colliding style must carry it, and a non-colliding style must not.
+	///		</para>
+	/// </remarks>
 	[Fact]
 	public void StyleKeysCarryTheStyleSuffixExactlyWhenTheyCollideWithAColour()
 	{
@@ -561,8 +542,7 @@ public class TokenNamingTests
 	}
 
 	/// <summary>
-	///		Returns the longest entry of <paramref name="candidates"/> that matches the words of
-	///		the key starting at <paramref name="index"/>, or <see langword="null"/> if none does.
+	///		Returns the longest entry of <paramref name="candidates"/> that matches the words of the key starting at <paramref name="index"/>, or <see langword="null"/> if none does.
 	///		Matching is on whole words, so "Save" does not match the "Saved" of DmSavedStampText.
 	/// </summary>
 	private static string? LongestMatch(
@@ -607,9 +587,8 @@ public class TokenNamingTests
 	}
 
 	/// <summary>
-	///		Splits a PascalCase name into words, dropping a leading <c>Dm</c> and a trailing
-	///		<c>Brush</c>. The brush aliases are colour tokens under another element name and obey
-	///		the same rule; the suffix says which element declares them, not what they are.
+	///		Splits a PascalCase name into words, dropping a leading <c>Dm</c> and a trailing <c>Brush</c>.
+	///		The brush aliases are colour tokens under another element name and obey the same rule; the suffix says which element declares them, not what they are.
 	/// </summary>
 	private static IReadOnlyList<string> Words(string name)
 	{
@@ -659,14 +638,14 @@ public class TokenNamingTests
 	}
 
 	/// <summary>
-	///		The theme dictionaries this class scans. Every fact in the class reads the markup
-	///		through this ONE member, so the class has a single scan source that
-	///		<see cref="TheTokenNamingScanReachesAtLeastOneThemeDictionary"/> can guard and that a
-	///		one-line edit here can redirect.
+	///		The theme dictionaries this class scans.
+	///		Every fact in the class reads the markup through this ONE member, so the class has a single scan source that <see cref="TheTokenNamingScanReachesAtLeastOneThemeDictionary"/> can guard and that a one-line edit here can redirect.
+	/// </summary>
+	/// <remarks>
 	///		<para>
 	///		Asserts nothing and may return an empty list: helpers return, tests assert.
 	///		</para>
-	/// </summary>
+	/// </remarks>
 	private static IReadOnlyList<string> ScannedThemeFiles()
 	{
 		return ThemeSource.ThemeFiles();
