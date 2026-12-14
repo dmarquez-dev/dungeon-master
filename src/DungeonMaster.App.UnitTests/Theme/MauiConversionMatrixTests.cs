@@ -76,7 +76,9 @@ public class MauiConversionMatrixTests
 	/// <summary>
 	///		Initializes a new instance of <see cref="MauiConversionMatrixTests"/>.
 	/// </summary>
-	/// <param name="fixture">The collection fixture.</param>
+	/// <param name="fixture">
+	///		The collection fixture.
+	/// </param>
 	public MauiConversionMatrixTests(AppFixture fixture)
 	{
 		_fixture = fixture;

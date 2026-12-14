@@ -43,9 +43,17 @@ internal sealed class FakeDispatcher : IDispatcher
 	/// <summary>
 	///		Refuses a delayed dispatch and says so by returning <see langword="false"/>.
 	/// </summary>
-	/// <param name="delay">The requested delay. Not honoured.</param>
-	/// <param name="action">The work. Never invoked.</param>
-	/// <returns>Always <see langword="false"/> — the work was not scheduled.</returns>
+	/// <param name="delay">
+	///		The requested delay.
+	///		Not honoured.
+	/// </param>
+	/// <param name="action">
+	///		The work.
+	///		Never invoked.
+	/// </param>
+	/// <returns>
+	///		Always <see langword="false"/> — the work was not scheduled.
+	/// </returns>
 	/// <remarks>
 	///		Running it inline would collapse the delay to zero, which is a different behaviour from
 	///		the one the caller asked for and a worse one to debug than a refusal: a long-press timer
