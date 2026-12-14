@@ -1,0 +1,53 @@
+{
+  "id": "20261214-1743-dungeonmaster-tests-summary-shape",
+  "name": "dungeonmaster-tests-summary-shape",
+  "scope": "standard",
+  "status": "WRAPPED",
+  "brief": "Bring every out-of-form <summary> in src/DungeonMaster.Tests into dotnet-format section 9 form, words unchanged: 367 elements in 62 files (the 345 out of form in 55 files and 22 in-form ones holding a two-sentence line), closing the backlog rows for the 325 two-sentence summary lines and the 345 DungeonMaster.Tests summaries. Also fix the 8 I1 description lines (DungeonMaster.Tests 4, App.UiTests 4), closing the App.UiTests I1 row and trimming the I1 row outside App.UiTests to its other 50 lines. Summaries become an opener, one sentence per two-tab /// line and a closer; <para> blocks inside a summary move into a <remarks> after it. Six parallel doc-only tasks split by folder (App/Theme across four) write the exact targets frozen in contract C1 with Edit only, each proven by the frozen summary_shape.py, sentence_lines.py and desc_shape.py instruments and must-fire controls on scratch copies. A seventh task verifies the tip: src census against a frozen expected file, no code or word change, a fresh Debug build with 0 warnings, every suite at 1065/238/152, and the documentation builds. The orchestrator checks the git numstat and that only /// lines changed.",
+  "integration": "pr",
+  "branchType": "docs",
+  "started": "2026-12-14T17:43:41Z",
+  "ended": "2026-12-14T19:33:15Z",
+  "parent": null,
+  "children": [],
+  "runs": [
+    {
+      "phase": "discuss",
+      "cc": "5780f6dd-dd4f-4751-bf72-e7c3f9b81366",
+      "sir": "1.0.62",
+      "started": "2026-12-14T17:43:41Z",
+      "ended": "2026-12-14T17:48:37Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "spec",
+      "cc": "78073841-e0d6-4609-9f0d-66b38362b39c",
+      "sir": "1.0.62",
+      "started": "2026-12-14T17:50:22Z",
+      "ended": "2026-12-14T18:29:41Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "implement",
+      "cc": "3fd65b2f-a060-4506-be7a-0d08cf2c7c89",
+      "sir": "1.0.62",
+      "started": "2026-12-14T18:31:23Z",
+      "ended": "2026-12-14T19:00:47Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "review",
+      "cc": "feab3db9-2bfd-4bbf-852b-8459218bb546",
+      "sir": "1.0.62",
+      "started": "2026-12-14T19:19:30Z",
+      "ended": "2026-12-14T19:33:15Z",
+      "outcome": "complete"
+    }
+  ],
+  "metrics": {
+    "userInteractions": 3,
+    "escalationsRaised": 1,
+    "reviewRounds": 0
+  },
+  "pushed": true
+}

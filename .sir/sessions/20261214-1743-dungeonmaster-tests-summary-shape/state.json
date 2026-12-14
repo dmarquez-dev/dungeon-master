@@ -1,0 +1,104 @@
+{
+  "session": "20261214-1743-dungeonmaster-tests-summary-shape",
+  "updatedAt": "2026-12-14T19:32:59Z",
+  "worktree": "C:/dm-wt/20261214-1743-dungeonmaster-tests-summary-shape",
+  "branch": "docs/dungeonmaster-tests-summary-shape",
+  "verification": [
+    {
+      "command": "dotnet build C:/dm-wt/20261214-1743-dungeonmaster-tests-summary-shape/src/DungeonMaster.sln",
+      "runnable": true,
+      "probe": "Build succeeded. 0 Warning(s) 0 Error(s), exit=0"
+    },
+    {
+      "command": "dotnet test C:/dm-wt/20261214-1743-dungeonmaster-tests-summary-shape/src/DungeonMaster.sln --no-build",
+      "runnable": true,
+      "probe": "Passed! App.UnitTests 238/238, DungeonMaster.Tests 1065/1065, App.Tests 152/152, exit=0"
+    },
+    {
+      "command": "dotnet build C:/dm-wt/20261214-1743-dungeonmaster-tests-summary-shape/src/DungeonMaster.App.UiTests/DungeonMaster.App.UiTests.csproj",
+      "runnable": true,
+      "probe": "Build succeeded. 0 Warning(s) 0 Error(s), exit=0 (App.UiTests is not in DungeonMaster.sln; its Appium tests are not run)"
+    },
+    {
+      "command": "dotnet build C:/dm-wt/20261214-1743-dungeonmaster-tests-summary-shape/src/DungeonMaster.Tests/DungeonMaster.Tests.csproj --no-incremental -p:GenerateDocumentationFile=true -p:TreatWarningsAsErrors=false",
+      "runnable": true,
+      "probe": "exit=0; doc_diag.py last line TOTAL LINES=1042 NON1591=0 APPSRC1591=0 APPCS1570=0"
+    },
+    {
+      "command": "dotnet build C:/dm-wt/20261214-1743-dungeonmaster-tests-summary-shape/src/DungeonMaster.App.UiTests/DungeonMaster.App.UiTests.csproj --no-incremental -p:GenerateDocumentationFile=true -p:TreatWarningsAsErrors=false",
+      "runnable": true,
+      "probe": "exit=0; doc_diag.py last line TOTAL LINES=48 NON1591=0 APPSRC1591=0 APPCS1570=0; git status --short printed nothing after all five probes"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T1",
+      "status": "done",
+      "model": "opus",
+      "startRef": "52af12ff9b0149b9cc600521b7bc8d5f964ad0bc",
+      "revisionRounds": 0,
+      "commit": "a356d590ca62266bf47657d1ceb8aa911d5416bf"
+    },
+    {
+      "id": "T2",
+      "status": "done",
+      "model": "opus",
+      "startRef": "52af12ff9b0149b9cc600521b7bc8d5f964ad0bc",
+      "revisionRounds": 0,
+      "commit": "d3c8622309a94ab20e3eb697a0ffe78e13b56917"
+    },
+    {
+      "id": "T3",
+      "status": "done",
+      "model": "opus",
+      "startRef": "52af12ff9b0149b9cc600521b7bc8d5f964ad0bc",
+      "revisionRounds": 0,
+      "commit": "9a4f7b4bc4c5b7963b59c52c9e5479424baf4d0b"
+    },
+    {
+      "id": "T4",
+      "status": "done",
+      "model": "opus",
+      "startRef": "52af12ff9b0149b9cc600521b7bc8d5f964ad0bc",
+      "revisionRounds": 0,
+      "commit": "cfa5a82acfc8aed6f214a3b71ae2e85a28486720"
+    },
+    {
+      "id": "T5",
+      "status": "done",
+      "model": "opus",
+      "startRef": "52af12ff9b0149b9cc600521b7bc8d5f964ad0bc",
+      "revisionRounds": 0,
+      "commit": "660f8acb1f2a30bbeada0729d2d858f1cf94f314"
+    },
+    {
+      "id": "T6",
+      "status": "done",
+      "model": "opus",
+      "startRef": "52af12ff9b0149b9cc600521b7bc8d5f964ad0bc",
+      "revisionRounds": 0,
+      "commit": "7f402b0c70e58d24a4778e7b3e92c31e15a4348a"
+    },
+    {
+      "id": "T7",
+      "status": "done",
+      "model": "opus",
+      "startRef": "7f402b0c70e58d24a4778e7b3e92c31e15a4348a",
+      "revisionRounds": 0
+    }
+  ],
+  "escalations": [
+    {
+      "id": "E1",
+      "question": "Which slice of the DungeonMaster.Tests summary-shape and I1 backlog rows (.sir/backlog.md lines 41, 43, 44 and 45) does this session take?",
+      "reason": "ambiguous",
+      "resolved": true,
+      "answer": "Summaries + 8 I1 lines (the recommended option): all 345 out-of-form <summary> elements in DungeonMaster.Tests (55 files) including its 325 two-sentence summary lines, plus the 8 I1 description lines in DungeonMaster.Tests (4) and App.UiTests (4). Asked at Gate 1 in the discuss phase (discussion.md D2, log.md ESCALATE E1 and GATE 1 lines); carried into state.json at spec setup per .sir/lessons.md line 78."
+    }
+  ],
+  "metrics": {
+    "userInteractions": 3,
+    "escalationsRaised": 1,
+    "reviewRounds": 0
+  }
+}

@@ -1,0 +1,3 @@
+Infrastructure/Persistence/Configurations/CanvasPointGuardMaterializationTests.cs ONESPACE=0 I1=0 DESC=5 DTAB=0 DEND=0 DMID=0
+Infrastructure/Persistence/Configurations/CanvasPointNonFinitePersistenceTests.cs ONESPACE=0 I1=0 DESC=23 DTAB=0 DEND=4 DMID=0
+TOTAL FILES=2 ONESPACE=0 I1=0 DESC=28 DTAB=0 DEND=4 DMID=0 FILESOUT=1
