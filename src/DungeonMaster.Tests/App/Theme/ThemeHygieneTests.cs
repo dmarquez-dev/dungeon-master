@@ -8,39 +8,36 @@ namespace DungeonMaster.Tests.App.Theme;
 
 /// <summary>
 ///		Ratchet guarding the migration of application source onto the theme dictionaries.
-///		Every file that still carries a raw colour, font size or font family is named in
-///		<see cref="PendingMigration"/>; removing an entry makes these facts fail until the
-///		file is migrated.
+///		Every file that still carries a raw colour, font size or font family is named in <see cref="PendingMigration"/>; removing an entry makes these facts fail until the file is migrated.
+/// </summary>
+/// <remarks>
 ///		<para>
 ///		THE TWO HALVES OF EVERY FACT READ DIFFERENT MODELS, AND THAT SPLIT IS THE BOUNDARY.
-///		The <c>*.xaml</c> half reads <c>ThemeSource.AppDocuments()</c> — the parsed
-///		<c>XDocument</c> tree — because contracts/theme-source.md section 3.5 measured the two
-///		readers against ten synthetic cases and found the object model loses nothing a raw-text
-///		scan catches, and catches one case the raw pattern misses (a hex literal split by a
-///		character entity). The <c>*.cs</c> half stays a raw-text scan because
-///		<c>XDocument</c> cannot parse C#. That is definitional, not a preference.
+///		The <c>*.xaml</c> half reads <c>ThemeSource.AppDocuments()</c> — the parsed <c>XDocument</c> tree — because contracts/theme-source.md section 3.5 measured the two readers against ten synthetic cases and found the object model loses nothing a raw-text scan catches, and catches one case the raw pattern misses (a hex literal split by a character entity).
+///		The <c>*.cs</c> half stays a raw-text scan because <c>XDocument</c> cannot parse C#.
+///		That is definitional, not a preference.
 ///		</para>
-/// </summary>
+/// </remarks>
 public class ThemeHygieneTests
 {
 	/// <summary>
 	///		The XAML property whose bare numeric value this ratchet forbids.
+	/// </summary>
+	/// <remarks>
 	///		<para>
-	///		Matched as an ATTRIBUTE NAME on the parsed tree rather than as the text
-	///		<c>FontSize="</c>. The raw-text form needed a <c>(?&lt;![A-Za-z])</c> lookbehind to
-	///		stop it matching DmDivider's <c>IconFontSize</c> bindable property; an exact name
-	///		comparison cannot make that mistake in the first place.
+	///		Matched as an ATTRIBUTE NAME on the parsed tree rather than as the text <c>FontSize="</c>.
+	///		The raw-text form needed a <c>(?&lt;![A-Za-z])</c> lookbehind to stop it matching DmDivider's <c>IconFontSize</c> bindable property; an exact name comparison cannot make that mistake in the first place.
 	///		</para>
 	///		<para>
 	///		It is matched in three forms: as an attribute name, as the <c>Property</c> of a <c>Setter</c> whose <c>Value</c> attribute is bare, and as the <c>Property</c> of a <c>Setter</c> whose <c>&lt;Setter.Value&gt;</c> element's text is bare.
 	///		All three forms use the same <see cref="IsProperty"/> comparison, so <c>IconFontSize</c> is outside the reach of each.
 	///		</para>
-	/// </summary>
+	/// </remarks>
 	private const string FontSizeProperty = "FontSize";
 
 	/// <summary>
-	///		The XAML property whose bare font-family name this ratchet forbids. See
-	///		<see cref="FontSizeProperty"/> for why this is a name rather than a pattern.
+	///		The XAML property whose bare font-family name this ratchet forbids.
+	///		See <see cref="FontSizeProperty"/> for why this is a name rather than a pattern.
 	///		It is matched in the same three forms: as an attribute name, and as a <c>Setter</c>'s <c>Property</c> with its value in the <c>Value</c> attribute or in a <c>&lt;Setter.Value&gt;</c> element.
 	/// </summary>
 	private const string FontFamilyProperty = "FontFamily";
@@ -93,36 +90,31 @@ public class ThemeHygieneTests
 			RegexOptions.Compiled);
 
 	/// <summary>
-	///		Files not yet migrated onto the theme system. THE MIGRATION IS COMPLETE and this set
-	///		is empty: every colour, font size, font family and theme key in the application
-	///		resolves from Resources/Theme. It stays here as the ratchet's escape hatch — if a new
-	///		file has to carry a literal for a while, name it here and the facts below go green
-	///		again, but an entry that stops offending is itself a failure, so nothing can be
-	///		parked and forgotten.
-	///
+	///		Files not yet migrated onto the theme system.
+	///		THE MIGRATION IS COMPLETE and this set is empty: every colour, font size, font family and theme key in the application resolves from Resources/Theme.
+	///		It stays here as the ratchet's escape hatch — if a new file has to carry a literal for a while, name it here and the facts below go green again, but an entry that stops offending is itself a failure, so nothing can be parked and forgotten.
+	/// </summary>
+	/// <remarks>
 	///		TWO FILES SURVIVE BY DESIGN, and neither is reachable by these patterns:
 	///
-	///		  Controls\DmDivider\DmDivider.xaml.cs        IconFontSize default 16.0
-	///		  Controls\DmInlineEditor\DmInlineEditor.xaml.cs  FontSize 18.0, FontFamily "EBGaramondRegular"
+	///		Controls\DmDivider\DmDivider.xaml.cs        IconFontSize default 16.0
+	///		Controls\DmInlineEditor\DmInlineEditor.xaml.cs  FontSize 18.0, FontFamily "EBGaramondRegular"
 	///
-	///		A BindableProperty default is evaluated in a static field initialiser, which runs at
-	///		type-initialisation time and can precede Application.Current.Resources — so it cannot
-	///		read DmTheme without throwing. They are declared positionally
-	///		(<c>typeof(DmDivider), 16.0</c>), not as an assignment, so the two C# patterns above
-	///		never see them. BindablePropertyDefaultsMatchTokensTests compares each against the
-	///		token it mirrors instead, which is the guard that actually fits their shape.
-	/// </summary>
+	///		A BindableProperty default is evaluated in a static field initialiser, which runs at type-initialisation time and can precede Application.Current.Resources — so it cannot read DmTheme without throwing.
+	///		They are declared positionally (<c>typeof(DmDivider), 16.0</c>), not as an assignment, so the two C# patterns above never see them.
+	///		BindablePropertyDefaultsMatchTokensTests compares each against the token it mirrors instead, which is the guard that actually fits their shape.
+	/// </remarks>
 	private static readonly HashSet<string> PendingMigration = new(StringComparer.OrdinalIgnoreCase);
 
 	/// <summary>
 	///		Asserts that the markup half of every hygiene fact reaches application sources at all.
-	///		<para>
-	///		This assertion used to live inside <c>Offenders(...)</c>, which meant a scan that had
-	///		stopped reaching anything was reported against whichever fact happened to call the
-	///		helper first. It is a named fact of its own so the failure names its own cause;
-	///		contracts/anti-vacuity.md section 2 is the rule.
-	///		</para>
 	/// </summary>
+	/// <remarks>
+	///		<para>
+	///		This assertion used to live inside <c>Offenders(...)</c>, which meant a scan that had stopped reaching anything was reported against whichever fact happened to call the helper first.
+	///		It is a named fact of its own so the failure names its own cause; contracts/anti-vacuity.md section 2 is the rule.
+	///		</para>
+	/// </remarks>
 	[Fact]
 	public void TheHygieneXamlScanReachesAtLeastOneApplicationSource()
 	{
@@ -133,8 +125,8 @@ public class ThemeHygieneTests
 	}
 
 	/// <summary>
-	///		Asserts that the code-behind half of every hygiene fact reaches application sources at
-	///		all. See <see cref="TheHygieneXamlScanReachesAtLeastOneApplicationSource"/>.
+	///		Asserts that the code-behind half of every hygiene fact reaches application sources at all.
+	///		See <see cref="TheHygieneXamlScanReachesAtLeastOneApplicationSource"/>.
 	/// </summary>
 	[Fact]
 	public void TheHygieneCSharpScanReachesAtLeastOneApplicationSource()
@@ -158,8 +150,7 @@ public class ThemeHygieneTests
 	}
 
 	/// <summary>
-	///		Asserts that numeric font sizes appear only in the theme dictionaries, in markup and
-	///		in code-behind alike.
+	///		Asserts that numeric font sizes appear only in the theme dictionaries, in markup and in code-behind alike.
 	///		In markup it reads three forms: the attribute form, the <c>Setter</c> <c>Value</c> attribute form and the <c>&lt;Setter.Value&gt;</c> element form.
 	/// </summary>
 	[Fact]
@@ -175,8 +166,7 @@ public class ThemeHygieneTests
 	}
 
 	/// <summary>
-	///		Asserts that font family names appear only in the theme dictionaries, in markup and
-	///		in code-behind alike.
+	///		Asserts that font family names appear only in the theme dictionaries, in markup and in code-behind alike.
 	///		In markup it reads three forms: the attribute form, the <c>Setter</c> <c>Value</c> attribute form and the <c>&lt;Setter.Value&gt;</c> element form.
 	/// </summary>
 	[Fact]
@@ -347,10 +337,8 @@ public class ThemeHygieneTests
 	}
 
 	/// <summary>
-	///		Asserts that no migrated file still references a legacy <c>DM</c>-prefixed key from
-	///		<c>Resources/Styles/Colors.xaml</c>, which Task 10 deleted. Migrating a file means
-	///		moving it onto the <c>Dm</c>-prefixed tokens in <c>Resources/Theme/Tokens.xaml</c>,
-	///		not merely off raw literals.
+	///		Asserts that no migrated file still references a legacy <c>DM</c>-prefixed key from <c>Resources/Styles/Colors.xaml</c>, which Task 10 deleted.
+	///		Migrating a file means moving it onto the <c>Dm</c>-prefixed tokens in <c>Resources/Theme/Tokens.xaml</c>, not merely off raw literals.
 	/// </summary>
 	[Fact]
 	public void NoLegacyThemeKeyReferencesOutsideThePendingMigrationSet()
@@ -361,28 +349,23 @@ public class ThemeHygieneTests
 	}
 
 	/// <summary>
-	///		Asserts that every allow-listed path names a file that exists and still carries at
-	///		least one of the literals the three facts above forbid. Without this the ratchet is
-	///		not self-checking as it shrinks: a stale or mistyped entry exempts nothing, and a
-	///		migration task can "remove its entry" and see green because the entry never bit.
-	///		<para>
-	///		THIS FACT IS VACUOUS TODAY AND THAT IS THE POINT. <see cref="PendingMigration"/> is
-	///		empty because the migration finished, so there is nothing to check and the loop below
-	///		runs zero times. It is NOT dead code: it is a self-arming ratchet that starts checking
-	///		the moment somebody adds the first new entry, which is exactly when it is needed and
-	///		exactly when nobody would think to write it. Deleting it because "it asserts nothing"
-	///		removes the guard from every future allow-list entry.
-	///		</para>
-	///		<para>
-	///		THE DISPLAY NAME IS THE REMEDY, NOT THIS COMMENT. A reader of a test REPORT sees only
-	///		a green line, and a green line from a loop that ran zero times looks exactly like a
-	///		green line from a scan that has silently stopped reaching anything. The display name
-	///		states the condition in the report itself, so the two can be told apart without
-	///		opening this file. It must NOT acquire an Assert.NotEmpty on
-	///		<see cref="PendingMigration"/>: that would turn a ratchet which is correct while empty
-	///		into a test that cannot pass.
-	///		</para>
+	///		Asserts that every allow-listed path names a file that exists and still carries at least one of the literals the three facts above forbid.
+	///		Without this the ratchet is not self-checking as it shrinks: a stale or mistyped entry exempts nothing, and a migration task can "remove its entry" and see green because the entry never bit.
 	/// </summary>
+	/// <remarks>
+	///		<para>
+	///		THIS FACT IS VACUOUS TODAY AND THAT IS THE POINT.
+	///		<see cref="PendingMigration"/> is empty because the migration finished, so there is nothing to check and the loop below runs zero times.
+	///		It is NOT dead code: it is a self-arming ratchet that starts checking the moment somebody adds the first new entry, which is exactly when it is needed and exactly when nobody would think to write it.
+	///		Deleting it because "it asserts nothing" removes the guard from every future allow-list entry.
+	///		</para>
+	///		<para>
+	///		THE DISPLAY NAME IS THE REMEDY, NOT THIS COMMENT.
+	///		A reader of a test REPORT sees only a green line, and a green line from a loop that ran zero times looks exactly like a green line from a scan that has silently stopped reaching anything.
+	///		The display name states the condition in the report itself, so the two can be told apart without opening this file.
+	///		It must NOT acquire an Assert.NotEmpty on <see cref="PendingMigration"/>: that would turn a ratchet which is correct while empty into a test that cannot pass.
+	///		</para>
+	/// </remarks>
 	[Fact(DisplayName = "Every allow-listed file exists and still offends "
 		+ "(intentionally inert while PendingMigration is empty)")]
 	public void EveryAllowListedFileExistsAndStillOffends()
@@ -466,9 +449,7 @@ public class ThemeHygieneTests
 	}
 
 	/// <summary>
-	///		The parsed markup this class examines: every application document except the theme
-	///		dictionaries themselves, which are where the literals are DECLARED, and except
-	///		anything the allow list exempts.
+	///		The parsed markup this class examines: every application document except the theme dictionaries themselves, which are where the literals are DECLARED, and except anything the allow list exempts.
 	/// </summary>
 	private static IReadOnlyList<ThemeDocument> ScannedXamlDocuments()
 	{
@@ -487,8 +468,8 @@ public class ThemeHygieneTests
 	}
 
 	/// <summary>
-	///		The code-behind this class examines, as paths relative to the application project
-	///		root. There is no object model to read these with; see the class remarks.
+	///		The code-behind this class examines, as paths relative to the application project root.
+	///		There is no object model to read these with; see the class remarks.
 	/// </summary>
 	private static IReadOnlyList<string> ScannedCSharpFiles()
 	{
@@ -510,8 +491,7 @@ public class ThemeHygieneTests
 	}
 
 	/// <summary>
-	///		Applies a pattern to the TEXT the parser yields — attribute values, element text,
-	///		comments and processing-instruction data — rather than to the file's bytes.
+	///		Applies a pattern to the TEXT the parser yields — attribute values, element text, comments and processing-instruction data — rather than to the file's bytes.
 	/// </summary>
 	/// <param name="pattern">
 	///		The pattern to apply.
@@ -713,8 +693,8 @@ public class ThemeHygieneTests
 	}
 
 	/// <summary>
-	///		Every piece of text the parser exposes, with the line it starts on. This is the walk
-	///		contracts/theme-source.md section 3.5 measured against the raw-text scan.
+	///		Every piece of text the parser exposes, with the line it starts on.
+	///		This is the walk contracts/theme-source.md section 3.5 measured against the raw-text scan.
 	/// </summary>
 	/// <param name="document">
 	///		The parsed document to read.
@@ -798,9 +778,8 @@ public class ThemeHygieneTests
 	}
 
 	/// <summary>
-	///		The line a match falls on, counted from the line the containing node starts on. A
-	///		comment or a text node can span lines, so the node's own line is a floor rather than
-	///		the answer.
+	///		The line a match falls on, counted from the line the containing node starts on.
+	///		A comment or a text node can span lines, so the node's own line is a floor rather than the answer.
 	/// </summary>
 	/// <param name="scanned">
 	///		The scanned text and the line it starts on.

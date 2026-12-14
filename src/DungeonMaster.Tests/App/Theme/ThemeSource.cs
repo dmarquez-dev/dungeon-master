@@ -53,22 +53,19 @@ public sealed record KeyedElement(
 
 /// <summary>
 ///		Shared scanning primitives for the theme facts.
-///		The patterns and file scans here were duplicated across five test classes; a divergence
-///		between two copies is invisible until one of them silently stops matching, which is the
-///		failure mode this whole suite exists to prevent.
-///		<para>
-///		Nothing in this class asserts. A helper that asserts reports a broken scan against
-///		whichever test happened to call it first, which names the wrong test; every scan here has
-///		a named guard fact of its own in <c>ThemeSourceScanGuardTests</c> instead. The three token
-///		readers cannot express "found nothing" in their return type, so they throw the typed
-///		<see cref="ThemeTokenNotFoundException"/>, which names its own cause.
-///		</para>
+///		The patterns and file scans here were duplicated across five test classes; a divergence between two copies is invisible until one of them silently stops matching, which is the failure mode this whole suite exists to prevent.
 /// </summary>
+/// <remarks>
+///		<para>
+///		Nothing in this class asserts.
+///		A helper that asserts reports a broken scan against whichever test happened to call it first, which names the wrong test; every scan here has a named guard fact of its own in <c>ThemeSourceScanGuardTests</c> instead.
+///		The three token readers cannot express "found nothing" in their return type, so they throw the typed <see cref="ThemeTokenNotFoundException"/>, which names its own cause.
+///		</para>
+/// </remarks>
 internal static class ThemeSource
 {
 	/// <summary>
-	///		The MAUI default XML namespace, the one every MAUI element in the application's XAML
-	///		is declared in.
+	///		The MAUI default XML namespace, the one every MAUI element in the application's XAML is declared in.
 	/// </summary>
 	public const string MauiNamespace = "http://schemas.microsoft.com/dotnet/2021/maui";
 
@@ -92,8 +89,7 @@ internal static class ThemeSource
 
 	/// <summary>
 	///		Matches an XML comment, including one spanning lines.
-	///		The theme dictionaries carry long prose comments that name properties and elements;
-	///		a scan that does not strip them reads the prose as markup.
+	///		The theme dictionaries carry long prose comments that name properties and elements; a scan that does not strip them reads the prose as markup.
 	/// </summary>
 	public static readonly Regex XmlCommentPattern =
 		new(
@@ -102,26 +98,21 @@ internal static class ThemeSource
 
 	/// <summary>
 	///		Matches a C# single-line comment, ANCHORED to the start of its line.
-	///		<para>
-	///		The anchor is the whole reason this member exists in one place. Two copies of this
-	///		pattern had drifted apart — <c>ThemeDictionaryTests.CSharpLineCommentPattern</c> was
-	///		unanchored (<c>//.*$</c>) and <c>ThemeTokenParityTests.CommentLine</c> was anchored —
-	///		and <c>GeometryScaleTests.WholeLineCommentPattern</c> records why the anchored form is
-	///		the correct one: an unanchored <c>//</c> strips from the "//" inside
-	///		"ms-appx:///…" and every other URL, erasing the rest of a real line of code. The
-	///		shared helper therefore adopts the anchored form, and a consumer that believes the
-	///		anchored form is wrong for its case escalates rather than re-declaring a local
-	///		pattern.
-	///		</para>
 	/// </summary>
+	/// <remarks>
+	///		<para>
+	///		The anchor is the whole reason this member exists in one place.
+	///		Two copies of this pattern had drifted apart — <c>ThemeDictionaryTests.CSharpLineCommentPattern</c> was unanchored (<c>//.*$</c>) and <c>ThemeTokenParityTests.CommentLine</c> was anchored — and <c>GeometryScaleTests.WholeLineCommentPattern</c> records why the anchored form is the correct one: an unanchored <c>//</c> strips from the "//" inside "ms-appx:///…" and every other URL, erasing the rest of a real line of code.
+	///		The shared helper therefore adopts the anchored form, and a consumer that believes the anchored form is wrong for its case escalates rather than re-declaring a local pattern.
+	///		</para>
+	/// </remarks>
 	private static readonly Regex CSharpLineCommentPattern =
 		new(
 			@"^[ \t]*(?<comment>//[^\r\n]*)",
 			RegexOptions.Compiled | RegexOptions.Multiline);
 
 	/// <summary>
-	///		Matches an XML numeric character reference in either the decimal (<c>&amp;#8592;</c>)
-	///		or the hexadecimal (<c>&amp;#x2190;</c>) form.
+	///		Matches an XML numeric character reference in either the decimal (<c>&amp;#8592;</c>) or the hexadecimal (<c>&amp;#x2190;</c>) form.
 	/// </summary>
 	private static readonly Regex CharacterEntityPattern =
 		new(
@@ -129,14 +120,9 @@ internal static class ThemeSource
 			RegexOptions.Compiled);
 
 	/// <summary>
-	///		Matches a Dm- or DM-prefixed string literal in C# SOURCE TEXT. This is the one
-	///		regular expression in this reference scan and it is never matched against XAML:
-	///		<c>XDocument</c> cannot parse C#, which is the boundary
-	///		<c>contracts/theme-source.md</c> section 3.5 draws. Code-behind resolves some theme
-	///		colours through <c>Application.Current.Resources[…]</c>, where the key is a plain
-	///		string; XAML-only scanning cannot see those, and a stale key there is invisible until
-	///		it throws at render time — <c>NotebookView.RibbonBrush</c> carried "DMRibbonRead"
-	///		inside a ternary through the whole of Task 5's migration for exactly that reason.
+	///		Matches a Dm- or DM-prefixed string literal in C# SOURCE TEXT.
+	///		This is the one regular expression in this reference scan and it is never matched against XAML: <c>XDocument</c> cannot parse C#, which is the boundary <c>contracts/theme-source.md</c> section 3.5 draws.
+	///		Code-behind resolves some theme colours through <c>Application.Current.Resources[…]</c>, where the key is a plain string; XAML-only scanning cannot see those, and a stale key there is invisible until it throws at render time — <c>NotebookView.RibbonBrush</c> carried "DMRibbonRead" inside a ternary through the whole of Task 5's migration for exactly that reason.
 	/// </summary>
 	private static readonly Regex CSharpKeyLiteralPattern =
 		new(
@@ -153,8 +139,7 @@ internal static class ThemeSource
 
 	/// <summary>
 	///		Every document parsed so far in this process, keyed by absolute path.
-	///		<c>ThemeDocuments</c> and <c>AppDocuments</c> share it, so a file under
-	///		Resources/Theme is read and parsed once and is the SAME instance in both.
+	///		<c>ThemeDocuments</c> and <c>AppDocuments</c> share it, so a file under Resources/Theme is read and parsed once and is the SAME instance in both.
 	/// </summary>
 	private static readonly ConcurrentDictionary<string, ThemeDocument> DocumentCache =
 		new(StringComparer.Ordinal);
@@ -170,14 +155,14 @@ internal static class ThemeSource
 
 	/// <summary>
 	///		Returns every dictionary under Resources/Theme, at any depth.
-	///		<c>AllDirectories</c> is deliberate: a file in a subdirectory used to be exempt from
-	///		every hygiene pattern AND invisible to every definition scan AND invisible to the
-	///		merge guard, which is the widest blind spot this suite ever had.
-	///		<para>
-	///		Asserts nothing, and may return an empty list. The guard that used to live here is
-	///		<c>ThemeSourceScanGuardTests.TheThemeFileScanReachesAtLeastOneDictionary</c>.
-	///		</para>
+	///		<c>AllDirectories</c> is deliberate: a file in a subdirectory used to be exempt from every hygiene pattern AND invisible to every definition scan AND invisible to the merge guard, which is the widest blind spot this suite ever had.
 	/// </summary>
+	/// <remarks>
+	///		<para>
+	///		Asserts nothing, and may return an empty list.
+	///		The guard that used to live here is <c>ThemeSourceScanGuardTests.TheThemeFileScanReachesAtLeastOneDictionary</c>.
+	///		</para>
+	/// </remarks>
 	public static IReadOnlyList<string> ThemeFiles()
 	{
 		return Directory
@@ -193,9 +178,7 @@ internal static class ThemeSource
 	}
 
 	/// <summary>
-	///		Returns the path of each theme dictionary relative to the application project root,
-	///		using forward slashes so it can be compared directly against an
-	///		<c>App.xaml</c> <c>Source=</c> attribute.
+	///		Returns the path of each theme dictionary relative to the application project root, using forward slashes so it can be compared directly against an <c>App.xaml</c> <c>Source=</c> attribute.
 	/// </summary>
 	public static IReadOnlyList<string> ThemeFileSources()
 	{
@@ -213,7 +196,8 @@ internal static class ThemeSource
 
 	/// <summary>
 	///		Returns every dictionary under Resources/Theme, parsed, at most once per process.
-	///		Ordinal-ascending by path. Empty when the directory holds no <c>.xaml</c>.
+	///		Ordinal-ascending by path.
+	///		Empty when the directory holds no <c>.xaml</c>.
 	///		Asserts nothing.
 	/// </summary>
 	public static IReadOnlyList<ThemeDocument> ThemeDocuments()
@@ -224,11 +208,11 @@ internal static class ThemeSource
 	}
 
 	/// <summary>
-	///		Returns every <c>.xaml</c> file under the application project root, parsed, at most
-	///		once per process. This is the WHOLE application tree, not only Resources/Theme;
-	///		<see cref="ThemeDocuments"/> is its Resources/Theme subset and shares its cache, so a
-	///		theme dictionary is the same instance in both. Ordinal-ascending by path. Empty when
-	///		nothing matches. Asserts nothing.
+	///		Returns every <c>.xaml</c> file under the application project root, parsed, at most once per process.
+	///		This is the WHOLE application tree, not only Resources/Theme; <see cref="ThemeDocuments"/> is its Resources/Theme subset and shares its cache, so a theme dictionary is the same instance in both.
+	///		Ordinal-ascending by path.
+	///		Empty when nothing matches.
+	///		Asserts nothing.
 	/// </summary>
 	public static IReadOnlyList<ThemeDocument> AppDocuments()
 	{
@@ -239,13 +223,13 @@ internal static class ThemeSource
 	}
 
 	/// <summary>
-	///		Returns every <c>x:Key</c>-bearing element in the theme dictionaries, in ordinal path
-	///		order and, within a document, in document order.
-	///		<para>
-	///		A duplicate key is a fact for a consumer to report, so this returns EVERY declaration
-	///		rather than a dictionary in which a later one silently wins.
-	///		</para>
+	///		Returns every <c>x:Key</c>-bearing element in the theme dictionaries, in ordinal path order and, within a document, in document order.
 	/// </summary>
+	/// <remarks>
+	///		<para>
+	///		A duplicate key is a fact for a consumer to report, so this returns EVERY declaration rather than a dictionary in which a later one silently wins.
+	///		</para>
+	/// </remarks>
 	public static IReadOnlyList<KeyedElement> KeyedElements()
 	{
 		return ThemeDocuments()
@@ -266,11 +250,8 @@ internal static class ThemeSource
 	}
 
 	/// <summary>
-	///		Returns the element name with its XAML prefix restored, so <c>x:Int32</c> is
-	///		distinguishable from a hypothetical <c>Int32</c> in the default MAUI namespace.
-	///		This is the spelling <c>DmThemeKeysResolveTests.ExpectedDeclaringElement</c> already
-	///		uses as its values, so a consumer compares against its existing table without a
-	///		translation layer.
+	///		Returns the element name with its XAML prefix restored, so <c>x:Int32</c> is distinguishable from a hypothetical <c>Int32</c> in the default MAUI namespace.
+	///		This is the spelling <c>DmThemeKeysResolveTests.ExpectedDeclaringElement</c> already uses as its values, so a consumer compares against its existing table without a translation layer.
 	/// </summary>
 	/// <param name="name">
 	///		The element name to qualify.
@@ -283,17 +264,15 @@ internal static class ThemeSource
 	}
 
 	/// <summary>
-	///		Returns true exactly when the supplied element is the named element in the MAUI
-	///		default namespace, <see cref="MauiNamespace"/>, whatever prefix (or none) the document
-	///		used to bind it. The same local name in any other namespace — a <c>clr-namespace:</c>
-	///		namespace, the XAML language namespace, or none — is not a match. The comparison is
-	///		ordinal and case-sensitive on both namespace and local name.
-	///		<para>
-	///		Unlike <see cref="QualifiedElementName(XName)"/>, which strips every namespace but the
-	///		XAML language one, this tells a MAUI element from a same-named element declared in
-	///		any other namespace.
-	///		</para>
+	///		Returns true exactly when the supplied element is the named element in the MAUI default namespace, <see cref="MauiNamespace"/>, whatever prefix (or none) the document used to bind it.
+	///		The same local name in any other namespace — a <c>clr-namespace:</c> namespace, the XAML language namespace, or none — is not a match.
+	///		The comparison is ordinal and case-sensitive on both namespace and local name.
 	/// </summary>
+	/// <remarks>
+	///		<para>
+	///		Unlike <see cref="QualifiedElementName(XName)"/>, which strips every namespace but the XAML language one, this tells a MAUI element from a same-named element declared in any other namespace.
+	///		</para>
+	/// </remarks>
 	/// <param name="element">
 	///		The element to test.
 	/// </param>
@@ -344,14 +323,14 @@ internal static class ThemeSource
 
 	/// <summary>
 	///		Returns the value of an <c>x:Int32</c> token declared in the named dictionary.
-	///		<para>
-	///		Separate from <see cref="DoubleToken"/> on purpose. Both would happily parse "3",
-	///		so a single lenient reader that accepted either element would keep passing through
-	///		exactly the retype that broke the radius tokens — and the declaring element is the
-	///		thing that decides whether the token binds at all. A key declared as an
-	///		<c>x:Double</c> therefore throws here rather than parsing.
-	///		</para>
 	/// </summary>
+	/// <remarks>
+	///		<para>
+	///		Separate from <see cref="DoubleToken"/> on purpose.
+	///		Both would happily parse "3", so a single lenient reader that accepted either element would keep passing through exactly the retype that broke the radius tokens — and the declaring element is the thing that decides whether the token binds at all.
+	///		A key declared as an <c>x:Double</c> therefore throws here rather than parsing.
+	///		</para>
+	/// </remarks>
 	/// <param name="fileName">
 	///		The declaring dictionary's file name, for example "Tokens.xaml".
 	/// </param>
@@ -396,15 +375,14 @@ internal static class ThemeSource
 	}
 
 	/// <summary>
-	///		Replaces every character of every XML comment with a space, PRESERVING newlines and
-	///		therefore every character offset in the rest of the text.
-	///		<para>
-	///		It does not delete. A caller may take an index into the blanked string and pass it
-	///		to <see cref="LineNumber"/> to get the line number in the original file;
-	///		<c>LineNumber</c> is meaningless against a shortened string, and deleting comments
-	///		shifted every reported offender's line.
-	///		</para>
+	///		Replaces every character of every XML comment with a space, PRESERVING newlines and therefore every character offset in the rest of the text.
 	/// </summary>
+	/// <remarks>
+	///		<para>
+	///		It does not delete.
+	///		A caller may take an index into the blanked string and pass it to <see cref="LineNumber"/> to get the line number in the original file; <c>LineNumber</c> is meaningless against a shortened string, and deleting comments shifted every reported offender's line.
+	///		</para>
+	/// </remarks>
 	/// <param name="xaml">
 	///		The XAML text to blank.
 	/// </param>
@@ -417,14 +395,14 @@ internal static class ThemeSource
 	}
 
 	/// <summary>
-	///		Replaces every character of every C# single-line comment with a space, PRESERVING
-	///		newlines and therefore every character offset in the rest of the text. The leading
-	///		indentation before the <c>//</c> is left as it is.
-	///		<para>
-	///		See <see cref="CSharpLineCommentPattern"/> for why the anchored form is the one this
-	///		helper adopts.
-	///		</para>
+	///		Replaces every character of every C# single-line comment with a space, PRESERVING newlines and therefore every character offset in the rest of the text.
+	///		The leading indentation before the <c>//</c> is left as it is.
 	/// </summary>
+	/// <remarks>
+	///		<para>
+	///		See <see cref="CSharpLineCommentPattern"/> for why the anchored form is the one this helper adopts.
+	///		</para>
+	/// </remarks>
 	/// <param name="csharp">
 	///		The C# text to blank.
 	/// </param>
@@ -443,15 +421,14 @@ internal static class ThemeSource
 	}
 
 	/// <summary>
-	///		Expands <c>&amp;#NNN;</c> and <c>&amp;#xNNNN;</c> character references and
-	///		<c>&amp;amp;</c>.
-	///		<para>
-	///		It uses <c>char.ConvertFromUtf32</c> rather than a <c>(char)</c> cast because a code
-	///		point above U+FFFF needs a surrogate pair and cannot be held in one <c>char</c>: the
-	///		cast turns <c>&amp;#x1F6E1;</c> into an unrelated BMP character. That was a live
-	///		defect in two places three files apart, which is why this lives here.
-	///		</para>
+	///		Expands <c>&amp;#NNN;</c> and <c>&amp;#xNNNN;</c> character references and <c>&amp;amp;</c>.
 	/// </summary>
+	/// <remarks>
+	///		<para>
+	///		It uses <c>char.ConvertFromUtf32</c> rather than a <c>(char)</c> cast because a code point above U+FFFF needs a surrogate pair and cannot be held in one <c>char</c>: the cast turns <c>&amp;#x1F6E1;</c> into an unrelated BMP character.
+	///		That was a live defect in two places three files apart, which is why this lives here.
+	///		</para>
+	/// </remarks>
 	/// <param name="attributeValue">
 	///		The attribute value or element text to decode.
 	/// </param>
@@ -502,9 +479,8 @@ internal static class ThemeSource
 	}
 
 	/// <summary>
-	///		Returns true when the text is exactly one Unicode scalar value (Rune), supplementary
-	///		plane included. This is the predicate that <c>string.Length == 1</c> gets wrong: a
-	///		supplementary-plane character is two <c>char</c>s and one Rune.
+	///		Returns true when the text is exactly one Unicode scalar value (Rune), supplementary plane included.
+	///		This is the predicate that <c>string.Length == 1</c> gets wrong: a supplementary-plane character is two <c>char</c>s and one Rune.
 	/// </summary>
 	/// <param name="text">
 	///		The text to measure.
@@ -540,15 +516,15 @@ internal static class ThemeSource
 	}
 
 	/// <summary>
-	///		Returns every <c>{StaticResource …}</c> key referenced anywhere in the application's
-	///		XAML, paired with the referencing file's path relative to the application root.
-	///		<para>
-	///		Attribute values and element text only. Comments are XML comment NODES in the parsed
-	///		document and are therefore never read, which is the point the hand census this replaces
-	///		got wrong: it recorded <c>DmBorderTavernStyle</c> as live on the strength of a mention
-	///		inside a prose comment. Asserts nothing and may return an empty list.
-	///		</para>
+	///		Returns every <c>{StaticResource …}</c> key referenced anywhere in the application's XAML, paired with the referencing file's path relative to the application root.
 	/// </summary>
+	/// <remarks>
+	///		<para>
+	///		Attribute values and element text only.
+	///		Comments are XML comment NODES in the parsed document and are therefore never read, which is the point the hand census this replaces got wrong: it recorded <c>DmBorderTavernStyle</c> as live on the strength of a mention inside a prose comment.
+	///		Asserts nothing and may return an empty list.
+	///		</para>
+	/// </remarks>
 	public static IReadOnlyList<KeyValuePair<string, string>> References()
 	{
 		return ThemeSource
@@ -579,16 +555,14 @@ internal static class ThemeSource
 	}
 
 	/// <summary>
-	///		Returns every key named by a <c>{StaticResource …}</c> markup extension inside one
-	///		attribute value or text node.
-	///		<para>
-	///		No regular expression: this reads a value the XML parser has already extracted, and a
-	///		markup extension can nest inside another one — <c>Converter={StaticResource X}</c>
-	///		inside a <c>{Binding …}</c> — so the key is terminated by either <c>}</c> or <c>,</c>.
-	///		The pattern this replaces required a closing brace immediately after the key and so
-	///		could not see the nested form at all.
-	///		</para>
+	///		Returns every key named by a <c>{StaticResource …}</c> markup extension inside one attribute value or text node.
 	/// </summary>
+	/// <remarks>
+	///		<para>
+	///		No regular expression: this reads a value the XML parser has already extracted, and a markup extension can nest inside another one — <c>Converter={StaticResource X}</c> inside a <c>{Binding …}</c> — so the key is terminated by either <c>}</c> or <c>,</c>.
+	///		The pattern this replaces required a closing brace immediately after the key and so could not see the nested form at all.
+	///		</para>
+	/// </remarks>
 	/// <param name="value">
 	///		The attribute value or element text to read.
 	/// </param>
@@ -646,12 +620,14 @@ internal static class ThemeSource
 
 	/// <summary>
 	///		Returns true when the supplied text is a resource key under EITHER casing of the prefix.
+	/// </summary>
+	/// <remarks>
 	///		<para>
 	///		The <c>DM</c> tolerance is deliberate and load-bearing.
 	///		Task 10 deleted the legacy <c>Resources/Styles/Colors.xaml</c>, whose keys were <c>DM</c>-prefixed, while the current tokens are <c>Dm</c>-prefixed, and the parity facts must be able to NAME a surviving <c>DM</c> reference in order to report it as dangling.
 	///		A <c>Dm</c>-only predicate would not match the reference, would not add it to the missing list, and would pass.
 	///		</para>
-	/// </summary>
+	/// </remarks>
 	/// <param name="key">
 	///		The candidate key.
 	/// </param>
@@ -663,8 +639,7 @@ internal static class ThemeSource
 	}
 
 	/// <summary>
-	///		Returns the text of the token with the supplied key, declared by an element of the
-	///		supplied qualified name, in the named dictionary.
+	///		Returns the text of the token with the supplied key, declared by an element of the supplied qualified name, in the named dictionary.
 	/// </summary>
 	private static string TokenText(
 		string fileName,
@@ -691,8 +666,7 @@ internal static class ThemeSource
 	}
 
 	/// <summary>
-	///		Returns the parsed document for the supplied absolute path, reading and parsing it
-	///		only if this process has not already done so.
+	///		Returns the parsed document for the supplied absolute path, reading and parsing it only if this process has not already done so.
 	/// </summary>
 	private static ThemeDocument Document(string path)
 	{
@@ -746,8 +720,7 @@ internal static class ThemeSource
 	}
 
 	/// <summary>
-	///		Returns true when everything after the two-character prefix is alphanumeric, which is
-	///		what both key patterns on <see cref="ThemeSource"/> require.
+	///		Returns true when everything after the two-character prefix is alphanumeric, which is what both key patterns on <see cref="ThemeSource"/> require.
 	/// </summary>
 	/// <param name="key">
 	///		The candidate key.
@@ -760,8 +733,8 @@ internal static class ThemeSource
 	}
 
 	/// <summary>
-	///		Returns every attribute value and text node in the supplied document. Comment nodes are
-	///		deliberately excluded.
+	///		Returns every attribute value and text node in the supplied document.
+	///		Comment nodes are deliberately excluded.
 	/// </summary>
 	/// <param name="document">
 	///		The parsed document to read.
@@ -785,8 +758,7 @@ internal static class ThemeSource
 	}
 
 	/// <summary>
-	///		Returns the supplied text with every character replaced by a space, except newline
-	///		characters, which are kept so that line numbers and offsets both survive.
+	///		Returns the supplied text with every character replaced by a space, except newline characters, which are kept so that line numbers and offsets both survive.
 	/// </summary>
 	private static string Blank(string text)
 	{

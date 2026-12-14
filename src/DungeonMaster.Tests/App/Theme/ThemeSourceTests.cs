@@ -6,20 +6,17 @@ namespace DungeonMaster.Tests.App.Theme;
 
 /// <summary>
 ///		Unit tests for the shared scanning primitives themselves.
-///		<para>
-///		Every other consumer of <c>ThemeSource</c> states a fact about the application; these
-///		state facts about the scanner. They matter because a scanner that quietly stops
-///		reaching, stops matching, or truncates what it decodes turns every fact built on it
-///		green while examining nothing, and no fact about the application can tell the
-///		difference.
-///		</para>
 /// </summary>
+/// <remarks>
+///		<para>
+///		Every other consumer of <c>ThemeSource</c> states a fact about the application; these state facts about the scanner.
+///		They matter because a scanner that quietly stops reaching, stops matching, or truncates what it decodes turns every fact built on it green while examining nothing, and no fact about the application can tell the difference.
+///		</para>
+/// </remarks>
 public class ThemeSourceTests
 {
 	/// <summary>
-	///		A document declaring one key in the XAML language namespace and one in the default
-	///		MAUI namespace, which are the two forms <c>QualifiedElementName</c> has to tell
-	///		apart.
+	///		A document declaring one key in the XAML language namespace and one in the default MAUI namespace, which are the two forms <c>QualifiedElementName</c> has to tell apart.
 	/// </summary>
 	private const string SyntheticDocument = """
 		<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
@@ -30,8 +27,7 @@ public class ThemeSourceTests
 		""";
 
 	/// <summary>
-	///		A document holding one <c>Style</c> element in each of three namespaces: the MAUI
-	///		default namespace, a <c>clr-namespace:</c> namespace, and the XAML language namespace.
+	///		A document holding one <c>Style</c> element in each of three namespaces: the MAUI default namespace, a <c>clr-namespace:</c> namespace, and the XAML language namespace.
 	///		Same local name in all three, so only the namespace can tell them apart.
 	/// </summary>
 	private const string ThreeNamespaceDocument = """
@@ -46,8 +42,7 @@ public class ThemeSourceTests
 		""";
 
 	/// <summary>
-	///		The XAML language namespace is spelled with its prefix and the default MAUI
-	///		namespace is spelled bare, because that is the vocabulary the consuming tables use.
+	///		The XAML language namespace is spelled with its prefix and the default MAUI namespace is spelled bare, because that is the vocabulary the consuming tables use.
 	/// </summary>
 	[Fact]
 	public void QualifiedElementNamePrefixesTheXamlNamespaceAndLeavesTheDefaultNamespaceBare()
@@ -69,9 +64,7 @@ public class ThemeSourceTests
 	}
 
 	/// <summary>
-	///		<c>IsMauiElement</c> matches the element in the MAUI default namespace and rejects the
-	///		same local name in a <c>clr-namespace:</c> namespace and in the XAML language
-	///		namespace.
+	///		<c>IsMauiElement</c> matches the element in the MAUI default namespace and rejects the same local name in a <c>clr-namespace:</c> namespace and in the XAML language namespace.
 	/// </summary>
 	[Fact]
 	public void IsMauiElementMatchesOnlyTheMauiDefaultNamespace()
@@ -101,8 +94,7 @@ public class ThemeSourceTests
 	}
 
 	/// <summary>
-	///		A qualified spelling such as <c>x:Style</c> is not a local name, and passing one throws
-	///		rather than silently matching nothing.
+	///		A qualified spelling such as <c>x:Style</c> is not a local name, and passing one throws rather than silently matching nothing.
 	/// </summary>
 	[Fact]
 	public void IsMauiElementThrowsXmlExceptionForAPrefixedName()
@@ -123,8 +115,7 @@ public class ThemeSourceTests
 	}
 
 	/// <summary>
-	///		Blanking an XML comment changes no offset, so a line number taken from the blanked
-	///		text is still a line number in the original file.
+	///		Blanking an XML comment changes no offset, so a line number taken from the blanked text is still a line number in the original file.
 	/// </summary>
 	[Fact]
 	public void BlankXmlCommentsReplacesTheCommentWithSpacesAndMovesNothingElse()
@@ -185,9 +176,7 @@ public class ThemeSourceTests
 	}
 
 	/// <summary>
-	///		Blanking a C# comment changes no offset either, and the anchored pattern leaves the
-	///		slashes inside a URL alone — an unanchored pattern erases the rest of that line of
-	///		real code.
+	///		Blanking a C# comment changes no offset either, and the anchored pattern leaves the slashes inside a URL alone — an unanchored pattern erases the rest of that line of real code.
 	/// </summary>
 	[Fact]
 	public void BlankCSharpCommentsBlanksWholeLineCommentsAndLeavesAUrlIntact()
@@ -245,9 +234,7 @@ public class ThemeSourceTests
 	}
 
 	/// <summary>
-	///		A supplementary-plane character reference decodes to its surrogate pair — two
-	///		<c>char</c>s, one Rune — rather than being truncated into an unrelated BMP character
-	///		by a <c>(char)</c> cast.
+	///		A supplementary-plane character reference decodes to its surrogate pair — two <c>char</c>s, one Rune — rather than being truncated into an unrelated BMP character by a <c>(char)</c> cast.
 	/// </summary>
 	[Fact]
 	public void DecodeCharacterEntitiesExpandsASupplementaryPlaneHexEntityToOneRune()
@@ -276,8 +263,7 @@ public class ThemeSourceTests
 	}
 
 	/// <summary>
-	///		The decimal form of a character reference decodes too; a hex-only pattern reads a
-	///		decimal reference as no reference at all and leaves the markup in the text.
+	///		The decimal form of a character reference decodes too; a hex-only pattern reads a decimal reference as no reference at all and leaves the markup in the text.
 	/// </summary>
 	[Fact]
 	public void DecodeCharacterEntitiesExpandsTheDecimalFormAndTheAmpersandEntity()
@@ -289,8 +275,7 @@ public class ThemeSourceTests
 	}
 
 	/// <summary>
-	///		A reference naming a code point outside the Unicode range names itself in the
-	///		failure rather than being silently dropped.
+	///		A reference naming a code point outside the Unicode range names itself in the failure rather than being silently dropped.
 	/// </summary>
 	[Fact]
 	public void DecodeCharacterEntitiesThrowsNamingTheEntityWhenItIsOutOfRange()
@@ -305,8 +290,7 @@ public class ThemeSourceTests
 	}
 
 	/// <summary>
-	///		A single BMP character is one Rune, a surrogate pair is also one Rune, an empty string
-	///		is none, and two BMP characters are two.
+	///		A single BMP character is one Rune, a surrogate pair is also one Rune, an empty string is none, and two BMP characters are two.
 	/// </summary>
 	[Fact]
 	public void IsSingleRuneCountsRunesRatherThanChars()
@@ -333,8 +317,7 @@ public class ThemeSourceTests
 	}
 
 	/// <summary>
-	///		A theme dictionary is read and parsed once and is the same instance in both scans,
-	///		so a consumer may call either in a loop without re-reading disk.
+	///		A theme dictionary is read and parsed once and is the same instance in both scans, so a consumer may call either in a loop without re-reading disk.
 	/// </summary>
 	[Fact]
 	public void ThemeDocumentsAndAppDocumentsShareOneParsedInstanceOfTokensXaml()
@@ -366,8 +349,7 @@ public class ThemeSourceTests
 	}
 
 	/// <summary>
-	///		Every keyed element carries the file it was declared in and a real line number, so a
-	///		consumer can cite the declaration rather than the scan.
+	///		Every keyed element carries the file it was declared in and a real line number, so a consumer can cite the declaration rather than the scan.
 	/// </summary>
 	[Fact]
 	public void KeyedElementsCarryTheQualifiedElementFileAndLineNumberOfDmRadiusDefault()
@@ -428,9 +410,7 @@ public class ThemeSourceTests
 	}
 
 	/// <summary>
-	///		A missing <c>x:Double</c> throws a typed exception naming the file, the key and the
-	///		element type expected, rather than asserting from inside a helper against whichever
-	///		test called it first.
+	///		A missing <c>x:Double</c> throws a typed exception naming the file, the key and the element type expected, rather than asserting from inside a helper against whichever test called it first.
 	/// </summary>
 	[Fact]
 	public void DoubleTokenThrowsNamingTheFileKeyAndElementWhenTheTokenIsAbsent()
@@ -449,9 +429,8 @@ public class ThemeSourceTests
 	}
 
 	/// <summary>
-	///		A missing <c>x:Int32</c> throws the same way. All three readers are converted
-	///		together: converting some and not others leaves a caller unable to say which shape
-	///		of failure it is handling.
+	///		A missing <c>x:Int32</c> throws the same way.
+	///		All three readers are converted together: converting some and not others leaves a caller unable to say which shape of failure it is handling.
 	/// </summary>
 	[Fact]
 	public void Int32TokenThrowsNamingTheFileKeyAndElementWhenTheTokenIsAbsent()
@@ -489,10 +468,8 @@ public class ThemeSourceTests
 	}
 
 	/// <summary>
-	///		A key declared as an <c>x:Double</c> is not read as an <c>x:Int32</c>. Both elements
-	///		hold text a lenient reader would happily parse, so a reader that did not check the
-	///		declaring element would pass straight through the retype that broke the radius
-	///		tokens.
+	///		A key declared as an <c>x:Double</c> is not read as an <c>x:Int32</c>.
+	///		Both elements hold text a lenient reader would happily parse, so a reader that did not check the declaring element would pass straight through the retype that broke the radius tokens.
 	/// </summary>
 	[Fact]
 	public void Int32TokenThrowsRatherThanParsingAKeyDeclaredAsADouble()

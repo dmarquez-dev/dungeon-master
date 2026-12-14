@@ -4,23 +4,20 @@ using FluentAssertions;
 namespace DungeonMaster.Tests.App.Theme;
 
 /// <summary>
-///		Parity ratchet between the theme keys the application references and the keys the
-///		dictionaries under <c>Resources/</c> actually define. A <c>{StaticResource}</c> or a
-///		<c>Resources["…"]</c> lookup that names a key nobody declares builds cleanly and fails at
-///		render time, so both directions are scanned here rather than left to the running app.
-///		<para>
-///		The XAML half of both scans reads the parsed documents from
-///		<see cref="ThemeSource.AppDocuments"/>; only the C# half is matched with a regular
-///		expression, because <c>XDocument</c> cannot parse C#. Both scans deliberately tolerate the
-///		legacy <c>DM</c> casing — see <see cref="ThemeSource.IsLegacyTolerantKey"/> for
-///		why that divergence has to exist.
-///		</para>
+///		Parity ratchet between the theme keys the application references and the keys the dictionaries under <c>Resources/</c> actually define.
+///		A <c>{StaticResource}</c> or a <c>Resources["…"]</c> lookup that names a key nobody declares builds cleanly and fails at render time, so both directions are scanned here rather than left to the running app.
 /// </summary>
+/// <remarks>
+///		<para>
+///		The XAML half of both scans reads the parsed documents from <see cref="ThemeSource.AppDocuments"/>; only the C# half is matched with a regular expression, because <c>XDocument</c> cannot parse C#.
+///		Both scans deliberately tolerate the legacy <c>DM</c> casing — see <see cref="ThemeSource.IsLegacyTolerantKey"/> for why that divergence has to exist.
+///		</para>
+/// </remarks>
 public class ThemeTokenParityTests
 {
 	/// <summary>
-	///		Dm-prefixed string literals that are deliberately not resource keys. Add to this only
-	///		for identifiers that never reach a <c>ResourceDictionary</c> lookup, and say why.
+	///		Dm-prefixed string literals that are deliberately not resource keys.
+	///		Add to this only for identifiers that never reach a <c>ResourceDictionary</c> lookup, and say why.
 	/// </summary>
 	private static readonly HashSet<string> NonResourceLiterals = new(StringComparer.Ordinal)
 	{
@@ -30,17 +27,14 @@ public class ThemeTokenParityTests
 	};
 
 	/// <summary>
-	///		Asserts that the definition scan this class is built on reaches at least one resource
-	///		key.
-	///		<para>
-	///		This is the guard that used to live inside <c>ResourceKeyDefinitions()</c>, which is an
-	///		Arrange helper and therefore reported a broken scan against whichever fact called it
-	///		first. It is a named fact now, per contracts/anti-vacuity.md section 2: both parity
-	///		facts below resolve every reference against an empty set if this one fails, and would
-	///		then report every reference in the application as dangling rather than naming the real
-	///		cause.
-	///		</para>
+	///		Asserts that the definition scan this class is built on reaches at least one resource key.
 	/// </summary>
+	/// <remarks>
+	///		<para>
+	///		This is the guard that used to live inside <c>ResourceKeyDefinitions()</c>, which is an Arrange helper and therefore reported a broken scan against whichever fact called it first.
+	///		It is a named fact now, per contracts/anti-vacuity.md section 2: both parity facts below resolve every reference against an empty set if this one fails, and would then report every reference in the application as dangling rather than naming the real cause.
+	///		</para>
+	/// </remarks>
 	[Fact]
 	public void TheResourceKeyDefinitionScanFindsAtLeastOneKey()
 	{
@@ -52,11 +46,8 @@ public class ThemeTokenParityTests
 	}
 
 	/// <summary>
-	///		Asserts that every <c>{StaticResource Dm…}</c> reference in application markup names a
-	///		key that is actually declared under <c>Resources/</c>. A dangling reference is not a
-	///		build error in XAML; it throws when the element is first inflated, which for a control
-	///		behind a collapsed expander or an unvisited page can be a long time after the change
-	///		that broke it.
+	///		Asserts that every <c>{StaticResource Dm…}</c> reference in application markup names a key that is actually declared under <c>Resources/</c>.
+	///		A dangling reference is not a build error in XAML; it throws when the element is first inflated, which for a control behind a collapsed expander or an unvisited page can be a long time after the change that broke it.
 	/// </summary>
 	[Fact]
 	public void EveryReferencedThemeKeyIsDefinedUnderResources()
@@ -91,18 +82,15 @@ public class ThemeTokenParityTests
 	}
 
 	/// <summary>
-	///		Asserts that every Dm-prefixed string literal in application code names a key that
-	///		actually exists under <c>Resources/</c>. This is the C# counterpart of
-	///		<see cref="EveryReferencedThemeKeyIsDefinedUnderResources"/>: it scans literals rather
-	///		than parsing indexer expressions, so a key hidden in a ternary, a switch arm or a const
-	///		is caught just as readily as a direct <c>Resources["Key"]</c> lookup.
-	///		<para>
-	///		It resolves against <c>Resources/Theme/</c> alone, deliberately excluding the legacy
-	///		<c>Resources/Styles/Colors.xaml</c> that Task 10 deleted. Accepting a legacy key
-	///		because it happened to still be defined would have deferred every such failure to
-	///		the moment that file was removed, which is the opposite of what a ratchet is for.
-	///		</para>
+	///		Asserts that every Dm-prefixed string literal in application code names a key that actually exists under <c>Resources/</c>.
+	///		This is the C# counterpart of <see cref="EveryReferencedThemeKeyIsDefinedUnderResources"/>: it scans literals rather than parsing indexer expressions, so a key hidden in a ternary, a switch arm or a const is caught just as readily as a direct <c>Resources["Key"]</c> lookup.
 	/// </summary>
+	/// <remarks>
+	///		<para>
+	///		It resolves against <c>Resources/Theme/</c> alone, deliberately excluding the legacy <c>Resources/Styles/Colors.xaml</c> that Task 10 deleted.
+	///		Accepting a legacy key because it happened to still be defined would have deferred every such failure to the moment that file was removed, which is the opposite of what a ratchet is for.
+	///		</para>
+	/// </remarks>
 	[Fact]
 	public void EveryThemeKeyStringLiteralInCodeIsDefinedUnderResources()
 	{
@@ -147,10 +135,8 @@ public class ThemeTokenParityTests
 	}
 
 	/// <summary>
-	///		Returns every resource key defined under <c>Resources/</c>, paired with the declaring
-	///		dictionary's path relative to the application root (forward slashes) so callers can
-	///		scope by dictionary. Asserts nothing;
-	///		<see cref="TheResourceKeyDefinitionScanFindsAtLeastOneKey"/> is the guard.
+	///		Returns every resource key defined under <c>Resources/</c>, paired with the declaring dictionary's path relative to the application root (forward slashes) so callers can scope by dictionary.
+	///		Asserts nothing; <see cref="TheResourceKeyDefinitionScanFindsAtLeastOneKey"/> is the guard.
 	/// </summary>
 	private static IReadOnlyList<KeyValuePair<string, string>> ResourceKeyDefinitions()
 	{
