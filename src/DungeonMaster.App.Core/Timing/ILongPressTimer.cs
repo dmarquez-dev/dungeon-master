@@ -27,7 +27,9 @@ public interface ILongPressTimer : IDisposable
 	///		Starts, or restarts, the delay.
 	///		A call while a delay is running cancels that delay and begins a new one, so only the last <see cref="Start"/> can produce an <see cref="Elapsed"/>.
 	/// </summary>
-	/// <param name="delay">How long to wait before raising <see cref="Elapsed"/>.</param>
+	/// <param name="delay">
+	///		How long to wait before raising <see cref="Elapsed"/>.
+	/// </param>
 	/// <exception cref="ArgumentOutOfRangeException">
 	///		<paramref name="delay"/> is negative.
 	/// </exception>

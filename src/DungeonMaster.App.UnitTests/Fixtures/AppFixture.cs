@@ -52,7 +52,9 @@ public sealed class AppFixture : IDisposable
 	/// <summary>
 	///		Looks a merged theme resource up by key.
 	/// </summary>
-	/// <param name="key">The resource key, for example <c>DmStrokeHairline</c>.</param>
+	/// <param name="key">
+	///		The resource key, for example <c>DmStrokeHairline</c>.
+	/// </param>
 	/// <returns>
 	///		The resource, or <see langword="null"/> when the key is not defined in the merged
 	///		dictionaries.
@@ -74,9 +76,15 @@ public sealed class AppFixture : IDisposable
 	/// <summary>
 	///		Invokes <paramref name="factory"/> with the ambient state guaranteed ready.
 	/// </summary>
-	/// <typeparam name="T">The element type the factory produces.</typeparam>
-	/// <param name="factory">The construction to run, for example <c>() =&gt; new DmCard()</c>.</param>
-	/// <returns>Exactly what <paramref name="factory"/> returned.</returns>
+	/// <typeparam name="T">
+	///		The element type the factory produces.
+	/// </typeparam>
+	/// <param name="factory">
+	///		The construction to run, for example <c>() =&gt; new DmCard()</c>.
+	/// </param>
+	/// <returns>
+	///		Exactly what <paramref name="factory"/> returned.
+	/// </returns>
 	/// <exception cref="XunitException">
 	///		The factory threw a <see cref="XamlParseException"/>. The message names the position and
 	///		the key or element XAML could not resolve, and the original exception is the inner one.

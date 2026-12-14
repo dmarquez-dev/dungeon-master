@@ -27,7 +27,9 @@ public class AppFixtureTests
 	/// <summary>
 	///		Initializes a new instance of <see cref="AppFixtureTests"/>.
 	/// </summary>
-	/// <param name="fixture">The collection fixture.</param>
+	/// <param name="fixture">
+	///		The collection fixture.
+	/// </param>
 	public AppFixtureTests(AppFixture fixture)
 	{
 		_fixture = fixture;

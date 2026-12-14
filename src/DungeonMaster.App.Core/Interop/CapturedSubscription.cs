@@ -49,8 +49,12 @@ public sealed class CapturedSubscription<T>
 	///		Produces the object to subscribe to, or <see langword="null"/> when there is none yet.
 	///		Called only by <see cref="Attach"/>.
 	/// </param>
-	/// <param name="subscribe">Adds the handler to the resolved target.</param>
-	/// <param name="unsubscribe">Removes the handler from the captured target.</param>
+	/// <param name="subscribe">
+	///		Adds the handler to the resolved target.
+	/// </param>
+	/// <param name="unsubscribe">
+	///		Removes the handler from the captured target.
+	/// </param>
 	/// <exception cref="ArgumentNullException">
 	///		Any argument is <see langword="null"/>.
 	/// </exception>
