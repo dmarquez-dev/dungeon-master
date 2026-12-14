@@ -1,0 +1,53 @@
+{
+  "id": "20261214-1937-i1-and-migration-summaries",
+  "name": "i1-and-migration-summaries",
+  "scope": "standard",
+  "status": "WRAPPED",
+  "integration": "pr",
+  "pushed": true,
+  "branchType": "docs",
+  "started": "2026-12-14T19:37:41Z",
+  "ended": "2026-12-14T23:05:17Z",
+  "brief": "Clear the last I1 description lines under src and the 4 out-of-form <summary> elements in src/DungeonMaster.Infrastructure/Migrations, words unchanged, closing backlog rows 41 and 42 at 36352b3. The 12 I1 lines outside Migrations/ (App.Core 3 in 2 files, App.UnitTests 9 in 4 files) and the 38 in the two hand-written migration files (UtcDateTimeTimestampsAndScaleWithoutStoreDefault 25, RenameObjectRotationClockwiseMembers 13) are rebuilt one sentence per two-tab /// line; the migration summaries (3 and 1) are brought into dotnet-format section 9 form, each <para> moving into a <remarks> after </summary>, written so that the description-line row (backlog line 43) does not grow over those two files. Only /// lines change: CRLF, BOM and every code line are kept byte for byte, the space-indented migration code stays space-indented, and the build, the documentation builds and every test suite pass with unchanged totals.",
+  "parent": null,
+  "children": [],
+  "runs": [
+    {
+      "phase": "discuss",
+      "cc": "9f9ac6da-7313-46ee-a821-af9640e8756c",
+      "sir": "1.0.62",
+      "started": "2026-12-14T19:37:41Z",
+      "ended": "2026-12-14T19:45:53Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "spec",
+      "cc": "87bdfdb3-a8a5-4d88-a3f4-07d222e7e0fe",
+      "sir": "1.0.62",
+      "started": "2026-12-14T19:55:50Z",
+      "ended": "2026-12-14T20:59:29Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "implement",
+      "cc": "4c40f58e-e54a-4ae5-9bb3-dec8e7e8a0fc",
+      "sir": "1.0.62",
+      "started": "2026-12-14T21:23:29Z",
+      "ended": "2026-12-14T21:42:52Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "review",
+      "cc": "64091447-9ef9-4859-9451-3f09a0b371a3",
+      "sir": "1.0.62",
+      "started": "2026-12-14T22:38:02Z",
+      "ended": "2026-12-14T23:05:17Z",
+      "outcome": "complete"
+    }
+  ],
+  "metrics": {
+    "userInteractions": 3,
+    "escalationsRaised": 1,
+    "reviewRounds": 0
+  }
+}
