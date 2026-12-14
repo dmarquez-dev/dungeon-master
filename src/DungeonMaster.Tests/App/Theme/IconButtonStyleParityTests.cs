@@ -5,32 +5,24 @@ using FluentAssertions;
 namespace DungeonMaster.Tests.App.Theme;
 
 /// <summary>
-///		Parity ratchet between the keyed <c>DmIconButton</c> style in <c>Controls.Base.xaml</c>
-///		and the implicit <c>Button</c> style in <c>Implicit.xaml</c>.
+///		Parity ratchet between the keyed <c>DmIconButton</c> style in <c>Controls.Base.xaml</c> and the implicit <c>Button</c> style in <c>Implicit.xaml</c>.
+/// </summary>
+/// <remarks>
 ///		<para>
-///		<c>DmIconButton</c> exists so that icon-font Buttons can be narrower than the 44-DIU
-///		width floor the implicit style sets, while keeping its 44 height. An explicit
-///		<c>Style=</c> REPLACES the implicit style entirely, so every other setter of the implicit
-///		style is restated by hand in <c>DmIconButton</c>: Padding, MinimumHeightRequest,
-///		CornerRadius, BorderWidth and the <c>CommonStates</c> opacities. Nothing else notices when
-///		the two copies drift, so a retune of the implicit hover opacity would silently leave the
-///		icon Buttons behind. Each fact below therefore compares PARSED values against each other,
-///		never against a literal both sides happen to carry today.
+///		<c>DmIconButton</c> exists so that icon-font Buttons can be narrower than the 44-DIU width floor the implicit style sets, while keeping its 44 height.
+///		An explicit <c>Style=</c> REPLACES the implicit style entirely, so every other setter of the implicit style is restated by hand in <c>DmIconButton</c>: Padding, MinimumHeightRequest, CornerRadius, BorderWidth and the <c>CommonStates</c> opacities.
+///		Nothing else notices when the two copies drift, so a retune of the implicit hover opacity would silently leave the icon Buttons behind.
+///		Each fact below therefore compares PARSED values against each other, never against a literal both sides happen to carry today.
 ///		</para>
 ///		<para>
 ///		<c>DmIconButton</c>'s ONLY state beyond the implicit style's is <c>Disabled</c>, at Opacity 0.35.
-///		A keyed style's CommonStates setters outrank a call site's local Opacity (measured: the
-///		Normal state's Opacity 1 overrode the local 0.35 the DungeonListPage StartSessionButton
-///		carried until that local value was removed), so the style itself has to dim a disabled
-///		icon button. Only the Opacity case was measured; each state's WHOLE setter set is
-///		compared, not only its Opacity, on the reasoning that every setter in a VisualState is
-///		applied at the same precedence as that Opacity.
+///		A keyed style's CommonStates setters outrank a call site's local Opacity (measured: the Normal state's Opacity 1 overrode the local 0.35 the DungeonListPage StartSessionButton carried until that local value was removed), so the style itself has to dim a disabled icon button.
+///		Only the Opacity case was measured; each state's WHOLE setter set is compared, not only its Opacity, on the reasoning that every setter in a VisualState is applied at the same precedence as that Opacity.
 ///		</para>
 ///		<para>
-///		Both dictionaries are read off disk as DATA through <see cref="ThemeSource"/>;
-///		<c>DungeonMaster.Tests</c> does not reference <c>DungeonMaster.App</c>.
+///		Both dictionaries are read off disk as DATA through <see cref="ThemeSource"/>; <c>DungeonMaster.Tests</c> does not reference <c>DungeonMaster.App</c>.
 ///		</para>
-/// </summary>
+/// </remarks>
 public class IconButtonStyleParityTests
 {
 	/// <summary>
@@ -69,15 +61,12 @@ public class IconButtonStyleParityTests
 	private const string OpacityProperty = "Opacity";
 
 	/// <summary>
-	///		The Opacity <c>DmIconButton</c>'s Disabled state must set: the 0.35 the disabled icon
-	///		Buttons once carried locally, a local value since removed because the keyed style
-	///		outranks it.
+	///		The Opacity <c>DmIconButton</c>'s Disabled state must set: the 0.35 the disabled icon Buttons once carried locally, a local value since removed because the keyed style outranks it.
 	/// </summary>
 	private const double DisabledOpacity = 0.35;
 
 	/// <summary>
-	///		The geometry setters both styles must carry for the scan to count as having reached
-	///		them.
+	///		The geometry setters both styles must carry for the scan to count as having reached them.
 	/// </summary>
 	private static readonly string[] GeometryProperties =
 	{
@@ -99,10 +88,8 @@ public class IconButtonStyleParityTests
 	};
 
 	/// <summary>
-	///		Asserts that both styles are found and each yields direct setters, at least one
-	///		<c>CommonStates</c> state, and at least one setter in each of the three shared states,
-	///		so the parity facts below cannot pass by comparing two empty sets. It is a named fact
-	///		so a broken scan is reported as a broken scan.
+	///		Asserts that both styles are found and each yields direct setters, at least one <c>CommonStates</c> state, and at least one setter in each of the three shared states, so the parity facts below cannot pass by comparing two empty sets.
+	///		It is a named fact so a broken scan is reported as a broken scan.
 	/// </summary>
 	[Fact]
 	public void TheStyleScanReachesBothStylesAndTheirSettersAndStates()
@@ -163,8 +150,7 @@ public class IconButtonStyleParityTests
 	}
 
 	/// <summary>
-	///		Asserts that <c>DmIconButton</c> drops the width floor: its <c>MinimumWidthRequest</c>
-	///		parses to zero.
+	///		Asserts that <c>DmIconButton</c> drops the width floor: its <c>MinimumWidthRequest</c> parses to zero.
 	/// </summary>
 	[Fact]
 	public void DmIconButtonMinimumWidthRequestIsZero()
@@ -182,10 +168,7 @@ public class IconButtonStyleParityTests
 	}
 
 	/// <summary>
-	///		Asserts that every setter of <c>DmIconButton</c> other than <c>MinimumWidthRequest</c>
-	///		has the same property and parsed value as the implicit Button style's, including every
-	///		setter of each shared <c>CommonStates</c> state, and that neither side has a setter the
-	///		other lacks.
+	///		Asserts that every setter of <c>DmIconButton</c> other than <c>MinimumWidthRequest</c> has the same property and parsed value as the implicit Button style's, including every setter of each shared <c>CommonStates</c> state, and that neither side has a setter the other lacks.
 	/// </summary>
 	[Fact]
 	public void EveryDmIconButtonSetterOtherThanMinimumWidthEqualsTheImplicitButtonSetter()
@@ -254,9 +237,7 @@ public class IconButtonStyleParityTests
 	}
 
 	/// <summary>
-	///		Asserts that <c>DmIconButton</c> declares a <c>Disabled</c> visual state whose only
-	///		setter is an Opacity that parses to 0.35, because the keyed style outranks a call
-	///		site's own local Opacity.
+	///		Asserts that <c>DmIconButton</c> declares a <c>Disabled</c> visual state whose only setter is an Opacity that parses to 0.35, because the keyed style outranks a call site's own local Opacity.
 	/// </summary>
 	[Fact]
 	public void DmIconButtonDisabledVisualStateSetsOpacityThirtyFivePercent()
@@ -285,9 +266,7 @@ public class IconButtonStyleParityTests
 	}
 
 	/// <summary>
-	///		Asserts that <see cref="IsNamed"/> accepts, for each element name the scan below
-	///		passes it, the element in the MAUI default namespace and not the same-named element
-	///		in a <c>clr-namespace:</c> namespace.
+	///		Asserts that <see cref="IsNamed"/> accepts, for each element name the scan below passes it, the element in the MAUI default namespace and not the same-named element in a <c>clr-namespace:</c> namespace.
 	/// </summary>
 	[Fact]
 	public void IsNamedMatchesOnlyTheMauiDefaultNamespace()
@@ -343,8 +322,7 @@ public class IconButtonStyleParityTests
 	}
 
 	/// <summary>
-	///		Returns the implicit <c>Button</c> style (no <c>x:Key</c>), or <c>null</c> when it is
-	///		not declared.
+	///		Returns the implicit <c>Button</c> style (no <c>x:Key</c>), or <c>null</c> when it is not declared.
 	/// </summary>
 	private static XElement? ImplicitStyle()
 	{
@@ -359,8 +337,7 @@ public class IconButtonStyleParityTests
 	}
 
 	/// <summary>
-	///		Returns every <c>Style</c> element of a named theme dictionary, or none when the
-	///		dictionary is not found.
+	///		Returns every <c>Style</c> element of a named theme dictionary, or none when the dictionary is not found.
 	/// </summary>
 	private static IEnumerable<XElement> StyleElements(string fileName)
 	{
@@ -388,8 +365,7 @@ public class IconButtonStyleParityTests
 	}
 
 	/// <summary>
-	///		Returns the style's own <c>Setter</c> children, keyed by <c>Property</c>, with their
-	///		<c>Value</c> attribute text, excluding the visual state groups setter.
+	///		Returns the style's own <c>Setter</c> children, keyed by <c>Property</c>, with their <c>Value</c> attribute text, excluding the visual state groups setter.
 	/// </summary>
 	private static Dictionary<string, string?> DirectSetters(XElement style)
 	{
@@ -414,8 +390,7 @@ public class IconButtonStyleParityTests
 	}
 
 	/// <summary>
-	///		Returns every setter of each <c>CommonStates</c> state of the style, keyed by state
-	///		name and then by <c>Property</c>, with its <c>Value</c> parsed by <see cref="Parse"/>.
+	///		Returns every setter of each <c>CommonStates</c> state of the style, keyed by state name and then by <c>Property</c>, with its <c>Value</c> parsed by <see cref="Parse"/>.
 	/// </summary>
 	private static Dictionary<string, Dictionary<string, object?>> StateSetters(XElement style)
 	{
@@ -459,9 +434,8 @@ public class IconButtonStyleParityTests
 	}
 
 	/// <summary>
-	///		Parses a setter value: a number becomes a <c>double</c>, anything else (a
-	///		<c>{StaticResource ...}</c> reference, a thickness) stays the verbatim string. Returns
-	///		<c>null</c> for an absent value.
+	///		Parses a setter value: a number becomes a <c>double</c>, anything else (a <c>{StaticResource ...}</c> reference, a thickness) stays the verbatim string.
+	///		Returns <c>null</c> for an absent value.
 	/// </summary>
 	private static object? Parse(string? text)
 	{
@@ -480,9 +454,8 @@ public class IconButtonStyleParityTests
 	}
 
 	/// <summary>
-	///		Returns whether the element is the named element in the MAUI default namespace,
-	///		through <see cref="ThemeSource.IsMauiElement"/>. The same local name in any other
-	///		namespace, such as a <c>clr-namespace:</c> one, is not a match.
+	///		Returns whether the element is the named element in the MAUI default namespace, through <see cref="ThemeSource.IsMauiElement"/>.
+	///		The same local name in any other namespace, such as a <c>clr-namespace:</c> one, is not a match.
 	/// </summary>
 	/// <param name="element">
 	///		The element to test.
@@ -500,8 +473,7 @@ public class IconButtonStyleParityTests
 	}
 
 	/// <summary>
-	///		Returns the value of the attribute whose name, with its XAML prefix restored, is the
-	///		supplied qualified name, or <c>null</c> when the element carries no such attribute.
+	///		Returns the value of the attribute whose name, with its XAML prefix restored, is the supplied qualified name, or <c>null</c> when the element carries no such attribute.
 	/// </summary>
 	private static string? AttributeValue(
 		XElement element,

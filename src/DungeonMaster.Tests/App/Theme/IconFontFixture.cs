@@ -23,8 +23,7 @@ public sealed record IconTextDeclaration(
 	string Text);
 
 /// <summary>
-///		The two disk scans the facts in <see cref="IconFontCoverageTests"/> stand on, computed
-///		ONCE per test class instead of once per fact.
+///		The two disk scans the facts in <see cref="IconFontCoverageTests"/> stand on, computed ONCE per test class instead of once per fact.
 /// </summary>
 /// <remarks>
 ///		<para>
@@ -44,15 +43,13 @@ public sealed record IconTextDeclaration(
 public sealed class IconFontFixture
 {
 	/// <summary>
-	///		The file backing the <c>RpgAwesome</c> alias that <c>DmFontIcon</c> names. Read as a
-	///		build asset out of the application project rather than from the build output, so the
-	///		facts run against the font the source tree ships.
+	///		The file backing the <c>RpgAwesome</c> alias that <c>DmFontIcon</c> names.
+	///		Read as a build asset out of the application project rather than from the build output, so the facts run against the font the source tree ships.
 	/// </summary>
 	private const string IconFontFile = "rpgawesome-webfont.ttf";
 
 	/// <summary>
-	///		Matches a whole <c>FontFamily</c> value naming the icon font, with optional whitespace
-	///		inside the braces.
+	///		Matches a whole <c>FontFamily</c> value naming the icon font, with optional whitespace inside the braces.
 	/// </summary>
 	private static readonly Regex IconFontValue =
 		new(
@@ -98,18 +95,19 @@ public sealed class IconFontFixture
 	public bool IconFontExists { get; }
 
 	/// <summary>
-	///		Every codepoint the icon font's <c>cmap</c> maps. May be empty.
+	///		Every codepoint the icon font's <c>cmap</c> maps.
+	///		May be empty.
 	/// </summary>
 	public IReadOnlySet<int> Codepoints { get; }
 
 	/// <summary>
-	///		Every literal <c>Text</c> on a control declaring <c>DmFontIcon</c>. May be empty.
+	///		Every literal <c>Text</c> on a control declaring <c>DmFontIcon</c>.
+	///		May be empty.
 	/// </summary>
 	public IReadOnlyList<IconTextDeclaration> IconTexts { get; }
 
 	/// <summary>
-	///		Returns every element in one XAML document that declares <c>DmFontIcon</c> as its
-	///		<c>FontFamily</c> together with a literal, unqualified <c>Text</c>, in document order.
+	///		Returns every element in one XAML document that declares <c>DmFontIcon</c> as its <c>FontFamily</c> together with a literal, unqualified <c>Text</c>, in document order.
 	///		This is the scan the constructor runs once per application <c>.xaml</c> file.
 	/// </summary>
 	/// <remarks>
@@ -164,9 +162,7 @@ public sealed class IconFontFixture
 	}
 
 	/// <summary>
-	///		Returns the element name with the prefix its document declares for its namespace,
-	///		so <c>controls:DmIconButton</c> is reported as written rather than as a bare local
-	///		name.
+	///		Returns the element name with the prefix its document declares for its namespace, so <c>controls:DmIconButton</c> is reported as written rather than as a bare local name.
 	/// </summary>
 	private static string ElementNameAsWritten(XElement element)
 	{

@@ -14,8 +14,7 @@ namespace DungeonMaster.Tests.App.Theme;
 public class IconFontFixtureTests
 {
 	/// <summary>
-	///		A <c>Label</c> starting on line 3 whose first attribute value holds a literal
-	///		<c>&gt;</c>, followed by the icon font and a numeric character reference.
+	///		A <c>Label</c> starting on line 3 whose first attribute value holds a literal <c>&gt;</c>, followed by the icon font and a numeric character reference.
 	/// </summary>
 	private const string IconFontLabel = """
 		<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
@@ -41,8 +40,7 @@ public class IconFontFixtureTests
 		""";
 
 	/// <summary>
-	///		A <c>&gt;</c> in an attribute value before the icon-font attributes does not hide
-	///		them: the element is reported once, at its start-tag line, with its decoded text.
+	///		A <c>&gt;</c> in an attribute value before the icon-font attributes does not hide them: the element is reported once, at its start-tag line, with its decoded text.
 	/// </summary>
 	[Fact]
 	public void IconFontElementAfterAGreaterThanSignInAnAttributeValueIsReportedOnceAtItsStartLineWithDecodedText()
@@ -64,8 +62,7 @@ public class IconFontFixtureTests
 	}
 
 	/// <summary>
-	///		The control for the fact above: the same element declaring the body font yields no
-	///		declaration.
+	///		The control for the fact above: the same element declaring the body font yields no declaration.
 	/// </summary>
 	[Fact]
 	public void ElementOfTheSameShapeDeclaringTheBodyFontYieldsNoDeclaration()
