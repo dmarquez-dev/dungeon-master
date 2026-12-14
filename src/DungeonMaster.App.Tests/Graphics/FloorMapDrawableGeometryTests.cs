@@ -20,10 +20,7 @@ public class FloorMapDrawableGeometryTests
 	private const float TileSize = 40f;
 
 	/// <summary>
-	///		An area carrying a pending move offset is painted at exactly the pixels
-	///		<see cref="TileCoordinateHelper.ToPixel"/> reports for each of its tile points shifted
-	///		by that offset — start point first, because the outline is closed and begins at the last
-	///		segment's end.
+	///		An area carrying a pending move offset is painted at exactly the pixels <see cref="TileCoordinateHelper.ToPixel"/> reports for each of its tile points shifted by that offset — start point first, because the outline is closed and begins at the last segment's end.
 	/// </summary>
 	[Fact]
 	public void PendingMoveOffset_PaintsEveryPointWhereTileCoordinateHelperPutsIt()
@@ -59,8 +56,7 @@ public class FloorMapDrawableGeometryTests
 	}
 
 	/// <summary>
-	///		The live drag delta is added on top of the pending offset, so an area being dragged after
-	///		an earlier committed move is painted at the sum of the two.
+	///		The live drag delta is added on top of the pending offset, so an area being dragged after an earlier committed move is painted at the sum of the two.
 	/// </summary>
 	[Fact]
 	public void DragDeltaOnTopOfPendingOffset_PaintsAtTheSumOfBoth()
@@ -81,8 +77,7 @@ public class FloorMapDrawableGeometryTests
 	}
 
 	/// <summary>
-	///		A cubic Bezier segment's two control points are offset as well as its end point, so a
-	///		curved outline keeps its shape when the area is moved rather than distorting.
+	///		A cubic Bezier segment's two control points are offset as well as its end point, so a curved outline keeps its shape when the area is moved rather than distorting.
 	/// </summary>
 	[Fact]
 	public void CurvedOutlineWithOffset_ShiftsItsControlPointsToo()
@@ -116,8 +111,7 @@ public class FloorMapDrawableGeometryTests
 	}
 
 	/// <summary>
-	///		An area with no offset at all is painted exactly where its own tile points are, so the
-	///		offset arithmetic cannot shift an unmoved area.
+	///		An area with no offset at all is painted exactly where its own tile points are, so the offset arithmetic cannot shift an unmoved area.
 	/// </summary>
 	[Fact]
 	public void NoOffset_PaintsAtTheUnshiftedTilePoints()

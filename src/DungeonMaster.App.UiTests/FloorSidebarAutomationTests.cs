@@ -13,50 +13,40 @@ namespace DungeonMaster.App.UiTests;
 /// </summary>
 /// <remarks>
 /// <para>
-/// Every id addressed here is already declared in the app's XAML. This project adds none and
-/// edits no <c>.xaml</c> file.
+///		Every id addressed here is already declared in the app's XAML.
+///		This project adds none and edits no <c>.xaml</c> file.
 /// </para>
 /// <para>
-/// WHAT IS DELIBERATELY NOT HERE, and it is the point of the class. Contract C2 section 3 freezes
-/// this harness's scope, and two things sit outside it:
+///		WHAT IS DELIBERATELY NOT HERE, and it is the point of the class.
+///		Contract C2 section 3 freezes this harness's scope, and two things sit outside it:
 /// </para>
 /// <list type="bullet">
 /// <item>
 /// <description>
-/// THAT A FLOOR DRAG-AND-DROP REORDER SUCCEEDS. Synthetic <c>mouse_event</c> input was measured on
-/// 2026-09-11 not to initiate WinUI drag-and-drop at all — the source card stayed at full opacity,
-/// so <c>OnDragStarting</c> never fired. W3C pointer actions were attempted on 2026-09-14 and
-/// cannot reach it either: this server/driver pair refuses a <c>mouse</c> pointer input source
-/// with <c>Currently only pen and touch pointer input source types are supported</c>, so the
-/// instrument has no mouse to press. A test asserting the reorder could therefore only redden for
-/// apparatus reasons and would say nothing about the feature, so the reorder's verification is a
-/// human observation under T1 and no assertion here depends on it.
+///		THAT A FLOOR DRAG-AND-DROP REORDER SUCCEEDS.
+///		Synthetic <c>mouse_event</c> input was measured on 2026-09-11 not to initiate WinUI drag-and-drop at all — the source card stayed at full opacity, so <c>OnDragStarting</c> never fired.
+///		W3C pointer actions were attempted on 2026-09-14 and cannot reach it either: this server/driver pair refuses a <c>mouse</c> pointer input source with <c>Currently only pen and touch pointer input source types are supported</c>, so the instrument has no mouse to press.
+///		A test asserting the reorder could therefore only redden for apparatus reasons and would say nothing about the feature, so the reorder's verification is a human observation under T1 and no assertion here depends on it.
 /// </description>
 /// </item>
 /// <item>
 /// <description>
-/// THE MOUSE CURSOR SHAPE. <c>HandCursorBehavior</c> sets WinUI's non-public
-/// <c>ProtectedCursor</c>, which no other process can read, and screenshots do not capture the
-/// Windows cursor. <c>AreaRow</c>'s POSITION is assertable here; its cursor is not, by anything.
+///		THE MOUSE CURSOR SHAPE.
+///		<c>HandCursorBehavior</c> sets WinUI's non-public <c>ProtectedCursor</c>, which no other process can read, and screenshots do not capture the Windows cursor.
+///		<c>AreaRow</c>'s POSITION is assertable here; its cursor is not, by anything.
 /// </description>
 /// </item>
 /// </list>
 /// <para>
-/// EVERY FACT BELOW HAS A NAMED CONTROL, for the reason this project's README already states: a UI
-/// experiment in which everything fails cannot tell a detected defect apart from a broken
-/// apparatus. The controls are the tests whose names begin <c>Control</c>, and each fact's
-/// documentation names the one that stays green when that fact reddens for a real reason.
+///		EVERY FACT BELOW HAS A NAMED CONTROL, for the reason this project's README already states: a UI experiment in which everything fails cannot tell a detected defect apart from a broken apparatus.
+///		The controls are the tests whose names begin <c>Control</c>, and each fact's documentation names the one that stays green when that fact reddens for a real reason.
 /// </para>
 /// <para>
-/// UNITS. The driver reports rectangles in PHYSICAL PIXELS, not in the device-independent units
-/// (DIU) the XAML and the thresholds below are written in: a 44-DIU button measured 55 pixels on
-/// 2026-09-14 on a display at a 1.25 scale. So each measurement that meets a threshold is
-/// converted to DIU, by <see cref="DisplayScale.ToDiu"/>, at the scale GetDpiForWindow reports
-/// for the app's own window, and the threshold and the measurement are then compared in DIU.
-/// Each fact that converts writes the scale it read and both units of every such measurement,
-/// and <see cref="ControlTheAppWindowDisplayScaleIsAtLeast1AndAtMost5"/> is the control for the
-/// conversion. A comparison of one pixel measurement with another, or with zero, holds in either
-/// unit and stays in pixels.
+///		UNITS.
+///		The driver reports rectangles in PHYSICAL PIXELS, not in the device-independent units (DIU) the XAML and the thresholds below are written in: a 44-DIU button measured 55 pixels on 2026-09-14 on a display at a 1.25 scale.
+///		So each measurement that meets a threshold is converted to DIU, by <see cref="DisplayScale.ToDiu"/>, at the scale GetDpiForWindow reports for the app's own window, and the threshold and the measurement are then compared in DIU.
+///		Each fact that converts writes the scale it read and both units of every such measurement, and <see cref="ControlTheAppWindowDisplayScaleIsAtLeast1AndAtMost5"/> is the control for the conversion.
+///		A comparison of one pixel measurement with another, or with zero, holds in either unit and stays in pixels.
 /// </para>
 /// </remarks>
 public sealed class FloorSidebarAutomationTests
@@ -184,14 +174,11 @@ public sealed class FloorSidebarAutomationTests
 	///		How far the drag handle's right edge must sit left of the scroll viewport's right edge, in device-independent units.
 	/// </summary>
 	/// <remarks>
-	/// 14 is T3's recorded handoff figure and it is DELIBERATELY not the measurement. T3 measured
-	/// the WinUI overlay scrollbar band at 14 DIU wide and the actual clearance after its fix at
-	/// 23 DIU. The durable fact is "the handle clears the gutter", not the clearance's exact
-	/// size, so asserting 23 would redden on a layout change that used up the slack without
-	/// reintroducing MASTER-163. The clearance is converted to DIU before the comparison, so a
-	/// display scale change moves it only through whole-pixel rounding of the two edges it is
-	/// measured between. Recorded verbatim in this session's observations/T3-sidebar.md, section
-	/// "Handoff to T5".
+	///		14 is T3's recorded handoff figure and it is DELIBERATELY not the measurement.
+	///		T3 measured the WinUI overlay scrollbar band at 14 DIU wide and the actual clearance after its fix at 23 DIU.
+	///		The durable fact is "the handle clears the gutter", not the clearance's exact size, so asserting 23 would redden on a layout change that used up the slack without reintroducing MASTER-163.
+	///		The clearance is converted to DIU before the comparison, so a display scale change moves it only through whole-pixel rounding of the two edges it is measured between.
+	///		Recorded verbatim in this session's observations/T3-sidebar.md, section "Handoff to T5".
 	/// </remarks>
 	internal const int MinimumHandleClearance = 14;
 
@@ -199,9 +186,8 @@ public sealed class FloorSidebarAutomationTests
 	///		How many Tab presses the walk allows before it gives up looking for the expand toggle.
 	/// </summary>
 	/// <remarks>
-	/// Generous on purpose: the walk's assertion is that the toggle APPEARS in the tab ring, not
-	/// that it appears at a fixed index, which would break on any sidebar layout change. The
-	/// toggle was reached at press 4 on 2026-09-14.
+	///		Generous on purpose: the walk's assertion is that the toggle APPEARS in the tab ring, not that it appears at a fixed index, which would break on any sidebar layout change.
+	///		The toggle was reached at press 4 on 2026-09-14.
 	/// </remarks>
 	private const int MaximumTabPresses = 40;
 
@@ -335,11 +321,9 @@ public sealed class FloorSidebarAutomationTests
 	///		Control: <see cref="ControlOneTabPressFromPageEntryMovesFocusOffTheEntryElement"/>.
 	/// </summary>
 	/// <remarks>
-	/// The walk starts at a freshly launched app, navigates to the detail page, and then presses
-	/// Tab, reporting the focused AutomationId after each press. It asserts only that the toggle
-	/// APPEARS — a fixed index would encode the current sidebar layout rather than the property
-	/// that matters, which is that a keyboard user can reach the chevron at all. That is the
-	/// point of T2 having made it a Button: a Label is not in the tab ring.
+	///		The walk starts at a freshly launched app, navigates to the detail page, and then presses Tab, reporting the focused AutomationId after each press.
+	///		It asserts only that the toggle APPEARS — a fixed index would encode the current sidebar layout rather than the property that matters, which is that a keyboard user can reach the chevron at all.
+	///		That is the point of T2 having made it a Button: a Label is not in the tab ring.
 	/// </remarks>
 	[Fact]
 	public void TabbingFromTheDetailPageEntryReachesFloorExpandToggle()
@@ -375,12 +359,9 @@ public sealed class FloorSidebarAutomationTests
 	///		Control for the conversion of its pixels to DIU: <see cref="ControlTheAppWindowDisplayScaleIsAtLeast1AndAtMost5"/>.
 	/// </summary>
 	/// <remarks>
-	/// The implicit Button style gives every Button a 44x44 minimum, and that minimum, not the
-	/// padding, is what sized this toggle. The user chose to remove the space around the chevron
-	/// by overriding the style's minimum width with 0 on this button only, accepting a hit width
-	/// below the touch minimum; the card-body tap remains the larger target for the same action.
-	/// The width is therefore held from ABOVE, so that losing the override reddens here, and the
-	/// height keeps its 23 floor, which the style's untouched 44 minimum height supplies.
+	///		The implicit Button style gives every Button a 44x44 minimum, and that minimum, not the padding, is what sized this toggle.
+	///		The user chose to remove the space around the chevron by overriding the style's minimum width with 0 on this button only, accepting a hit width below the touch minimum; the card-body tap remains the larger target for the same action.
+	///		The width is therefore held from ABOVE, so that losing the override reddens here, and the height keeps its 23 floor, which the style's untouched 44 minimum height supplies.
 	/// </remarks>
 	[Fact]
 	public void FloorExpandToggleMeasuresAtLeast23HighAndAtMost32Wide()
@@ -410,10 +391,8 @@ public sealed class FloorSidebarAutomationTests
 	///		Control for the conversion of its pixels to DIU: <see cref="ControlTheAppWindowDisplayScaleIsAtLeast1AndAtMost5"/>.
 	/// </summary>
 	/// <remarks>
-	/// Before T3's fix the handle occupied X 284-291 of a 300-DIU viewport while the overlay band
-	/// began at 286, so the scrollbar covered five of the handle's seven units and the press was
-	/// hard to land. The reservation is a right Padding on FloorListContainer, and this is the
-	/// assertion that notices if it is ever removed.
+	///		Before T3's fix the handle occupied X 284-291 of a 300-DIU viewport while the overlay band began at 286, so the scrollbar covered five of the handle's seven units and the press was hard to land.
+	///		The reservation is a right Padding on FloorListContainer, and this is the assertion that notices if it is ever removed.
 	/// </remarks>
 	[Fact]
 	public void FloorDragHandleRightEdgeClearsTheScrollViewportRightEdgeByAtLeast14()
@@ -448,9 +427,7 @@ public sealed class FloorSidebarAutomationTests
 	///		Control: <see cref="ControlFloorDeleteButtonIsPresentWhileTheFloorIsCollapsed"/>.
 	/// </summary>
 	/// <remarks>
-	/// This is the state change that makes the chevron a control rather than an ornament, and it
-	/// is read entirely through Click and element presence — the two things contract C2 section 3
-	/// records as proven for this instrument.
+	///		This is the state change that makes the chevron a control rather than an ornament, and it is read entirely through Click and element presence — the two things contract C2 section 3 records as proven for this instrument.
 	/// </remarks>
 	[Fact]
 	public void AddAreaButtonIsAbsentWhileTheFloorIsCollapsedAndPresentAfterTheExpandToggleIsActivated()

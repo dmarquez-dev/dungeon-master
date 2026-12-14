@@ -3,8 +3,8 @@ using DungeonMaster.App.Core.Timing;
 namespace DungeonMaster.App.Tests.Behaviors;
 
 /// <summary>
-///		A hand-driven <see cref="ILongPressTimer"/>. Nothing here sleeps or waits: a test calls
-///		<see cref="Tick"/> to make the delay elapse, on the calling thread.
+///		A hand-driven <see cref="ILongPressTimer"/>.
+///		Nothing here sleeps or waits: a test calls <see cref="Tick"/> to make the delay elapse, on the calling thread.
 /// </summary>
 /// <remarks>
 ///		Frozen in contracts/long-press-timer.md section 3 and shared by the consumers of the
@@ -16,8 +16,7 @@ public sealed class FakeLongPressTimer : ILongPressTimer
 	public event EventHandler? Elapsed;
 
 	/// <summary>
-	///		Gets a value indicating whether a delay is pending - that is, whether a
-	///		<see cref="Tick"/> would raise <see cref="Elapsed"/>.
+	///		Gets a value indicating whether a delay is pending - that is, whether a <see cref="Tick"/> would raise <see cref="Elapsed"/>.
 	/// </summary>
 	public bool IsRunning { get; private set; }
 
@@ -41,9 +40,8 @@ public sealed class FakeLongPressTimer : ILongPressTimer
 	public void Stop() => IsRunning = false;
 
 	/// <summary>
-	///		Raises <see cref="ILongPressTimer.Elapsed"/> on the calling thread if the timer is
-	///		running, and clears <see cref="IsRunning"/>. A no-op if it is not running - which is how
-	///		a test asserts that a cancelled press produced nothing.
+	///		Raises <see cref="ILongPressTimer.Elapsed"/> on the calling thread if the timer is running, and clears <see cref="IsRunning"/>.
+	///		A no-op if it is not running - which is how a test asserts that a cancelled press produced nothing.
 	/// </summary>
 	public void Tick()
 	{

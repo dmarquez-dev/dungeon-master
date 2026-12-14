@@ -31,8 +31,7 @@ public class FloorMapDrawableAreaAlphaTests
 	}
 
 	/// <summary>
-	///		With neither an area hovered nor one focused, no area is singled out and every area
-	///		renders at full opacity — the view-mode rule when <c>HoveredAreaId</c> is null.
+	///		With neither an area hovered nor one focused, no area is singled out and every area renders at full opacity — the view-mode rule when <c>HoveredAreaId</c> is null.
 	/// </summary>
 	[Fact]
 	public void NoHoverAndNoFocus_DrawsEveryAreaAtFullOpacity()
@@ -45,8 +44,7 @@ public class FloorMapDrawableAreaAlphaTests
 	}
 
 	/// <summary>
-	///		With an area hovered and none focused, the hovered area renders at full opacity and the
-	///		rest render dimmed — the view-mode rule when <c>HoveredAreaId</c> is set.
+	///		With an area hovered and none focused, the hovered area renders at full opacity and the rest render dimmed — the view-mode rule when <c>HoveredAreaId</c> is set.
 	/// </summary>
 	[Fact]
 	public void HoverWithoutFocus_DrawsOnlyTheHoveredAreaAtFullOpacity()
@@ -59,8 +57,7 @@ public class FloorMapDrawableAreaAlphaTests
 	}
 
 	/// <summary>
-	///		With an area focused and none hovered, the focused area renders at full opacity and the
-	///		rest render dimmed — the edit-mode rule when <c>HoveredAreaId</c> is null.
+	///		With an area focused and none hovered, the focused area renders at full opacity and the rest render dimmed — the edit-mode rule when <c>HoveredAreaId</c> is null.
 	/// </summary>
 	[Fact]
 	public void FocusWithoutHover_DrawsOnlyTheFocusedAreaAtFullOpacity()
@@ -73,10 +70,8 @@ public class FloorMapDrawableAreaAlphaTests
 	}
 
 	/// <summary>
-	///		With one area hovered and a DIFFERENT one focused, the hovered area wins: it renders at
-	///		full opacity and the focused area renders dimmed — the edit-mode rule when
-	///		<c>HoveredAreaId</c> is set. This is the case the two old loops disagreed about most
-	///		visibly, and the one a naive collapse gets wrong.
+	///		With one area hovered and a DIFFERENT one focused, the hovered area wins: it renders at full opacity and the focused area renders dimmed — the edit-mode rule when <c>HoveredAreaId</c> is set.
+	///		This is the case the two old loops disagreed about most visibly, and the one a naive collapse gets wrong.
 	/// </summary>
 	[Fact]
 	public void HoverOverridesFocus_DrawsOnlyTheHoveredAreaAtFullOpacity()
@@ -89,8 +84,7 @@ public class FloorMapDrawableAreaAlphaTests
 	}
 
 	/// <summary>
-	///		A ghost area — an outline drawn but not yet persisted — always renders at full opacity,
-	///		whatever is hovered or focused, and is drawn after the floor's own areas.
+	///		A ghost area — an outline drawn but not yet persisted — always renders at full opacity, whatever is hovered or focused, and is drawn after the floor's own areas.
 	/// </summary>
 	[Fact]
 	public void GhostArea_AlwaysDrawsAtFullOpacityAfterTheFloorAreas()

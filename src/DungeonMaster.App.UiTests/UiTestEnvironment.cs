@@ -7,9 +7,8 @@ namespace DungeonMaster.App.UiTests;
 ///		Locates the two things every session in this project needs: the Appium server endpoint and the unpackaged <c>DungeonMaster.App.exe</c> under test.
 /// </summary>
 /// <remarks>
-/// The app is unpackaged (<c>WindowsPackageType</c> is <c>None</c>), so it has no package
-/// identity and no AUMID. It is addressed by absolute executable path, which is the form the
-/// installed <c>windows@6.1.1</c> driver documents for a classic app.
+///		The app is unpackaged (<c>WindowsPackageType</c> is <c>None</c>), so it has no package identity and no AUMID.
+///		It is addressed by absolute executable path, which is the form the installed <c>windows@6.1.1</c> driver documents for a classic app.
 /// </remarks>
 internal static class UiTestEnvironment
 {
@@ -56,9 +55,8 @@ internal static class UiTestEnvironment
 	///		Absolute path to the built <c>DungeonMaster.App.exe</c>.
 	/// </summary>
 	/// <exception cref="InvalidOperationException">
-	/// The executable is not where the repository layout puts it. The message names the path that
-	/// was looked for and the command that produces it, because a missing build is by far the most
-	/// likely reason a run of this project fails.
+	///		The executable is not where the repository layout puts it.
+	///		The message names the path that was looked for and the command that produces it, because a missing build is by far the most likely reason a run of this project fails.
 	/// </exception>
 	internal static string AppExecutablePath
 	{
@@ -94,10 +92,8 @@ internal static class UiTestEnvironment
 	///		Walks upward from the test assembly until it finds an ancestor carrying BOTH a <c>.git</c> entry and a <c>src/DungeonMaster.App</c> directory.
 	/// </summary>
 	/// <remarks>
-	/// Both conditions are required for the reason <c>RepoPaths</c> in DungeonMaster.Tests records:
-	/// a nested repository with a <c>.git</c> entry and no app beneath it would otherwise stop the
-	/// walk at the wrong ancestor. <c>.git</c> is accepted as a directory or as a FILE, because the
-	/// linked-worktree layout writes a file.
+	///		Both conditions are required for the reason <c>RepoPaths</c> in DungeonMaster.Tests records: a nested repository with a <c>.git</c> entry and no app beneath it would otherwise stop the walk at the wrong ancestor.
+	///		<c>.git</c> is accepted as a directory or as a FILE, because the linked-worktree layout writes a file.
 	/// </remarks>
 	/// <exception cref="InvalidOperationException">
 	///		No ancestor satisfies both conditions.

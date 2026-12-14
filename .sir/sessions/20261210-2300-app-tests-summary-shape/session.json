@@ -1,0 +1,53 @@
+{
+  "id": "20261210-2300-app-tests-summary-shape",
+  "name": "app-tests-summary-shape",
+  "scope": "standard",
+  "status": "WRAPPED",
+  "integration": "pr",
+  "branchType": "docs",
+  "started": "2026-12-10T22:59:16Z",
+  "ended": "2026-12-14T17:30:58Z",
+  "pushed": true,
+  "brief": "Documentation-only pass over two test projects, words unchanged, to dotnet-format section 9 form. In src/DungeonMaster.App.Tests every <summary> element the frozen summary_shape.py census counts out of form (133 in 30 files at 02972d6) is re-broken so each sentence sits on its own /// plus two-tab line, together with the two-sentence summary text lines backlog line 41 counts there (56), settling the App.Tests slices of backlog lines 41 and 43. In src/DungeonMaster.App.UiTests the 129 one-space /// description lines outside <summary> (backlog line 44's git grep predicate, 6 files) are brought into the same form, which reflows the elements that hold them. No code line, word or line ending changes; the edited files stay CRLF. Implementers edit with Python and Edit only; one final task builds the solution and App.UiTests fresh, runs the documentation builds and every suite, and re-runs the census figures frozen at Gate 2. DungeonMaster.Tests stays out of scope and Gate 3 trims lines 41 and 43 to it.",
+  "parent": null,
+  "children": [],
+  "runs": [
+    {
+      "phase": "discuss",
+      "cc": "33c66e27-22f8-4af8-b493-0b1b00303faf",
+      "sir": "1.0.62",
+      "started": "2026-12-10T22:59:16Z",
+      "ended": "2026-12-10T23:02:07Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "spec",
+      "cc": "0c696de9-2b67-4cf1-be08-fe807bdec2f4",
+      "sir": "1.0.62",
+      "started": "2026-12-10T23:04:43Z",
+      "ended": "2026-12-11T16:41:43Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "implement",
+      "cc": "56956cf0-8778-497f-81b4-4aa354f914d5",
+      "sir": "1.0.62",
+      "started": "2026-12-11T16:44:52Z",
+      "ended": "2026-12-11T17:08:14Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "review",
+      "cc": "3e6e49dd-c57f-43e0-98b0-dfd81e6e3cab",
+      "sir": "1.0.62",
+      "started": "2026-12-13T05:07:23Z",
+      "ended": "2026-12-14T17:30:58Z",
+      "outcome": "complete"
+    }
+  ],
+  "metrics": {
+    "userInteractions": 3,
+    "escalationsRaised": 1,
+    "reviewRounds": 0
+  }
+}

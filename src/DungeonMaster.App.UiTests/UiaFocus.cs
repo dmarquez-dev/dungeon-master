@@ -8,19 +8,13 @@ namespace DungeonMaster.App.UiTests;
 /// </summary>
 /// <remarks>
 /// <para>
-/// This exists because neither W3C key actions nor the active-element endpoint survive the
-/// Appium 3.7.0 to WinAppDriver 1.2.200902003 proxy, MEASURED on 2026-09-14 against this pair:
-/// <c>POST /session/{id}/actions</c> with a <c>key</c> input source answers
-/// <c>unsupported operation: Currently key input source type is not supported</c>, and both
-/// <c>GET</c> and <c>POST</c> on <c>/session/{id}/element/active</c> answer 405 and 404. Sending
-/// the key to an element and then reading focus out of the page source is what does work.
+///		This exists because neither W3C key actions nor the active-element endpoint survive the Appium 3.7.0 to WinAppDriver 1.2.200902003 proxy, MEASURED on 2026-09-14 against this pair: <c>POST /session/{id}/actions</c> with a <c>key</c> input source answers <c>unsupported operation: Currently key input source type is not supported</c>, and both <c>GET</c> and <c>POST</c> on <c>/session/{id}/element/active</c> answer 405 and 404.
+///		Sending the key to an element and then reading focus out of the page source is what does work.
 /// </para>
 /// <para>
-/// THE LAST MATCH IS THE FOCUSED ONE, and that is not a detail. The host chain reports
-/// <c>HasKeyboardFocus="True"</c> on the <c>InputSiteWindowClass</c> pane AS WELL AS on the real
-/// control inside it, so a reader that takes the FIRST match reports a featureless pane forever
-/// and a tab-order walk built on it looks broken when it is fine. That was observed before this
-/// reader was written the other way round.
+///		THE LAST MATCH IS THE FOCUSED ONE, and that is not a detail.
+///		The host chain reports <c>HasKeyboardFocus="True"</c> on the <c>InputSiteWindowClass</c> pane AS WELL AS on the real control inside it, so a reader that takes the FIRST match reports a featureless pane forever and a tab-order walk built on it looks broken when it is fine.
+///		That was observed before this reader was written the other way round.
 /// </para>
 /// </remarks>
 internal static partial class UiaFocus
@@ -40,8 +34,7 @@ internal static partial class UiaFocus
 	/// </summary>
 	/// <param name="pageSource">A UIA page source document, as the driver returns it.</param>
 	/// <returns>
-	/// The focused node's <c>AutomationId</c>; <see cref="UnnamedFocus"/> with its class name when
-	/// the focused node declares no id; <see cref="NoFocus"/> when nothing claims focus.
+	///		The focused node's <c>AutomationId</c>; <see cref="UnnamedFocus"/> with its class name when the focused node declares no id; <see cref="NoFocus"/> when nothing claims focus.
 	/// </returns>
 	internal static string FocusedAutomationId(string pageSource)
 	{

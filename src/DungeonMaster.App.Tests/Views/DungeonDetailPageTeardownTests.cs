@@ -5,8 +5,7 @@ using DungeonMaster.App.Views;
 namespace DungeonMaster.App.Tests.Views;
 
 /// <summary>
-///		Pins the page half of UIKIT-001 / MASTER-013: the page releases the map drawable's native
-///		image handles when its handler is torn down.
+///		Pins the page half of UIKIT-001 / MASTER-013: the page releases the map drawable's native image handles when its handler is torn down.
 /// </summary>
 /// <remarks>
 ///		<para>
@@ -25,8 +24,7 @@ namespace DungeonMaster.App.Tests.Views;
 public sealed class DungeonDetailPageTeardownTests(MauiHostFixture host)
 {
 	/// <summary>
-	///		Disconnecting the page's handler disposes the drawable the page created, releasing every
-	///		decoded object image it still holds.
+	///		Disconnecting the page's handler disposes the drawable the page created, releasing every decoded object image it still holds.
 	/// </summary>
 	[Fact]
 	public void DisconnectingThePageHandlerDisposesTheMapDrawable()
@@ -54,8 +52,7 @@ public sealed class DungeonDetailPageTeardownTests(MauiHostFixture host)
 	}
 
 	/// <summary>
-	///		The teardown is a real handler disconnect, and nothing before it disposes the drawable:
-	///		connecting a handler leaves the page fully usable.
+	///		The teardown is a real handler disconnect, and nothing before it disposes the drawable: connecting a handler leaves the page fully usable.
 	/// </summary>
 	[Fact]
 	public void ConnectingThePageHandlerLeavesTheMapDrawableUsable()
@@ -75,9 +72,8 @@ public sealed class DungeonDetailPageTeardownTests(MauiHostFixture host)
 	}
 
 	/// <summary>
-	///		The smallest handler <c>Element.Handler</c> will accept. It renders nothing: its only job
-	///		is to be a non-null handler that can then be taken away, which is the teardown the page
-	///		reacts to.
+	///		The smallest handler <c>Element.Handler</c> will accept.
+	///		It renders nothing: its only job is to be a non-null handler that can then be taken away, which is the teardown the page reacts to.
 	/// </summary>
 	private sealed class StubElementHandler : IViewHandler
 	{

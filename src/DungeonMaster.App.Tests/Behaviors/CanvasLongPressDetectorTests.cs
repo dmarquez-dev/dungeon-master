@@ -3,8 +3,7 @@ using DungeonMaster.App.Behaviors;
 namespace DungeonMaster.App.Tests.Behaviors;
 
 /// <summary>
-///		Drives the canvas press lifecycle through an injected <c>FakeLongPressTimer</c>, so the
-///		long-press decision is observable without a wall clock and without an application host.
+///		Drives the canvas press lifecycle through an injected <c>FakeLongPressTimer</c>, so the long-press decision is observable without a wall clock and without an application host.
 /// </summary>
 /// <remarks>
 ///		<para>
@@ -18,8 +17,7 @@ namespace DungeonMaster.App.Tests.Behaviors;
 public sealed class CanvasLongPressDetectorTests
 {
 	/// <summary>
-	///		A press held past the delay raises <c>LongPressed</c> exactly once, on the thread that
-	///		made the delay elapse.
+	///		A press held past the delay raises <c>LongPressed</c> exactly once, on the thread that made the delay elapse.
 	/// </summary>
 	[Fact]
 	public void APressHeldPastTheDelayRaisesLongPressedOnceOnTheCallingThread()
@@ -66,8 +64,7 @@ public sealed class CanvasLongPressDetectorTests
 	}
 
 	/// <summary>
-	///		The released-press guard is the pressed flag, not merely the stopped timer: a tick that
-	///		reaches the detector after a release still raises nothing.
+	///		The released-press guard is the pressed flag, not merely the stopped timer: a tick that reaches the detector after a release still raises nothing.
 	/// </summary>
 	/// <remarks>
 	///		<para>
@@ -100,8 +97,7 @@ public sealed class CanvasLongPressDetectorTests
 	}
 
 	/// <summary>
-	///		Disposing the detector stops and disposes the timer it owns, and a tick afterwards raises
-	///		nothing.
+	///		Disposing the detector stops and disposes the timer it owns, and a tick afterwards raises nothing.
 	/// </summary>
 	[Fact]
 	public void DisposeStopsAndDisposesTheTimerAndALaterTickRaisesNothing()

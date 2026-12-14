@@ -9,16 +9,13 @@ namespace DungeonMaster.App.UiTests;
 /// </summary>
 /// <remarks>
 /// <para>
-/// Every id these tests address is already declared in the app's XAML. This project adds none and
-/// edits no <c>.xaml</c> file.
+///		Every id these tests address is already declared in the app's XAML.
+///		This project adds none and edits no <c>.xaml</c> file.
 /// </para>
 /// <para>
-/// The three facts form one experiment. <see cref="ASessionOpensAndTheDungeonListPageIsReachable"/>
-/// and <see cref="TheCreateDungeonPopupIsAbsentBeforeTheButtonIsClicked"/> are the controls: they
-/// establish that the apparatus reaches the app and that the popup is genuinely not there to begin
-/// with. Only then does <see cref="ClickingCreateDungeonOpensTheCreateDungeonPopup"/> mean anything
-/// — without the controls, a passing click test cannot be told apart from one asserting on a UI it
-/// never reached.
+///		The three facts form one experiment.
+///		<see cref="ASessionOpensAndTheDungeonListPageIsReachable"/> and <see cref="TheCreateDungeonPopupIsAbsentBeforeTheButtonIsClicked"/> are the controls: they establish that the apparatus reaches the app and that the popup is genuinely not there to begin with.
+///		Only then does <see cref="ClickingCreateDungeonOpensTheCreateDungeonPopup"/> mean anything — without the controls, a passing click test cannot be told apart from one asserting on a UI it never reached.
 /// </para>
 /// </remarks>
 public sealed class DungeonListPageInteractionTests

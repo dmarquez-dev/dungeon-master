@@ -7,11 +7,7 @@ using DungeonMaster.App.Tests.Hosting;
 namespace DungeonMaster.App.Tests.Views;
 
 /// <summary>
-///		Drives the application half of the floor-reorder drop path over REAL controls and REAL MAUI
-///		drag-and-drop event arguments: the payload <c>FloorSidebarItem.OnDragStarting</c> writes is
-///		the payload <c>FloorSidebarItem.OnDrop</c> reads back, and a drop on a different floor
-///		raises <c>ReorderRequested</c> carrying the dragged floor's id and the TARGET FLOOR'S
-///		1-BASED NUMBER.
+///		Drives the application half of the floor-reorder drop path over REAL controls and REAL MAUI drag-and-drop event arguments: the payload <c>FloorSidebarItem.OnDragStarting</c> writes is the payload <c>FloorSidebarItem.OnDrop</c> reads back, and a drop on a different floor raises <c>ReorderRequested</c> carrying the dragged floor's id and the TARGET FLOOR'S 1-BASED NUMBER.
 /// </summary>
 /// <remarks>
 ///		<para>
@@ -44,9 +40,8 @@ public sealed class FloorReorderDropRoundTripTests(MauiHostFixture host)
 			.Invoke(item, [null, args]);
 
 	/// <summary>
-	///		The success row of contract C1 section 1. The target below is floor NUMBER 7 while the
-	///		dragged floor is number 3, so a path that carried an index rather than a number would
-	///		carry something other than 7 and redden this assertion.
+	///		The success row of contract C1 section 1.
+	///		The target below is floor NUMBER 7 while the dragged floor is number 3, so a path that carried an index rather than a number would carry something other than 7 and redden this assertion.
 	/// </summary>
 	[Fact]
 	public void DroppingAFloorOnADifferentFloorRequestsAReorderToTheTargetsNumber()
@@ -72,8 +67,7 @@ public sealed class FloorReorderDropRoundTripTests(MauiHostFixture host)
 	}
 
 	/// <summary>
-	///		Dropping a floor on itself is one of contract C1 section 1's four silent returns: no
-	///		reorder is requested and no error is raised.
+	///		Dropping a floor on itself is one of contract C1 section 1's four silent returns: no reorder is requested and no error is raised.
 	/// </summary>
 	[Fact]
 	public void DroppingAFloorOnItselfRequestsNoReorder()
@@ -96,11 +90,8 @@ public sealed class FloorReorderDropRoundTripTests(MauiHostFixture host)
 	}
 
 	/// <summary>
-	///		An EMPTY data package requests no reorder. This is the shape MAUI hands the application
-	///		when its Windows gesture manager cannot recover the source package: <c>HandleDrop</c>
-	///		reads <c>null</c> and <c>DropEventArgs</c>' internal constructor substitutes
-	///		<c>new DataPackageView(new DataPackage())</c>, so the platform losing the payload and the
-	///		user dropping something irrelevant arrive at this handler looking identical.
+	///		An EMPTY data package requests no reorder.
+	///		This is the shape MAUI hands the application when its Windows gesture manager cannot recover the source package: <c>HandleDrop</c> reads <c>null</c> and <c>DropEventArgs</c>' internal constructor substitutes <c>new DataPackageView(new DataPackage())</c>, so the platform losing the payload and the user dropping something irrelevant arrive at this handler looking identical.
 	/// </summary>
 	[Fact]
 	public void DroppingAnEmptyDataPackageRequestsNoReorder()

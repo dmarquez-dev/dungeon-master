@@ -4,8 +4,7 @@ using Microsoft.Maui.Graphics.Text;
 namespace DungeonMaster.App.Tests.Graphics;
 
 /// <summary>
-///		A no-op <see cref="ICanvas"/> that records only what the map facts assert about, and that
-///		can be told to record nothing at all.
+///		A no-op <see cref="ICanvas"/> that records only what the map facts assert about, and that can be told to record nothing at all.
 /// </summary>
 /// <remarks>
 ///		It is hand-written rather than substituted because
@@ -19,14 +18,14 @@ internal sealed class RecordingCanvas : ICanvas
 	private Color _strokeColor = Colors.Transparent;
 
 	/// <summary>
-	///		Whether to record. False makes every member a true no-op, for allocation measurement.
+	///		Whether to record.
+	///		False makes every member a true no-op, for allocation measurement.
 	/// </summary>
 	public bool Recording { get; set; } = true;
 
 	/// <summary>
-	///		The stroke colour in force at each <see cref="DrawPath"/> call, in call order. The map
-	///		draws one path per area and one per ghost outline, so this is the per-area alpha the
-	///		frame actually painted.
+	///		The stroke colour in force at each <see cref="DrawPath"/> call, in call order.
+	///		The map draws one path per area and one per ghost outline, so this is the per-area alpha the frame actually painted.
 	/// </summary>
 	public List<Color> StrokeColorAtDrawPath { get; } = [];
 

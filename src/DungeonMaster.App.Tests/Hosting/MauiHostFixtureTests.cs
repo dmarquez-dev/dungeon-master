@@ -6,22 +6,15 @@ using Xunit.Abstractions;
 namespace DungeonMaster.App.Tests.Hosting;
 
 /// <summary>
-///		Proves the application host is genuinely up, by behaviour rather than by inspection. Every
-///		assertion here is something that fails without a started WinUI application: anything
-///		deriving from <c>Microsoft.Maui.Controls.Element</c> cannot be constructed without one, and
-///		a XAML <c>StaticResource</c> lookup needs the application's merged resource dictionaries
-///		(spike-host-report.md, sections 2b, 2c and 3).
+///		Proves the application host is genuinely up, by behaviour rather than by inspection.
+///		Every assertion here is something that fails without a started WinUI application: anything deriving from <c>Microsoft.Maui.Controls.Element</c> cannot be constructed without one, and a XAML <c>StaticResource</c> lookup needs the application's merged resource dictionaries (spike-host-report.md, sections 2b, 2c and 3).
 /// </summary>
 [Collection(MauiHostCollection.Name)]
 public sealed class MauiHostFixtureTests(MauiHostFixture host, ITestOutputHelper output)
 {
 	/// <summary>
-	///		<see cref="DmCard"/> is a <c>ContentView</c> whose XAML resolves <c>StaticResource</c>
-	///		keys from the application's resources, so constructing one exercises both the
-	///		<c>Element</c> type initializer and the loaded resource dictionaries. Without the host
-	///		this throws <c>TypeInitializationException</c>; with the host but without the
-	///		application's resources it throws <c>XamlParseException: StaticResource not found for
-	///		key DmStrokeHairline</c>.
+	///		<see cref="DmCard"/> is a <c>ContentView</c> whose XAML resolves <c>StaticResource</c> keys from the application's resources, so constructing one exercises both the <c>Element</c> type initializer and the loaded resource dictionaries.
+	///		Without the host this throws <c>TypeInitializationException</c>; with the host but without the application's resources it throws <c>XamlParseException: StaticResource not found for key DmStrokeHairline</c>.
 	/// </summary>
 	[Fact]
 	public void ConstructingADmCardUnderTheHostReturnsANonNullContentView()
@@ -34,8 +27,7 @@ public sealed class MauiHostFixtureTests(MauiHostFixture host, ITestOutputHelper
 	}
 
 	/// <summary>
-	///		A bare <c>ContentPage</c> is the simplest <c>Element</c> subclass in the tree the pages
-	///		are built from; it constructs only under a started application.
+	///		A bare <c>ContentPage</c> is the simplest <c>Element</c> subclass in the tree the pages are built from; it constructs only under a started application.
 	/// </summary>
 	[Fact]
 	public void ConstructingAContentPageUnderTheHostReturnsANonNullPage()
@@ -48,9 +40,8 @@ public sealed class MauiHostFixtureTests(MauiHostFixture host, ITestOutputHelper
 	}
 
 	/// <summary>
-	///		The host is the real application entry point, so its DI container is the real one and
-	///		<see cref="DungeonDetailPage"/> - a registered transient - resolves from it. The
-	///		resolution happens inside <c>Invoke</c> because the resolved page is an <c>Element</c>.
+	///		The host is the real application entry point, so its DI container is the real one and <see cref="DungeonDetailPage"/> - a registered transient - resolves from it.
+	///		The resolution happens inside <c>Invoke</c> because the resolved page is an <c>Element</c>.
 	/// </summary>
 	[Fact]
 	public void ResolvingDungeonDetailPageFromTheHostContainerReturnsANonNullPage()
@@ -63,9 +54,8 @@ public sealed class MauiHostFixtureTests(MauiHostFixture host, ITestOutputHelper
 	}
 
 	/// <summary>
-	///		Any exception the fixture recorded as marked handled on the WinUI dispatcher carries a
-	///		type and a message. Whatever the recorder holds is written to the test output, with its
-	///		type and its message, so a startup regression is diagnosable instead of silent.
+	///		Any exception the fixture recorded as marked handled on the WinUI dispatcher carries a type and a message.
+	///		Whatever the recorder holds is written to the test output, with its type and its message, so a startup regression is diagnosable instead of silent.
 	/// </summary>
 	/// <remarks>
 	///		<para>

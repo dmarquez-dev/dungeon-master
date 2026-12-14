@@ -9,9 +9,7 @@ using DungeonMaster.Application.Features.Dungeons.Queries.GetDungeonDetail;
 namespace DungeonMaster.App.Tests.Views;
 
 /// <summary>
-///		Pins what a floor drag does to the rows of <c>DungeonDetailPage</c>'s floor list: the
-///		dragged row is dimmed and never hidden, no drag handler adds, removes or reorders a row,
-///		and every terminal path hides the insertion line and puts every row back at full opacity.
+///		Pins what a floor drag does to the rows of <c>DungeonDetailPage</c>'s floor list: the dragged row is dimmed and never hidden, no drag handler adds, removes or reorders a row, and every terminal path hides the insertion line and puts every row back at full opacity.
 /// </summary>
 /// <remarks>
 ///		<para>
@@ -43,8 +41,7 @@ public sealed class FloorDragIndicatorPageTests(MauiHostFixture host)
 		DateTimeKind.Utc);
 
 	/// <summary>
-	///		Starting a drag on the second row dims that row to 0.4 and leaves the first and third
-	///		rows at full opacity.
+	///		Starting a drag on the second row dims that row to 0.4 and leaves the first and third rows at full opacity.
 	/// </summary>
 	[Fact]
 	public void DragStartingOnTheSecondRow_DimsItAndLeavesTheOtherRowsAtFullOpacity()
@@ -63,8 +60,7 @@ public sealed class FloorDragIndicatorPageTests(MauiHostFixture host)
 	}
 
 	/// <summary>
-	///		Dragging the second row over the third leaves the list's children the same instances
-	///		in the same order as before the drag.
+	///		Dragging the second row over the third leaves the list's children the same instances in the same order as before the drag.
 	/// </summary>
 	[Fact]
 	public void DragOverAnotherRow_LeavesTheListChildrenTheSameInstancesInTheSameOrder()
@@ -91,8 +87,7 @@ public sealed class FloorDragIndicatorPageTests(MauiHostFixture host)
 	}
 
 	/// <summary>
-	///		A self-drop that the platform never follows with <c>DropCompleted</c> still leaves every
-	///		row at full opacity and the list's children unchanged.
+	///		A self-drop that the platform never follows with <c>DropCompleted</c> still leaves every row at full opacity and the list's children unchanged.
 	/// </summary>
 	[Fact]
 	public void SelfDropWithNoDropCompleted_LeavesEveryRowAtFullOpacityAndTheChildrenUnchanged()
@@ -124,8 +119,7 @@ public sealed class FloorDragIndicatorPageTests(MauiHostFixture host)
 	}
 
 	/// <summary>
-	///		A list drop that carries no position hides the line and puts every row back at full
-	///		opacity on its early return.
+	///		A list drop that carries no position hides the line and puts every row back at full opacity on its early return.
 	/// </summary>
 	[Fact]
 	public void ListDropWithNoPosition_HidesTheLineAndRestoresEveryRowToFullOpacity()
@@ -150,8 +144,7 @@ public sealed class FloorDragIndicatorPageTests(MauiHostFixture host)
 	}
 
 	/// <summary>
-	///		A drag start after a lost drag hides the line it left, resets the row it left dimmed,
-	///		and then dims only the row now being dragged.
+	///		A drag start after a lost drag hides the line it left, resets the row it left dimmed, and then dims only the row now being dragged.
 	/// </summary>
 	[Fact]
 	public void DragStartingAfterALostDrag_HidesTheLineAndResetsTheStaleRowBeforeDimmingTheNewOne()
@@ -174,8 +167,7 @@ public sealed class FloorDragIndicatorPageTests(MauiHostFixture host)
 	}
 
 	/// <summary>
-	///		A card drop that the reorder decision declines still hides the line and puts every row
-	///		back at full opacity.
+	///		A card drop that the reorder decision declines still hides the line and puts every row back at full opacity.
 	/// </summary>
 	[Fact]
 	public void CardDropTheDecisionDeclines_HidesTheLineAndRestoresEveryRowToFullOpacity()

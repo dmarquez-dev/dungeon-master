@@ -4,10 +4,7 @@ using DungeonMaster.App.Tests.Hosting;
 namespace DungeonMaster.App.Tests.Views;
 
 /// <summary>
-///		Pins <see cref="FloorSidebarItem.ContainsKeyboardFocus"/>, the gate
-///		<c>DungeonDetailPage</c> reads for its Ctrl+Up / Ctrl+Down reorder route: it reports
-///		focus held by a descendant nested below the item's direct children, and reports none
-///		when no descendant is focused.
+///		Pins <see cref="FloorSidebarItem.ContainsKeyboardFocus"/>, the gate <c>DungeonDetailPage</c> reads for its Ctrl+Up / Ctrl+Down reorder route: it reports focus held by a descendant nested below the item's direct children, and reports none when no descendant is focused.
 /// </summary>
 /// <remarks>
 ///		Focus is set through the public <see cref="VisualElement.IsFocusedPropertyKey"/>, so the
@@ -17,8 +14,7 @@ namespace DungeonMaster.App.Tests.Views;
 public sealed class FloorSidebarItemKeyboardFocusTests(MauiHostFixture host)
 {
 	/// <summary>
-	///		The chevron, two or more visual levels below the item, turns
-	///		<see cref="FloorSidebarItem.ContainsKeyboardFocus"/> from false to true when it takes focus.
+	///		The chevron, two or more visual levels below the item, turns <see cref="FloorSidebarItem.ContainsKeyboardFocus"/> from false to true when it takes focus.
 	/// </summary>
 	[Fact]
 	public void DescendantAtDepthFocused_ContainsKeyboardFocusTurnsTrue()
@@ -39,8 +35,7 @@ public sealed class FloorSidebarItemKeyboardFocusTests(MauiHostFixture host)
 	}
 
 	/// <summary>
-	///		A freshly constructed item with no focused descendant reports
-	///		<see cref="FloorSidebarItem.ContainsKeyboardFocus"/> false.
+	///		A freshly constructed item with no focused descendant reports <see cref="FloorSidebarItem.ContainsKeyboardFocus"/> false.
 	/// </summary>
 	[Fact]
 	public void NoDescendantFocused_ContainsKeyboardFocusIsFalse()

@@ -7,8 +7,7 @@ using Microsoft.Extensions.DependencyInjection;
 namespace DungeonMaster.App.Tests.Hosting;
 
 /// <summary>
-///		Starts the real application entry point - <c>DungeonMaster.App.WinUI.App</c> - on a
-///		background STA thread once per test process, and marshals work onto its WinUI dispatcher.
+///		Starts the real application entry point - <c>DungeonMaster.App.WinUI.App</c> - on a background STA thread once per test process, and marshals work onto its WinUI dispatcher.
 ///		One host per process: <c>Microsoft.UI.Xaml.Application.Start</c> can be called only once.
 /// </summary>
 /// <remarks>
@@ -52,8 +51,8 @@ public sealed class MauiHostFixture : IDisposable
 	private static readonly TimeSpan WorkTimeout = TimeSpan.FromSeconds(30);
 
 	/// <summary>
-	///		Zero until the one permitted host has been constructed. <c>Microsoft.UI.Xaml.Application.Start</c>
-	///		may be called once per process, so this is never reset - not even by <see cref="Dispose"/>.
+	///		Zero until the one permitted host has been constructed.
+	///		<c>Microsoft.UI.Xaml.Application.Start</c> may be called once per process, so this is never reset - not even by <see cref="Dispose"/>.
 	/// </summary>
 	private static int _constructed;
 
@@ -65,10 +64,8 @@ public sealed class MauiHostFixture : IDisposable
 	private bool _disposed;
 
 	/// <summary>
-	///		Starts the host and blocks until <c>Microsoft.Maui.Controls.Application.Current</c> is
-	///		available or <see cref="StartupTimeout"/> elapses. A startup that does not complete is
-	///		reported from <see cref="Invoke(Action)"/> and <see cref="Resolve{TService}"/> rather
-	///		than from here, so the failure reaches the test that needed the host.
+	///		Starts the host and blocks until <c>Microsoft.Maui.Controls.Application.Current</c> is available or <see cref="StartupTimeout"/> elapses.
+	///		A startup that does not complete is reported from <see cref="Invoke(Action)"/> and <see cref="Resolve{TService}"/> rather than from here, so the failure reaches the test that needed the host.
 	/// </summary>
 	/// <exception cref="InvalidOperationException">
 	///		A second fixture is constructed in the same process.
@@ -117,8 +114,7 @@ public sealed class MauiHostFixture : IDisposable
 	}
 
 	/// <summary>
-	///		Every exception this fixture marked <c>Handled</c> on the WinUI dispatcher, in the order
-	///		they were raised, startup included.
+	///		Every exception this fixture marked <c>Handled</c> on the WinUI dispatcher, in the order they were raised, startup included.
 	/// </summary>
 	/// <remarks>
 	///		<para>

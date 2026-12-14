@@ -10,10 +10,8 @@ namespace DungeonMaster.App.UiTests;
 /// </summary>
 /// <remarks>
 /// <para>
-/// No test here opens an Appium session or constructs a driver, so these run with no server and no
-/// built app. Each test creates the directories it needs under the system temp directory and
-/// removes them itself, including <see cref="AppSession.SessionDatabaseRoot"/> when the test was
-/// the one that created it.
+///		No test here opens an Appium session or constructs a driver, so these run with no server and no built app.
+///		Each test creates the directories it needs under the system temp directory and removes them itself, including <see cref="AppSession.SessionDatabaseRoot"/> when the test was the one that created it.
 /// </para>
 /// </remarks>
 public sealed class AppSessionDatabaseTests

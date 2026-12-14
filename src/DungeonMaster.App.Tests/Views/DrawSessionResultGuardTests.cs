@@ -4,9 +4,8 @@ using DungeonMaster.App.Views.DungeonDetail;
 namespace DungeonMaster.App.Tests.Views;
 
 /// <summary>
-///		Executes <see cref="DrawSessionResultGuard"/> directly. The guard derives from nothing and
-///		touches no MAUI type, so it runs without an application host, as
-///		<see cref="Converters.NotNullConverterTests"/> already does (MASTER-179).
+///		Executes <see cref="DrawSessionResultGuard"/> directly.
+///		The guard derives from nothing and touches no MAUI type, so it runs without an application host, as <see cref="Converters.NotNullConverterTests"/> already does (MASTER-179).
 /// </summary>
 /// <remarks>
 ///		<c>ParamName</c> is deliberately not asserted anywhere below. <c>CA2208</c> is an error in
@@ -17,10 +16,8 @@ namespace DungeonMaster.App.Tests.Views;
 public class DrawSessionResultGuardTests
 {
 	/// <summary>
-	///		<see cref="DrawSessionResult.None"/> is a declared member that
-	///		<see cref="MapDrawingSession.PlaceVertex"/> never returns. Its dedicated arm must reject
-	///		it with its own wording, so deleting that arm and letting the catch-all absorb the value
-	///		reddens this test.
+	///		<see cref="DrawSessionResult.None"/> is a declared member that <see cref="MapDrawingSession.PlaceVertex"/> never returns.
+	///		Its dedicated arm must reject it with its own wording, so deleting that arm and letting the catch-all absorb the value reddens this test.
 	/// </summary>
 	[Fact]
 	public void EnsurePlacementOutcome_WithNone_ThrowsNamingTheNoPlacementAttemptCase()
@@ -33,8 +30,7 @@ public class DrawSessionResultGuardTests
 	}
 
 	/// <summary>
-	///		A value outside the declared members is rejected with the catch-all's own wording,
-	///		distinct from the <see cref="DrawSessionResult.None"/> message.
+	///		A value outside the declared members is rejected with the catch-all's own wording, distinct from the <see cref="DrawSessionResult.None"/> message.
 	/// </summary>
 	[Fact]
 	public void EnsurePlacementOutcome_WithAValueOutsideTheDeclaredMembers_ThrowsNamingTheUnrecognisedCase()
@@ -47,8 +43,7 @@ public class DrawSessionResultGuardTests
 	}
 
 	/// <summary>
-	///		Positive control: every value <see cref="MapDrawingSession.PlaceVertex"/> does return
-	///		passes through unchanged and throws nothing.
+	///		Positive control: every value <see cref="MapDrawingSession.PlaceVertex"/> does return passes through unchanged and throws nothing.
 	/// </summary>
 	[Theory]
 	[InlineData(DrawSessionResult.Added)]

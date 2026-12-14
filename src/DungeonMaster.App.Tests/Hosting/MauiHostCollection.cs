@@ -1,8 +1,8 @@
 namespace DungeonMaster.App.Tests.Hosting;
 
 /// <summary>
-///		The one xunit collection every host-requiring test class joins. Membership is what
-///		serialises those classes against the single dispatcher.
+///		The one xunit collection every host-requiring test class joins.
+///		Membership is what serialises those classes against the single dispatcher.
 /// </summary>
 [CollectionDefinition(MauiHostCollection.Name)]
 public sealed class MauiHostCollection : ICollectionFixture<MauiHostFixture>

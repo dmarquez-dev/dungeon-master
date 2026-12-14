@@ -9,10 +9,7 @@ using DungeonMaster.App.Tests.Hosting;
 namespace DungeonMaster.App.Tests.Views;
 
 /// <summary>
-///		Pins that <see cref="FloorSidebarItem"/> asks to be selected and never decides its own
-///		expanded state (MASTER-098 / UIKIT-011): the card tap and the chevron each raise
-///		<c>SelectRequested</c> once and write nothing to <c>IsExpanded</c>, so a binding on
-///		<c>IsExpanded</c> stays the only thing that drives it.
+///		Pins that <see cref="FloorSidebarItem"/> asks to be selected and never decides its own expanded state (MASTER-098 / UIKIT-011): the card tap and the chevron each raise <c>SelectRequested</c> once and write nothing to <c>IsExpanded</c>, so a binding on <c>IsExpanded</c> stays the only thing that drives it.
 /// </summary>
 /// <remarks>
 ///		The two handlers are private and are reached by reflection, the route
@@ -42,8 +39,7 @@ public sealed class FloorSidebarItemSelectionTests(MauiHostFixture host)
 	}
 
 	/// <summary>
-	///		A card tap with the suppress flag clear raises <c>SelectRequested</c> exactly once and
-	///		leaves <c>IsExpanded</c> false.
+	///		A card tap with the suppress flag clear raises <c>SelectRequested</c> exactly once and leaves <c>IsExpanded</c> false.
 	/// </summary>
 	[Fact]
 	public void CardTapped_RaisesSelectRequestedOnceAndLeavesIsExpandedFalse()
@@ -63,8 +59,7 @@ public sealed class FloorSidebarItemSelectionTests(MauiHostFixture host)
 	}
 
 	/// <summary>
-	///		A one-way binding on <c>IsExpanded</c> still follows its source after the chevron has
-	///		been clicked: the click does not displace the binding with a local value.
+	///		A one-way binding on <c>IsExpanded</c> still follows its source after the chevron has been clicked: the click does not displace the binding with a local value.
 	/// </summary>
 	[Fact]
 	public void ExpandToggleClicked_LeavesAOneWayIsExpandedBindingInControl()
