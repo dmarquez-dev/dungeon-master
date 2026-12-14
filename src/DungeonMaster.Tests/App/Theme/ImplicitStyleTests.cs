@@ -5,34 +5,27 @@ namespace DungeonMaster.Tests.App.Theme;
 
 /// <summary>
 ///		Guards Implicit.xaml, the geometry-and-states floor.
-///		Every other fact in this suite is key-based — it reads <c>x:Key="Dm…"</c> — and an implicit
-///		style is <c>TargetType</c>-only, so until these facts existed the whole file was unguarded:
-///		deleting the Button style's <c>MinimumHeightRequest</c> setter reproduced the measured Task
-///		10 regression (every unstyled Button dropping below the 44px touch target app-wide, and the
-///		search Entry shrinking from 51px to 42px) with all 256 tests green. The file exists BECAUSE
-///		that regression happened, which is exactly why its contents need a guard rather than a
-///		comment.
-///		<para>
-///		The scan reads the parsed document from <see cref="ThemeSource.ThemeDocuments"/> rather than
-///		matching regular expressions against XAML text. The pattern it replaces closed a style body
-///		on the FIRST <c>&lt;/Style&gt;</c> with <c>.*?</c>, so a nested style mis-terminated the body
-///		and attributed its setters to the wrong target;
-///		<see cref="NestedStyleSettersAreAttributedToTheDeclaringStyle"/> is the fact that pins the
-///		difference. XML cannot mis-terminate: an element closes where the parser says it closes.
-///		</para>
+///		Every other fact in this suite is key-based — it reads <c>x:Key="Dm…"</c> — and an implicit style is <c>TargetType</c>-only, so until these facts existed the whole file was unguarded: deleting the Button style's <c>MinimumHeightRequest</c> setter reproduced the measured Task 10 regression (every unstyled Button dropping below the 44px touch target app-wide, and the search Entry shrinking from 51px to 42px) with all 256 tests green.
+///		The file exists BECAUSE that regression happened, which is exactly why its contents need a guard rather than a comment.
 /// </summary>
+/// <remarks>
+///		<para>
+///		The scan reads the parsed document from <see cref="ThemeSource.ThemeDocuments"/> rather than matching regular expressions against XAML text.
+///		The pattern it replaces closed a style body on the FIRST <c>&lt;/Style&gt;</c> with <c>.*?</c>, so a nested style mis-terminated the body and attributed its setters to the wrong target; <see cref="NestedStyleSettersAreAttributedToTheDeclaringStyle"/> is the fact that pins the difference.
+///		XML cannot mis-terminate: an element closes where the parser says it closes.
+///		</para>
+/// </remarks>
 public class ImplicitStyleTests
 {
 	/// <summary>
-	///		The dictionary this class scans. Named once so the whole class has ONE scan source, and
-	///		so redirecting that source is a one-line edit inside this file.
+	///		The dictionary this class scans.
+	///		Named once so the whole class has ONE scan source, and so redirecting that source is a one-line edit inside this file.
 	/// </summary>
 	private const string ImplicitDictionaryName = "Implicit.xaml";
 
 	/// <summary>
 	///		A resource dictionary containing a style nested inside another style's setter value.
-	///		Written here rather than read from disk so the fact does not depend on the application
-	///		ever growing one.
+	///		Written here rather than read from disk so the fact does not depend on the application ever growing one.
 	/// </summary>
 	private const string NestedStyleDocument =
 		"""
@@ -54,8 +47,8 @@ public class ImplicitStyleTests
 		""";
 
 	/// <summary>
-	///		A resource dictionary whose one style holds a MAUI-namespace setter and a same-named
-	///		setter in a <c>clr-namespace:</c> namespace. Only the first is a MAUI setter.
+	///		A resource dictionary whose one style holds a MAUI-namespace setter and a same-named setter in a <c>clr-namespace:</c> namespace.
+	///		Only the first is a MAUI setter.
 	/// </summary>
 	private const string ForeignSetterDocument =
 		"""
@@ -71,9 +64,8 @@ public class ImplicitStyleTests
 		""";
 
 	/// <summary>
-	///		A resource dictionary whose one style holds a MAUI-namespace visual state group and
-	///		state, and a same-named group and state in a <c>clr-namespace:</c> namespace. Only the
-	///		first pair is MAUI.
+	///		A resource dictionary whose one style holds a MAUI-namespace visual state group and state, and a same-named group and state in a <c>clr-namespace:</c> namespace.
+	///		Only the first pair is MAUI.
 	/// </summary>
 	private const string ForeignVisualStateDocument =
 		"""
@@ -93,8 +85,8 @@ public class ImplicitStyleTests
 		""";
 
 	/// <summary>
-	///		A resource dictionary holding a MAUI-namespace style and a same-named style in a
-	///		<c>clr-namespace:</c> namespace. Only the first is a MAUI style.
+	///		A resource dictionary holding a MAUI-namespace style and a same-named style in a <c>clr-namespace:</c> namespace.
+	///		Only the first is a MAUI style.
 	/// </summary>
 	private const string ForeignStyleDocument =
 		"""
@@ -108,10 +100,8 @@ public class ImplicitStyleTests
 		""";
 
 	/// <summary>
-	///		The control-level properties Implicit.xaml must NOT set. This is the invariant the file
-	///		states at the top of itself: colour and font belong exclusively to the keyed Dm* styles
-	///		in Controls.Base.xaml and its derivatives, and setting either here as well would give
-	///		the app two sources of truth for the same property.
+	///		The control-level properties Implicit.xaml must NOT set.
+	///		This is the invariant the file states at the top of itself: colour and font belong exclusively to the keyed Dm* styles in Controls.Base.xaml and its derivatives, and setting either here as well would give the app two sources of truth for the same property.
 	/// </summary>
 	private static readonly string[] ForbiddenControlProperties =
 	[
@@ -121,8 +111,8 @@ public class ImplicitStyleTests
 	];
 
 	/// <summary>
-	///		The two targets <see cref="NestedStyleDocument"/> declares. The regular expression this
-	///		class replaces reported only the first of them.
+	///		The two targets <see cref="NestedStyleDocument"/> declares.
+	///		The regular expression this class replaces reported only the first of them.
 	/// </summary>
 	private static readonly string[] NestedDocumentTargets =
 	[
@@ -150,8 +140,7 @@ public class ImplicitStyleTests
 
 	/// <summary>
 	///		The styles that carry colour by design and are therefore outside the invariant above.
-	///		Page and Shell are app chrome with exactly one instance each and no keyed alternative
-	///		to defer to, so the rule is about the control-level styles and not about the file.
+	///		Page and Shell are app chrome with exactly one instance each and no keyed alternative to defer to, so the rule is about the control-level styles and not about the file.
 	/// </summary>
 	private static readonly string[] ChromeTargets =
 	[
@@ -185,13 +174,13 @@ public class ImplicitStyleTests
 
 	/// <summary>
 	///		Asserts that the scan this class is built on reaches at least one style.
-	///		<para>
-	///		This is the guard that used to live inside <c>Styles()</c>, which is an Arrange helper
-	///		and therefore reported a broken scan against whichever fact called it first. It is a
-	///		named fact now, per contracts/anti-vacuity.md section 2: every other fact in this class
-	///		examines nothing if this one fails, and this one names the reason.
-	///		</para>
 	/// </summary>
+	/// <remarks>
+	///		<para>
+	///		This is the guard that used to live inside <c>Styles()</c>, which is an Arrange helper and therefore reported a broken scan against whichever fact called it first.
+	///		It is a named fact now, per contracts/anti-vacuity.md section 2: every other fact in this class examines nothing if this one fails, and this one names the reason.
+	///		</para>
+	/// </remarks>
 	[Fact]
 	public void TheImplicitStyleScanFindsAtLeastOneStyle()
 	{
@@ -202,8 +191,7 @@ public class ImplicitStyleTests
 	}
 
 	/// <summary>
-	///		Asserts that Implicit.xaml declares a style for the required target and that the style
-	///		carries every setter the target depends on it for.
+	///		Asserts that Implicit.xaml declares a style for the required target and that the style carries every setter the target depends on it for.
 	/// </summary>
 	/// <param name="target">
 	///		The style's <c>TargetType</c>.
@@ -244,11 +232,8 @@ public class ImplicitStyleTests
 	}
 
 	/// <summary>
-	///		Asserts that the implicit Button style carries the interaction states it was written
-	///		for. Task 4b measured only padding and minimum size and missed the state group entirely,
-	///		leaving every unstyled Button with no hover or press feedback at all — 16 of the app's
-	///		20 Button elements today; the values here are byte-identical to the stock ones this file
-	///		replaces.
+	///		Asserts that the implicit Button style carries the interaction states it was written for.
+	///		Task 4b measured only padding and minimum size and missed the state group entirely, leaving every unstyled Button with no hover or press feedback at all — 16 of the app's 20 Button elements today; the values here are byte-identical to the stock ones this file replaces.
 	/// </summary>
 	[Fact]
 	public void ImplicitButtonStyleCarriesItsCommonStates()
@@ -289,10 +274,8 @@ public class ImplicitStyleTests
 	}
 
 	/// <summary>
-	///		Asserts that no control-level implicit style sets colour or font size. Page and Shell
-	///		are excluded because they are app chrome and carry colour tokens by design; the Label
-	///		style's single FontFamily setter is the file's one deliberate exception and is not a
-	///		member of the forbidden set.
+	///		Asserts that no control-level implicit style sets colour or font size.
+	///		Page and Shell are excluded because they are app chrome and carry colour tokens by design; the Label style's single FontFamily setter is the file's one deliberate exception and is not a member of the forbidden set.
 	/// </summary>
 	[Fact]
 	public void ImplicitControlStylesSetNoColourOrFontSize()
@@ -332,23 +315,18 @@ public class ImplicitStyleTests
 	}
 
 	/// <summary>
-	///		Asserts that a setter inside a NESTED style is attributed to the nested style and not to
-	///		the style that encloses it.
-	///		<para>
-	///		This is the fact that pins the defect the regular expression this class used to carry
-	///		could not avoid. That pattern was
-	///		<c>&lt;Style\b[^&gt;]*TargetType="(?&lt;target&gt;[A-Za-z0-9]+)"[^&gt;]*&gt;(?&lt;body&gt;.*?)&lt;/Style&gt;</c>
-	///		with <c>Singleline</c>: the lazy body closed on the FIRST <c>&lt;/Style&gt;</c>, which
-	///		for the document below is the INNER one. The outer style therefore swallowed the inner
-	///		style's setter, lost every setter written after the nested style, and the inner style
-	///		never appeared as a target at all — three wrong answers from one mis-termination.
-	///		</para>
-	///		<para>
-	///		Implicit.xaml carries no nested style today, so this fact is written against a synthetic
-	///		document rather than against the file: the point is that the reader CANNOT produce the
-	///		wrong answer, not that the file happens not to provoke it.
-	///		</para>
+	///		Asserts that a setter inside a NESTED style is attributed to the nested style and not to the style that encloses it.
 	/// </summary>
+	/// <remarks>
+	///		<para>
+	///		This is the fact that pins the defect the regular expression this class used to carry could not avoid.
+	///		That pattern was <c>&lt;Style\b[^&gt;]*TargetType="(?&lt;target&gt;[A-Za-z0-9]+)"[^&gt;]*&gt;(?&lt;body&gt;.*?)&lt;/Style&gt;</c> with <c>Singleline</c>: the lazy body closed on the FIRST <c>&lt;/Style&gt;</c>, which for the document below is the INNER one.
+	///		The outer style therefore swallowed the inner style's setter, lost every setter written after the nested style, and the inner style never appeared as a target at all — three wrong answers from one mis-termination.
+	///		</para>
+	///		<para>
+	///		Implicit.xaml carries no nested style today, so this fact is written against a synthetic document rather than against the file: the point is that the reader CANNOT produce the wrong answer, not that the file happens not to provoke it.
+	///		</para>
+	/// </remarks>
 	[Fact]
 	public void NestedStyleSettersAreAttributedToTheDeclaringStyle()
 	{
@@ -378,8 +356,7 @@ public class ImplicitStyleTests
 	}
 
 	/// <summary>
-	///		Asserts that <c>SetterProperties</c> reads a MAUI-namespace <c>Setter</c> and skips a
-	///		same-named element declared in a <c>clr-namespace:</c> namespace.
+	///		Asserts that <c>SetterProperties</c> reads a MAUI-namespace <c>Setter</c> and skips a same-named element declared in a <c>clr-namespace:</c> namespace.
 	/// </summary>
 	[Fact]
 	public void SetterPropertiesReadsOnlyMauiNamespaceSetters()
@@ -395,9 +372,7 @@ public class ImplicitStyleTests
 	}
 
 	/// <summary>
-	///		Asserts that <c>XamlNames</c> reads the <c>x:Name</c> of MAUI-namespace visual state
-	///		groups and states and skips same-named elements declared in a <c>clr-namespace:</c>
-	///		namespace, for both element names its callers pass.
+	///		Asserts that <c>XamlNames</c> reads the <c>x:Name</c> of MAUI-namespace visual state groups and states and skips same-named elements declared in a <c>clr-namespace:</c> namespace, for both element names its callers pass.
 	/// </summary>
 	[Fact]
 	public void XamlNamesReadsOnlyMauiNamespaceElements()
@@ -422,8 +397,7 @@ public class ImplicitStyleTests
 	}
 
 	/// <summary>
-	///		Asserts that <c>StylesIn</c> returns a MAUI-namespace <c>Style</c> and skips a
-	///		same-named element declared in a <c>clr-namespace:</c> namespace.
+	///		Asserts that <c>StylesIn</c> returns a MAUI-namespace <c>Style</c> and skips a same-named element declared in a <c>clr-namespace:</c> namespace.
 	/// </summary>
 	[Fact]
 	public void StylesInReadsOnlyMauiNamespaceStyles()
@@ -438,9 +412,8 @@ public class ImplicitStyleTests
 	}
 
 	/// <summary>
-	///		Returns every style declared by the dictionary this class scans, keyed by
-	///		<c>TargetType</c>. Asserts nothing and returns an empty dictionary when the scan reaches
-	///		no such dictionary; <see cref="TheImplicitStyleScanFindsAtLeastOneStyle"/> is the guard.
+	///		Returns every style declared by the dictionary this class scans, keyed by <c>TargetType</c>.
+	///		Asserts nothing and returns an empty dictionary when the scan reaches no such dictionary; <see cref="TheImplicitStyleScanFindsAtLeastOneStyle"/> is the guard.
 	/// </summary>
 	private static Dictionary<string, XElement> Styles()
 	{
@@ -458,8 +431,8 @@ public class ImplicitStyleTests
 	}
 
 	/// <summary>
-	///		Returns every style in the supplied document, keyed by <c>TargetType</c>. Separate from
-	///		<see cref="Styles"/> so the same reader can be pointed at a synthetic document.
+	///		Returns every style in the supplied document, keyed by <c>TargetType</c>.
+	///		Separate from <see cref="Styles"/> so the same reader can be pointed at a synthetic document.
 	/// </summary>
 	/// <param name="document">
 	///		The parsed resource dictionary to read.
@@ -480,9 +453,8 @@ public class ImplicitStyleTests
 	}
 
 	/// <summary>
-	///		Returns the first MAUI-namespace <c>Style</c> directly under the root of the supplied
-	///		synthetic document. Reads the element by its expanded name rather than through
-	///		<see cref="IsStyle"/>, so a fact about one filter does not also depend on another.
+	///		Returns the first MAUI-namespace <c>Style</c> directly under the root of the supplied synthetic document.
+	///		Reads the element by its expanded name rather than through <see cref="IsStyle"/>, so a fact about one filter does not also depend on another.
 	/// </summary>
 	/// <param name="xaml">
 	///		The synthetic resource dictionary to parse.
@@ -499,11 +471,9 @@ public class ImplicitStyleTests
 	}
 
 	/// <summary>
-	///		Returns the properties the supplied style sets, including those set inside its visual
-	///		states, and EXCLUDING those belonging to a style nested inside it. "Belonging" is
-	///		decided by the nearest enclosing style, which is exactly the thing the regular
-	///		expression this replaces could not determine. Only a <c>Setter</c> element in the MAUI
-	///		default namespace counts; a same-named element in any other namespace is not a setter.
+	///		Returns the properties the supplied style sets, including those set inside its visual states, and EXCLUDING those belonging to a style nested inside it.
+	///		"Belonging" is decided by the nearest enclosing style, which is exactly the thing the regular expression this replaces could not determine.
+	///		Only a <c>Setter</c> element in the MAUI default namespace counts; a same-named element in any other namespace is not a setter.
 	/// </summary>
 	/// <param name="style">
 	///		The style element to read.
@@ -528,9 +498,8 @@ public class ImplicitStyleTests
 	}
 
 	/// <summary>
-	///		Returns the <c>x:Name</c> of every descendant of the supplied style that is the named
-	///		element in the MAUI default namespace. A same-named element in any other namespace is
-	///		not read.
+	///		Returns the <c>x:Name</c> of every descendant of the supplied style that is the named element in the MAUI default namespace.
+	///		A same-named element in any other namespace is not read.
 	/// </summary>
 	/// <param name="style">
 	///		The style element to read.
@@ -563,8 +532,7 @@ public class ImplicitStyleTests
 	}
 
 	/// <summary>
-	///		Returns the innermost style enclosing the supplied element, or <see langword="null"/>
-	///		when no style encloses it.
+	///		Returns the innermost style enclosing the supplied element, or <see langword="null"/> when no style encloses it.
 	/// </summary>
 	/// <param name="element">
 	///		The element whose enclosing style is wanted.

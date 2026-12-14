@@ -4,17 +4,14 @@ using FluentAssertions;
 namespace DungeonMaster.Tests.App.Views;
 
 /// <summary>
-///		Source-scanning fact that pins every <c>PlaceVertex(</c> call in the application sources to
-///		an immediately following <c>.EnsurePlacementOutcome()</c>, so that a placement outcome the
-///		caller does not handle is surfaced rather than silently dropped.
-///		<para>
-///		The test project targets <c>net10.0</c> and cannot reference the multi-targeted
-///		application project, so this reads the application sources from disk through
-///		<see cref="RepoPaths.ReadAppSources(string)"/>. The detector itself is a predicate over
-///		source text, reachable without the file system, so the fixtures below exercise it on
-///		constructed input and show that the scan can fail rather than merely observing it pass.
-///		</para>
+///		Source-scanning fact that pins every <c>PlaceVertex(</c> call in the application sources to an immediately following <c>.EnsurePlacementOutcome()</c>, so that a placement outcome the caller does not handle is surfaced rather than silently dropped.
 /// </summary>
+/// <remarks>
+///		<para>
+///		The test project targets <c>net10.0</c> and cannot reference the multi-targeted application project, so this reads the application sources from disk through <see cref="RepoPaths.ReadAppSources(string)"/>.
+///		The detector itself is a predicate over source text, reachable without the file system, so the fixtures below exercise it on constructed input and show that the scan can fail rather than merely observing it pass.
+///		</para>
+/// </remarks>
 public class PlaceVertexOutcomeIsEnsuredTests
 {
 	private const string CallToken = "PlaceVertex(";
@@ -38,8 +35,7 @@ public class PlaceVertexOutcomeIsEnsuredTests
 	private const string CommentMentioningTheCall = "\t\t\t// PlaceVertex(snapped) is guarded below";
 
 	/// <summary>
-	///		Asserts that the application sources hold at least one <c>PlaceVertex(</c> call, and that
-	///		every one of them is followed by <c>.EnsurePlacementOutcome()</c>.
+	///		Asserts that the application sources hold at least one <c>PlaceVertex(</c> call, and that every one of them is followed by <c>.EnsurePlacementOutcome()</c>.
 	/// </summary>
 	/// <remarks>
 	///		The containment check keeps the fact from passing vacuously: a rename of the call would
@@ -97,8 +93,7 @@ public class PlaceVertexOutcomeIsEnsuredTests
 	}
 
 	/// <summary>
-	///		F2: a call with a nested argument, followed by something other than the guard, is
-	///		reported once.
+	///		F2: a call with a nested argument, followed by something other than the guard, is reported once.
 	/// </summary>
 	[Fact]
 	public void TheDetectorReportsANestedArgumentCallFollowedBySomethingOtherThanTheGuard()
@@ -114,8 +109,8 @@ public class PlaceVertexOutcomeIsEnsuredTests
 	}
 
 	/// <summary>
-	///		F3: a call with a nested argument, followed by the guard, is not reported. The call is
-	///		closed at its balanced parenthesis, not at the first one.
+	///		F3: a call with a nested argument, followed by the guard, is not reported.
+	///		The call is closed at its balanced parenthesis, not at the first one.
 	/// </summary>
 	[Fact]
 	public void TheDetectorDoesNotReportANestedArgumentCallFollowedByTheGuard()
@@ -131,8 +126,7 @@ public class PlaceVertexOutcomeIsEnsuredTests
 	}
 
 	/// <summary>
-	///		F4: a call whose guard sits on the next line, after a line break and tabs, is not
-	///		reported.
+	///		F4: a call whose guard sits on the next line, after a line break and tabs, is not reported.
 	/// </summary>
 	[Fact]
 	public void TheDetectorDoesNotReportACallWhoseGuardIsOnTheNextLine()
@@ -177,15 +171,14 @@ public class PlaceVertexOutcomeIsEnsuredTests
 			.ToList();
 
 	/// <summary>
-	///		The detector: a predicate over text, reachable without touching the file system so that it
-	///		can be exercised against constructed input as well as against the real checkout.
-	///		<para>
-	///		Every <c>PlaceVertex(</c> on a line whose trimmed form does not start with <c>//</c>,
-	///		<c>/*</c> or <c>*</c> is a call. Its closing parenthesis is found by balancing nested
-	///		parentheses, possibly across lines, and the call is ensured when the next non-whitespace
-	///		text after that parenthesis is <c>.EnsurePlacementOutcome()</c>.
-	///		</para>
+	///		The detector: a predicate over text, reachable without touching the file system so that it can be exercised against constructed input as well as against the real checkout.
 	/// </summary>
+	/// <remarks>
+	///		<para>
+	///		Every <c>PlaceVertex(</c> on a line whose trimmed form does not start with <c>//</c>, <c>/*</c> or <c>*</c> is a call.
+	///		Its closing parenthesis is found by balancing nested parentheses, possibly across lines, and the call is ensured when the next non-whitespace text after that parenthesis is <c>.EnsurePlacementOutcome()</c>.
+	///		</para>
+	/// </remarks>
 	/// <param name="fileName">
 	///		The name reported alongside each call.
 	/// </param>
@@ -229,8 +222,7 @@ public class PlaceVertexOutcomeIsEnsuredTests
 	}
 
 	/// <summary>
-	///		Whether a line is a comment line: its trimmed form starts with <c>//</c>, <c>/*</c> or
-	///		<c>*</c>.
+	///		Whether a line is a comment line: its trimmed form starts with <c>//</c>, <c>/*</c> or <c>*</c>.
 	/// </summary>
 	internal static bool IsCommentLine(string line)
 	{
@@ -242,8 +234,7 @@ public class PlaceVertexOutcomeIsEnsuredTests
 	}
 
 	/// <summary>
-	///		The index of the parenthesis that closes the one at <paramref name="openIndex"/>, or
-	///		<c>-1</c> when the text ends first.
+	///		The index of the parenthesis that closes the one at <paramref name="openIndex"/>, or <c>-1</c> when the text ends first.
 	/// </summary>
 	private static int MatchingCloseParenthesis(
 		string text,

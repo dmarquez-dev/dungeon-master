@@ -4,7 +4,8 @@ using NSubstitute;
 namespace DungeonMaster.Tests.Application.Common.Handlers;
 
 /// <summary>
-///		An internal interface that exists only so <see cref="InternalInterfaceSubstitutionTests"/> has an internal type to substitute. No product code declares one, so without it the guard below would have nothing to guard.
+///		An internal interface that exists only so <see cref="InternalInterfaceSubstitutionTests"/> has an internal type to substitute.
+///		No product code declares one, so without it the guard below would have nothing to guard.
 /// </summary>
 internal interface IInternalSubstitutionProbe
 {

@@ -6,11 +6,8 @@ namespace DungeonMaster.Tests.App.ViewModels;
 
 /// <summary>
 ///		Source-scanning facts that pin the failure channel of the application's view models.
-///		The test project targets <c>net10.0</c> and cannot reference the multi-targeted
-///		application project, so these read the view-model sources from disk through
-///		<see cref="RepoPaths"/>, exactly as the <c>Tests/App/Theme</c> suite does. They are
-///		supporting evidence for MASTER-001 and are explicitly not a substitute for the manual
-///		observation that closes it.
+///		The test project targets <c>net10.0</c> and cannot reference the multi-targeted application project, so these read the view-model sources from disk through <see cref="RepoPaths"/>, exactly as the <c>Tests/App/Theme</c> suite does.
+///		They are supporting evidence for MASTER-001 and are explicitly not a substitute for the manual observation that closes it.
 /// </summary>
 public class FailureIsSurfacedTests
 {
@@ -47,10 +44,8 @@ public class FailureIsSurfacedTests
 			RegexOptions.Compiled);
 
 	/// <summary>
-	///		Asserts that every dispatch across the dungeon-detail view models captures the result it
-	///		is handed and branches on its failure. MASTER-001: a discarded result is a rejected write
-	///		the user is never told about, and the unconditional reload that follows repaints the
-	///		pre-edit values over the edit that was lost.
+	///		Asserts that every dispatch across the dungeon-detail view models captures the result it is handed and branches on its failure.
+	///		MASTER-001: a discarded result is a rejected write the user is never told about, and the unconditional reload that follows repaints the pre-edit values over the edit that was lost.
 	/// </summary>
 	/// <remarks>
 	///		The editing surface was split out of <c>DungeonDetailViewModel</c> into a composition
@@ -125,8 +120,7 @@ public class FailureIsSurfacedTests
 	}
 
 	/// <summary>
-	///		Asserts that every view model which dispatches a command also owns a channel on which to
-	///		report a rejected one.
+	///		Asserts that every view model which dispatches a command also owns a channel on which to report a rejected one.
 	/// </summary>
 	/// <remarks>
 	///		There are two legitimate channels. A view model either declares
@@ -175,9 +169,8 @@ public class FailureIsSurfacedTests
 	}
 
 	/// <summary>
-	///		Asserts that no view model builds its own failure text. Every message routes through
-	///		<c>ResultMessage.ForFailure</c>, which is the single mapping that reads
-	///		<c>ErrorCategory</c> — MASTER-045's consumer half.
+	///		Asserts that no view model builds its own failure text.
+	///		Every message routes through <c>ResultMessage.ForFailure</c>, which is the single mapping that reads <c>ErrorCategory</c> — MASTER-045's consumer half.
 	/// </summary>
 	[Fact]
 	public void EveryViewModelErrorAssignmentIsNullOrRoutesThroughResultMessage()

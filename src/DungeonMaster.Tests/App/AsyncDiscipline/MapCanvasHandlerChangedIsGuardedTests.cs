@@ -4,22 +4,18 @@ using FluentAssertions;
 namespace DungeonMaster.Tests.App.AsyncDiscipline;
 
 /// <summary>
-///		STRUCTURAL evidence about source text: <c>DungeonDetailPage.OnMapCanvasHandlerChanged</c> states no
-///		statement between its opening brace and its <c>try</c>, so the scroll-zoom detach and attach sit
-///		inside the guarded region rather than above it.
-///		<para>
-///		These tests READ <c>DungeonDetailPage.xaml.cs</c> from disk through <see cref="RepoPaths"/> and NEVER
-///		execute application code, for the reason <see cref="AsyncVoidUnitsAreGuardedTests"/> records: this
-///		project cannot reference the multi-targeted <c>DungeonMaster.App</c> project. They are NOT proof
-///		that the handler is guarded at run time. Nothing makes <c>AttachScrollZoom</c> throw, so no runtime
-///		test and no human can observe the guard; what is checked here is only where the text places the
-///		calls.
-///		</para>
-///		<para>
-///		The <c>try</c> line is matched as a whole trimmed line, never as a substring: the comment above it
-///		contains the word "try", and a substring match would be satisfied by that prose.
-///		</para>
+///		STRUCTURAL evidence about source text: <c>DungeonDetailPage.OnMapCanvasHandlerChanged</c> states no statement between its opening brace and its <c>try</c>, so the scroll-zoom detach and attach sit inside the guarded region rather than above it.
 /// </summary>
+/// <remarks>
+///		<para>
+///		These tests READ <c>DungeonDetailPage.xaml.cs</c> from disk through <see cref="RepoPaths"/> and NEVER execute application code, for the reason <see cref="AsyncVoidUnitsAreGuardedTests"/> records: this project cannot reference the multi-targeted <c>DungeonMaster.App</c> project.
+///		They are NOT proof that the handler is guarded at run time.
+///		Nothing makes <c>AttachScrollZoom</c> throw, so no runtime test and no human can observe the guard; what is checked here is only where the text places the calls.
+///		</para>
+///		<para>
+///		The <c>try</c> line is matched as a whole trimmed line, never as a substring: the comment above it contains the word "try", and a substring match would be satisfied by that prose.
+///		</para>
+/// </remarks>
 public class MapCanvasHandlerChangedIsGuardedTests
 {
 	private const string DeclarationPrefix = "private async void OnMapCanvasHandlerChanged(";
@@ -52,9 +48,8 @@ public class MapCanvasHandlerChangedIsGuardedTests
 	}
 
 	/// <summary>
-	///		Control: the method and its <c>try</c> line are found, and the image preload is stated after that
-	///		<c>try</c> line within the method's body. This holds whether or not anything stands above the
-	///		<c>try</c>, so it shows the scan above is reading the right method.
+	///		Control: the method and its <c>try</c> line are found, and the image preload is stated after that <c>try</c> line within the method's body.
+	///		This holds whether or not anything stands above the <c>try</c>, so it shows the scan above is reading the right method.
 	/// </summary>
 	[Fact]
 	public void OnMapCanvasHandlerChangedStatesPreloadObjectImagesAsyncAfterItsTry()
@@ -79,8 +74,8 @@ public class MapCanvasHandlerChangedIsGuardedTests
 	}
 
 	/// <summary>
-	///		Reads the page source and finds the method's declaration, opening brace, <c>try</c> line and closing
-	///		brace, failing loudly when any of them is missing. All indices are zero-based.
+	///		Reads the page source and finds the method's declaration, opening brace, <c>try</c> line and closing brace, failing loudly when any of them is missing.
+	///		All indices are zero-based.
 	/// </summary>
 	private static (IReadOnlyList<string> Lines, int OpenBrace, int TryLine, int BodyEnd) LocateMethod()
 	{

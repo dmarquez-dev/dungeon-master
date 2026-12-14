@@ -4,8 +4,7 @@ namespace DungeonMaster.Tests.App.Theme;
 
 /// <summary>
 ///		The smallest <c>cmap</c> reader that answers "can this font draw this codepoint".
-///		No glyph outlines, no shaping — only the character-to-glyph table, and only the four
-///		subtable formats a desktop TTF is permitted to use for it.
+///		No glyph outlines, no shaping — only the character-to-glyph table, and only the four subtable formats a desktop TTF is permitted to use for it.
 /// </summary>
 /// <remarks>
 ///		<para>
@@ -130,8 +129,7 @@ internal static class TrueTypeCmap
 	}
 
 	/// <summary>
-	///		Format 0 — a flat byte-per-codepoint array covering U+0000 to U+00FF, at
-	///		<c>subtable + 6</c>.
+	///		Format 0 — a flat byte-per-codepoint array covering U+0000 to U+00FF, at <c>subtable + 6</c>.
 	/// </summary>
 	private static void ReadFormat0(
 		byte[] font,
@@ -150,8 +148,7 @@ internal static class TrueTypeCmap
 	}
 
 	/// <summary>
-	///		Format 4 — segmented coverage of the basic multilingual plane, and the branch the
-	///		real font actually takes.
+	///		Format 4 — segmented coverage of the basic multilingual plane, and the branch the real font actually takes.
 	/// </summary>
 	/// <remarks>
 	///		The four parallel arrays follow the header back to back, separated only by the single
@@ -268,8 +265,7 @@ internal static class TrueTypeCmap
 	}
 
 	/// <summary>
-	///		Format 12 — 32-bit segmented coverage, the only format that can name a
-	///		supplementary-plane codepoint.
+	///		Format 12 — 32-bit segmented coverage, the only format that can name a supplementary-plane codepoint.
 	/// </summary>
 	private static void ReadFormat12(
 		byte[] font,
@@ -305,8 +301,7 @@ internal static class TrueTypeCmap
 	}
 
 	/// <summary>
-	///		Returns the file offset of the named table, or <c>-1</c> when the font does not carry
-	///		it or is too short to hold a table directory at all.
+	///		Returns the file offset of the named table, or <c>-1</c> when the font does not carry it or is too short to hold a table directory at all.
 	/// </summary>
 	private static int TableOffset(
 		byte[] font,

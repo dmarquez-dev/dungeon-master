@@ -5,15 +5,13 @@ namespace DungeonMaster.Tests.App.Theme;
 
 /// <summary>
 ///		Guards the layered theme dictionaries under Resources/Theme.
-///		<para>
-///		Every XAML scan in this class reads the parsed documents published by
-///		<see cref="ThemeSource"/> — <see cref="ThemeSource.KeyedElements"/>,
-///		<see cref="ThemeSource.ThemeDocuments"/> and <see cref="ThemeSource.AppDocuments"/> — rather
-///		than matching regular expressions against XAML text. The class declares no regular
-///		expression of its own; the C# half of the orphan scan borrows the one shared matcher in
-///		<see cref="ThemeSource"/>, and <c>XDocument</c> cannot parse C#.
-///		</para>
 /// </summary>
+/// <remarks>
+///		<para>
+///		Every XAML scan in this class reads the parsed documents published by <see cref="ThemeSource"/> — <see cref="ThemeSource.KeyedElements"/>, <see cref="ThemeSource.ThemeDocuments"/> and <see cref="ThemeSource.AppDocuments"/> — rather than matching regular expressions against XAML text.
+///		The class declares no regular expression of its own; the C# half of the orphan scan borrows the one shared matcher in <see cref="ThemeSource"/>, and <c>XDocument</c> cannot parse C#.
+///		</para>
+/// </remarks>
 public class ThemeDictionaryTests
 {
 	/// <summary>
@@ -22,8 +20,8 @@ public class ThemeDictionaryTests
 	private const string TokensDictionaryName = "Tokens.xaml";
 
 	/// <summary>
-	///		An application document merging one MAUI-namespace dictionary and holding a same-named
-	///		element in a <c>clr-namespace:</c> namespace. Only the first is a merged dictionary.
+	///		An application document merging one MAUI-namespace dictionary and holding a same-named element in a <c>clr-namespace:</c> namespace.
+	///		Only the first is a merged dictionary.
 	/// </summary>
 	private const string ForeignMergeDocument =
 		"""
@@ -114,14 +112,14 @@ public class ThemeDictionaryTests
 
 	/// <summary>
 	///		Asserts that the App.xaml merge scan finds at least one theme dictionary.
-	///		<para>
-	///		This is the guard that used to live inside <c>MergedThemeSourcesInAppXaml()</c>, which
-	///		is an Arrange helper and therefore reported a broken scan against whichever fact called
-	///		it first. It is a named fact now, per contracts/anti-vacuity.md section 2. Without it
-	///		<see cref="EveryThemeFileIsMergedInAppXaml"/> compares two sets that a broken scan makes
-	///		equal by both being empty.
-	///		</para>
 	/// </summary>
+	/// <remarks>
+	///		<para>
+	///		This is the guard that used to live inside <c>MergedThemeSourcesInAppXaml()</c>, which is an Arrange helper and therefore reported a broken scan against whichever fact called it first.
+	///		It is a named fact now, per contracts/anti-vacuity.md section 2.
+	///		Without it <see cref="EveryThemeFileIsMergedInAppXaml"/> compares two sets that a broken scan makes equal by both being empty.
+	///		</para>
+	/// </remarks>
 	[Fact]
 	public void TheAppXamlMergeScanFindsAtLeastOneThemeDictionary()
 	{
@@ -133,9 +131,7 @@ public class ThemeDictionaryTests
 	}
 
 	/// <summary>
-	///		Asserts that the merge reader returns the source of a MAUI-namespace
-	///		<c>ResourceDictionary</c> and skips a same-named element declared in a
-	///		<c>clr-namespace:</c> namespace.
+	///		Asserts that the merge reader returns the source of a MAUI-namespace <c>ResourceDictionary</c> and skips a same-named element declared in a <c>clr-namespace:</c> namespace.
 	/// </summary>
 	[Fact]
 	public void MergedThemeSourcesInReadsOnlyMauiNamespaceDictionaries()
@@ -169,9 +165,7 @@ public class ThemeDictionaryTests
 
 	/// <summary>
 	///		Asserts that colour literals are confined to the single token layer.
-	///		Tokens.xaml absorbed the planned Palette.xaml because a markup extension
-	///		in element-content position cannot be converted to a Color; see the
-	///		comment at the top of Tokens.xaml.
+	///		Tokens.xaml absorbed the planned Palette.xaml because a markup extension in element-content position cannot be converted to a Color; see the comment at the top of Tokens.xaml.
 	/// </summary>
 	[Fact]
 	public void TokensIsTheOnlyThemeFileContainingColourLiterals()
@@ -221,12 +215,9 @@ public class ThemeDictionaryTests
 	}
 
 	/// <summary>
-	///		Asserts that every file under Resources/Theme is merged into App.xaml, and that every
-	///		dictionary merged from Resources/Theme in App.xaml names a file that exists. A
-	///		dictionary that is never merged satisfies every other guard in this class and in
-	///		<c>DmThemeKeysResolveTests</c> — both treat "defined in any file under Resources/Theme"
-	///		as "resolvable" — while the app throws at runtime on the first
-	///		<c>{StaticResource}</c> reference into it. This is the only fact that would catch that.
+	///		Asserts that every file under Resources/Theme is merged into App.xaml, and that every dictionary merged from Resources/Theme in App.xaml names a file that exists.
+	///		A dictionary that is never merged satisfies every other guard in this class and in <c>DmThemeKeysResolveTests</c> — both treat "defined in any file under Resources/Theme" as "resolvable" — while the app throws at runtime on the first <c>{StaticResource}</c> reference into it.
+	///		This is the only fact that would catch that.
 	/// </summary>
 	[Fact]
 	public void EveryThemeFileIsMergedInAppXaml()
@@ -251,13 +242,9 @@ public class ThemeDictionaryTests
 
 	/// <summary>
 	///		Asserts that App.xaml merges the theme dictionaries in a dependency-safe order.
-	///		A merged dictionary may reference keys from those merged before it and not from those
-	///		merged after, so the order in App.xaml is load-bearing markup — Controls.Tavern.xaml
-	///		derives from <c>DmButtonBase</c> in Controls.Base.xaml, and every Controls file
-	///		references the tokens and typography above it. <c>EveryThemeFileIsMergedInAppXaml</c>
-	///		compares sets, which is order-insensitive: the seven entries can be shuffled into any
-	///		permutation, pass every other fact in this suite, and throw at startup on the first
-	///		<c>{StaticResource}</c> that reaches backwards. This is the fact that reads the order.
+	///		A merged dictionary may reference keys from those merged before it and not from those merged after, so the order in App.xaml is load-bearing markup — Controls.Tavern.xaml derives from <c>DmButtonBase</c> in Controls.Base.xaml, and every Controls file references the tokens and typography above it.
+	///		<c>EveryThemeFileIsMergedInAppXaml</c> compares sets, which is order-insensitive: the seven entries can be shuffled into any permutation, pass every other fact in this suite, and throw at startup on the first <c>{StaticResource}</c> that reaches backwards.
+	///		This is the fact that reads the order.
 	/// </summary>
 	[Fact]
 	public void ThemeDictionariesAreMergedInDependencyOrder()
@@ -334,39 +321,28 @@ public class ThemeDictionaryTests
 	}
 
 	/// <summary>
-	///		Asserts that every <c>Style</c> declared with an <c>x:Key</c> under Resources/Theme has
-	///		at least one consumer OUTSIDE A COMMENT.
-	///		<para>
-	///		The "outside a comment" clause is the entire point and it is not defensive coding. The
-	///		hand census this fact replaces recorded <c>DmBorderTavernStyle</c> as live on the
-	///		strength of a single grep hit — which turned out to be a mention of the key inside the
-	///		prose comment at the top of Controls.Base.xaml. It had no call site at all. Seventeen
-	///		keys were dead when that census said six were, and every one of them shipped, built
-	///		clean and rendered nothing.
-	///		</para>
-	///		<para>
-	///		A consumer is a <c>{StaticResource Key}</c> reference in any application markup —
-	///		including a <c>BasedOn</c>, which is how a base style earns its keep — or a
-	///		<c>"Key"</c> string literal in application code, which is how <c>DmTheme</c> resolves
-	///		the two button styles <c>DmConfirmPopup</c> swaps between. Comments are excluded from
-	///		both before anything is counted: a comment is an XML comment NODE in the parsed markup
-	///		and is never read, and the C# text is blanked by
-	///		<see cref="ThemeSource.BlankCSharpComments"/>.
-	///		</para>
-	///		<para>
-	///		Every reference is collected ONCE, into a set, and each style key is then tested for
-	///		membership. The two per-style compiled regular expressions this replaces were built
-	///		inside the loop, which is the exact inversion of what <c>RegexOptions.Compiled</c> is
-	///		for: it raises construction cost to lower match cost, so paying it per iteration loses
-	///		on both.
-	///		</para>
-	///		<para>
-	///		A style consumed only by another style that is itself orphaned is reported one layer at
-	///		a time: the leaf fails, and deleting it exposes the base on the next run. That is
-	///		deliberate — resolving the whole chain in one pass would name files whose only fault is
-	///		being downstream of the real one.
-	///		</para>
+	///		Asserts that every <c>Style</c> declared with an <c>x:Key</c> under Resources/Theme has at least one consumer OUTSIDE A COMMENT.
 	/// </summary>
+	/// <remarks>
+	///		<para>
+	///		The "outside a comment" clause is the entire point and it is not defensive coding.
+	///		The hand census this fact replaces recorded <c>DmBorderTavernStyle</c> as live on the strength of a single grep hit — which turned out to be a mention of the key inside the prose comment at the top of Controls.Base.xaml.
+	///		It had no call site at all.
+	///		Seventeen keys were dead when that census said six were, and every one of them shipped, built clean and rendered nothing.
+	///		</para>
+	///		<para>
+	///		A consumer is a <c>{StaticResource Key}</c> reference in any application markup — including a <c>BasedOn</c>, which is how a base style earns its keep — or a <c>"Key"</c> string literal in application code, which is how <c>DmTheme</c> resolves the two button styles <c>DmConfirmPopup</c> swaps between.
+	///		Comments are excluded from both before anything is counted: a comment is an XML comment NODE in the parsed markup and is never read, and the C# text is blanked by <see cref="ThemeSource.BlankCSharpComments"/>.
+	///		</para>
+	///		<para>
+	///		Every reference is collected ONCE, into a set, and each style key is then tested for membership.
+	///		The two per-style compiled regular expressions this replaces were built inside the loop, which is the exact inversion of what <c>RegexOptions.Compiled</c> is for: it raises construction cost to lower match cost, so paying it per iteration loses on both.
+	///		</para>
+	///		<para>
+	///		A style consumed only by another style that is itself orphaned is reported one layer at a time: the leaf fails, and deleting it exposes the base on the next run.
+	///		That is deliberate — resolving the whole chain in one pass would name files whose only fault is being downstream of the real one.
+	///		</para>
+	/// </remarks>
 	[Fact]
 	public void NoOrphanedStyleKeys()
 	{
@@ -417,9 +393,8 @@ public class ThemeDictionaryTests
 	}
 
 	/// <summary>
-	///		Returns the theme dictionaries merged from Resources/Theme by App.xaml, in the order
-	///		App.xaml merges them. Asserts nothing and returns an empty list when App.xaml is not
-	///		reached; <see cref="TheAppXamlMergeScanFindsAtLeastOneThemeDictionary"/> is the guard.
+	///		Returns the theme dictionaries merged from Resources/Theme by App.xaml, in the order App.xaml merges them.
+	///		Asserts nothing and returns an empty list when App.xaml is not reached; <see cref="TheAppXamlMergeScanFindsAtLeastOneThemeDictionary"/> is the guard.
 	/// </summary>
 	private static IReadOnlyList<string> MergedThemeSourcesInAppXaml()
 	{
@@ -440,11 +415,9 @@ public class ThemeDictionaryTests
 	}
 
 	/// <summary>
-	///		Returns the theme dictionaries the supplied document merges from Resources/Theme, in
-	///		document order. Only a <c>ResourceDictionary</c> element in the MAUI default namespace
-	///		counts; a same-named element in any other namespace is not a merged dictionary.
-	///		Separate from <see cref="MergedThemeSourcesInAppXaml"/> so the same reader can be
-	///		pointed at a synthetic document.
+	///		Returns the theme dictionaries the supplied document merges from Resources/Theme, in document order.
+	///		Only a <c>ResourceDictionary</c> element in the MAUI default namespace counts; a same-named element in any other namespace is not a merged dictionary.
+	///		Separate from <see cref="MergedThemeSourcesInAppXaml"/> so the same reader can be pointed at a synthetic document.
 	/// </summary>
 	/// <param name="document">
 	///		The parsed document to read.
@@ -487,15 +460,13 @@ public class ThemeDictionaryTests
 
 	/// <summary>
 	///		Returns every attribute value, text node and COMMENT in the supplied document.
-	///		<para>
-	///		Comments are included here, unlike in the reference scan: a colour literal parked in a
-	///		comment in a Controls dictionary is still a colour literal outside the token layer, and
-	///		the raw-text scan this replaces caught it. contracts/theme-source.md section 3.5
-	///		measured the two readers against ten synthetic cases and they disagreed once, in the
-	///		XML model's favour: a literal split by a character entity, which the parser resolves
-	///		and the raw pattern cannot see.
-	///		</para>
 	/// </summary>
+	/// <remarks>
+	///		<para>
+	///		Comments are included here, unlike in the reference scan: a colour literal parked in a comment in a Controls dictionary is still a colour literal outside the token layer, and the raw-text scan this replaces caught it.
+	///		contracts/theme-source.md section 3.5 measured the two readers against ten synthetic cases and they disagreed once, in the XML model's favour: a literal split by a character entity, which the parser resolves and the raw pattern cannot see.
+	///		</para>
+	/// </remarks>
 	/// <param name="document">
 	///		The parsed document to read.
 	/// </param>

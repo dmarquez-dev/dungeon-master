@@ -5,8 +5,7 @@ using FluentAssertions;
 namespace DungeonMaster.Tests.App.Layout;
 
 /// <summary>
-///		Ratchet for the floor reorder handle and the scrollbar gutter it used to sit under —
-///		MASTER-163, this session's primary defect.
+///		Ratchet for the floor reorder handle and the scrollbar gutter it used to sit under — MASTER-163, this session's primary defect.
 /// </summary>
 /// <remarks>
 ///		<para>
@@ -53,8 +52,7 @@ public class FloorDragHandleTests
 	private const string MauiNamespace = "http://schemas.microsoft.com/dotnet/2021/maui";
 
 	/// <summary>
-	///		The drag handle is the <c>Label</c> that hosts the reorder gesture, under the
-	///		identifier the out-of-process harness addresses it by.
+	///		The drag handle is the <c>Label</c> that hosts the reorder gesture, under the identifier the out-of-process harness addresses it by.
 	/// </summary>
 	/// <remarks>
 	///		<para>
@@ -146,8 +144,7 @@ public class FloorDragHandleTests
 	}
 
 	/// <summary>
-	///		The handle's grab area is the widened one, and it is widened by the three properties
-	///		that cost no height.
+	///		The handle's grab area is the widened one, and it is widened by the three properties that cost no height.
 	/// </summary>
 	/// <remarks>
 	///		<para>
@@ -201,8 +198,7 @@ public class FloorDragHandleTests
 	}
 
 	/// <summary>
-	///		The handle announces the keyboard reorder route, verbatim, in the one string a screen
-	///		reader user can learn it from.
+	///		The handle announces the keyboard reorder route, verbatim, in the one string a screen reader user can learn it from.
 	/// </summary>
 	/// <remarks>
 	///		<para>
@@ -248,8 +244,7 @@ public class FloorDragHandleTests
 	}
 
 	/// <summary>
-	///		The floor list reserves the overlay scrollbar's gutter, and reserves it on the right
-	///		edge only.
+	///		The floor list reserves the overlay scrollbar's gutter, and reserves it on the right edge only.
 	/// </summary>
 	/// <remarks>
 	///		The inset is on the CONTENT rather than on the card, so everything the container holds
@@ -300,8 +295,7 @@ public class FloorDragHandleTests
 	}
 
 	/// <summary>
-	///		The floor name is pinned to one line, which is what keeps contract C3 section 2's
-	///		height invariant true for a name of any length.
+	///		The floor name is pinned to one line, which is what keeps contract C3 section 2's height invariant true for a name of any length.
 	/// </summary>
 	/// <remarks>
 	///		A MAUI <c>Label</c> defaults to <c>WordWrap</c>, so this column's height is a function
@@ -333,9 +327,8 @@ public class FloorDragHandleTests
 	}
 
 	/// <summary>
-	///		Anti-vacuity. Every element this class reads must actually be found, so a rename or a
-	///		file move fails here rather than turning the four facts above into assertions about
-	///		nothing.
+	///		Anti-vacuity.
+	///		Every element this class reads must actually be found, so a rename or a file move fails here rather than turning the four facts above into assertions about nothing.
 	/// </summary>
 	[Fact]
 	public void TheScanReachesTheElementsItAssertsAbout()

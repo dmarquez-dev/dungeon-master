@@ -6,12 +6,9 @@ namespace DungeonMaster.Tests.App.Theme;
 public static class RepoPaths
 {
 	/// <summary>
-	///		The production test for a <c>.git</c> entry. A .git DIRECTORY marks a normal clone; a
-	///		.git FILE marks a linked worktree, where it holds a "gitdir: ..." pointer into the main
-	///		repository's .git/worktrees. Testing only for the directory walked straight past a
-	///		worktree root and either found the wrong root or ran off the top of the drive and threw
-	///		— which takes out every theme fact at once, in the one workspace layout this repository
-	///		actively uses.
+	///		The production test for a <c>.git</c> entry.
+	///		A .git DIRECTORY marks a normal clone; a .git FILE marks a linked worktree, where it holds a "gitdir: ..." pointer into the main repository's .git/worktrees.
+	///		Testing only for the directory walked straight past a worktree root and either found the wrong root or ran off the top of the drive and threw — which takes out every theme fact at once, in the one workspace layout this repository actively uses.
 	/// </summary>
 	internal static readonly Func<string, bool> GitEntryExists =
 		static path =>
@@ -19,10 +16,8 @@ public static class RepoPaths
 			|| File.Exists(path);
 
 	/// <summary>
-	///		The production test for the application project directory. A directory carrying a
-	///		<c>.git</c> entry is only THIS repository's root if the application project sits beneath
-	///		it; without this second condition the walk stops at an outer repository that happens to
-	///		contain the checkout, and every path composed from the result points somewhere else.
+	///		The production test for the application project directory.
+	///		A directory carrying a <c>.git</c> entry is only THIS repository's root if the application project sits beneath it; without this second condition the walk stops at an outer repository that happens to contain the checkout, and every path composed from the result points somewhere else.
 	/// </summary>
 	internal static readonly Func<string, bool> AppProjectExists =
 		static path =>
@@ -74,8 +69,7 @@ public static class RepoPaths
 	}
 
 	/// <summary>
-	///		Reads every file under the application project matching the supplied pattern: the same
-	///		population, in the same order, that <see cref="AppSourceFiles"/> returns for it.
+	///		Reads every file under the application project matching the supplied pattern: the same population, in the same order, that <see cref="AppSourceFiles"/> returns for it.
 	/// </summary>
 	/// <param name="searchPattern">
 	///		The file glob to match, for example "*ViewModel.cs".
@@ -97,8 +91,7 @@ public static class RepoPaths
 			searchPattern);
 
 	/// <summary>
-	///		Reads one named file under the application project, for a fact that must fail loudly if
-	///		that file is renamed, removed or emptied rather than quietly scan whatever it finds.
+	///		Reads one named file under the application project, for a fact that must fail loudly if that file is renamed, removed or emptied rather than quietly scan whatever it finds.
 	/// </summary>
 	/// <param name="relativePath">
 	///		The file's path relative to the application project directory, for example
@@ -116,8 +109,7 @@ public static class RepoPaths
 			relativePath);
 
 	/// <summary>
-	///		The glob reader's decision procedure, taking the directory to scan in place of
-	///		<see cref="AppRoot"/> so that it can be exercised against a constructed layout.
+	///		The glob reader's decision procedure, taking the directory to scan in place of <see cref="AppRoot"/> so that it can be exercised against a constructed layout.
 	/// </summary>
 	/// <param name="appRoot">
 	///		The directory to scan recursively. In production this is <see cref="AppRoot"/>.
@@ -168,8 +160,7 @@ public static class RepoPaths
 	}
 
 	/// <summary>
-	///		The named-file reader's decision procedure, taking the directory to read from in place
-	///		of <see cref="AppRoot"/> so that it can be exercised against a constructed layout.
+	///		The named-file reader's decision procedure, taking the directory to read from in place of <see cref="AppRoot"/> so that it can be exercised against a constructed layout.
 	/// </summary>
 	/// <param name="appRoot">
 	///		The directory <paramref name="relativePath"/> is resolved against. In production this is
@@ -209,10 +200,8 @@ public static class RepoPaths
 	}
 
 	/// <summary>
-	///		The walk's decision procedure, lifted clear of the real filesystem so that it can be
-	///		exercised against a constructed layout. Walks upward from <paramref name="startDirectory"/>
-	///		and returns the first ancestor that satisfies BOTH conditions; an ancestor satisfying only
-	///		the first is skipped and the walk continues.
+	///		The walk's decision procedure, lifted clear of the real filesystem so that it can be exercised against a constructed layout.
+	///		Walks upward from <paramref name="startDirectory"/> and returns the first ancestor that satisfies BOTH conditions; an ancestor satisfying only the first is skipped and the walk continues.
 	/// </summary>
 	/// <param name="startDirectory">
 	///		The directory the walk starts from. In production this is
@@ -271,9 +260,8 @@ public static class RepoPaths
 			"DungeonMaster.App");
 
 	/// <summary>
-	///		The glob readers' enumeration: every match under <paramref name="appRoot"/>, recursively,
-	///		excluding build output directories, in ordinal path order. It applies the same rule as
-	///		<see cref="AppSourceFiles"/>, parameterised on the directory scanned.
+	///		The glob readers' enumeration: every match under <paramref name="appRoot"/>, recursively, excluding build output directories, in ordinal path order.
+	///		It applies the same rule as <see cref="AppSourceFiles"/>, parameterised on the directory scanned.
 	/// </summary>
 	private static IReadOnlyList<string> SourceFilesUnder(
 		string appRoot,

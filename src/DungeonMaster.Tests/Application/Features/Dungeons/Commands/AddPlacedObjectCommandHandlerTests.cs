@@ -29,8 +29,7 @@ public sealed class AddPlacedObjectCommandHandlerTests : DungeonNotFoundHandlerT
 	}
 
 	/// <summary>
-	///		Verifies that a valid command produces a successful result containing a non-empty Guid,
-	///		and that <see cref="IDungeonWriteRepository.Update"/> is called exactly once.
+	///		Verifies that a valid command produces a successful result containing a non-empty Guid, and that <see cref="IDungeonWriteRepository.Update"/> is called exactly once.
 	/// </summary>
 	[Fact]
 	public async Task HandleAsync_ValidCommand_ReturnsSuccessWithId()

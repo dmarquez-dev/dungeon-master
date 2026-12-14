@@ -35,10 +35,8 @@ namespace DungeonMaster.Tests.App.Accessibility;
 public class SemanticDescriptionTests
 {
 	/// <summary>
-	///		The local names of the elements this ratchet applies to. An element matches only when
-	///		it is in the MAUI default namespace, through <see cref="ThemeSource.IsMauiElement"/>,
-	///		so a same-named element in a <c>clr-namespace:</c> namespace or the XAML namespace is
-	///		not swept up with the MAUI control.
+	///		The local names of the elements this ratchet applies to.
+	///		An element matches only when it is in the MAUI default namespace, through <see cref="ThemeSource.IsMauiElement"/>, so a same-named element in a <c>clr-namespace:</c> namespace or the XAML namespace is not swept up with the MAUI control.
 	/// </summary>
 	private static readonly IReadOnlySet<string> ControlElements =
 		new HashSet<string>(StringComparer.Ordinal)
@@ -56,9 +54,8 @@ public class SemanticDescriptionTests
 	private const string MauiNamespace = "http://schemas.microsoft.com/dotnet/2021/maui";
 
 	/// <summary>
-	///		Files whose icon-only controls are knowingly still undescribed. Empty, and meant to
-	///		stay that way: every offender this fact found when it was written was fixed rather than
-	///		listed, so an entry here is a regression with a note attached, not a normal state.
+	///		Files whose icon-only controls are knowingly still undescribed.
+	///		Empty, and meant to stay that way: every offender this fact found when it was written was fixed rather than listed, so an entry here is a regression with a note attached, not a normal state.
 	/// </summary>
 	/// <remarks>
 	///		An entry is a path relative to <see cref="RepoPaths.AppRoot"/> written with FORWARD
@@ -68,9 +65,7 @@ public class SemanticDescriptionTests
 		new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
 	/// <summary>
-	///		Every <c>Label</c> or <c>Button</c> whose entire <c>Text</c> is a single private-use or
-	///		symbol codepoint must either carry a <c>SemanticProperties.Description</c> or be taken
-	///		out of the accessibility tree outright.
+	///		Every <c>Label</c> or <c>Button</c> whose entire <c>Text</c> is a single private-use or symbol codepoint must either carry a <c>SemanticProperties.Description</c> or be taken out of the accessibility tree outright.
 	/// </summary>
 	/// <remarks>
 	///		The second option is not a loophole. A glyph sitting on top of an already-labelled
@@ -96,8 +91,7 @@ public class SemanticDescriptionTests
 	}
 
 	/// <summary>
-	///		Asserts that the scan <see cref="EveryIconOnlyControlHasASemanticDescription"/> reads
-	///		reaches at least one icon-only control.
+	///		Asserts that the scan <see cref="EveryIconOnlyControlHasASemanticDescription"/> reads reaches at least one icon-only control.
 	/// </summary>
 	/// <remarks>
 	///		That fact's offenders list is empty both when every control is described and when the
@@ -126,8 +120,7 @@ public class SemanticDescriptionTests
 	}
 
 	/// <summary>
-	///		Every file named by <see cref="PendingDescription"/> must exist, must be part of the
-	///		application XAML scan, and must still contain an undescribed icon-only control.
+	///		Every file named by <see cref="PendingDescription"/> must exist, must be part of the application XAML scan, and must still contain an undescribed icon-only control.
 	/// </summary>
 	/// <remarks>
 	///		Without this, the allow-list decays into a list of files that were once a problem, and
@@ -185,8 +178,7 @@ public class SemanticDescriptionTests
 	}
 
 	/// <summary>
-	///		A <c>Label</c> whose <c>Text</c> is a supplementary-plane symbol and which carries no
-	///		description is reported as an offender.
+	///		A <c>Label</c> whose <c>Text</c> is a supplementary-plane symbol and which carries no description is reported as an offender.
 	/// </summary>
 	/// <remarks>
 	///		This is the end-to-end consequence of <c>MASTER-040</c>, not a helper test. The previous
@@ -233,8 +225,7 @@ public class SemanticDescriptionTests
 	}
 
 	/// <summary>
-	///		A control is examined even when an earlier attribute value contains a literal
-	///		<c>&gt;</c>.
+	///		A control is examined even when an earlier attribute value contains a literal <c>&gt;</c>.
 	/// </summary>
 	/// <remarks>
 	///		A literal <c>&gt;</c> is legal in an XML attribute value — only <c>&lt;</c> and
@@ -328,8 +319,7 @@ public class SemanticDescriptionTests
 	}
 
 	/// <summary>
-	///		Only a <c>Label</c> or <c>Button</c> in the MAUI default namespace is scanned; the
-	///		same-named controls in a <c>clr-namespace:</c> namespace are not.
+	///		Only a <c>Label</c> or <c>Button</c> in the MAUI default namespace is scanned; the same-named controls in a <c>clr-namespace:</c> namespace are not.
 	/// </summary>
 	[Fact]
 	public void OnlyMauiNamespaceControlsAreScanned()
@@ -384,9 +374,8 @@ public class SemanticDescriptionTests
 		XElement Element);
 
 	/// <summary>
-	///		Returns every icon-only control in the application's XAML, skipping the allow-listed
-	///		files. Returns an EMPTY list when it reaches nothing; non-emptiness is the caller's
-	///		guard, per contracts/anti-vacuity.md §1.
+	///		Returns every icon-only control in the application's XAML, skipping the allow-listed files.
+	///		Returns an EMPTY list when it reaches nothing; non-emptiness is the caller's guard, per contracts/anti-vacuity.md §1.
 	/// </summary>
 	private static IReadOnlyList<IconControl> ScannedIconOnlyControls()
 	{
@@ -409,7 +398,8 @@ public class SemanticDescriptionTests
 	}
 
 	/// <summary>
-	///		Returns every icon-only control in one parsed document. Asserts nothing.
+	///		Returns every icon-only control in one parsed document.
+	///		Asserts nothing.
 	/// </summary>
 	/// <param name="document">
 	///		The parsed XAML.
@@ -462,8 +452,7 @@ public class SemanticDescriptionTests
 	}
 
 	/// <summary>
-	///		Whether the control is one this ratchet reports: no readable description, and not taken
-	///		out of the accessibility tree.
+	///		Whether the control is one this ratchet reports: no readable description, and not taken out of the accessibility tree.
 	/// </summary>
 	private static bool IsOffender(IconControl control) =>
 		!HasUsableDescription(control.Element)
@@ -507,8 +496,7 @@ public class SemanticDescriptionTests
 	}
 
 	/// <summary>
-	///		Returns the attribute's text with any character entity the XML parser left literal
-	///		expanded, using the shared decoder.
+	///		Returns the attribute's text with any character entity the XML parser left literal expanded, using the shared decoder.
 	/// </summary>
 	/// <remarks>
 	///		The parser resolves <c>&amp;#xNNNN;</c> and <c>&amp;#NNN;</c> itself, so on every form
@@ -556,9 +544,7 @@ public class SemanticDescriptionTests
 
 	/// <summary>
 	///		A control is icon-only when its whole text is one private-use or symbol codepoint.
-	///		Letters and digits are excluded, so the toolbar's shortcut letters and the zoom
-	///		readout are not swept up; a run of two or more characters is excluded too, because
-	///		something like "&#x2190; Back" carries a word a screen reader can read.
+	///		Letters and digits are excluded, so the toolbar's shortcut letters and the zoom readout are not swept up; a run of two or more characters is excluded too, because something like "&#x2190; Back" carries a word a screen reader can read.
 	/// </summary>
 	/// <remarks>
 	///		"One codepoint" is measured in Runes, not <c>char</c>s. A supplementary-plane glyph is
@@ -588,8 +574,7 @@ public class SemanticDescriptionTests
 	}
 
 	/// <summary>
-	///		Parses a synthetic XAML fragment written as one string per line, so a fact can name a
-	///		declaration the real tree does not contain and still get real line info.
+	///		Parses a synthetic XAML fragment written as one string per line, so a fact can name a declaration the real tree does not contain and still get real line info.
 	/// </summary>
 	private static XDocument SyntheticDocument(params string[] lines) =>
 		XDocument.Parse(

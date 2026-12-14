@@ -32,8 +32,7 @@ public sealed class AreaOutlineChangeTrackingTests : SqliteInMemoryTestBase
 	];
 
 	/// <summary>
-	///		A replacement outline that differs from <see cref="Outline"/> in every segment, and still
-	///		satisfies the minimum of three segments that <c>Area.SetOutline</c> enforces (MASTER-168).
+	///		A replacement outline that differs from <see cref="Outline"/> in every segment, and still satisfies the minimum of three segments that <c>Area.SetOutline</c> enforces (MASTER-168).
 	/// </summary>
 	private static IReadOnlyList<PathSegment> EditedOutline() =>
 	[

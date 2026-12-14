@@ -4,11 +4,9 @@ using FluentAssertions;
 namespace DungeonMaster.Tests.Domain.ValueObjects;
 
 /// <summary>
-///		Covers the bidirectional control-point invariant that the <c>PathSegment</c> primary constructor enforces
-///		(MASTER-170). A <c>CubicBezier</c> segment requires both control points; a <c>Line</c> segment requires
-///		neither. Every rejection is asserted with <c>ThrowExactly</c> so that an <c>ArgumentNullException</c>, which
-///		derives from <c>ArgumentException</c>, would fail the assertion, and with <c>ParamName</c> so that an
-///		exception thrown for some other reason cannot satisfy it.
+///		Covers the bidirectional control-point invariant that the <c>PathSegment</c> primary constructor enforces (MASTER-170).
+///		A <c>CubicBezier</c> segment requires both control points; a <c>Line</c> segment requires neither.
+///		Every rejection is asserted with <c>ThrowExactly</c> so that an <c>ArgumentNullException</c>, which derives from <c>ArgumentException</c>, would fail the assertion, and with <c>ParamName</c> so that an exception thrown for some other reason cannot satisfy it.
 /// </summary>
 public class PathSegmentTests
 {

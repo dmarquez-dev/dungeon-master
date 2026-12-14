@@ -9,8 +9,7 @@ namespace DungeonMaster.Tests.Application.Common.Handlers;
 
 /// <summary>
 ///		Unit tests for <see cref="DungeonMutationExtensions"/>.
-///		Both <c>MutateAsync</c> overloads carry their own copy of the load-guard-mutate-commit prologue, so each
-///		of the three behaviours below is proven twice, once against each overload.
+///		Both <c>MutateAsync</c> overloads carry their own copy of the load-guard-mutate-commit prologue, so each of the three behaviours below is proven twice, once against each overload.
 /// </summary>
 public class DungeonMutationExtensionsTests
 {

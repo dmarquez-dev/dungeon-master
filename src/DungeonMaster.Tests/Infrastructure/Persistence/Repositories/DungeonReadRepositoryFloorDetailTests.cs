@@ -7,9 +7,7 @@ using FluentAssertions;
 namespace DungeonMaster.Tests.Infrastructure.Persistence.Repositories;
 
 /// <summary>
-///		Pins the floor-scoped read, <c>DungeonReadRepository.GetFloorDetailAsync</c>: it returns one floor of one dungeon,
-///		projected exactly as the full dungeon detail projects that floor, and <see langword="null"/> whenever the dungeon
-///		does not own the floor.
+///		Pins the floor-scoped read, <c>DungeonReadRepository.GetFloorDetailAsync</c>: it returns one floor of one dungeon, projected exactly as the full dungeon detail projects that floor, and <see langword="null"/> whenever the dungeon does not own the floor.
 /// </summary>
 public sealed class DungeonReadRepositoryFloorDetailTests : SqliteInMemoryTestBase
 {
@@ -103,8 +101,7 @@ public sealed class DungeonReadRepositoryFloorDetailTests : SqliteInMemoryTestBa
 
 	/// <summary>
 	///		Verifies that a floor belonging to another dungeon is never returned through this dungeon's identifier.
-	///		The same floor is first read through its own dungeon, so the <see langword="null"/> is shown to come from the
-	///		ownership condition and not from a floor that could not be read at all.
+	///		The same floor is first read through its own dungeon, so the <see langword="null"/> is shown to come from the ownership condition and not from a floor that could not be read at all.
 	/// </summary>
 	[Fact]
 	public async Task GetFloorDetailAsync_ForAFloorOfADifferentDungeon_ReturnsNull()

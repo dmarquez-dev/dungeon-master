@@ -4,8 +4,7 @@ using FluentAssertions;
 namespace DungeonMaster.Tests.App.Theme;
 
 /// <summary>
-///		Ratchet binding every control that declares the icon font to the glyphs that font can
-///		actually draw.
+///		Ratchet binding every control that declares the icon font to the glyphs that font can actually draw.
 /// </summary>
 /// <remarks>
 ///		<para>
@@ -53,8 +52,7 @@ public class IconFontCoverageTests : IClassFixture<IconFontFixture>
 	}
 
 	/// <summary>
-	///		Asserts that the XAML scan <see cref="EveryDmFontIconTextIsInTheIconFontsCmap"/> reads
-	///		reaches at least one control declaring <c>DmFontIcon</c> with a literal <c>Text</c>.
+	///		Asserts that the XAML scan <see cref="EveryDmFontIconTextIsInTheIconFontsCmap"/> reads reaches at least one control declaring <c>DmFontIcon</c> with a literal <c>Text</c>.
 	/// </summary>
 	/// <remarks>
 	///		That fact's offenders list is empty both when every icon is right and when the scan
@@ -76,8 +74,7 @@ public class IconFontCoverageTests : IClassFixture<IconFontFixture>
 	}
 
 	/// <summary>
-	///		Every literal <c>Text</c> on a control declaring <c>DmFontIcon</c> must be drawable by
-	///		the icon font.
+	///		Every literal <c>Text</c> on a control declaring <c>DmFontIcon</c> must be drawable by the icon font.
 	/// </summary>
 	[Fact]
 	public void EveryDmFontIconTextIsInTheIconFontsCmap()
@@ -111,8 +108,7 @@ public class IconFontCoverageTests : IClassFixture<IconFontFixture>
 	}
 
 	/// <summary>
-	///		Asserts the font parse itself is honest: a <c>cmap</c> read that silently produced an
-	///		empty set would make the fact above pass everything, forever.
+	///		Asserts the font parse itself is honest: a <c>cmap</c> read that silently produced an empty set would make the fact above pass everything, forever.
 	/// </summary>
 	[Fact]
 	public void TheIconFontCmapParseFindsAtLeastOneCodepoint()
@@ -124,8 +120,7 @@ public class IconFontCoverageTests : IClassFixture<IconFontFixture>
 	}
 
 	/// <summary>
-	///		Asserts the font parse finds at least one codepoint in the private-use area, where
-	///		<c>RpgAwesome</c> maps its icons.
+	///		Asserts the font parse finds at least one codepoint in the private-use area, where <c>RpgAwesome</c> maps its icons.
 	/// </summary>
 	[Fact]
 	public void TheIconFontCmapParsesToPrivateUseGlyphs()
@@ -141,8 +136,7 @@ public class IconFontCoverageTests : IClassFixture<IconFontFixture>
 	}
 
 	/// <summary>
-	///		Asserts the font parse contains <c>U+EA8F</c>, the lower of the two codepoints the
-	///		application actually asks the icon font for at its two extremes.
+	///		Asserts the font parse contains <c>U+EA8F</c>, the lower of the two codepoints the application actually asks the icon font for at its two extremes.
 	/// </summary>
 	/// <remarks>
 	///		Named literally so a parse that returns a plausible-looking but wrong range fails.
@@ -159,8 +153,7 @@ public class IconFontCoverageTests : IClassFixture<IconFontFixture>
 	}
 
 	/// <summary>
-	///		Asserts the font parse contains <c>U+EAD4</c>, the upper of the two codepoints the
-	///		application actually asks the icon font for at its two extremes.
+	///		Asserts the font parse contains <c>U+EAD4</c>, the upper of the two codepoints the application actually asks the icon font for at its two extremes.
 	/// </summary>
 	/// <remarks>
 	///		Named literally so a parse that returns a plausible-looking but wrong range fails.
@@ -177,10 +170,8 @@ public class IconFontCoverageTests : IClassFixture<IconFontFixture>
 	}
 
 	/// <summary>
-	///		Guard fact for the font scan, per <c>contracts/anti-vacuity.md</c> section 2. This
-	///		carries the protection that used to sit as a <c>.Should()</c> inside the non-test
-	///		helper <c>IconFontCodepoints()</c>, where a missing font was reported against whichever
-	///		fact happened to call it first.
+	///		Guard fact for the font scan, per <c>contracts/anti-vacuity.md</c> section 2.
+	///		This carries the protection that used to sit as a <c>.Should()</c> inside the non-test helper <c>IconFontCodepoints()</c>, where a missing font was reported against whichever fact happened to call it first.
 	/// </summary>
 	[Fact]
 	public void TheIconFontScanReachesTheFontFileOnDisk()
@@ -194,9 +185,8 @@ public class IconFontCoverageTests : IClassFixture<IconFontFixture>
 	}
 
 	/// <summary>
-	///		Yields the codepoints a font would have to draw. Whitespace is dropped because it is
-	///		layout rather than a glyph, and a markup binding is dropped because its value is not
-	///		knowable from the source.
+	///		Yields the codepoints a font would have to draw.
+	///		Whitespace is dropped because it is layout rather than a glyph, and a markup binding is dropped because its value is not knowable from the source.
 	/// </summary>
 	private static IEnumerable<int> Codepoints(string text)
 	{

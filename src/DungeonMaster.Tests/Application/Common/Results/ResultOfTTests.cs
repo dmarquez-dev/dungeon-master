@@ -30,14 +30,14 @@ public class ResultOfTTests
 	}
 
 	/// <summary>
-	///		Verifies that a failed result carries the supplied message and category, and the DEFAULT
-	///		value of its type rather than a missing one.
-	///		<para>
-	///		The default is NOT a failure signal. <c>default(Guid)</c> is a perfectly legal success
-	///		value, so a caller cannot tell a failure from a success by inspecting <c>Value</c>:
-	///		<c>IsSuccess</c> and <c>IsFailure</c> are the only signals that separate the two.
-	///		</para>
+	///		Verifies that a failed result carries the supplied message and category, and the DEFAULT value of its type rather than a missing one.
 	/// </summary>
+	/// <remarks>
+	///		<para>
+	///		The default is NOT a failure signal.
+	///		<c>default(Guid)</c> is a perfectly legal success value, so a caller cannot tell a failure from a success by inspecting <c>Value</c>: <c>IsSuccess</c> and <c>IsFailure</c> are the only signals that separate the two.
+	///		</para>
+	/// </remarks>
 	[Fact]
 	public void Failure_WithCategory_IsNotSuccessAndCarriesTheDefaultValue()
 	{

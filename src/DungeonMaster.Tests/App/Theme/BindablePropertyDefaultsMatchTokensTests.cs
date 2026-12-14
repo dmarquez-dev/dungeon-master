@@ -5,8 +5,7 @@ using FluentAssertions;
 namespace DungeonMaster.Tests.App.Theme;
 
 /// <summary>
-///		Drift guard for the one place a theme token's value is unavoidably duplicated as a literal
-///		in XAML markup: <c>DmBorderBase</c>'s <c>StrokeShape="RoundRectangle 3"</c> setter.
+///		Drift guard for the one place a theme token's value is unavoidably duplicated as a literal in XAML markup: <c>DmBorderBase</c>'s <c>StrokeShape="RoundRectangle 3"</c> setter.
 /// </summary>
 /// <remarks>
 ///		<para>
@@ -37,12 +36,8 @@ namespace DungeonMaster.Tests.App.Theme;
 public class BindablePropertyDefaultsMatchTokensTests
 {
 	/// <summary>
-	///		Asserts that the numeric radius argument on <c>DmBorderBase</c>'s
-	///		<c>StrokeShape="RoundRectangle 3"</c> setter in Controls.Base.xaml equals
-	///		<c>DmRadiusDefault</c> in Tokens.xaml. <c>StrokeShape</c>'s converter parses a shape
-	///		name and its arguments from one string and cannot take a markup extension for the
-	///		radius, so the value is unavoidably a literal there; the comment beside it says the
-	///		literal must move with the token, and this is what enforces that.
+	///		Asserts that the numeric radius argument on <c>DmBorderBase</c>'s <c>StrokeShape="RoundRectangle 3"</c> setter in Controls.Base.xaml equals <c>DmRadiusDefault</c> in Tokens.xaml.
+	///		<c>StrokeShape</c>'s converter parses a shape name and its arguments from one string and cannot take a markup extension for the radius, so the value is unavoidably a literal there; the comment beside it says the literal must move with the token, and this is what enforces that.
 	/// </summary>
 	[Fact]
 	public void BorderBaseStrokeShapeRadiusEqualsDmRadiusDefault()

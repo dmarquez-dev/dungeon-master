@@ -21,10 +21,8 @@ public sealed record TokenDeclaration(
 	string QualifiedElementName);
 
 /// <summary>
-///		One <c>{StaticResource Dm…}</c> reference found in the application's XAML, attributed to
-///		the element and property it targets. The CLR type of that property is NOT part of this
-///		record: attribution is a scan result, typing is a table lookup, and keeping them apart is
-///		what lets the scan be computed once and the tables be applied per fact.
+///		One <c>{StaticResource Dm…}</c> reference found in the application's XAML, attributed to the element and property it targets.
+///		The CLR type of that property is NOT part of this record: attribution is a scan result, typing is a table lookup, and keeping them apart is what lets the scan be computed once and the tables be applied per fact.
 /// </summary>
 /// <param name="Where">
 ///		The file and line, as "<c>relative/path.xaml:12</c>".
@@ -46,8 +44,7 @@ public sealed record TokenBinding(
 	string Key);
 
 /// <summary>
-///		The whole-tree scan the facts in <see cref="TokenTypeMatchesTargetPropertyTests"/> stand
-///		on, computed ONCE per test class instead of once per fact.
+///		The whole-tree scan the facts in <see cref="TokenTypeMatchesTargetPropertyTests"/> stand on, computed ONCE per test class instead of once per fact.
 /// </summary>
 /// <remarks>
 ///		<para>
@@ -67,32 +64,28 @@ public sealed record TokenBinding(
 public sealed class TokenBindingFixture
 {
 	/// <summary>
-	///		The XAML language namespace, needed to read <c>x:Name</c>. Element names are qualified
-	///		through <c>ThemeSource.QualifiedElementName</c> rather than here.
+	///		The XAML language namespace, needed to read <c>x:Name</c>.
+	///		Element names are qualified through <c>ThemeSource.QualifiedElementName</c> rather than here.
 	/// </summary>
 	private const string XamlNamespace = "http://schemas.microsoft.com/winfx/2009/xaml";
 
 	/// <summary>
-	///		The plain substring a <c>BindableProperty</c> declaration always contains, whatever
-	///		shape it is written in. Counting it is what keeps
-	///		<see cref="AppBindablePropertyPattern"/> from failing open.
+	///		The plain substring a <c>BindableProperty</c> declaration always contains, whatever shape it is written in.
+	///		Counting it is what keeps <see cref="AppBindablePropertyPattern"/> from failing open.
 	/// </summary>
 	private const string BindablePropertyCreation = "BindableProperty.Create";
 
 	/// <summary>
-	///		Matches a <c>BindableProperty.Create</c> declaration in the application's own
-	///		controls, capturing the property name, its type and its owning type. The app's
-	///		controls carry properties MAUI has never heard of — <c>DmDivider.IconFontSize</c> —
-	///		and reading their real declarations beats a hand-copied table that can go stale.
-	///		<para>
-	///		This is a SOURCE-TEXT scan and nothing more. The behavioural claim about the
-	///		application's bindable properties — that each one really reports a name, a return type
-	///		and an owner — is established by reflection over the built assembly in
-	///		<c>DungeonMaster.App.UnitTests.Theme.MauiPropertyTypeTests</c>, because this assembly
-	///		may not reference <c>DungeonMaster.App</c> and so can never see a
-	///		<c>BindableProperty</c> object. MASTER-109.
-	///		</para>
+	///		Matches a <c>BindableProperty.Create</c> declaration in the application's own controls, capturing the property name, its type and its owning type.
+	///		The app's controls carry properties MAUI has never heard of — <c>DmDivider.IconFontSize</c> — and reading their real declarations beats a hand-copied table that can go stale.
 	/// </summary>
+	/// <remarks>
+	///		<para>
+	///		This is a SOURCE-TEXT scan and nothing more.
+	///		The behavioural claim about the application's bindable properties — that each one really reports a name, a return type and an owner — is established by reflection over the built assembly in <c>DungeonMaster.App.UnitTests.Theme.MauiPropertyTypeTests</c>, because this assembly may not reference <c>DungeonMaster.App</c> and so can never see a <c>BindableProperty</c> object.
+	///		MASTER-109.
+	///		</para>
+	/// </remarks>
 	internal static readonly Regex AppBindablePropertyPattern =
 		new(
 			@"BindableProperty\.Create(?:AttachedProperty)?\(\s*"
@@ -147,7 +140,8 @@ public sealed class TokenBindingFixture
 	}
 
 	/// <summary>
-	///		Every <c>.xaml</c> file under the application project root. May be empty.
+	///		Every <c>.xaml</c> file under the application project root.
+	///		May be empty.
 	/// </summary>
 	public IReadOnlyList<string> XamlFiles { get; }
 
@@ -162,8 +156,7 @@ public sealed class TokenBindingFixture
 	public IReadOnlyList<TokenDeclaration> TokenDeclarations { get; }
 
 	/// <summary>
-	///		The declared type of every <c>BindableProperty</c> the application source declares,
-	///		keyed "Owner.Property", as read from source text.
+	///		The declared type of every <c>BindableProperty</c> the application source declares, keyed "Owner.Property", as read from source text.
 	/// </summary>
 	public IReadOnlyDictionary<string, string> AppPropertyTypes { get; }
 
@@ -173,21 +166,19 @@ public sealed class TokenBindingFixture
 	public int AppBindablePropertyDeclarations { get; }
 
 	/// <summary>
-	///		How many plain <c>BindableProperty.Create</c> substrings the same files contain, with
-	///		comments blanked. A structured pattern that stops matching while the substring is
-	///		still there has failed open, and comparing these two numbers is what says so.
+	///		How many plain <c>BindableProperty.Create</c> substrings the same files contain, with comments blanked.
+	///		A structured pattern that stops matching while the substring is still there has failed open, and comparing these two numbers is what says so.
 	/// </summary>
 	public int AppBindablePropertyOccurrences { get; }
 
 	/// <summary>
-	///		Every <c>Dm*</c> token binding in the application's XAML, attributed to the element and
-	///		property it targets. May be empty.
+	///		Every <c>Dm*</c> token binding in the application's XAML, attributed to the element and property it targets.
+	///		May be empty.
 	/// </summary>
 	public IReadOnlyList<TokenBinding> Bindings { get; }
 
 	/// <summary>
-	///		Maps a C# type name as written in source onto the type vocabulary the tables in
-	///		<see cref="TokenTypeMatchesTargetPropertyTests"/> are written in.
+	///		Maps a C# type name as written in source onto the type vocabulary the tables in <see cref="TokenTypeMatchesTargetPropertyTests"/> are written in.
 	/// </summary>
 	/// <param name="type">
 	///		The type name as it appears in the source text.
@@ -266,29 +257,22 @@ public sealed class TokenBindingFixture
 
 	/// <summary>
 	///		Returns the name of the element a <c>Setter</c> applies to.
-	///		<para>
-	///		Three shapes reach here. A setter inside a keyed <c>Style</c> applies to that style's
-	///		<c>TargetType</c>. A setter inside a <c>VisualStateManager.VisualStateGroups</c>
-	///		attached directly to an element — DmCard.xaml does this — applies to that element, so
-	///		the walk skips the property-element and state scaffolding to find it.
-	///		</para>
-	///		<para>
-	///		The third is MAUI's documented cross-element form: a setter inside a group on element A
-	///		carrying <c>TargetName="B"</c> and a type-qualified <c>Property</c> such as
-	///		<c>Border.Stroke</c>, meaning "set <c>Stroke</c> on the element named B". THE ANCESTOR
-	///		WALK IS WRONG FOR IT — it would attribute the setter to A and compose the fictitious
-	///		<c>Entry.Border.Stroke</c>, which no table can name, failing
-	///		<c>EveryDmTokenBindingTargetsAPropertyOfAKnownType</c> over correct XAML. So
-	///		<c>TargetName</c> is consulted first and resolved against the <c>x:Name</c>s in the
-	///		same file, which is the scope MAUI resolves it in. A <c>TargetName</c> naming no element
-	///		in the file resolves to the unknown marker rather than to whatever happens to be up the
-	///		tree; the binding is then checked against the element-independent table alone, exactly
-	///		as a <c>Style</c> with no <c>TargetType</c> is. MEASURED, not assumed: a setter with an
-	///		unresolvable <c>TargetName</c> and <c>Property="Border.Stroke"</c> passes both facts,
-	///		because <c>Stroke</c> is element-independent. This guard checks token types, not name
-	///		resolution — a dangling <c>TargetName</c> is the XAML compiler's to catch.
-	///		</para>
 	/// </summary>
+	/// <remarks>
+	///		<para>
+	///		Three shapes reach here.
+	///		A setter inside a keyed <c>Style</c> applies to that style's <c>TargetType</c>.
+	///		A setter inside a <c>VisualStateManager.VisualStateGroups</c> attached directly to an element — DmCard.xaml does this — applies to that element, so the walk skips the property-element and state scaffolding to find it.
+	///		</para>
+	///		<para>
+	///		The third is MAUI's documented cross-element form: a setter inside a group on element A carrying <c>TargetName="B"</c> and a type-qualified <c>Property</c> such as <c>Border.Stroke</c>, meaning "set <c>Stroke</c> on the element named B".
+	///		THE ANCESTOR WALK IS WRONG FOR IT — it would attribute the setter to A and compose the fictitious <c>Entry.Border.Stroke</c>, which no table can name, failing <c>EveryDmTokenBindingTargetsAPropertyOfAKnownType</c> over correct XAML.
+	///		So <c>TargetName</c> is consulted first and resolved against the <c>x:Name</c>s in the same file, which is the scope MAUI resolves it in.
+	///		A <c>TargetName</c> naming no element in the file resolves to the unknown marker rather than to whatever happens to be up the tree; the binding is then checked against the element-independent table alone, exactly as a <c>Style</c> with no <c>TargetType</c> is.
+	///		MEASURED, not assumed: a setter with an unresolvable <c>TargetName</c> and <c>Property="Border.Stroke"</c> passes both facts, because <c>Stroke</c> is element-independent.
+	///		This guard checks token types, not name resolution — a dangling <c>TargetName</c> is the XAML compiler's to catch.
+	///		</para>
+	/// </remarks>
 	private static string SetterTarget(XElement setter)
 	{
 		var targetName = setter
@@ -331,8 +315,7 @@ public sealed class TokenBindingFixture
 	}
 
 	/// <summary>
-	///		Returns the element type of the element carrying <c>x:Name="…"</c> in the same file, or
-	///		the unknown marker if no element does.
+	///		Returns the element type of the element carrying <c>x:Name="…"</c> in the same file, or the unknown marker if no element does.
 	/// </summary>
 	private static string NamedElement(
 		XElement setter,

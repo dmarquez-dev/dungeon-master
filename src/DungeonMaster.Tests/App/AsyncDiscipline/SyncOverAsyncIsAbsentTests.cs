@@ -4,19 +4,17 @@ using FluentAssertions;
 namespace DungeonMaster.Tests.App.AsyncDiscipline;
 
 /// <summary>
-///		Rule G4 of the session contract: no non-comment line in the application source contains
-///		<c>GetAwaiter().GetResult()</c> or <c>.Wait()</c>.
-///		<para>
-///		These tests READ application source text from disk and NEVER execute application code. The
-///		test project targets <c>net10.0</c> and cannot reference the multi-targeted
-///		<c>DungeonMaster.App</c> project (audit entry XCUT-002 / MASTER-026, Session 6 work), so no
-///		deadlock and no blocked UI thread is ever observed here.
-///		</para>
-///		<para>
-///		They are therefore evidence about what the source STATES, not about runtime behaviour, and
-///		nothing here shows that a leak, a race or a crash path is absent.
-///		</para>
+///		Rule G4 of the session contract: no non-comment line in the application source contains <c>GetAwaiter().GetResult()</c> or <c>.Wait()</c>.
 /// </summary>
+/// <remarks>
+///		<para>
+///		These tests READ application source text from disk and NEVER execute application code.
+///		The test project targets <c>net10.0</c> and cannot reference the multi-targeted <c>DungeonMaster.App</c> project (audit entry XCUT-002 / MASTER-026, Session 6 work), so no deadlock and no blocked UI thread is ever observed here.
+///		</para>
+///		<para>
+///		They are therefore evidence about what the source STATES, not about runtime behaviour, and nothing here shows that a leak, a race or a crash path is absent.
+///		</para>
+/// </remarks>
 public class SyncOverAsyncIsAbsentTests
 {
 	private const string SourceBlockingOnATask =
@@ -146,8 +144,8 @@ public class SyncOverAsyncIsAbsentTests
 	}
 
 	/// <summary>
-	///		Reading an ordinary <c>Result</c> property is outside G4, which bans neither the token nor
-	///		the property. This pins the deliberate exclusion recorded in the contract.
+	///		Reading an ordinary <c>Result</c> property is outside G4, which bans neither the token nor the property.
+	///		This pins the deliberate exclusion recorded in the contract.
 	/// </summary>
 	[Fact]
 	public void ScanG4ReportsNothingForALineReadingAnOrdinaryResultProperty()
@@ -165,7 +163,8 @@ public class SyncOverAsyncIsAbsentTests
 	}
 
 	/// <summary>
-	///		Applies G4 to the application source text on disk. This asserts what the files SAY.
+	///		Applies G4 to the application source text on disk.
+	///		This asserts what the files SAY.
 	/// </summary>
 	[Fact]
 	public void NoAppSourceLineStatesASyncOverAsyncCall()

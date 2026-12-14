@@ -3,21 +3,16 @@ using FluentAssertions;
 namespace DungeonMaster.Tests.App.Theme;
 
 /// <summary>
-///		Covers the two source readers on <see cref="RepoPaths"/> that guard a source-scanning fact
-///		against vacuity: the glob reader <see cref="RepoPaths.ReadAppSources(string)"/> and the
-///		named-file reader <see cref="RepoPaths.ReadAppSourceFile(string)"/>.
-///		<para>
-///		The vacuity cases use layouts CONSTRUCTED in a temporary directory and handed to the
-///		internal overloads that take the directory in place of <see cref="RepoPaths.AppRoot"/>, so
-///		the empty glob, the empty file and the missing file can be built at all; the real checkout
-///		holds none of them.
-///		</para>
-///		<para>
-///		The one equality Theory reads the REAL application tree instead, through the public
-///		<see cref="RepoPaths.ReadAppSources(string)"/>, and holds its paths to the ones
-///		<see cref="RepoPaths.AppSourceFiles(string)"/> returns for the same pattern, in the same order.
-///		</para>
+///		Covers the two source readers on <see cref="RepoPaths"/> that guard a source-scanning fact against vacuity: the glob reader <see cref="RepoPaths.ReadAppSources(string)"/> and the named-file reader <see cref="RepoPaths.ReadAppSourceFile(string)"/>.
 /// </summary>
+/// <remarks>
+///		<para>
+///		The vacuity cases use layouts CONSTRUCTED in a temporary directory and handed to the internal overloads that take the directory in place of <see cref="RepoPaths.AppRoot"/>, so the empty glob, the empty file and the missing file can be built at all; the real checkout holds none of them.
+///		</para>
+///		<para>
+///		The one equality Theory reads the REAL application tree instead, through the public <see cref="RepoPaths.ReadAppSources(string)"/>, and holds its paths to the ones <see cref="RepoPaths.AppSourceFiles(string)"/> returns for the same pattern, in the same order.
+///		</para>
+/// </remarks>
 public sealed class RepoPathsSourceReaderTests : IDisposable
 {
 	private readonly List<DirectoryInfo> _temporaryRoots = [];

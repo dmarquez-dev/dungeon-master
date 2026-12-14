@@ -4,14 +4,13 @@ namespace DungeonMaster.Tests.App.Theme;
 
 /// <summary>
 ///		One named guard per <c>ThemeSource</c> scan.
-///		<para>
-///		These assertions used to sit inside the scan helpers themselves, which meant a scan that
-///		had stopped reaching anything was reported against whichever test called the helper
-///		first, and no single test owned "the scan reaches files". Each guard here asserts
-///		non-emptiness of exactly one scan and nothing else: a guard fact with a second reason to
-///		fail is two facts.
-///		</para>
 /// </summary>
+/// <remarks>
+///		<para>
+///		These assertions used to sit inside the scan helpers themselves, which meant a scan that had stopped reaching anything was reported against whichever test called the helper first, and no single test owned "the scan reaches files".
+///		Each guard here asserts non-emptiness of exactly one scan and nothing else: a guard fact with a second reason to fail is two facts.
+///		</para>
+/// </remarks>
 public class ThemeSourceScanGuardTests
 {
 	/// <summary>

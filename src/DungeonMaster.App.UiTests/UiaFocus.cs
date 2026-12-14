@@ -32,7 +32,9 @@ internal static partial class UiaFocus
 	/// <summary>
 	///		The <c>AutomationId</c> of the deepest node flagged <c>HasKeyboardFocus="True"</c>.
 	/// </summary>
-	/// <param name="pageSource">A UIA page source document, as the driver returns it.</param>
+	/// <param name="pageSource">
+	///		A UIA page source document, as the driver returns it.
+	/// </param>
 	/// <returns>
 	///		The focused node's <c>AutomationId</c>; <see cref="UnnamedFocus"/> with its class name when the focused node declares no id; <see cref="NoFocus"/> when nothing claims focus.
 	/// </returns>

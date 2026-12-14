@@ -67,7 +67,8 @@ public class ApplicationServiceRegistrationTests
 	}
 
 	/// <summary>
-	///		Verifies that the marker branch of the self-check fires, naming a type that implements two request markers. Together with the missing-handler test this shows both of the self-check's two checks firing.
+	///		Verifies that the marker branch of the self-check fires, naming a type that implements two request markers.
+	///		Together with the missing-handler test this shows both of the self-check's two checks firing.
 	/// </summary>
 	[Fact]
 	public void MarkerViolationFor_WithATypeImplementingTwoMarkers_NamesThatType()
@@ -126,7 +127,8 @@ public class ApplicationServiceRegistrationTests
 	}
 
 	/// <summary>
-	///		Verifies that no request type implements more than one marker. This is the invariant that licences the single invoker cache keyed on the concrete request type.
+	///		Verifies that no request type implements more than one marker.
+	///		This is the invariant that licences the single invoker cache keyed on the concrete request type.
 	/// </summary>
 	[Fact]
 	public void EveryRequestType_ImplementsExactlyOneMarker()
@@ -153,7 +155,8 @@ public class ApplicationServiceRegistrationTests
 	}
 
 	/// <summary>
-	///		Verifies that every command in the assembly, across both arities, resolves a handler. The expected set is computed from the assembly, so a new command with no handler cannot pass.
+	///		Verifies that every command in the assembly, across both arities, resolves a handler.
+	///		The expected set is computed from the assembly, so a new command with no handler cannot pass.
 	/// </summary>
 	[Fact]
 	public void AddApplicationServices_RegistersAHandlerForEveryCommand()
@@ -468,7 +471,8 @@ public class ApplicationServiceRegistrationTests
 		Type ResultType);
 
 	/// <summary>
-	///		A deliberately malformed request that implements two markers at once, used to prove the marker branch of the self-check fires. It lives in the test assembly, which the self-check does not scan, so it cannot break the real container.
+	///		A deliberately malformed request that implements two markers at once, used to prove the marker branch of the self-check fires.
+	///		It lives in the test assembly, which the self-check does not scan, so it cannot break the real container.
 	/// </summary>
 	public sealed record TwoMarkerRequest
 		: ICommand, IQuery<int>;

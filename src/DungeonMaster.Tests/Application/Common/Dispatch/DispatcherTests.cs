@@ -90,7 +90,8 @@ public class DispatcherTests
 	}
 
 	/// <summary>
-	///		Verifies that a behavior registered against a query runs around the query handler. This test cannot be written before queries gained a pipeline.
+	///		Verifies that a behavior registered against a query runs around the query handler.
+	///		This test cannot be written before queries gained a pipeline.
 	/// </summary>
 	[Fact]
 	public async Task QueryAsync_WithABehaviour_RunsItAroundTheHandler()

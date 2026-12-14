@@ -5,8 +5,7 @@ using FluentAssertions;
 namespace DungeonMaster.Tests.App.Accessibility;
 
 /// <summary>
-///		Ratchet for the floor card's expand toggle: it must stay a keyboard-operable
-///		<c>Button</c> whose footprint does not grow the header row.
+///		Ratchet for the floor card's expand toggle: it must stay a keyboard-operable <c>Button</c> whose footprint does not grow the header row.
 /// </summary>
 /// <remarks>
 ///		<para>
@@ -57,8 +56,7 @@ public class FloorExpandToggleTests
 	private const string MauiNamespace = "http://schemas.microsoft.com/dotnet/2021/maui";
 
 	/// <summary>
-	///		The expand toggle is a <c>Button</c>, and keeps the <c>AutomationId</c> the Appium
-	///		harness addresses it by.
+	///		The expand toggle is a <c>Button</c>, and keeps the <c>AutomationId</c> the Appium harness addresses it by.
 	/// </summary>
 	[Fact]
 	public void ExpandToggleIsAKeyboardFocusableButton()
@@ -90,8 +88,7 @@ public class FloorExpandToggleTests
 	}
 
 	/// <summary>
-	///		The toggle's footprint stays pinned: the glyph is unchanged, nothing of the button is
-	///		drawn, and no margin or bigger glyph adds to its size.
+	///		The toggle's footprint stays pinned: the glyph is unchanged, nothing of the button is drawn, and no margin or bigger glyph adds to its size.
 	/// </summary>
 	[Fact]
 	public void ExpandToggleKeepsItsPinnedFootprint()
@@ -132,9 +129,7 @@ public class FloorExpandToggleTests
 	}
 
 	/// <summary>
-	///		The toggle overrides the implicit <c>Button</c> style's minimum WIDTH and only that:
-	///		the width minimum is zeroed so the button hugs its glyph, and the height minimum is
-	///		left to the style.
+	///		The toggle overrides the implicit <c>Button</c> style's minimum WIDTH and only that: the width minimum is zeroed so the button hugs its glyph, and the height minimum is left to the style.
 	/// </summary>
 	/// <remarks>
 	///		The implicit <c>Button</c> style in <c>Resources/Theme/Implicit.xaml</c> sets both
@@ -163,8 +158,7 @@ public class FloorExpandToggleTests
 	}
 
 	/// <summary>
-	///		The card body keeps its tap gesture, and the card's root <c>Border</c> stays out of
-	///		the accessibility tree as a described element.
+	///		The card body keeps its tap gesture, and the card's root <c>Border</c> stays out of the accessibility tree as a described element.
 	/// </summary>
 	/// <remarks>
 	///		Two prohibitions, together because both are invisible when broken. The chevron's
@@ -211,9 +205,8 @@ public class FloorExpandToggleTests
 	}
 
 	/// <summary>
-	///		Anti-vacuity. Every element this class reads must actually be found, so that a rename
-	///		or a file move fails here rather than turning the four facts above into assertions
-	///		about nothing.
+	///		Anti-vacuity.
+	///		Every element this class reads must actually be found, so that a rename or a file move fails here rather than turning the four facts above into assertions about nothing.
 	/// </summary>
 	[Fact]
 	public void TheScanReachesTheElementsItAssertsAbout()

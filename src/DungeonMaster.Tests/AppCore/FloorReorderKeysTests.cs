@@ -4,8 +4,7 @@ using FluentAssertions;
 namespace DungeonMaster.Tests.AppCore;
 
 /// <summary>
-///		Covers every row of contract C1 section 4.1's table over the one owner of the floor-reorder
-///		KEYSTROKE decision, plus both directions that do reorder.
+///		Covers every row of contract C1 section 4.1's table over the one owner of the floor-reorder KEYSTROKE decision, plus both directions that do reorder.
 /// </summary>
 /// <remarks>
 ///		<para>
@@ -68,9 +67,8 @@ public class FloorReorderKeysTests
 	}
 
 	/// <summary>
-	///		The top floor cannot move up. This is also the boundary that must stay green under a
-	///		direction inversion, so it is the positive control for this file: it returns
-	///		<c>None</c> whichever way <c>Decide</c> computes its destination.
+	///		The top floor cannot move up.
+	///		This is also the boundary that must stay green under a direction inversion, so it is the positive control for this file: it returns <c>None</c> whichever way <c>Decide</c> computes its destination.
 	/// </summary>
 	[Fact]
 	public void Decide_WithTheTopFloorFocusedAndMovingUp_DoesNotReorder()
@@ -95,11 +93,9 @@ public class FloorReorderKeysTests
 	}
 
 	/// <summary>
-	///		The first success row. The assertion pins the DIRECTION and not merely that something
-	///		was returned: moving up means the destination is one LOWER than the focused number,
-	///		because these are 1-based display numbers and floor 1 is the top. An implementation
-	///		that added instead of subtracting would still reorder, still return a number inside the
-	///		list, and move the floor the wrong way — which is the defect this assertion exists for.
+	///		The first success row.
+	///		The assertion pins the DIRECTION and not merely that something was returned: moving up means the destination is one LOWER than the focused number, because these are 1-based display numbers and floor 1 is the top.
+	///		An implementation that added instead of subtracting would still reorder, still return a number inside the list, and move the floor the wrong way — which is the defect this assertion exists for.
 	/// </summary>
 	[Fact]
 	public void Decide_WithAFloorBelowTheTopFocusedAndMovingUp_ReordersToTheNumberOneLower()

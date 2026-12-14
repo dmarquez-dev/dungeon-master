@@ -4,18 +4,16 @@ namespace DungeonMaster.Tests.App.Theme;
 
 /// <summary>
 ///		Covers the repository-root walk that every theme fact is built on (MASTER-008 / TEST-003).
-///		<para>
-///		The defect this class exists for is an ABSENCE: the walk used to accept the first ancestor
-///		carrying a <c>.git</c> entry without ever checking that <c>src/DungeonMaster.App</c> sat
-///		beneath it, so a checkout nested inside an outer repository resolved to the outer one and
-///		every path composed from the result pointed somewhere else.
-///		</para>
-///		<para>
-///		Every layout below is CONSTRUCTED in a temporary directory. Asserting against the real
-///		checkout would make the fact depend on an ambient property of the machine it runs on, which
-///		is the very thing TEST-003 objects to, and it could not build the rejecting layout at all.
-///		</para>
 /// </summary>
+/// <remarks>
+///		<para>
+///		The defect this class exists for is an ABSENCE: the walk used to accept the first ancestor carrying a <c>.git</c> entry without ever checking that <c>src/DungeonMaster.App</c> sat beneath it, so a checkout nested inside an outer repository resolved to the outer one and every path composed from the result pointed somewhere else.
+///		</para>
+///		<para>
+///		Every layout below is CONSTRUCTED in a temporary directory.
+///		Asserting against the real checkout would make the fact depend on an ambient property of the machine it runs on, which is the very thing TEST-003 objects to, and it could not build the rejecting layout at all.
+///		</para>
+/// </remarks>
 public sealed class RepoPathsTests : IDisposable
 {
 	private readonly List<DirectoryInfo> _temporaryRoots = [];
@@ -257,8 +255,7 @@ public sealed class RepoPathsTests : IDisposable
 			"gitdir: C:/somewhere/.git/worktrees/example");
 
 	/// <summary>
-	///		Creates the kind of directory a test assembly actually runs from, so the walk has several
-	///		levels to climb before it reaches a candidate.
+	///		Creates the kind of directory a test assembly actually runs from, so the walk has several levels to climb before it reaches a candidate.
 	/// </summary>
 	private static string CreateBuildOutputDirectory(string root) =>
 		Directory

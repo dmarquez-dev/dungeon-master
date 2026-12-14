@@ -4,20 +4,18 @@ using FluentAssertions;
 namespace DungeonMaster.Tests.App.AsyncDiscipline;
 
 /// <summary>
-///		Rule G1 of the session contract: within every async void unit, the source text opens a
-///		<c>try</c> at a line above its first <c>await</c>.
+///		Rule G1 of the session contract: within every async void unit, the source text opens a <c>try</c> at a line above its first <c>await</c>.
+/// </summary>
+/// <remarks>
 ///		<para>
-///		These tests READ application source text from disk and NEVER execute application code. The
-///		test project targets <c>net10.0</c> and cannot reference the multi-targeted
-///		<c>DungeonMaster.App</c> project (audit entry XCUT-002 / MASTER-026, Session 6 work), so
-///		there is no route from here to running a page, a handler or a drawable.
+///		These tests READ application source text from disk and NEVER execute application code.
+///		The test project targets <c>net10.0</c> and cannot reference the multi-targeted <c>DungeonMaster.App</c> project (audit entry XCUT-002 / MASTER-026, Session 6 work), so there is no route from here to running a page, a handler or a drawable.
 ///		</para>
 ///		<para>
 ///		What they are evidence of is therefore what the source STATES, not what happens at run time.
-///		Nothing here shows that an unobserved exception cannot occur, that a crash path is closed, or
-///		that any leak or race is absent; a guard present in the text can still be wrong at run time.
+///		Nothing here shows that an unobserved exception cannot occur, that a crash path is closed, or that any leak or race is absent; a guard present in the text can still be wrong at run time.
 ///		</para>
-/// </summary>
+/// </remarks>
 public class AsyncVoidUnitsAreGuardedTests
 {
 	private const string MethodAwaitingWithNoTry =
@@ -148,8 +146,8 @@ public class AsyncVoidUnitsAreGuardedTests
 	}
 
 	/// <summary>
-	///		Applies G1 to the application source text on disk. This asserts what the files SAY, and
-	///		says nothing about what any handler does when it runs.
+	///		Applies G1 to the application source text on disk.
+	///		This asserts what the files SAY, and says nothing about what any handler does when it runs.
 	/// </summary>
 	[Fact]
 	public void EveryAsyncVoidUnitInAppSourceStatesATryAboveItsFirstAwait()

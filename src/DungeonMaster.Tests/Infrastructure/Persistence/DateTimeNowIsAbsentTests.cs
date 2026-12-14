@@ -11,7 +11,8 @@ namespace DungeonMaster.Tests.Infrastructure.Persistence;
 public sealed class DateTimeNowIsAbsentTests
 {
 	/// <summary>
-	///		The token the rule forbids. Declared once; every scan for the rule reads it from here.
+	///		The token the rule forbids.
+	///		Declared once; every scan for the rule reads it from here.
 	/// </summary>
 	private const string RuleToken = "DateTime.Now";
 
@@ -21,7 +22,8 @@ public sealed class DateTimeNowIsAbsentTests
 	private const string ControlToken = "DateTime.UtcNow";
 
 	/// <summary>
-	///		The extension that selects the scanned population. The only place the population's file type is chosen.
+	///		The extension that selects the scanned population.
+	///		The only place the population's file type is chosen.
 	/// </summary>
 	private const string SourceExtension = ".cs";
 
