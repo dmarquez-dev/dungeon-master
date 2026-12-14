@@ -5,11 +5,8 @@ using FluentAssertions;
 namespace DungeonMaster.Tests.Domain.Entities.Floors;
 
 /// <summary>
-///		Tests for the <see cref="ObjectKind.None"/> member and the single construction
-///		chokepoint on <see cref="PlacedObject"/> that rejects it. Only the ordinal of
-///		<see cref="ObjectKind.None"/> (0, the default) is relied on; the other
-///		members' ordinals are not persisted, because <c>PlacedObjectConfiguration</c>
-///		stores <c>Kind</c> by name, so renumbering them is free.
+///		Tests for the <see cref="ObjectKind.None"/> member and the single construction chokepoint on <see cref="PlacedObject"/> that rejects it.
+///		Only the ordinal of <see cref="ObjectKind.None"/> (0, the default) is relied on; the other members' ordinals are not persisted, because <c>PlacedObjectConfiguration</c> stores <c>Kind</c> by name, so renumbering them is free.
 /// </summary>
 public class ObjectKindGuardTests
 {

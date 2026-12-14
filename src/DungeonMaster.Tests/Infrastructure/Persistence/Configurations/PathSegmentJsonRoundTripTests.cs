@@ -6,11 +6,8 @@ namespace DungeonMaster.Tests.Infrastructure.Persistence.Configurations;
 
 /// <summary>
 ///		Covers the persistence consequence of the <c>PathSegment</c> control-point invariant (MASTER-170).
-///		<c>AreaConfiguration</c> stores the outline as JSON and reads it back with
-///		<c>JsonSerializer.Deserialize&lt;List&lt;PathSegment&gt;&gt;</c>, and <c>System.Text.Json</c> builds a
-///		positional record through its constructor, so the guard now runs on every database read. The first test is
-///		the positive control that proves a normal outline still loads; the second pins the observed behaviour for a
-///		corrupt row.
+///		<c>AreaConfiguration</c> stores the outline as JSON and reads it back with <c>JsonSerializer.Deserialize&lt;List&lt;PathSegment&gt;&gt;</c>, and <c>System.Text.Json</c> builds a positional record through its constructor, so the guard now runs on every database read.
+///		The first test is the positive control that proves a normal outline still loads; the second pins the observed behaviour for a corrupt row.
 /// </summary>
 public class PathSegmentJsonRoundTripTests
 {

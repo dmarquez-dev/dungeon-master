@@ -4,11 +4,8 @@ using FluentAssertions;
 namespace DungeonMaster.Tests.AppCore;
 
 /// <summary>
-///		Covers every row of contract C1 section 1 over the one owner of the floor-reorder drop
-///		decision. Nothing between the gesture and the command had any test at all before this file
-///		(contract C1 section 6), and the platform half of the path — whether Windows delivers the
-///		drop event to the application in the first place — is not reachable in process, so this
-///		covers the decision and says so rather than pretending to cover the gesture.
+///		Covers every row of contract C1 section 1 over the one owner of the floor-reorder drop decision.
+///		Nothing between the gesture and the command had any test at all before this file (contract C1 section 6), and the platform half of the path — whether Windows delivers the drop event to the application in the first place — is not reachable in process, so this covers the decision and says so rather than pretending to cover the gesture.
 /// </summary>
 public class FloorReorderDropTests
 {
@@ -91,11 +88,9 @@ public class FloorReorderDropTests
 	}
 
 	/// <summary>
-	///		The success row. The number carried out is the TARGET FLOOR'S 1-BASED NUMBER, which is
-	///		what <c>ReorderFloorArgs</c> is constructed from at both call sites. The distinction the
-	///		assertion is here to pin is number-versus-index: the target below is floor number 7 and
-	///		sits at index 6 of an eleven-floor list, so a decision that returned an index would
-	///		return 6 and redden this test.
+	///		The success row.
+	///		The number carried out is the TARGET FLOOR'S 1-BASED NUMBER, which is what <c>ReorderFloorArgs</c> is constructed from at both call sites.
+	///		The distinction the assertion is here to pin is number-versus-index: the target below is floor number 7 and sits at index 6 of an eleven-floor list, so a decision that returned an index would return 6 and redden this test.
 	/// </summary>
 	[Fact]
 	public void Decide_WithADifferentDraggedFloor_ReordersToTheTargetsNumberAndNotItsIndex()

@@ -19,7 +19,8 @@ using NSubstitute;
 namespace DungeonMaster.Tests.Application.Features.Dungeons.Validators;
 
 /// <summary>
-///		Cross-cutting coverage test proving that every command in the Application assembly has at least one validator registered in the real container. The command set is discovered by reflection rather than listed, so a command added later fails this test until it gets a validator.
+///		Cross-cutting coverage test proving that every command in the Application assembly has at least one validator registered in the real container.
+///		The command set is discovered by reflection rather than listed, so a command added later fails this test until it gets a validator.
 /// </summary>
 public class CommandValidatorCoverageTests
 {

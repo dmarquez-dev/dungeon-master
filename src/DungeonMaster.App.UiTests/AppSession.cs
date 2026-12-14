@@ -132,10 +132,12 @@ internal sealed class AppSession : IDisposable
 	///		A file the app still holds open is retried through <see cref="WaitUntil"/>, bounded by <see cref="ConditionTimeout"/>.
 	/// </para>
 	/// </remarks>
-	/// <returns>Whether all four named files are absent on return.</returns>
+	/// <returns>
+	///		Whether all four named files are absent on return.
+	/// </returns>
 	/// <exception cref="ArgumentException">
-	/// <paramref name="databasePath"/> is null, empty or whitespace, or its directory's parent is not
-	/// <see cref="SessionDatabaseRoot"/>. Nothing is deleted.
+	///		<paramref name="databasePath"/> is null, empty or whitespace, or its directory's parent is not <see cref="SessionDatabaseRoot"/>.
+	///		Nothing is deleted.
 	/// </exception>
 	internal static bool DeleteSessionDatabase(string databasePath)
 	{

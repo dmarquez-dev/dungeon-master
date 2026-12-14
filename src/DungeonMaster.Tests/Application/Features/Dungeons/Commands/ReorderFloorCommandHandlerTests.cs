@@ -89,8 +89,7 @@ public sealed class ReorderFloorCommandHandlerTests : DungeonNotFoundHandlerTest
 	}
 
 	/// <summary>
-	///		Verifies that a floor number outside the permitted range is a validation failure, distinct from the not-found
-	///		category a missing floor produces, and that the unchanged aggregate is not written back.
+	///		Verifies that a floor number outside the permitted range is a validation failure, distinct from the not-found category a missing floor produces, and that the unchanged aggregate is not written back.
 	/// </summary>
 	[Fact]
 	public async Task HandleAsync_WithOutOfRangeNumber_ReturnsValidationFailure()

@@ -9,19 +9,17 @@ using Microsoft.EntityFrameworkCore;
 namespace DungeonMaster.Tests.Infrastructure.Persistence.Configurations;
 
 /// <summary>
-///		Pins what the <c>CanvasPoint</c> finiteness guard (MASTER-081 / CORE-016) does to a row that already holds a
-///		non-finite coordinate, which the guard cannot prevent: it closes the type, not the database. A row can hold one
-///		if it predates the guard, or if anything writes the column outside the domain, so the question is what happens
-///		on the way back in. EF binds the owned <c>CanvasPoint</c> through its constructor, so the guard runs during
-///		materialization and the load throws rather than handing back a poisoned aggregate.
-///		<para>
-///			The value written here is an <b>infinity</b> and not a <see cref="float.NaN"/>, and that is forced rather
-///			than chosen. <c>CanvasPointNonFinitePersistenceTests.cs</c> established that a <see cref="float.NaN"/>
-///			cannot be written at all — <c>Microsoft.Data.Sqlite</c> refuses to bind a <see cref="float.NaN"/> parameter
-///			— so no <see cref="float.NaN"/> row exists to load and this test could not be constructed around one.
-///			Both infinities, by contrast, round-trip intact, which is exactly what makes them the reachable case.
-///		</para>
+///		Pins what the <c>CanvasPoint</c> finiteness guard (MASTER-081 / CORE-016) does to a row that already holds a non-finite coordinate, which the guard cannot prevent: it closes the type, not the database.
+///		A row can hold one if it predates the guard, or if anything writes the column outside the domain, so the question is what happens on the way back in.
+///		EF binds the owned <c>CanvasPoint</c> through its constructor, so the guard runs during materialization and the load throws rather than handing back a poisoned aggregate.
 /// </summary>
+/// <remarks>
+///		<para>
+///		The value written here is an <b>infinity</b> and not a <see cref="float.NaN"/>, and that is forced rather than chosen.
+///		<c>CanvasPointNonFinitePersistenceTests.cs</c> established that a <see cref="float.NaN"/> cannot be written at all — <c>Microsoft.Data.Sqlite</c> refuses to bind a <see cref="float.NaN"/> parameter — so no <see cref="float.NaN"/> row exists to load and this test could not be constructed around one.
+///		Both infinities, by contrast, round-trip intact, which is exactly what makes them the reachable case.
+///		</para>
+/// </remarks>
 public sealed class CanvasPointGuardMaterializationTests : SqliteInMemoryTestBase
 {
 	[Theory]
@@ -77,8 +75,8 @@ public sealed class CanvasPointGuardMaterializationTests : SqliteInMemoryTestBas
 	}
 
 	/// <summary>
-	///		Positive control. Without it a run in which the load threw for any reason at all — a broken fixture, a
-	///		migration that never applied, an aggregate EF cannot bind — would read as the guard firing.
+	///		Positive control.
+	///		Without it a run in which the load threw for any reason at all — a broken fixture, a migration that never applied, an aggregate EF cannot bind — would read as the guard firing.
 	/// </summary>
 	[Fact]
 	public async Task LoadAsync_ForAStoredFiniteCoordinate_Succeeds()
@@ -123,10 +121,11 @@ public sealed class CanvasPointGuardMaterializationTests : SqliteInMemoryTestBas
 	}
 
 	/// <summary>
-	///		Reads <c>Position_X</c> straight out of the store, so that what the raw-SQL write actually landed is read
-	///		rather than inferred from the update having reported a row.
+	///		Reads <c>Position_X</c> straight out of the store, so that what the raw-SQL write actually landed is read rather than inferred from the update having reported a row.
 	/// </summary>
-	/// <param name="context">A context over the fixture's one open connection.</param>
+	/// <param name="context">
+	///		A context over the fixture's one open connection.
+	/// </param>
 	/// <returns>
 	///		The stored <c>Position_X</c> of the single <c>PlacedObjects</c> row.
 	/// </returns>

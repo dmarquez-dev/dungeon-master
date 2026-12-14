@@ -17,8 +17,7 @@ public sealed class CreateDungeonCommandHandlerTests : CommandHandlerTestBase<Cr
 		new(factory);
 
 	/// <summary>
-	///		Verifies that a valid command produces a successful result containing a non-empty Guid,
-	///		and that <see cref="IDungeonWriteRepository.Add"/> is called exactly once and then committed.
+	///		Verifies that a valid command produces a successful result containing a non-empty Guid, and that <see cref="IDungeonWriteRepository.Add"/> is called exactly once and then committed.
 	/// </summary>
 	[Fact]
 	public async Task HandleAsync_WithValidCommand_CreatesAndReturnsId()
@@ -74,8 +73,7 @@ public sealed class CreateDungeonCommandHandlerTests : CommandHandlerTestBase<Cr
 	}
 
 	/// <summary>
-	///		Verifies that a command with a null Description produces a successful result
-	///		and that the persisted dungeon also has a null Description.
+	///		Verifies that a command with a null Description produces a successful result and that the persisted dungeon also has a null Description.
 	/// </summary>
 	[Fact]
 	public async Task HandleAsync_WithNullDescription_CreatesWithNullDescription()

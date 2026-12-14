@@ -163,8 +163,7 @@ public class DungeonLastModifiedOnFailedMutationTests
 	}
 
 	/// <summary>
-	///		Sets the entity's <see cref="Entity.LastModified"/> to a fixed past instant by reflection,
-	///		so that any <c>Touch</c> during the act step produces an observably later value.
+	///		Sets the entity's <see cref="Entity.LastModified"/> to a fixed past instant by reflection, so that any <c>Touch</c> during the act step produces an observably later value.
 	/// </summary>
 	/// <param name="entity">
 	///		The entity whose timestamp to set.
