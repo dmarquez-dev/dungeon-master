@@ -29,7 +29,8 @@ public sealed record Result<T>
 	/// </summary>
 	/// <remarks>
 	///		<para>
-	///		That default is NOT a failure signal and must never be read as one. <see cref="IsSuccess"/> and <see cref="IsFailure"/> are the only failure signals; branch on one of them before reading this property.
+	///		That default is NOT a failure signal and must never be read as one.
+	///		<see cref="IsSuccess"/> and <see cref="IsFailure"/> are the only failure signals; branch on one of them before reading this property.
 	///		</para>
 	///		<para>
 	///		<typeparamref name="T"/> is unconstrained, so the <c>?</c> annotation has no effect once <typeparamref name="T"/> is closed as a value type.

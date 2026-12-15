@@ -20,7 +20,8 @@ public sealed partial class Dungeon : Entity
 	///		Initializes a new <see cref="Dungeon"/> with the given name and optional description.
 	/// </summary>
 	/// <param name="name">
-	///		The display name of the dungeon. Must not be null or whitespace.
+	///		The display name of the dungeon.
+	///		Must not be null or whitespace.
 	/// </param>
 	/// <param name="description">
 	///		An optional description of the dungeon.

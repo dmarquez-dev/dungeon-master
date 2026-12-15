@@ -8,7 +8,8 @@ public sealed partial class Dungeon
 	///		Updates the name, description, and notes of the dungeon.
 	/// </summary>
 	/// <param name="name">
-	///		The new display name. Must not be null or whitespace.
+	///		The new display name.
+	///		Must not be null or whitespace.
 	/// </param>
 	/// <param name="description">
 	///		The new optional description.
@@ -94,7 +95,8 @@ public sealed partial class Dungeon
 	///		The unique identifier of the floor to reorder.
 	/// </param>
 	/// <param name="newNumber">
-	///		The target floor number. Must be between 1 and the total floor count, inclusive.
+	///		The target floor number.
+	///		Must be between 1 and the total floor count, inclusive.
 	/// </param>
 	/// <returns>
 	///		<see cref="MutationOutcome.Success"/> when the floor was moved or already carried the requested number, <see cref="MutationOutcome.NotFound"/> when no floor with the given identifier exists, or <see cref="MutationOutcome.OutOfRange"/> when the target number lies outside the permitted range.
@@ -439,7 +441,8 @@ public sealed partial class Dungeon
 	///		The unique identifier of the floor to find.
 	/// </param>
 	/// <returns>
-	///		The matching <see cref="Floors.Floor"/>, or <see langword="null"/> when no floor on this dungeon carries that identifier. An absent floor is an expected failure that each caller translates into its own vocabulary, not a defect: eight callers return <see cref="MutationOutcome.NotFound"/> and <see cref="AddArea"/> and <see cref="AddPlacedObject"/> return <see langword="null"/>.
+	///		The matching <see cref="Floors.Floor"/>, or <see langword="null"/> when no floor on this dungeon carries that identifier.
+	///		An absent floor is an expected failure that each caller translates into its own vocabulary, not a defect: eight callers return <see cref="MutationOutcome.NotFound"/> and <see cref="AddArea"/> and <see cref="AddPlacedObject"/> return <see langword="null"/>.
 	/// </returns>
 	private Floors.Floor? FindFloor(Guid floorId) => _floors.FirstOrDefault(floor =>
 		floor.Id == floorId);
@@ -454,8 +457,7 @@ public sealed partial class Dungeon
 	///		<paramref name="outcome"/>, unchanged.
 	/// </returns>
 	/// <remarks>
-	///		The guard is the behaviour, not a formality: a failed inner mutation must not advance
-	///		<see cref="Entity.LastModified"/>, which is a mapped column on every configuration and is surfaced to the UI.
+	///		The guard is the behaviour, not a formality: a failed inner mutation must not advance <see cref="Entity.LastModified"/>, which is a mapped column on every configuration and is surfaced to the UI.
 	/// </remarks>
 	private MutationOutcome TouchOnSuccess(MutationOutcome outcome)
 	{

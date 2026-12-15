@@ -8,7 +8,8 @@ public sealed partial class Area
 	///		Updates the name, description, and notes of this area.
 	/// </summary>
 	/// <param name="name">
-	///		The new display name. Must not be null or whitespace.
+	///		The new display name.
+	///		Must not be null or whitespace.
 	/// </param>
 	/// <param name="description">
 	///		The new optional description.
@@ -32,8 +33,8 @@ public sealed partial class Area
 	///		Replaces the outline path segments for this area.
 	/// </summary>
 	/// <param name="outline">
-	///		The new ordered list of path segments that form the closed outline polygon,
-	///		in floor-absolute tile coordinates. Must contain at least three segments.
+	///		The new ordered list of path segments that form the closed outline polygon, in floor-absolute tile coordinates.
+	///		Must contain at least three segments.
 	/// </param>
 	/// <exception cref="ArgumentNullException">
 	///		<paramref name="outline"/> is null.

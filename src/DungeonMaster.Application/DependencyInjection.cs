@@ -88,7 +88,8 @@ public static class ApplicationServiceCollectionExtensions
 	///		A built provider whose registrations are to be checked.
 	/// </param>
 	/// <exception cref="InvalidOperationException">
-	///		Thrown when any request type implements more than one of <c>ICommand</c>, <c>ICommand&lt;T&gt;</c> and <c>IQuery&lt;T&gt;</c>, or has no handler, or has more than one. The message names every offending type.
+	///		Thrown when any request type implements more than one of <c>ICommand</c>, <c>ICommand&lt;T&gt;</c> and <c>IQuery&lt;T&gt;</c>, or has no handler, or has more than one.
+	///		The message names every offending type.
 	/// </exception>
 	public static void ValidateHandlerRegistrations(IServiceProvider serviceProvider)
 	{
@@ -108,7 +109,8 @@ public static class ApplicationServiceCollectionExtensions
 	///		The types to check, in the order their problems are reported.
 	/// </param>
 	/// <exception cref="InvalidOperationException">
-	///		Thrown when any request type in the list implements more than one request marker, or has no handler, or has more than one. The message names every offending type.
+	///		Thrown when any request type in the list implements more than one request marker, or has no handler, or has more than one.
+	///		The message names every offending type.
 	/// </exception>
 	internal static void ValidateHandlerRegistrations(
 		IServiceProvider serviceProvider,

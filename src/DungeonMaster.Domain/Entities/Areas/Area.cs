@@ -62,7 +62,8 @@ public sealed partial class Area : Entity
 	///		The unique identifier of the floor this area belongs to.
 	/// </param>
 	/// <param name="name">
-	///		The display name of the area. Must not be null or whitespace.
+	///		The display name of the area.
+	///		Must not be null or whitespace.
 	/// </param>
 	/// <param name="description">
 	///		The optional description of the area.
