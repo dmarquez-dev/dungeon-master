@@ -7,8 +7,7 @@ namespace DungeonMaster.App.Tests.Views;
 ///		Pins <see cref="FloorSidebarItem.ContainsKeyboardFocus"/>, the gate <c>DungeonDetailPage</c> reads for its Ctrl+Up / Ctrl+Down reorder route: it reports focus held by a descendant nested below the item's direct children, and reports none when no descendant is focused.
 /// </summary>
 /// <remarks>
-///		Focus is set through the public <see cref="VisualElement.IsFocusedPropertyKey"/>, so the
-///		facts run without a platform handler and reach nothing private.
+///		Focus is set through the public <see cref="VisualElement.IsFocusedPropertyKey"/>, so the facts run without a platform handler and reach nothing private.
 /// </remarks>
 [Collection(MauiHostCollection.Name)]
 public sealed class FloorSidebarItemKeyboardFocusTests(MauiHostFixture host)

@@ -9,15 +9,11 @@ namespace DungeonMaster.App.Tests.Views;
 /// </summary>
 /// <remarks>
 ///		<para>
-///		The evidence is the drawable's own <c>IsDisposed</c> after a real teardown of a real page
-///		resolved from the running application's container - not an assertion over source text.
-///		<c>IsDisposed</c> is frozen in contracts/floor-map-drawable-lifetime.md precisely so a
-///		consumer that does not own the drawable can observe that teardown ran.
+///		The evidence is the drawable's own <c>IsDisposed</c> after a real teardown of a real page resolved from the running application's container - not an assertion over source text.
+///		<c>IsDisposed</c> is frozen in contracts/floor-map-drawable-lifetime.md precisely so a consumer that does not own the drawable can observe that teardown ran.
 ///		</para>
 ///		<para>
-///		A host is required: <c>DungeonDetailPage</c> is a <c>ContentPage</c> and nothing deriving
-///		from <c>Microsoft.Maui.Controls.Element</c> constructs without a started WinUI application
-///		(spike-host-report.md section 3).
+///		A host is required: <c>DungeonDetailPage</c> is a <c>ContentPage</c> and nothing deriving from <c>Microsoft.Maui.Controls.Element</c> constructs without a started WinUI application (spike-host-report.md section 3).
 ///		</para>
 /// </remarks>
 [Collection(MauiHostCollection.Name)]

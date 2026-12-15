@@ -22,17 +22,14 @@ namespace DungeonMaster.App.Tests.Views;
 /// </summary>
 /// <remarks>
 ///		<para>
-///		The fixture is built so number and index CANNOT be confused by coincidence: eleven floors,
-///		and the target is floor NUMBER 7 sitting at INDEX 6. A path that carried an index would
-///		carry 6 and redden the assertion. The fixture's own premise is asserted first, so a fixture
-///		that stopped expressing the distinction fails loudly instead of passing vacuously.
+///		The fixture is built so number and index CANNOT be confused by coincidence: eleven floors, and the target is floor NUMBER 7 sitting at INDEX 6.
+///		A path that carried an index would carry 6 and redden the assertion.
+///		The fixture's own premise is asserted first, so a fixture that stopped expressing the distinction fails loudly instead of passing vacuously.
 ///		</para>
 ///		<para>
-///		The one line this test stands in for is the page's event-handler lambda. Everything on
-///		either side of it is real: a real <c>FloorSidebarItem</c> raising <c>ReorderRequested</c>
-///		from its real <c>OnDrop</c> against a real MAUI <c>DataPackage</c>, and a real
-///		<c>FloorListViewModel</c> constructing the real <c>ReorderFloorCommand</c>
-///		(<c>FloorListViewModel.cs:190</c>). Only the dispatcher and the editing context are fakes.
+///		The one line this test stands in for is the page's event-handler lambda.
+///		Everything on either side of it is real: a real <c>FloorSidebarItem</c> raising <c>ReorderRequested</c> from its real <c>OnDrop</c> against a real MAUI <c>DataPackage</c>, and a real <c>FloorListViewModel</c> constructing the real <c>ReorderFloorCommand</c> (<c>FloorListViewModel.cs:190</c>).
+///		Only the dispatcher and the editing context are fakes.
 ///		</para>
 /// </remarks>
 [Collection(MauiHostCollection.Name)]
