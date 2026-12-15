@@ -1,0 +1,6 @@
+Common/Handlers/MutationOutcomeExtensions.cs ONESPACE=0 I1=0 DESC=13 DTAB=0 DEND=4 DMID=0
+Common/Interfaces/IDungeonReadRepository.cs ONESPACE=0 I1=0 DESC=11 DTAB=0 DEND=2 DMID=1
+Common/Results/ResultOfT.cs ONESPACE=0 I1=0 DESC=14 DTAB=0 DEND=0 DMID=1
+Common/Results/ValidationError.cs ONESPACE=0 I1=0 DESC=2 DTAB=0 DEND=0 DMID=1
+DependencyInjection.cs ONESPACE=0 I1=0 DESC=7 DTAB=0 DEND=0 DMID=2
+TOTAL FILES=5 ONESPACE=0 I1=0 DESC=47 DTAB=0 DEND=6 DMID=5 FILESOUT=5

@@ -66,8 +66,7 @@ public sealed class MapDrawingSession
 	/// </summary>
 	/// <remarks>
 	///		Returns <see cref="DrawSessionResult.Ignored"/> when the candidate equals the last vertex.
-	///		Returns <see cref="DrawSessionResult.Closed"/> when three or more vertices are already placed
-	///		and the candidate snaps to exactly the same tile as the first vertex.
+	///		Returns <see cref="DrawSessionResult.Closed"/> when three or more vertices are already placed and the candidate snaps to exactly the same tile as the first vertex.
 	///		Otherwise returns <see cref="DrawSessionResult.Added"/>.
 	/// </remarks>
 	/// <param name="point">
@@ -123,8 +122,7 @@ public sealed class MapDrawingSession
 	///		Returns an empty list when fewer than three vertices have been placed.
 	/// </summary>
 	/// <returns>
-	///		An ordered <see cref="IReadOnlyList{T}"/> of <see cref="PathSegment"/> values forming the polygon outline,
-	///		or an empty list when the polygon is not yet closable.
+	///		An ordered <see cref="IReadOnlyList{T}"/> of <see cref="PathSegment"/> values forming the polygon outline, or an empty list when the polygon is not yet closable.
 	/// </returns>
 	public IReadOnlyList<PathSegment> BuildOutline()
 	{

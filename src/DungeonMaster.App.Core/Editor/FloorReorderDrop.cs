@@ -5,17 +5,16 @@ namespace DungeonMaster.App.Core.Editor;
 ///		Returned by <see cref="FloorReorderDrop.Decide"/> so the decision is testable in this project while the MAUI-touching work stays in the view.
 /// </summary>
 /// <param name="ShouldReorder">
-///		True only when the payload named a floor other than the target. False is the four silent
-///		"this drop means nothing" cases of contract C1 section 1 and is not a failure.
+///		True only when the payload named a floor other than the target.
+///		False is the four silent "this drop means nothing" cases of contract C1 section 1 and is not a failure.
 /// </param>
 /// <param name="DraggedFloorId">
-///		The identifier parsed out of the drag payload. <see cref="System.Guid.Empty"/> when
-///		<paramref name="ShouldReorder"/> is false.
+///		The identifier parsed out of the drag payload.
+///		<see cref="System.Guid.Empty"/> when <paramref name="ShouldReorder"/> is false.
 /// </param>
 /// <param name="TargetFloorNumber">
-///		The target floor's 1-based <c>Number</c> — never its index in a visual-tree child collection
-///		and never its index in the source collection. Zero when <paramref name="ShouldReorder"/> is
-///		false.
+///		The target floor's 1-based <c>Number</c> — never its index in a visual-tree child collection and never its index in the source collection.
+///		Zero when <paramref name="ShouldReorder"/> is false.
 /// </param>
 public readonly record struct FloorReorderDecision(
 	bool ShouldReorder,
@@ -33,23 +32,13 @@ public readonly record struct FloorReorderDecision(
 /// </summary>
 /// <remarks>
 ///		<para>
-///		There are two drop targets on the floor sidebar — the floor card's own root border and the
-///		floor list itself, which resolves a near-miss to a card through
-///		<see cref="FloorReorderNearest.Resolve"/> — and both hand that card to this one decision
-///		rather than each carrying a hand-written copy of it. Two copies of one fact disagree
-///		eventually; this is the one copy, and <see cref="TryReadDraggedFloorId"/> is the one
-///		parser of the payload it reads.
+///		There are two drop targets on the floor sidebar — the floor card's own root border and the floor list itself, which resolves a near-miss to a card through <see cref="FloorReorderNearest.Resolve"/> — and both hand that card to this one decision rather than each carrying a hand-written copy of it.
+///		Two copies of one fact disagree eventually; this is the one copy, and <see cref="TryReadDraggedFloorId"/> is the one parser of the payload it reads.
 ///		</para>
 ///		<para>
-///		The payload parameter is nullable because MAUI's Windows gesture manager builds the drop
-///		event's data from <c>datapackage?.View</c> — a nullable — in
-///		<c>GesturePlatformManager.Windows.cs</c>'s <c>HandleDrop</c>. At Microsoft.Maui.Controls
-///		10.0.41 the null never reaches here: <c>DropEventArgs</c>' internal constructor substitutes
-///		<c>new DataPackageView(new DataPackage())</c>. That substitution is the fact worth carrying,
-///		and it is why the first row of contract C1 section 1 is load-bearing rather than pedantic:
-///		when the platform cannot recover the source package it hands the application an EMPTY one,
-///		so "the platform lost the payload" and "the user dropped something irrelevant" arrive here
-///		looking identical, and both are silent by contract.
+///		The payload parameter is nullable because MAUI's Windows gesture manager builds the drop event's data from <c>datapackage?.View</c> — a nullable — in <c>GesturePlatformManager.Windows.cs</c>'s <c>HandleDrop</c>.
+///		At Microsoft.Maui.Controls 10.0.41 the null never reaches here: <c>DropEventArgs</c>' internal constructor substitutes <c>new DataPackageView(new DataPackage())</c>.
+///		That substitution is the fact worth carrying, and it is why the first row of contract C1 section 1 is load-bearing rather than pedantic: when the platform cannot recover the source package it hands the application an EMPTY one, so "the platform lost the payload" and "the user dropped something irrelevant" arrive here looking identical, and both are silent by contract.
 ///		</para>
 /// </remarks>
 public static class FloorReorderDrop
@@ -64,20 +53,16 @@ public static class FloorReorderDrop
 	///		Decides whether a drop onto a floor card should reorder, and with what arguments.
 	/// </summary>
 	/// <param name="payload">
-	///		The dropped data package's properties, or <see langword="null"/> when the platform could
-	///		not recover a data package at all.
+	///		The dropped data package's properties, or <see langword="null"/> when the platform could not recover a data package at all.
 	/// </param>
 	/// <param name="targetFloorId">
-	///		The identifier of the floor whose card was dropped on, or <see langword="null"/> when
-	///		that card is not currently bound to a floor.
+	///		The identifier of the floor whose card was dropped on, or <see langword="null"/> when that card is not currently bound to a floor.
 	/// </param>
 	/// <param name="targetFloorNumber">
 	///		The target floor's 1-based display number.
 	/// </param>
 	/// <returns>
-	///		A decision carrying the dragged floor's identifier and the target's number, or
-	///		<see cref="FloorReorderDecision.None"/> for any of the four cases contract C1 section 1
-	///		requires to return silently.
+	///		A decision carrying the dragged floor's identifier and the target's number, or <see cref="FloorReorderDecision.None"/> for any of the four cases contract C1 section 1 requires to return silently.
 	/// </returns>
 	public static FloorReorderDecision Decide(
 		IReadOnlyDictionary<string, object>? payload,

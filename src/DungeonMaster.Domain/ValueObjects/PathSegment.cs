@@ -10,17 +10,15 @@ namespace DungeonMaster.Domain.ValueObjects;
 ///		The end point of this segment on the tile grid.
 /// </param>
 /// <param name="Ctrl1">
-///		The first control point. Required when <see cref="PathSegmentKind.CubicBezier"/> is specified, and must be
-///		<see langword="null"/> when <see cref="PathSegmentKind.Line"/> is specified.
+///		The first control point.
+///		Required when <see cref="PathSegmentKind.CubicBezier"/> is specified, and must be <see langword="null"/> when <see cref="PathSegmentKind.Line"/> is specified.
 /// </param>
 /// <param name="Ctrl2">
-///		The second control point. Required when <see cref="PathSegmentKind.CubicBezier"/> is specified, and must be
-///		<see langword="null"/> when <see cref="PathSegmentKind.Line"/> is specified.
+///		The second control point.
+///		Required when <see cref="PathSegmentKind.CubicBezier"/> is specified, and must be <see langword="null"/> when <see cref="PathSegmentKind.Line"/> is specified.
 /// </param>
 /// <exception cref="ArgumentException">
-///		<paramref name="Kind"/> is <see cref="PathSegmentKind.CubicBezier"/> and either control point is
-///		<see langword="null"/>, or <paramref name="Kind"/> is <see cref="PathSegmentKind.Line"/> and either control
-///		point is non-<see langword="null"/> (MASTER-170).
+///		<paramref name="Kind"/> is <see cref="PathSegmentKind.CubicBezier"/> and either control point is <see langword="null"/>, or <paramref name="Kind"/> is <see cref="PathSegmentKind.Line"/> and either control point is non-<see langword="null"/> (MASTER-170).
 /// </exception>
 /// <exception cref="ArgumentOutOfRangeException">
 ///		Thrown when <paramref name="Kind"/> is not a defined <see cref="PathSegmentKind"/>.

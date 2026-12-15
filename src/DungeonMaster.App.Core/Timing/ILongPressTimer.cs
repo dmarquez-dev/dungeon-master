@@ -5,14 +5,12 @@ namespace DungeonMaster.App.Core.Timing;
 /// </summary>
 /// <remarks>
 ///		<para>
-///		Same-thread delivery is the point of the abstraction. It replaces the
-///		<c>MainThread.BeginInvokeOnMainThread</c> hop that a <c>System.Timers.Timer.Elapsed</c>
-///		handler needed, and with it the cross-thread read of the pressed flag its consumers guard
-///		(UIKIT-017 / MASTER-062). Consumers therefore must NOT re-marshal inside their handler.
+///		Same-thread delivery is the point of the abstraction.
+///		It replaces the <c>MainThread.BeginInvokeOnMainThread</c> hop that a <c>System.Timers.Timer.Elapsed</c> handler needed, and with it the cross-thread read of the pressed flag its consumers guard (UIKIT-017 / MASTER-062).
+///		Consumers therefore must NOT re-marshal inside their handler.
 ///		</para>
 ///		<para>
-///		This interface lives in DungeonMaster.App.Core, which references no MAUI package, so a
-///		consumer that takes one can be tested without a running application host.
+///		This interface lives in DungeonMaster.App.Core, which references no MAUI package, so a consumer that takes one can be tested without a running application host.
 ///		</para>
 /// </remarks>
 public interface ILongPressTimer : IDisposable

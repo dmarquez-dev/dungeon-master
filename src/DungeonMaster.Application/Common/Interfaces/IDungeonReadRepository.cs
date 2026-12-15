@@ -48,9 +48,8 @@ public interface IDungeonReadRepository
 	///		Token used to cancel the operation.
 	/// </param>
 	/// <returns>
-	///		A <see cref="FloorDto"/> when the dungeon owns the floor, or <see langword="null"/> when no dungeon has the given
-	///		dungeon identifier and when that dungeon owns no floor with the given floor identifier. A floor belonging to a
-	///		different dungeon is never returned.
+	///		A <see cref="FloorDto"/> when the dungeon owns the floor, or <see langword="null"/> when no dungeon has the given dungeon identifier and when that dungeon owns no floor with the given floor identifier.
+	///		A floor belonging to a different dungeon is never returned.
 	/// </returns>
 	Task<FloorDto?> GetFloorDetailAsync(
 		Guid dungeonId,

@@ -1,0 +1,68 @@
+{
+  "session": "20261214-2312-production-description-lines",
+  "updatedAt": "2026-12-15T01:22:02Z",
+  "worktree": "C:/dm-wt/20261214-2312-production-description-lines",
+  "branch": "docs/production-description-lines",
+  "verification": [
+    {
+      "command": "dotnet build C:/dm-wt/20261214-2312-production-description-lines/src/DungeonMaster.sln",
+      "runnable": true,
+      "probe": "Build succeeded. 0 Warning(s) 0 Error(s), EXIT=0, at 422d022"
+    },
+    {
+      "command": "dotnet test C:/dm-wt/20261214-2312-production-description-lines/src/DungeonMaster.sln --no-build",
+      "runnable": true,
+      "probe": "Passed! App.UnitTests 238/238, DungeonMaster.Tests 1065/1065, App.Tests 152/152, EXIT=0; App.UiTests is not in the solution and is not collected"
+    },
+    {
+      "command": "dotnet build C:/dm-wt/20261214-2312-production-description-lines/src/DungeonMaster.App.UiTests/DungeonMaster.App.UiTests.csproj -v m",
+      "runnable": true,
+      "probe": "DungeonMaster.App.UiTests -> ...\\bin\\Debug\\net10.0\\DungeonMaster.App.UiTests.dll; Build succeeded. 0 Warning(s) 0 Error(s), EXIT=0"
+    },
+    {
+      "command": "dotnet build C:/dm-wt/20261214-2312-production-description-lines/src/<P>/<P>.csproj --no-incremental -p:GenerateDocumentationFile=true -p:TreatWarningsAsErrors=false, for <P> each of DungeonMaster.Domain, DungeonMaster.Application, DungeonMaster.App.Core, DungeonMaster.App.UiTests",
+      "runnable": true,
+      "probe": "EXIT=0 for all four; doc_diag.py (20261209-1756-app-summary-docs contracts) last line: Domain, Application and App.Core each TOTAL LINES=74 NON1591=0 (all 74 CS1591 in DungeonMaster.Domain.csproj), App.UiTests TOTAL LINES=48 NON1591=0 (all CS1591 in its own csproj); git status --short printed nothing after every probe"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T1",
+      "status": "done",
+      "model": "opus",
+      "startRef": "422d02203c3830476c2b9ddceeca36f610f10726",
+      "revisionRounds": 0,
+      "commit": "ff2277118eee2bb6300d5d8d50dce64e816473a7"
+    },
+    {
+      "id": "T2",
+      "status": "done",
+      "model": "opus",
+      "startRef": "422d02203c3830476c2b9ddceeca36f610f10726",
+      "revisionRounds": 0,
+      "commit": "57f09ef1ad0eaf6b4c369a0bc5e50ceb6f15d299"
+    },
+    {
+      "id": "T3",
+      "status": "done",
+      "model": "opus",
+      "startRef": "57f09ef1ad0eaf6b4c369a0bc5e50ceb6f15d299",
+      "revisionRounds": 0
+    }
+  ],
+  "escalations": [
+    {
+      "id": "E1",
+      "question": "Which projects does this slice of backlog row 41 (description lines outside <summary>) take: one project, as the row sizes it, or App.Core, Application, Domain and App.UiTests together?",
+      "reason": "ambiguous",
+      "resolved": true,
+      "answer": "App.Core, Application, Domain and App.UiTests together, the 25 out-of-form files discussion.md lists under Context, departing from row 41's one-project sizing because the four are small together and finish every production project except App. Asked at Gate 1 in the discuss phase (discussion.md D2, log.md ESCALATE E1 and GATE 1 lines); carried into state.json at spec setup per .sir/lessons.md line 78."
+    }
+  ],
+  "amendments": [],
+  "metrics": {
+    "userInteractions": 3,
+    "escalationsRaised": 1,
+    "reviewRounds": 0
+  }
+}

@@ -1,0 +1,14 @@
+Editor/FloorDropIndicator.cs DOCN=235 DOCT=766bb368d1b3c1ec
+Editor/FloorReorderDrop.cs DOCN=529 DOCT=5e7517cd00eed0d7
+Editor/FloorReorderKeys.cs DOCN=349 DOCT=5f21c35459127eea
+Editor/FloorReorderNearest.cs DOCN=698 DOCT=cb8ef75a21143b48
+Editor/MapEditorState.cs DOCN=985 DOCT=1ef66e901f4cd103
+Editor/ToolChange.cs DOCN=105 DOCT=f13f02fc052d2218
+Interop/CapturedSubscription.cs DOCN=384 DOCT=430b83cf7c039a0f
+Map/AreaOutlineGeometry.cs DOCN=426 DOCT=7b51b7636df17ac8
+Map/MapDrawingSession.cs DOCN=294 DOCT=6e0c862dcdcdf067
+Map/MapHitTester.cs DOCN=413 DOCT=16730d15bd883640
+Map/TileDistance.cs DOCN=123 DOCT=e0a6083ef69293a4
+Timing/ILongPressTimer.cs DOCN=205 DOCT=6f2fc2074313b14e
+Timing/OptimisticGhostSequence.cs DOCN=217 DOCT=07821bb3c70f1a86
+TOTAL FILES=13 DOCN=4963

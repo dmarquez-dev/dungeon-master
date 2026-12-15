@@ -6,30 +6,32 @@ namespace DungeonMaster.Domain.ValueObjects;
 /// </summary>
 /// <remarks>
 ///		<para>
-///			Both coordinates must be finite (MASTER-081 / CORE-016).
-///			A <see cref="float.NaN"/> or an infinity here is a defect, not an expected failure: no user action produces one and no caller has a sensible recovery, so the type throws rather than returning a result value the caller would have to handle.
-///			That follows <c>backend.md</c> section Error handling — "Distinguish expected failure from defect ... a defect terminates the operation".
+///		Both coordinates must be finite (MASTER-081 / CORE-016).
+///		A <see cref="float.NaN"/> or an infinity here is a defect, not an expected failure: no user action produces one and no caller has a sensible recovery, so the type throws rather than returning a result value the caller would have to handle.
+///		That follows <c>backend.md</c> section Error handling — "Distinguish expected failure from defect ... a defect terminates the operation".
 ///		</para>
 ///		<para>
-///			The guard exists because the store is not one.
-///			The finiteness guard rejects a <see cref="float.NaN"/> coordinate when a <see cref="CanvasPoint"/> is created, and again through the <see langword="init"/> accessors, so a <see cref="float.NaN"/> never reaches EF.
-///			<c>CanvasPointNonFinitePersistenceTests.cs</c> therefore pins the store beneath the domain layer, and it shows that the three non-finite values do not behave alike.
-///			A <see cref="float.NaN"/> parameter bound through <c>Microsoft.Data.Sqlite</c> is refused with <c>InvalidOperationException("Cannot store 'NaN' values.")</c>.
-///			That refusal is the ADO provider declining to bind the parameter: it is not a SQLite constraint and not the <c>IsRequired()</c> mapping.
-///			The <c>REAL</c> column type is nonetheless why a floating-point bind is attempted at all, so it is not irrelevant: a <c>TEXT</c> mapping would store <see cref="float.NaN"/> without complaint.
-///			EF Core's wrapping of that refusal in a <c>DbUpdateException</c> is no longer observable, because the guard stops a <see cref="float.NaN"/> before EF could attempt the write.
-///			<see cref="float.PositiveInfinity"/> and <see cref="float.NegativeInfinity"/>, by contrast, round-trip intact, written and read back unchanged, while a <see cref="float.NaN"/> cannot be written at all.
+///		The guard exists because the store is not one.
+///		The finiteness guard rejects a <see cref="float.NaN"/> coordinate when a <see cref="CanvasPoint"/> is created, and again through the <see langword="init"/> accessors, so a <see cref="float.NaN"/> never reaches EF.
+///		<c>CanvasPointNonFinitePersistenceTests.cs</c> therefore pins the store beneath the domain layer, and it shows that the three non-finite values do not behave alike.
+///		A <see cref="float.NaN"/> parameter bound through <c>Microsoft.Data.Sqlite</c> is refused with <c>InvalidOperationException("Cannot store 'NaN' values.")</c>.
+///		That refusal is the ADO provider declining to bind the parameter: it is not a SQLite constraint and not the <c>IsRequired()</c> mapping.
+///		The <c>REAL</c> column type is nonetheless why a floating-point bind is attempted at all, so it is not irrelevant: a <c>TEXT</c> mapping would store <see cref="float.NaN"/> without complaint.
+///		EF Core's wrapping of that refusal in a <c>DbUpdateException</c> is no longer observable, because the guard stops a <see cref="float.NaN"/> before EF could attempt the write.
+///		<see cref="float.PositiveInfinity"/> and <see cref="float.NegativeInfinity"/>, by contrast, round-trip intact, written and read back unchanged, while a <see cref="float.NaN"/> cannot be written at all.
 ///		</para>
 ///		<para>
-///			One consequence of that asymmetry bounds what a materialization test can cover: <see cref="float.NaN"/> specifically cannot reach materialization, because it cannot be written in the first place.
-///			<c>CanvasPointGuardMaterializationTests.cs</c> therefore writes an infinity through raw SQL, not a <see cref="float.NaN"/>, as <c>CanvasPointNonFinitePersistenceTests.cs</c> requires.
+///		One consequence of that asymmetry bounds what a materialization test can cover: <see cref="float.NaN"/> specifically cannot reach materialization, because it cannot be written in the first place.
+///		<c>CanvasPointGuardMaterializationTests.cs</c> therefore writes an infinity through raw SQL, not a <see cref="float.NaN"/>, as <c>CanvasPointNonFinitePersistenceTests.cs</c> requires.
 ///		</para>
 /// </remarks>
 /// <param name="X">
-///		Horizontal pixel offset from the area origin. Must be finite.
+///		Horizontal pixel offset from the area origin.
+///		Must be finite.
 /// </param>
 /// <param name="Y">
-///		Vertical pixel offset from the area origin. Must be finite.
+///		Vertical pixel offset from the area origin.
+///		Must be finite.
 /// </param>
 /// <exception cref="ArgumentOutOfRangeException">
 ///		<paramref name="X"/> or <paramref name="Y"/> is <see cref="float.NaN"/>, <see cref="float.PositiveInfinity"/> or <see cref="float.NegativeInfinity"/>.

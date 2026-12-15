@@ -27,9 +27,7 @@ public static class MutationOutcomeExtensions
 	///		A <see cref="Result"/> carrying the mapped category and message.
 	/// </returns>
 	/// <exception cref="ArgumentOutOfRangeException">
-	///		Thrown when the outcome does not describe a mutation the aggregate performed: either
-	///		<see cref="MutationOutcome.None"/>, which is a declared member that no mutation returns,
-	///		or a value outside the declared <see cref="MutationOutcome"/> members.
+	///		Thrown when the outcome does not describe a mutation the aggregate performed: either <see cref="MutationOutcome.None"/>, which is a declared member that no mutation returns, or a value outside the declared <see cref="MutationOutcome"/> members.
 	/// </exception>
 	public static Result ToResult(
 		this MutationOutcome outcome,
@@ -54,9 +52,7 @@ public static class MutationOutcomeExtensions
 	///		A <see cref="Result"/> carrying the mapped category and message.
 	/// </returns>
 	/// <exception cref="ArgumentOutOfRangeException">
-	///		Thrown when the outcome does not describe a mutation the aggregate performed: either
-	///		<see cref="MutationOutcome.None"/>, which is a declared member that no mutation returns,
-	///		or a value outside the declared <see cref="MutationOutcome"/> members.
+	///		Thrown when the outcome does not describe a mutation the aggregate performed: either <see cref="MutationOutcome.None"/>, which is a declared member that no mutation returns, or a value outside the declared <see cref="MutationOutcome"/> members.
 	/// </exception>
 	public static Result ToResult(
 		this MutationOutcome outcome,
