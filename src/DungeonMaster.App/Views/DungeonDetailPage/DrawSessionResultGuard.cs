@@ -17,10 +17,7 @@ internal static class DrawSessionResultGuard
 	///		The same <see cref="DrawSessionResult"/> that was supplied.
 	/// </returns>
 	/// <exception cref="ArgumentOutOfRangeException">
-	///		Thrown when the result does not describe a placement attempt the session performed: either
-	///		<see cref="DrawSessionResult.None"/>, which is a declared member that
-	///		<see cref="MapDrawingSession.PlaceVertex"/> never returns,
-	///		or a value outside the declared <see cref="DrawSessionResult"/> members.
+	///		Thrown when the result does not describe a placement attempt the session performed: either <see cref="DrawSessionResult.None"/>, which is a declared member that <see cref="MapDrawingSession.PlaceVertex"/> never returns, or a value outside the declared <see cref="DrawSessionResult"/> members.
 	/// </exception>
 	internal static DrawSessionResult EnsurePlacementOutcome(
 		this DrawSessionResult result) =>

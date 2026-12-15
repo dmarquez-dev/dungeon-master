@@ -32,9 +32,7 @@ internal static class ZoomLevelGuard
 	///		The level the zoom input requested, before snapping and clamping.
 	/// </param>
 	/// <returns>
-	///		<paramref name="current"/> when <paramref name="raw"/> is NaN or infinite; otherwise
-	///		<paramref name="raw"/> snapped to 1.0 when it lies within <see cref="SnapThreshold"/> of it,
-	///		then clamped to [<see cref="MinimumZoom"/>, <see cref="MaximumZoom"/>].
+	///		<paramref name="current"/> when <paramref name="raw"/> is NaN or infinite; otherwise <paramref name="raw"/> snapped to 1.0 when it lies within <see cref="SnapThreshold"/> of it, then clamped to [<see cref="MinimumZoom"/>, <see cref="MaximumZoom"/>].
 	/// </returns>
 	internal static float Next(float current, float raw)
 	{

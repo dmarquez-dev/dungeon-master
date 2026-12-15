@@ -56,12 +56,9 @@ public partial class DungeonHeaderViewModel(
 	///		Persists the current values of <see cref="DungeonName"/>, <see cref="DungeonDescription"/>, and <see cref="DungeonNotes"/>, then reloads the dungeon detail.
 	/// </summary>
 	/// <remarks>
-	///		WHY THIS RELOADS THE WHOLE DETAIL rather than refreshing one floor: the save changes the
-	///		dungeon-level projection itself, the loaded <c>Dungeon</c> and the header fields read
-	///		from it, and no floor-scoped read carries the dungeon's name, description or notes. A
-	///		save that succeeds therefore repaints the header from the persisted dungeon rather than
-	///		from the text still sitting in the editor. (Before the reload policy was introduced the
-	///		save did not reload at all, leaving the page showing the values it had before the write.)
+	///		WHY THIS RELOADS THE WHOLE DETAIL rather than refreshing one floor: the save changes the dungeon-level projection itself, the loaded <c>Dungeon</c> and the header fields read from it, and no floor-scoped read carries the dungeon's name, description or notes.
+	///		A save that succeeds therefore repaints the header from the persisted dungeon rather than from the text still sitting in the editor.
+	///		(Before the reload policy was introduced the save did not reload at all, leaving the page showing the values it had before the write.)
 	/// </remarks>
 	/// <returns>
 	///		A task that completes when the update has been sent and, on success, the detail reloaded.

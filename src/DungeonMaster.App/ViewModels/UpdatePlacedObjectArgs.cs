@@ -8,9 +8,7 @@ namespace DungeonMaster.App.ViewModels;
 ///		There is no dungeon identifier: the editing context holds the one identifier that is correct.
 /// </summary>
 /// <remarks>
-///		The two overloads this replaces differed only in whether a scale was supplied, so
-///		<paramref name="Scale"/> defaults to <see cref="ObjectScale.Default"/> and the second
-///		overload is deleted rather than reproduced.
+///		The two overloads this replaces differed only in whether a scale was supplied, so <paramref name="Scale"/> defaults to <see cref="ObjectScale.Default"/> and the second overload is deleted rather than reproduced.
 /// </remarks>
 /// <param name="FloorId">
 ///		The unique identifier of the floor that owns the object.

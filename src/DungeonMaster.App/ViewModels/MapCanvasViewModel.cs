@@ -34,8 +34,8 @@ public partial class MapCanvasViewModel(
 	///		Gets or sets the active map tool.
 	/// </summary>
 	/// <remarks>
-	///		This is the single owner of that fact. <c>MapEditorState</c> deliberately does not
-	///		store it, and the page must not shadow it in a field of its own.
+	///		This is the single owner of that fact.
+	///		<c>MapEditorState</c> deliberately does not store it, and the page must not shadow it in a field of its own.
 	/// </remarks>
 	[ObservableProperty]
 	public partial MapTool ActiveTool { get; set; } = MapTool.Pan;
@@ -167,17 +167,14 @@ public partial class MapCanvasViewModel(
 	///		Creates a new area on the specified floor and immediately writes the outline the user has just drawn, then refreshes that floor.
 	/// </summary>
 	/// <remarks>
-	///		Draw-to-spawn is one user operation carried by two commands: the area is created, then
-	///		its outline is written. Both dispatches are captured and branched on separately, and
-	///		the single floor refresh sits after the second, so the floor is repainted once from the
-	///		finished state rather than twice from a half-written one.
+	///		Draw-to-spawn is one user operation carried by two commands: the area is created, then its outline is written.
+	///		Both dispatches are captured and branched on separately, and the single floor refresh sits after the second, so the floor is repainted once from the finished state rather than twice from a half-written one.
 	/// </remarks>
 	/// <param name="args">
 	///		The floor identifier and the outline drawn by the user, in canvas coordinates.
 	/// </param>
 	/// <returns>
-	///		A task that completes when the area and its outline have been written and, on success,
-	///		the floor refreshed.
+	///		A task that completes when the area and its outline have been written and, on success, the floor refreshed.
 	/// </returns>
 	[RelayCommand]
 	private async Task AddAreaWithOutlineAsync(AddAreaWithOutlineArgs args)

@@ -40,10 +40,8 @@ public partial class CreateDungeonViewModel(
 	///		Gets or sets the form's outcome: <see langword="null"/> while the form is still open, <see langword="true"/> once a dungeon has been created, and <see langword="false"/> once the user has cancelled.
 	/// </summary>
 	/// <remarks>
-	///		This is the form's ONE outcome channel, replacing the pair of events the popup used to
-	///		convert into a result. Two channels meant two subscriptions, two close sites and two
-	///		chances to leave one of them wired; one observable value means the popup closes from a
-	///		single place with the value the form states.
+	///		This is the form's ONE outcome channel, replacing the pair of events the popup used to convert into a result.
+	///		Two channels meant two subscriptions, two close sites and two chances to leave one of them wired; one observable value means the popup closes from a single place with the value the form states.
 	/// </remarks>
 	[ObservableProperty]
 	public partial bool? Outcome { get; set; }
