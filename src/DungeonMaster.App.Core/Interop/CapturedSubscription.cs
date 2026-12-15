@@ -4,29 +4,21 @@ namespace DungeonMaster.App.Core.Interop;
 ///		Holds an event subscription against the exact target it was made on, so that unsubscribing never depends on that target still being resolvable.
 /// </summary>
 /// <typeparam name="T">
-///		The type of the object the subscription is made on - in the app, a native platform view
-///		reached through a MAUI handler.
+///		The type of the object the subscription is made on - in the app, a native platform view reached through a MAUI handler.
 /// </typeparam>
 /// <remarks>
 ///		<para>
-///		UI-018 / MASTER-055: <c>DungeonDetailPage.DetachScrollZoom</c> used to unsubscribe by
-///		re-resolving <c>MapCanvas.Handler?.PlatformView</c>. The null-conditional makes the whole
-///		statement a no-op if the canvas handler has already been disconnected, and nothing orders
-///		that disconnect against the page's own - leaving a native <c>FrameworkElement</c> holding a
-///		delegate onto the page. That record's suggested direction is this type: "Capture the
-///		FrameworkElement in a field when subscribing and unsubscribe from the captured reference,
-///		clearing the field afterwards, so detach cannot depend on the handler still being
-///		resolvable."
+///		UI-018 / MASTER-055: <c>DungeonDetailPage.DetachScrollZoom</c> used to unsubscribe by re-resolving <c>MapCanvas.Handler?.PlatformView</c>.
+///		The null-conditional makes the whole statement a no-op if the canvas handler has already been disconnected, and nothing orders that disconnect against the page's own - leaving a native <c>FrameworkElement</c> holding a delegate onto the page.
+///		That record's suggested direction is this type: "Capture the FrameworkElement in a field when subscribing and unsubscribe from the captured reference, clearing the field afterwards, so detach cannot depend on the handler still being resolvable."
 ///		</para>
 ///		<para>
-///		This lives in DungeonMaster.App.Core, which references no MAUI package, so it is generic
-///		over the target and takes the subscribe and unsubscribe steps as delegates. That is also
-///		what lets it be tested without an application host: the platform view the real page
-///		captures is not constructible in a test process.
+///		This lives in DungeonMaster.App.Core, which references no MAUI package, so it is generic over the target and takes the subscribe and unsubscribe steps as delegates.
+///		That is also what lets it be tested without an application host: the platform view the real page captures is not constructible in a test process.
 ///		</para>
 ///		<para>
-///		Single-threaded by design. Attach and detach both run on the UI thread in the app, and
-///		nothing here synchronises.
+///		Single-threaded by design.
+///		Attach and detach both run on the UI thread in the app, and nothing here synchronises.
 ///		</para>
 /// </remarks>
 public sealed class CapturedSubscription<T>
@@ -94,9 +86,8 @@ public sealed class CapturedSubscription<T>
 	///		A no-op if no subscription is held, so a second call unsubscribes nothing.
 	/// </summary>
 	/// <remarks>
-	///		The resolver is deliberately not consulted here. Re-resolving is the defect UI-018
-	///		records: by the time a page tears down, the resolver can yield <see langword="null"/>
-	///		while the object subscribed to is still alive and still holding the handler.
+	///		The resolver is deliberately not consulted here.
+	///		Re-resolving is the defect UI-018 records: by the time a page tears down, the resolver can yield <see langword="null"/> while the object subscribed to is still alive and still holding the handler.
 	/// </remarks>
 	public void Detach()
 	{

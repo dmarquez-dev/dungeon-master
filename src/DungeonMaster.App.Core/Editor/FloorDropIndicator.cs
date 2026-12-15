@@ -5,12 +5,14 @@ namespace DungeonMaster.App.Core.Editor;
 /// </summary>
 /// <remarks>
 ///		<para>
-///		THE ONE-OWNER RULE. The card this names is the card that a release at the same point would hand to <see cref="FloorReorderDrop.Decide"/>.
+///		THE ONE-OWNER RULE.
+///		The card this names is the card that a release at the same point would hand to <see cref="FloorReorderDrop.Decide"/>.
 ///		A release inside a card band is that card's own drop, and a near-miss is the list's drop resolved through <see cref="FloorReorderNearest.Resolve"/>.
 ///		Both owners take the band index from that one resolution, so the line can never mark a slot the drop would not use.
 ///		</para>
 ///		<para>
-///		WHY THE GAP IS THE LANDING. <c>Dungeon.ReorderFloor</c> gives the dragged floor the target's number and shifts every floor between the old and new numbers by one.
+///		WHY THE GAP IS THE LANDING.
+///		<c>Dungeon.ReorderFloor</c> gives the dragged floor the target's number and shifts every floor between the old and new numbers by one.
 ///		The dragged floor therefore ends at the target's 0-based position.
 ///		While the dragged card still occupies its own slot, that position is the gap below the target when moving down and the gap above it when moving up.
 ///		</para>

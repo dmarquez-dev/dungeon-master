@@ -9,16 +9,12 @@ namespace DungeonMaster.App.Core.Editor;
 ///		Holds the dungeon editor's interaction state and its transitions, with no MAUI dependency.
 /// </summary>
 /// <remarks>
-///		The active tool is not owned here: it stays on the map canvas view model, and every method
-///		that needs it takes it as a parameter. The in-progress vertex list likewise stays on
-///		MapDrawingSession. Gesture plumbing, cursor shape, opacity and input transparency
-///		toggling, and positioning the floor drop indicator line all remain view work in the page.
+///		The active tool is not owned here: it stays on the map canvas view model, and every method that needs it takes it as a parameter.
+///		The in-progress vertex list likewise stays on MapDrawingSession.
+///		Gesture plumbing, cursor shape, opacity and input transparency toggling, and positioning the floor drop indicator line all remain view work in the page.
 ///		<para>
-///		The two selection facts, <see cref="SelectedFloorId"/> and <see cref="FocusedAreaId"/>,
-///		are observable: the sidebar rows bind to them, so they are the one owner of which floor is
-///		selected and which area is focused. No other member raises
-///		<see cref="PropertyChanged"/>; the drawing, drag, pan and object-interaction state is read
-///		by the page on demand and nothing binds to it.
+///		The two selection facts, <see cref="SelectedFloorId"/> and <see cref="FocusedAreaId"/>, are observable: the sidebar rows bind to them, so they are the one owner of which floor is selected and which area is focused.
+///		No other member raises <see cref="PropertyChanged"/>; the drawing, drag, pan and object-interaction state is read by the page on demand and nothing binds to it.
 ///		</para>
 /// </remarks>
 public sealed class MapEditorState : INotifyPropertyChanged
@@ -231,10 +227,9 @@ public sealed class MapEditorState : INotifyPropertyChanged
 	///		The view work implied by the change.
 	/// </returns>
 	/// <remarks>
-	///		Object interaction is cleared unconditionally on every tool change, including a switch
-	///		to the tool that is already active. Note the ordering this preserves: the draw state is
-	///		read before it is assigned Idle, because that read is what decides whether an
-	///		in-progress draw must be aborted. Reordering the two silently stops aborts firing.
+	///		Object interaction is cleared unconditionally on every tool change, including a switch to the tool that is already active.
+	///		Note the ordering this preserves: the draw state is read before it is assigned Idle, because that read is what decides whether an in-progress draw must be aborted.
+	///		Reordering the two silently stops aborts firing.
 	/// </remarks>
 	public ToolChange SetActiveTool(MapTool tool, bool drawingSessionIsActive)
 	{
@@ -273,8 +268,7 @@ public sealed class MapEditorState : INotifyPropertyChanged
 	///		Whether a floor is selected; pass <c>SelectedFloorId is not null</c>.
 	/// </param>
 	/// <remarks>
-	///		This does not touch object-interaction state, and it does not reset the drawing session
-	///		or any drawable field — the page still does both, because both are outside this type.
+	///		This does not touch object-interaction state, and it does not reset the drawing session or any drawable field — the page still does both, because both are outside this type.
 	/// </remarks>
 	public void ResetDrawState(bool aFloorIsSelected)
 	{
@@ -351,8 +345,7 @@ public sealed class MapEditorState : INotifyPropertyChanged
 	///		False when there is no pending press, or the pointer is still inside the threshold.
 	/// </returns>
 	/// <remarks>
-	///		The comparison is on Euclidean distance and is strictly greater-than, so a pointer
-	///		exactly <see cref="ObjectDragThreshold"/> units from the anchor is not yet a drag.
+	///		The comparison is on Euclidean distance and is strictly greater-than, so a pointer exactly <see cref="ObjectDragThreshold"/> units from the anchor is not yet a drag.
 	/// </remarks>
 	/// <exception cref="ArgumentNullException">
 	///		<paramref name="screenPoint"/> is null.

@@ -12,9 +12,8 @@ public static class TileDistance
 	///		Returns the whole-foot distance between two tile-grid points.
 	/// </summary>
 	/// <remarks>
-	///		Rounding is MathF.Round, which rounds a midpoint to the nearest even integer, so 2.5 rounds to 2
-	///		and 3.5 rounds to 4. No argument is validated: a zero or negative <paramref name="feetPerTile"/>
-	///		returns a zero or negative result, and a value that is not a number returns an unspecified result.
+	///		Rounding is MathF.Round, which rounds a midpoint to the nearest even integer, so 2.5 rounds to 2 and 3.5 rounds to 4.
+	///		No argument is validated: a zero or negative <paramref name="feetPerTile"/> returns a zero or negative result, and a value that is not a number returns an unspecified result.
 	/// </remarks>
 	/// <param name="from">
 	///		The tile-grid point to measure from.

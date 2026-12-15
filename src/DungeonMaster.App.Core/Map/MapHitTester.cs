@@ -20,7 +20,8 @@ public static class MapHitTester
 	///		Returns the area whose outline polygon contains the given pixel point, preferring the smallest such area, or null when none does.
 	/// </summary>
 	/// <param name="areas">
-	///		The floor's areas. An area with an empty outline is skipped.
+	///		The floor's areas.
+	///		An area with an empty outline is skipped.
 	/// </param>
 	/// <param name="pixelX">
 	///		Floor-absolute pixel X of the hit point.
@@ -29,23 +30,22 @@ public static class MapHitTester
 	///		Floor-absolute pixel Y of the hit point.
 	/// </param>
 	/// <param name="tileSize">
-	///		Tile edge length in pixels. Must be greater than zero.
+	///		Tile edge length in pixels.
+	///		Must be greater than zero.
 	/// </param>
 	/// <param name="dragPreviewAreaId">
-	///		The area currently being drag-previewed, or null. When it matches an area's identifier,
-	///		that area's outline is translated by <paramref name="dragPreviewDelta"/> before testing,
-	///		so hit testing follows the dragged position.
+	///		The area currently being drag-previewed, or null.
+	///		When it matches an area's identifier, that area's outline is translated by <paramref name="dragPreviewDelta"/> before testing, so hit testing follows the dragged position.
 	/// </param>
 	/// <param name="dragPreviewDelta">
-	///		The drag offset in tiles, or null. Ignored when <paramref name="dragPreviewAreaId"/> is
-	///		null.
+	///		The drag offset in tiles, or null.
+	///		Ignored when <paramref name="dragPreviewAreaId"/> is null.
 	/// </param>
 	/// <returns>
 	///		The smallest containing area, or null when no area contains the point.
 	/// </returns>
 	/// <remarks>
-	///		The tie-break is strictly less-than on polygon area, so two containing areas of equal
-	///		polygon area resolve to the one that comes first in <paramref name="areas"/>.
+	///		The tie-break is strictly less-than on polygon area, so two containing areas of equal polygon area resolve to the one that comes first in <paramref name="areas"/>.
 	/// </remarks>
 	/// <exception cref="ArgumentNullException">
 	///		<paramref name="areas"/> is null, or any element is null.
@@ -114,23 +114,21 @@ public static class MapHitTester
 	///		Floor-absolute canvas Y of the hit point.
 	/// </param>
 	/// <param name="tileSize">
-	///		Tile edge length in pixels. Must be greater than zero.
+	///		Tile edge length in pixels.
+	///		Must be greater than zero.
 	/// </param>
 	/// <param name="objectSize">
-	///		Supplies the logical bounding size of a kind in tile units. In the App layer this is
-	///		supplied as ObjectKindInfo.GetObjectSize; it is a delegate because that type lives in
-	///		the MAUI App project, which this project cannot reference.
+	///		Supplies the logical bounding size of a kind in tile units.
+	///		In the App layer this is supplied as ObjectKindInfo.GetObjectSize; it is a delegate because that type lives in the MAUI App project, which this project cannot reference.
 	/// </param>
 	/// <returns>
 	///		The smallest containing object, or null when no object contains the point.
 	/// </returns>
 	/// <remarks>
 	///		Half-extents are taken about the object's position, which is the bounding-box centre.
-	///		Containment is inclusive on all four edges. The tie-break ranks on the unscaled tile
-	///		area — the product of the width and height the delegate reports — and is strictly
-	///		less-than, so an exact tie resolves to the first element of <paramref name="objects"/>.
-	///		Scale and rotation are deliberately not consulted, because consulting either would
-	///		change which object the user picks.
+	///		Containment is inclusive on all four edges.
+	///		The tie-break ranks on the unscaled tile area — the product of the width and height the delegate reports — and is strictly less-than, so an exact tie resolves to the first element of <paramref name="objects"/>.
+	///		Scale and rotation are deliberately not consulted, because consulting either would change which object the user picks.
 	/// </remarks>
 	/// <exception cref="ArgumentNullException">
 	///		<paramref name="objects"/> or <paramref name="objectSize"/> is null, or any element is null.
