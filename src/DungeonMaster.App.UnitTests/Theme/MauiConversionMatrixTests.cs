@@ -14,15 +14,11 @@ namespace DungeonMaster.App.UnitTests.Theme;
 /// </summary>
 /// <remarks>
 ///		<para>
-///		THE EXPECTED VALUES ARE DELIBERATELY DUPLICATED HERE, for the reason given on
-///		<see cref="MauiPropertyTypeTests"/>: the table lives in an assembly that may not see a
-///		MAUI type, so it cannot be shared and it cannot be checked over there.
+///		THE EXPECTED VALUES ARE DELIBERATELY DUPLICATED HERE, for the reason given on <see cref="MauiPropertyTypeTests"/>: the table lives in an assembly that may not see a MAUI type, so it cannot be shared and it cannot be checked over there.
 ///		</para>
 ///		<para>
-///		BOTH DIRECTIONS ARE COVERED AND THAT IS THE POINT. int widens to everything and double
-///		narrows to nothing; a test that established only the seven accepted conversions would
-///		prove half of an asymmetry whose other half is the defect — a themed
-///		<c>Button.CornerRadius</c> silently dropped on every evaluation.
+///		BOTH DIRECTIONS ARE COVERED AND THAT IS THE POINT.
+///		int widens to everything and double narrows to nothing; a test that established only the seven accepted conversions would prove half of an asymmetry whose other half is the defect — a themed <c>Button.CornerRadius</c> silently dropped on every evaluation.
 ///		</para>
 /// </remarks>
 [Collection(AppTestCollection.Name)]

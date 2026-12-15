@@ -13,27 +13,17 @@ namespace DungeonMaster.App.UnitTests.Theme;
 /// </summary>
 /// <remarks>
 ///		<para>
-///		THE EXPECTED VALUES ARE DELIBERATELY DUPLICATED HERE. They cannot be shared: the table
-///		they duplicate lives in <c>DungeonMaster.Tests</c>, which by invariant may not reference
-///		<c>DungeonMaster.App</c> and therefore can never see a MAUI type, so no cross-assembly
-///		handoff is possible in either direction. The duplication is the point rather than a
-///		compromise — here the values sit next to the reflection that checks them, so a MAUI
-///		change makes them fail; over there nothing can check them at all, and the sibling alarm
-///		<c>TheMauiControlsPackageVersionStillMatchesTheVersionTheTablesWereReadOff</c> is what
-///		tells that assembly its copy may have gone stale.
+///		THE EXPECTED VALUES ARE DELIBERATELY DUPLICATED HERE.
+///		They cannot be shared: the table they duplicate lives in <c>DungeonMaster.Tests</c>, which by invariant may not reference <c>DungeonMaster.App</c> and therefore can never see a MAUI type, so no cross-assembly handoff is possible in either direction.
+///		The duplication is the point rather than a compromise — here the values sit next to the reflection that checks them, so a MAUI change makes them fail; over there nothing can check them at all, and the sibling alarm <c>TheMauiControlsPackageVersionStillMatchesTheVersionTheTablesWereReadOff</c> is what tells that assembly its copy may have gone stale.
 ///		</para>
 ///		<para>
-///		Read off <c>Microsoft.Maui.Controls</c> 10.0.41 on 2026-08-07. This class does not assert
-///		that literal: it reports the version it actually resolved in every failure message, so a
-///		package bump produces a legible diff rather than a stale claim.
+///		Read off <c>Microsoft.Maui.Controls</c> 10.0.41 on 2026-08-07.
+///		This class does not assert that literal: it reports the version it actually resolved in every failure message, so a package bump produces a legible diff rather than a stale claim.
 ///		</para>
 ///		<para>
-///		It joins the collection without injecting <c>AppFixture</c>: it touches
-///		<c>Microsoft.Maui.Controls</c> types and runs the application assembly's type
-///		initialisers, which is what the collection rule in
-///		<c>contracts/app-unit-tests-project.md</c> section 4.2 is about, but it constructs no
-///		element and so has nothing to ask the fixture for. The conversion probes next door do,
-///		and they go through <c>AppFixture.Construct</c>.
+///		It joins the collection without injecting <c>AppFixture</c>: it touches <c>Microsoft.Maui.Controls</c> types and runs the application assembly's type initialisers, which is what the collection rule in <c>contracts/app-unit-tests-project.md</c> section 4.2 is about, but it constructs no element and so has nothing to ask the fixture for.
+///		The conversion probes next door do, and they go through <c>AppFixture.Construct</c>.
 ///		</para>
 /// </remarks>
 [Collection(AppTestCollection.Name)]
