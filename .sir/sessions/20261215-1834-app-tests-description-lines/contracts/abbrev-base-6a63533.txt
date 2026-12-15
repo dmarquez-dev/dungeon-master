@@ -1,0 +1,8 @@
+Behaviors/CanvasLongPressDetectorTests.cs:76 END 'go.' | not fire a press the user already let go.
+Graphics/FloorMapDrawableAllocationTests.cs:99 END 'in.' | A comparison of one reading per side once failed by a single byte, 17,209 against 17,208, and what allocated that byte was never captured, though the likely cause is an allocation that happens once and so raises only the one reading it lands in.
+Hosting/MauiHostFixture.cs:23 END 'testhost.exe.' | never loaded into testhost.exe.
+Hosting/MauiHostFixtureTests.cs:80 END '4.2.' | <c>Tick</c> raise does reach the recorder. contracts/anti-vacuity.md section 4.2.
+Interop/CapturedSubscriptionTests.cs:14 END 'it.' | now goes through, exercised with a target that records the calls made on it.
+Views/FloorReorderCommandArgsTests.cs:35 MID '(<c>FloorListViewModel.cs:190</c>).' | (<c>FloorListViewModel.cs:190</c>). Only the dispatcher and the editing context are fakes.
+Views/ZoomLevelGuardTests.cs:10 END 'it.' | <see cref="CurrentLevel"/> is neither 1.0, <see cref="ZoomLevelGuard.MinimumZoom"/> nor <see cref="ZoomLevelGuard.MaximumZoom"/>, so a non-finite request that slipped past the finiteness check and reached the snap or the clamp could not coincide with it.
+TOTAL DESCLINES=305 SUSPECTS=7

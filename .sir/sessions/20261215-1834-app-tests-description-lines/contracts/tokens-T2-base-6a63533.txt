@@ -1,0 +1,5 @@
+Hosting/HandledExceptionsRecorderTests.cs DOCN=174 DOCT=56fcec569cbaf29b
+Hosting/MauiHostFixture.cs DOCN=544 DOCT=01b4c913442d5fb6
+Hosting/MauiHostFixtureTests.cs DOCN=388 DOCT=6419d088a486143f
+Interop/CapturedSubscriptionTests.cs DOCN=231 DOCT=7b7b2e1084aa22b3
+TOTAL FILES=4 DOCN=1337
