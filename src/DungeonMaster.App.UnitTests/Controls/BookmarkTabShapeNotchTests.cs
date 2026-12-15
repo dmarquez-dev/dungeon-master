@@ -10,27 +10,18 @@ namespace DungeonMaster.App.UnitTests.Controls;
 /// </summary>
 /// <remarks>
 ///		<para>
-///		THE DEFECT THESE FACTS EXIST FOR IS MASTER-148. The clamp was
-///		<c>Math.Min(NotchDepth, bounds.Height)</c>, which permits <c>notch == bounds.Height</c>
-///		exactly. At that value the apex lands on <c>bounds.Top</c> and the ribbon collapses to two
-///		triangles meeting at a point, which renders as nothing at all and reads as a missing
-///		control rather than as a bug. The full height was therefore the degenerate case the
-///		surrounding comment claimed to prevent, not the safe limit.
+///		THE DEFECT THESE FACTS EXIST FOR IS MASTER-148.
+///		The clamp was <c>Math.Min(NotchDepth, bounds.Height)</c>, which permits <c>notch == bounds.Height</c> exactly.
+///		At that value the apex lands on <c>bounds.Top</c> and the ribbon collapses to two triangles meeting at a point, which renders as nothing at all and reads as a missing control rather than as a bug.
+///		The full height was therefore the degenerate case the surrounding comment claimed to prevent, not the safe limit.
 ///		</para>
 ///		<para>
-///		THE APEX IS THE 4TH POINT OF THE PATH, index 3. The path is built as
-///		<c>MoveTo(left, top)</c>, <c>LineTo(right, top)</c>, <c>LineTo(right, bottom)</c>,
-///		<c>LineTo(center.X, bottom - notch)</c>, <c>LineTo(left, bottom)</c>, so index 3 is the
-///		notch apex and its <c>Y</c> is <c>bottom - notch</c>. These facts read that point rather
-///		than recomputing the clamp, so they assert the geometry the renderer receives and not a
-///		copy of the arithmetic under test.
+///		THE APEX IS THE 4TH POINT OF THE PATH, index 3.
+///		The path is built as <c>MoveTo(left, top)</c>, <c>LineTo(right, top)</c>, <c>LineTo(right, bottom)</c>, <c>LineTo(center.X, bottom - notch)</c>, <c>LineTo(left, bottom)</c>, so index 3 is the notch apex and its <c>Y</c> is <c>bottom - notch</c>.
+///		These facts read that point rather than recomputing the clamp, so they assert the geometry the renderer receives and not a copy of the arithmetic under test.
 ///		</para>
 ///		<para>
-///		IT JOINS <see cref="AppTestCollection"/> WITHOUT INJECTING <c>AppFixture</c>, on the
-///		precedent of <c>MauiPropertyTypeTests</c>: <see cref="BookmarkTabShape"/> is a plain sealed
-///		class implementing <c>IShape</c> with no <c>Element</c> involvement, so there is nothing to
-///		ask the fixture for, but touching it runs the application assembly's type initialisers and
-///		the collection keeps that sequential.
+///		IT JOINS <see cref="AppTestCollection"/> WITHOUT INJECTING <c>AppFixture</c>, on the precedent of <c>MauiPropertyTypeTests</c>: <see cref="BookmarkTabShape"/> is a plain sealed class implementing <c>IShape</c> with no <c>Element</c> involvement, so there is nothing to ask the fixture for, but touching it runs the application assembly's type initialisers and the collection keeps that sequential.
 ///		</para>
 /// </remarks>
 [Collection(AppTestCollection.Name)]
