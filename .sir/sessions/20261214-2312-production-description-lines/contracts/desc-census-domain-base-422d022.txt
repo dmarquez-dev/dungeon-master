@@ -1,0 +1,22 @@
+AssemblyInfo.cs ONESPACE=0 I1=0 DESC=0 DTAB=0 DEND=0 DMID=0
+Entities/Areas/Area.cs ONESPACE=0 I1=0 DESC=3 DTAB=0 DEND=0 DMID=1
+Entities/Areas/AreaMethods.cs ONESPACE=0 I1=0 DESC=7 DTAB=0 DEND=1 DMID=2
+Entities/Dungeons/Dungeon.cs ONESPACE=0 I1=0 DESC=2 DTAB=0 DEND=0 DMID=1
+Entities/Dungeons/DungeonMethods.cs ONESPACE=0 I1=0 DESC=53 DTAB=0 DEND=1 DMID=3
+Entities/Entity.cs ONESPACE=0 I1=0 DESC=9 DTAB=0 DEND=0 DMID=0
+Entities/Floors/Floor.cs ONESPACE=0 I1=0 DESC=4 DTAB=0 DEND=0 DMID=0
+Entities/Floors/FloorMethods.cs ONESPACE=0 I1=0 DESC=30 DTAB=0 DEND=0 DMID=0
+Entities/Floors/ObjectKind.cs ONESPACE=0 I1=0 DESC=0 DTAB=0 DEND=0 DMID=0
+Entities/Floors/ObjectRotation.cs ONESPACE=0 I1=0 DESC=0 DTAB=0 DEND=0 DMID=0
+Entities/Floors/ObjectScale.cs ONESPACE=0 I1=0 DESC=4 DTAB=0 DEND=0 DMID=0
+Entities/Floors/PlacedObject.cs ONESPACE=0 I1=0 DESC=0 DTAB=0 DEND=0 DMID=0
+Entities/Floors/PlacedObjectMethods.cs ONESPACE=0 I1=0 DESC=7 DTAB=0 DEND=0 DMID=0
+Entities/Floors/RotationDirection.cs ONESPACE=0 I1=0 DESC=0 DTAB=0 DEND=0 DMID=0
+Entities/Floors/ScaleDirection.cs ONESPACE=0 I1=0 DESC=0 DTAB=0 DEND=0 DMID=0
+Entities/Floors/SnapAnchor.cs ONESPACE=0 I1=0 DESC=0 DTAB=0 DEND=0 DMID=0
+Entities/MutationOutcome.cs ONESPACE=0 I1=0 DESC=0 DTAB=0 DEND=0 DMID=0
+ValueObjects/CanvasPoint.cs ONESPACE=0 I1=0 DESC=25 DTAB=13 DEND=0 DMID=2
+ValueObjects/PathSegment.cs ONESPACE=0 I1=0 DESC=10 DTAB=0 DEND=4 DMID=2
+ValueObjects/PathSegmentKind.cs ONESPACE=0 I1=0 DESC=0 DTAB=0 DEND=0 DMID=0
+ValueObjects/TilePoint.cs ONESPACE=0 I1=0 DESC=2 DTAB=0 DEND=0 DMID=0
+TOTAL FILES=21 ONESPACE=0 I1=0 DESC=156 DTAB=13 DEND=6 DMID=11 FILESOUT=6

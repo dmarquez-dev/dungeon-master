@@ -1,0 +1,45 @@
+DungeonMaster.App.Core/Editor/FloorDropIndicator.cs:15 END 'up.' | While the dragged card still occupies its own slot, that position is the gap below the target when moving down and the gap above it when moving up.
+DungeonMaster.App.Core/Editor/FloorReorderDrop.cs:39 MID 'it.' | rather than each carrying a hand-written copy of it. Two copies of one fact disagree
+DungeonMaster.App.Core/Editor/FloorReorderKeys.cs:34 END '4.1.' | testable without a MAUI host. Frozen by contract C1 section 4.1.
+DungeonMaster.App.Core/Editor/FloorReorderNearest.cs:61 MID 'is.' | What this band is. Only a <see cref="FloorListBandKind.FloorCard"/> can be resolved TO, and a
+DungeonMaster.App.Core/Editor/FloorReorderNearest.cs:62 END 'IN.' | band of any kind can be landed IN.
+DungeonMaster.App.Core/Editor/FloorReorderNearest.cs:141 END 'to.' | Who owns the drop, and which band it resolved to.
+DungeonMaster.App.Core/Editor/MapEditorState.cs:21 END 'it.' | by the page on demand and nothing binds to it.
+DungeonMaster.App.Core/Editor/MapEditorState.cs:225 END 'to.' | The tool being switched to.
+DungeonMaster.App.Core/Editor/MapEditorState.cs:297 END 'by.' | The tile the pointer grabbed the area by.
+DungeonMaster.App.Core/Editor/ToolChange.cs:8 MID 'it.' | True when a draw was in progress and the new tool ends it. The page aborts the draw.
+DungeonMaster.App.Core/Map/TileDistance.cs:23 END 'to.' | The tile-grid point to measure to.
+DungeonMaster.App.Core/Timing/OptimisticGhostSequence.cs:11 MID 'in.' | nor the persisted shape is drawn, so the shape can blink out and back in. Ordering the
+DungeonMaster.App.Core/Timing/OptimisticGhostSequence.cs:13 END 'it.' | real geometry arrives to replace it.
+DungeonMaster.App.Core/Timing/OptimisticGhostSequence.cs:28 END 'it.' | Reloads the persisted state and repaints from it.
+DungeonMaster.App.UiTests/AppSession.cs:24 END 'it.' | The database still belongs to that one test, and the second session's <see cref="Dispose"/> deletes it.
+DungeonMaster.App.UiTests/AppSession.cs:102 END 'it.' | The two refused shapes are the ones the Windows argument-splitting rules would change inside a quoted value: a <c>"</c> ends the quote, and a backslash before the closing quote escapes it.
+DungeonMaster.App.UiTests/AppSession.cs:129 END 'it.' | No other file is touched, and the directory is removed only when nothing else is in it.
+DungeonMaster.App.UiTests/AppSession.cs:248 END 'it.' | The returned session owns that database from then on, and its <see cref="Dispose"/> deletes it.
+DungeonMaster.App.UiTests/AppSession.cs:256 END 'it.' | <paramref name="databasePath"/> is blank, its directory's parent is not <see cref="SessionDatabaseRoot"/>, or <see cref="DatabaseArguments"/> cannot quote it.
+DungeonMaster.App.UiTests/AppSession.cs:414 END 'in.' | This is what the no-sleeping rule asks for: the test waits on the condition it cares about with a bounded timeout, instead of guessing a duration the UI will have settled in.
+DungeonMaster.App.UiTests/AppSessionDatabaseTests.cs:14 END 'it.' | Each test creates the directories it needs under the system temp directory and removes them itself, including <see cref="AppSession.SessionDatabaseRoot"/> when the test was the one that created it.
+DungeonMaster.App.UiTests/DisplayScale.cs:77 END 'it.' | The measurement in physical pixels, as the driver reported it.
+DungeonMaster.App.UiTests/DisplayScale.cs:91 END 'it.' | The attribute's text, as the driver returned it.
+DungeonMaster.App.UiTests/FloorSidebarAutomationTests.cs:29 END 'it.' | A test asserting the reorder could therefore only redden for apparatus reasons and would say nothing about the feature, so the reorder's verification is a human observation under T1 and no assertion here depends on it.
+DungeonMaster.App.UiTests/FloorSidebarAutomationTests.cs:60 END 'DungeonListPage.xaml.cs.' | Tapping the dungeon's card is the other, through <c>OnCardTapped</c> in DungeonListPage.xaml.cs.
+DungeonMaster.App.UiTests/FloorSidebarAutomationTests.cs:101 END 'DungeonDetailViewModel.cs).' | The label binds <c>Dungeon.Name</c>, and the page's view model leaves <c>Dungeon</c> null until a load that found the dungeon completes (<c>Repopulate</c> in DungeonDetailViewModel.cs).
+DungeonMaster.App.UiTests/FloorSidebarAutomationTests.cs:463 END 'DungeonDetailPage.xaml.cs).' | There are two launches because adding a floor selects it, and so expands it (<c>OnAddFloorClicked</c> in DungeonDetailPage.xaml.cs).
+DungeonMaster.App.UiTests/FloorSidebarAutomationTests.cs:503 END 'it.' | CREATE stays disabled while the name is blank, so the route waits for it to report Enabled before clicking it.
+DungeonMaster.App.UiTests/FloorSidebarAutomationTests.cs:556 END 'it.' | The handle is the window element's <c>NativeWindowHandle</c> text, read through <see cref="AppSession.ReadAppWindowNativeWindowHandle"/> and parsed by <see cref="DisplayScale.ParseNativeWindowHandle"/>, and the scale is the one <see cref="DisplayScale.ForWindow"/> reads for it.
+DungeonMaster.App.UiTests/UiTestEnvironment.cs:58 END 'it.' | The executable is not where the repository layout puts it.
+DungeonMaster.App.UiTests/UiaFocus.cs:36 END 'it.' | A UIA page source document, as the driver returns it.
+DungeonMaster.Application/Common/Dispatch/IPipelineBehavior.cs:7 END 'to.' | The request type this behavior applies to.
+DungeonMaster.Application/Features/Dungeons/Commands/AddArea/AddAreaCommand.cs:12 END 'to.' | The unique identifier of the floor to add the area to.
+DungeonMaster.Application/Features/Dungeons/Commands/AddFloor/AddFloorCommand.cs:9 END 'to.' | The unique identifier of the dungeon to add a floor to.
+DungeonMaster.Application/Features/Dungeons/Commands/AddPlacedObject/AddPlacedObjectCommand.cs:14 END 'to.' | The unique identifier of the floor to add the object to.
+DungeonMaster.Domain/Entities/Areas/Area.cs:62 END 'to.' | The unique identifier of the floor this area belongs to.
+DungeonMaster.Domain/Entities/Dungeons/DungeonMethods.cs:189 END 'to.' | The unique identifier of the floor to add the area to.
+DungeonMaster.Domain/Entities/Dungeons/DungeonMethods.cs:323 END 'to.' | The unique identifier of the floor to add the object to.
+DungeonMaster.Domain/Entities/Dungeons/DungeonMethods.cs:458 END 'UI.' | <see cref="Entity.LastModified"/>, which is a mapped column on every configuration and is surfaced to the UI.
+DungeonMaster.Domain/Entities/Entity.cs:17 END 'docs/persistence-contract.md.' | The choice of <see cref="DateTime"/> here is a persistence decision, recorded with its reasoning in docs/persistence-contract.md.
+DungeonMaster.Domain/Entities/Entity.cs:25 END 'docs/persistence-contract.md.' | The choice of <see cref="DateTime"/> here is a persistence decision, recorded with its reasoning in docs/persistence-contract.md.
+DungeonMaster.Domain/Entities/Floors/Floor.cs:30 END 'to.' | The unique identifier of the dungeon this floor belongs to.
+DungeonMaster.Domain/ValueObjects/CanvasPoint.cs:11 MID '...' | That follows <c>backend.md</c> section Error handling — "Distinguish expected failure from defect ... a defect terminates the operation".
+DungeonMaster.Domain/ValueObjects/CanvasPoint.cs:15 END 'EF.' | The finiteness guard rejects a <see cref="float.NaN"/> coordinate when a <see cref="CanvasPoint"/> is created, and again through the <see langword="init"/> accessors, so a <see cref="float.NaN"/> never reaches EF.
+TOTAL DESCLINES=850 SUSPECTS=44

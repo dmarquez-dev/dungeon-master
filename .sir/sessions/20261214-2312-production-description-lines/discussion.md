@@ -1,0 +1,29 @@
+# production-description-lines
+
+Bring the `///` description lines outside `<summary>` in `src/DungeonMaster.App.Core`, `src/DungeonMaster.Application`, `src/DungeonMaster.Domain` and `src/DungeonMaster.App.UiTests` into dotnet-format section 9 form (`../dm-conventions/backend/dotnet-format.md`), words unchanged, as the next slice of the description-line backlog row at `.sir/backlog.md:41` (20261210-2300-app-tests-summary-shape), as it reads at `422d022`.
+
+## Context
+
+- Base: `main` at `422d022` (preflight printed `head` `422d02203c3830476c2b9ddceeca36f610f10726`; `git.integration` `pr`).
+- PR mode · gh ready. No CLAUDE.md or auto-memory line overrides the PR closeout (preflight `claudeMd: []`, `memory: []`).
+- Re-measured at `422d022` in the main checkout (git status at session start: only untracked `__pycache__/` directories under three earlier sessions' `contracts/`, no tracked change):
+  - `python -I .sir/sessions/20261210-2300-app-tests-summary-shape/contracts/desc_shape.py selftest` prints `SELFTEST PASS=30 FAIL=0`.
+  - `python -I .sir/sessions/20261210-2300-app-tests-summary-shape/contracts/desc_shape.py census src` prints `TOTAL FILES=418 ONESPACE=0 I1=0 DESC=3301 DTAB=184 DEND=1226 DMID=452 FILESOUT=133`, every figure equal to row 41's at `f93d007`.
+  - Summed per first path segment from that census's per-file lines (DESC, DMID, DTAB, DEND, files with any of the three): App 778, 123, 9, 377, 38; App.Core 331, 61, 0, 114, 13; App.Tests 305, 56, 60, 191, 29; App.UiTests 149, 0, 0, 1, 1; App.UnitTests 251, 57, 0, 159, 12; Application 214, 5, 0, 6, 5; Domain 156, 11, 13, 6, 6; Infrastructure 41, 0, 0, 0, 0; DungeonMaster.Tests 1076, 139, 102, 372, 29.
+  - The 25 out-of-form files in scope (census per-file lines with any of DTAB, DEND, DMID above 0; DESC / DTAB / DEND / DMID):
+    - App.Core: `Editor/FloorDropIndicator.cs` 10/0/0/2, `Editor/FloorReorderDrop.cs` 34/0/21/6, `Editor/FloorReorderKeys.cs` 22/0/14/7, `Editor/FloorReorderNearest.cs` 36/0/22/12, `Editor/MapEditorState.cs` 51/0/12/5, `Editor/ToolChange.cs` 5/0/2/2, `Interop/CapturedSubscription.cs` 24/0/15/5, `Map/AreaOutlineGeometry.cs` 21/0/0/7, `Map/MapDrawingSession.cs` 9/0/2/0, `Map/MapHitTester.cs` 30/0/9/7, `Map/TileDistance.cs` 7/0/2/1, `Timing/ILongPressTimer.cs` 9/0/4/2, `Timing/OptimisticGhostSequence.cs` 17/0/11/5.
+    - Application: `Common/Handlers/MutationOutcomeExtensions.cs` 13/0/4/0, `Common/Interfaces/IDungeonReadRepository.cs` 11/0/2/1, `Common/Results/ResultOfT.cs` 14/0/0/1, `Common/Results/ValidationError.cs` 2/0/0/1, `DependencyInjection.cs` 7/0/0/2.
+    - Domain: `Entities/Areas/Area.cs` 3/0/0/1, `Entities/Areas/AreaMethods.cs` 7/0/1/2, `Entities/Dungeons/Dungeon.cs` 2/0/0/1, `Entities/Dungeons/DungeonMethods.cs` 53/0/1/3, `ValueObjects/CanvasPoint.cs` 25/13/0/2, `ValueObjects/PathSegment.cs` 10/0/4/2.
+    - App.UiTests: `FloorSidebarAutomationTests.cs` 55/0/1/0.
+- DEND is an upper bound: per row 41, a single-line element and a sentence ending in other punctuation count too, so a DEND line is not by itself a defect.
+
+## Decisions
+
+- D1 (Gate 1): track Standard; branch type `docs`, branch `docs/production-description-lines`.
+- D2 (Gate 1, E1, reason `ambiguous`): the slice is App.Core, Application, Domain and App.UiTests, the 25 files listed under Context. This departs from row 41's own sizing (one project per session); the user chose it because the four slices are small together and finish every production project except App. Infrastructure is already at 0 and needs no work.
+- D3: words unchanged. Only `///` line breaks, indentation and the placement of tags move; CRLF terminators and each file's BOM state are kept; every non-`///` line stays byte-identical and the doc words unchanged, proven with the `CODEX` and `DOCW` fields of `summary_shape.py` (`.sir/sessions/20261209-1756-app-summary-docs/contracts/summary_shape.py`, the only `.py` under `.sir/sessions` that defines them, by the Grep tool over `CODEX|DOCW`), unchanged per file, as 20261214-1937-i1-and-migration-summaries D4 did (`.sir/sessions/20261214-1937-i1-and-migration-summaries/discussion.md:21`). Every edited file is byte-checked (CR = LF, lone CR 0, BOM unchanged) per lessons at `.sir/lessons.md:20` and `:68`.
+- D4: each in-scope description line ends in section 9 form: a `///` plus two-tab line, one sentence per line, no sentence across lines, so DMID and DTAB reach 0 over the four projects. Each DEND line is read: one that is a sentence split across lines is joined into one line; one that legitimately ends otherwise (a single-line element, a list lead-in ending in `:`, other end punctuation) is either rebuilt into form without changing words or recorded by the spec phase as a kept exception with its reason. The spec phase fixes the DEND target per file at Gate 2.
+- D5: correction to the Gate 1 card, whose Defaults line named `CODEX` and `DOCW` as `desc_shape.py` fields: they are `summary_shape.py`'s (D3), and the spec phase confirms that `DOCW` counts words outside `<summary>` too before relying on it. The form instrument is `desc_shape.py` from `.sir/sessions/20261210-2300-app-tests-summary-shape/contracts/`, re-run at the spec base; the spec phase may extend it in this session's own contracts only with a selftest that still passes its 30 existing cases.
+- D6: one task per project (App.Core, Application, Domain, App.UiTests), disjoint file sets, so they may run in parallel; the spec phase may merge the small ones.
+- D7: implementers and reviewers on opus, sir-git on haiku; every commit brief hands sir-git the owning project of each file and the repository's body wrap width of about 72 columns (lessons at `.sir/lessons.md:31` and `:82`).
+- D8: out of scope, with its route: the description lines of App, App.Tests, App.UnitTests and DungeonMaster.Tests stay in row 41, whose figures Gate 3 restates for the projects left at this session's tip; row 41 is trimmed, not removed.

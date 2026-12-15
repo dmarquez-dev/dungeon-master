@@ -1,0 +1,7 @@
+Entities/Areas/Area.cs DOCN=118 DOCT=00a0584b6007e44b
+Entities/Areas/AreaMethods.cs DOCN=87 DOCT=8c6fa725c3cba0af
+Entities/Dungeons/Dungeon.cs DOCN=80 DOCT=e6ea329a9a530fc7
+Entities/Dungeons/DungeonMethods.cs DOCN=937 DOCT=4016cd89930a6dd3
+ValueObjects/CanvasPoint.cs DOCN=517 DOCT=37c631098dfae0b7
+ValueObjects/PathSegment.cs DOCN=159 DOCT=94e377631f673f95
+TOTAL FILES=6 DOCN=1898

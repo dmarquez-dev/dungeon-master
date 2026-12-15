@@ -1,0 +1,53 @@
+{
+  "id": "20261214-2312-production-description-lines",
+  "name": "production-description-lines",
+  "scope": "standard",
+  "status": "WRAPPED",
+  "integration": "pr",
+  "pushed": true,
+  "branchType": "docs",
+  "started": "2026-12-14T23:12:14Z",
+  "ended": "2026-12-15T01:22:02Z",
+  "brief": "Bring every /// description line outside <summary> in src/DungeonMaster.App.Core, src/DungeonMaster.Application and src/DungeonMaster.Domain into dotnet-format section 9 form, words unchanged: a /// plus two-tab line, one sentence per line, no sentence across lines. At 422d022 the four in-scope projects (those three and src/DungeonMaster.App.UiTests) hold 127 DEND lines, 77 DMID lines and 13 three-tab lines. The frozen targets in 24 files join the 125 lines that break a sentence and split every two-sentence line (87 hunks, 225 lines to 178), taking DTAB and DMID to 0 over all four projects. Two lines keep a non-period ending, because changing it would change punctuation: E1, a quoted record in CapturedSubscription.cs whose period sits inside the closing quotation mark, and E2, the colon-ended list lead-in in src/DungeonMaster.App.UiTests/FloorSidebarAutomationTests.cs, whose file therefore does not change. Words, code bytes, CRLF and BOM are proven unchanged with summary_shape.py (DOCW, CODE, CODEX) and a new word-boundary instrument, doc_tokens.py. T1 takes App.Core and T2 takes Application and Domain, in parallel; T3 verifies the tip with every build and suite. Backlog row 41 is trimmed at Gate 3 to App, App.Tests, App.UnitTests and DungeonMaster.Tests.",
+  "parent": null,
+  "children": [],
+  "runs": [
+    {
+      "phase": "discuss",
+      "cc": "7e32b0ce-f399-4508-8f95-78938d9123a5",
+      "sir": "1.0.62",
+      "started": "2026-12-14T23:12:14Z",
+      "ended": "2026-12-14T23:14:13Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "spec",
+      "cc": "5015caef-c960-43fd-b9a0-c34f3be660af",
+      "sir": "1.0.62",
+      "started": "2026-12-14T23:16:11Z",
+      "ended": "2026-12-15T00:01:39Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "implement",
+      "cc": "2a8141d7-053b-4cae-b619-0384c86f3541",
+      "sir": "1.0.62",
+      "started": "2026-12-15T00:04:27Z",
+      "ended": "2026-12-15T00:20:22Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "review",
+      "cc": "7e6e3ed5-ff77-4295-81bf-2159bb97f637",
+      "sir": "1.0.62",
+      "started": "2026-12-15T00:23:51Z",
+      "ended": "2026-12-15T01:22:02Z",
+      "outcome": "complete"
+    }
+  ],
+  "metrics": {
+    "userInteractions": 3,
+    "escalationsRaised": 1,
+    "reviewRounds": 0
+  }
+}
