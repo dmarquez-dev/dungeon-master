@@ -6,22 +6,13 @@ namespace DungeonMaster.App.Theme;
 ///		Resolution throws on a missing or mistyped key rather than falling back, because a silent fallback would render a transparent brush that is hard to trace to its cause.
 /// </summary>
 /// <remarks>
-///		LIFETIME: every member here reads <c>Application.Current.Resources</c>. That object
-///		does not exist until the MAUI <c>App</c> constructor has run <c>InitializeComponent</c>,
-///		so nothing that runs at type-initialisation time may call into this class. Those sites
-///		throw with a message that reads like a missing key when the real fault is the ordering.
-///		The eager shapes, all four of which C# runs before startup can be guaranteed, are:
-///		a static field initialiser; a static auto-property initialiser
-///		(<c>static Color X { get; } = …</c>, which the compiler emits as a backing-field
-///		initialiser); a <c>BindableProperty.Create</c> positional default, which is itself a
-///		static field initialiser; and a static constructor body. Read these properties from
-///		runtime code only — an expression-bodied member, a property with a <c>get</c> body, or a
-///		<c>defaultValueCreator</c> lambda all defer the read to first use and are safe.
-///		<c>DmThemeKeysResolveTests.NoEagerDmThemeRead</c> enforces this list;
-///		if a shape is added here it must be added there too.
-///		THREAD SAFETY: <c>ResourceDictionary</c> is not thread-safe, so these members are safe only
-///		because nothing mutates the merged dictionaries after startup and every reader runs on the
-///		UI thread; read them from the UI thread and add no post-startup mutation.
+///		LIFETIME: every member here reads <c>Application.Current.Resources</c>.
+///		That object does not exist until the MAUI <c>App</c> constructor has run <c>InitializeComponent</c>, so nothing that runs at type-initialisation time may call into this class.
+///		Those sites throw with a message that reads like a missing key when the real fault is the ordering.
+///		The eager shapes, all four of which C# runs before startup can be guaranteed, are: a static field initialiser; a static auto-property initialiser (<c>static Color X { get; } = …</c>, which the compiler emits as a backing-field initialiser); a <c>BindableProperty.Create</c> positional default, which is itself a static field initialiser; and a static constructor body.
+///		Read these properties from runtime code only — an expression-bodied member, a property with a <c>get</c> body, or a <c>defaultValueCreator</c> lambda all defer the read to first use and are safe.
+///		<c>DmThemeKeysResolveTests.NoEagerDmThemeRead</c> enforces this list; if a shape is added here it must be added there too.
+///		THREAD SAFETY: <c>ResourceDictionary</c> is not thread-safe, so these members are safe only because nothing mutates the merged dictionaries after startup and every reader runs on the UI thread; read them from the UI thread and add no post-startup mutation.
 /// </remarks>
 public static class DmTheme
 {
@@ -319,32 +310,23 @@ public static class DmTheme
 	///		The colour the key is bound to.
 	/// </returns>
 	/// <exception cref="InvalidOperationException">
-	///		Thrown when the application resources are not yet available, when the key is absent,
-	///		or when the key is bound to a value that is not a <see cref="Color"/>.
+	///		Thrown when the application resources are not yet available, when the key is absent, or when the key is bound to a value that is not a <see cref="Color"/>.
 	/// </exception>
 	/// <remarks>
-	///		THE ONLY REASON THIS EXISTS. Every other member here names a fixed key, so a call site
-	///		that picks its key at run time had nowhere to go and read
-	///		<c>Application.Current!.Resources[key]</c> directly — which discards all three
-	///		diagnostics <see cref="Resolve{T}"/> raises, replacing them with a
-	///		<c>NullReferenceException</c>, a <c>KeyNotFoundException</c> naming neither the file
-	///		nor the reason, and an <c>InvalidCastException</c> that does not name the actual type.
+	///		THE ONLY REASON THIS EXISTS.
+	///		Every other member here names a fixed key, so a call site that picks its key at run time had nowhere to go and read <c>Application.Current!.Resources[key]</c> directly — which discards all three diagnostics <see cref="Resolve{T}"/> raises, replacing them with a <c>NullReferenceException</c>, a <c>KeyNotFoundException</c> naming neither the file nor the reason, and an <c>InvalidCastException</c> that does not name the actual type.
 	///		This routes such a call site through the same resolver as every fixed key.
 	///		<para>
-	///		It is <c>internal</c> deliberately. Nothing outside this assembly needs a runtime-keyed
-	///		lookup, and making it public would invite one; a caller that knows its key at compile
-	///		time should get a member of its own, which is also what keeps
-	///		<c>ThemeTokenParityTests</c> and <c>DmThemeKeysResolveTests</c> able to see the key.
+	///		It is <c>internal</c> deliberately.
+	///		Nothing outside this assembly needs a runtime-keyed lookup, and making it public would invite one; a caller that knows its key at compile time should get a member of its own, which is also what keeps <c>ThemeTokenParityTests</c> and <c>DmThemeKeysResolveTests</c> able to see the key.
 	///		</para>
 	///		<para>
-	///		It is NOT named <c>Color</c>. That is the name of the type ~40 members here return, and
-	///		a method of that name in this class would make every <c>public static Color …</c> line
-	///		in the file read ambiguously to a human.
+	///		It is NOT named <c>Color</c>.
+	///		That is the name of the type ~40 members here return, and a method of that name in this class would make every <c>public static Color …</c> line in the file read ambiguously to a human.
 	///		</para>
 	///		<para>
-	///		None of the three failures is caught, wrapped or softened, and there is no fallback
-	///		colour and no <see langword="null"/> return. A missing or wrong-typed theme key is a
-	///		defect in the theme, not an expected failure a caller handles.
+	///		None of the three failures is caught, wrapped or softened, and there is no fallback colour and no <see langword="null"/> return.
+	///		A missing or wrong-typed theme key is a defect in the theme, not an expected failure a caller handles.
 	///		</para>
 	/// </remarks>
 	internal static Color ColorByKey(string key)
@@ -469,15 +451,9 @@ public static class DmTheme
 	///		The equivalent <see cref="Windows.UI.Color"/>.
 	/// </returns>
 	/// <remarks>
-	///		Each channel is clamped to 0..1 and rounded to nearest, so a channel that does not
-	///		land on k/255 converts to its nearest 8-bit neighbour: an alpha of 0.5f yields 128
-	///		rather than the 127 a truncating cast would produce. Every colour in the theme
-	///		dictionaries is parsed from 6- or 8-digit hex and so already lands on k/255, but the
-	///		helper is also handed derived colours such as <c>WithAlpha</c> results, which do not.
-	///		Do not swap this for MAUI's own <c>ColorExtensions.ToWindowsColor</c>: its IL is
-	///		<c>mul; conv.u1</c> per channel, so it truncates toward zero and does not clamp —
-	///		<c>WithAlpha(0.5f)</c> yields 127 there against 128 here, and an out-of-range channel
-	///		wraps rather than saturating.
+	///		Each channel is clamped to 0..1 and rounded to nearest, so a channel that does not land on k/255 converts to its nearest 8-bit neighbour: an alpha of 0.5f yields 128 rather than the 127 a truncating cast would produce.
+	///		Every colour in the theme dictionaries is parsed from 6- or 8-digit hex and so already lands on k/255, but the helper is also handed derived colours such as <c>WithAlpha</c> results, which do not.
+	///		Do not swap this for MAUI's own <c>ColorExtensions.ToWindowsColor</c>: its IL is <c>mul; conv.u1</c> per channel, so it truncates toward zero and does not clamp — <c>WithAlpha(0.5f)</c> yields 127 there against 128 here, and an out-of-range channel wraps rather than saturating.
 	/// </remarks>
 	public static Windows.UI.Color ToPlatform(Color color)
 	{
@@ -508,8 +484,7 @@ public static class DmTheme
 	///		The resource key to look up.
 	/// </param>
 	/// <exception cref="InvalidOperationException">
-	///		Thrown when the application resources are not yet available, when the key is absent,
-	///		or when the key is bound to a value of a different type.
+	///		Thrown when the application resources are not yet available, when the key is absent, or when the key is bound to a value of a different type.
 	/// </exception>
 	private static T Resolve<T>(string key)
 	{

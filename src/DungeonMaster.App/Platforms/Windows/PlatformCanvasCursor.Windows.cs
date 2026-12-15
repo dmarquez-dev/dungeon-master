@@ -1,9 +1,8 @@
 namespace DungeonMaster.App.Services.Platform;
 
 /// <content>
-///		The WinUI cursor implementation. WinUI exposes no public way to set a cursor on an
-///		arbitrary element, so <c>Microsoft.UI.Xaml.UIElement.ProtectedCursor</c> is reached by
-///		reflection — the same approach <c>Behaviors/HandCursorBehavior.cs</c> takes.
+///		The WinUI cursor implementation.
+///		WinUI exposes no public way to set a cursor on an arbitrary element, so <c>Microsoft.UI.Xaml.UIElement.ProtectedCursor</c> is reached by reflection — the same approach <c>Behaviors/HandCursorBehavior.cs</c> takes.
 /// </content>
 internal static partial class PlatformCanvasCursor
 {
@@ -11,10 +10,8 @@ internal static partial class PlatformCanvasCursor
 	///		The non-public <c>Microsoft.UI.Xaml.UIElement.ProtectedCursor</c> property, resolved ONCE for the process rather than on every pointer event.
 	/// </summary>
 	/// <remarks>
-	///		Null when the running WinUI version no longer exposes the member. That is reported by
-	///		the type initializer below rather than swallowed: the previous code hung a
-	///		<c>?.SetValue</c> off the lookup, so a WinUI change would have left the cursor silently
-	///		stuck on the arrow with nothing anywhere saying why.
+	///		Null when the running WinUI version no longer exposes the member.
+	///		That is reported by the type initializer below rather than swallowed: the previous code hung a <c>?.SetValue</c> off the lookup, so a WinUI change would have left the cursor silently stuck on the arrow with nothing anywhere saying why.
 	/// </remarks>
 	private static readonly System.Reflection.PropertyInfo? ProtectedCursorProperty =
 		typeof(Microsoft.UI.Xaml.UIElement)

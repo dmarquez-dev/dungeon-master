@@ -2,10 +2,8 @@
 namespace DungeonMaster.App.Services.Platform;
 
 /// <content>
-///		The implementing declaration of the secondary-button seam for target frameworks that carry
-///		no platform. The rules in the remarks on <see cref="PlatformCanvasCursor"/> in
-///		<c>PlatformCanvasCursor.Unsupported.cs</c> — a platform-less body per seam, never the discard
-///		token, and no body that throws — govern this type too.
+///		The implementing declaration of the secondary-button seam for target frameworks that carry no platform.
+///		The rules in the remarks on <see cref="PlatformCanvasCursor"/> in <c>PlatformCanvasCursor.Unsupported.cs</c> — a platform-less body per seam, never the discard token, and no body that throws — govern this type too.
 /// </content>
 internal static partial class PlatformPointer
 {

@@ -4,11 +4,8 @@ namespace DungeonMaster.App.Services.Navigation;
 ///		The one place in the application that reads <c>Shell.Current</c> for navigation.
 /// </summary>
 /// <remarks>
-///		A null <c>Shell.Current</c> is a defect, not an expected failure: it means navigation was
-///		requested before the Shell existed. The route is named in the thrown
-///		<see cref="InvalidOperationException"/> rather than the request being dropped — a
-///		silently-ignored navigation leaves the user on a page that did not change and leaves no
-///		trace of why.
+///		A null <c>Shell.Current</c> is a defect, not an expected failure: it means navigation was requested before the Shell existed.
+///		The route is named in the thrown <see cref="InvalidOperationException"/> rather than the request being dropped — a silently-ignored navigation leaves the user on a page that did not change and leaves no trace of why.
 /// </remarks>
 public sealed class ShellNavigationService : INavigationService
 {

@@ -226,13 +226,9 @@ public static class MauiProgram
 	///		It strips the native border, focus ring and background so the themed MAUI <c>Border</c> wrapper is the only visible frame.
 	/// </summary>
 	/// <remarks>
-	///		One body, two callers: the <c>EntryHandler</c> and <c>EditorHandler</c>
-	///		<c>DmNativeStyle</c> mappings in <see cref="BuildMauiApp"/> set the same eight values,
-	///		and a key added to only one copy would leave an <c>Entry</c> and an <c>Editor</c> that
-	///		no longer look alike. Each caller has already narrowed its handler's platform view to
-	///		<see cref="Microsoft.UI.Xaml.Controls.TextBox"/>, which is what makes this parameter
-	///		type correct; this method performs no narrowing of its own. Windows-only, so both the
-	///		declaration and its call sites sit inside <c>#if WINDOWS</c>.
+	///		One body, two callers: the <c>EntryHandler</c> and <c>EditorHandler</c> <c>DmNativeStyle</c> mappings in <see cref="BuildMauiApp"/> set the same eight values, and a key added to only one copy would leave an <c>Entry</c> and an <c>Editor</c> that no longer look alike.
+	///		Each caller has already narrowed its handler's platform view to <see cref="Microsoft.UI.Xaml.Controls.TextBox"/>, which is what makes this parameter type correct; this method performs no narrowing of its own.
+	///		Windows-only, so both the declaration and its call sites sit inside <c>#if WINDOWS</c>.
 	/// </remarks>
 	/// <param name="textBox">
 	///		The already-narrowed WinUI platform view to restyle.

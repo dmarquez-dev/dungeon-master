@@ -4,10 +4,8 @@ namespace DungeonMaster.App.Services.Platform;
 ///		The macCatalyst cursor implementation.
 /// </content>
 /// <remarks>
-///		On macCatalyst the GraphicsView platform view is a UIView and the cursor is set through
-///		<c>NSCursor</c>, which is process-wide rather than per-view — so the platform view is not
-///		consulted here. UIHoverGestureRecognizer fires continuously while the pointer is over the
-///		view, so the cursor is pushed once and the next hover event (or tool switch) pops it.
+///		On macCatalyst the GraphicsView platform view is a UIView and the cursor is set through <c>NSCursor</c>, which is process-wide rather than per-view — so the platform view is not consulted here.
+///		UIHoverGestureRecognizer fires continuously while the pointer is over the view, so the cursor is pushed once and the next hover event (or tool switch) pops it.
 /// </remarks>
 internal static partial class PlatformCanvasCursor
 {

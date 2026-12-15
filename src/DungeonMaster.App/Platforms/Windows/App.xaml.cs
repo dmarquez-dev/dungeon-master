@@ -32,15 +32,12 @@ public partial class App : MauiWinUIApplication
 	///		These live in code rather than in App.xaml because that file is parsed by WinUI: MAUI's merged theme dictionaries are not in scope there, so the tokens have to arrive through <see cref="DmTheme"/> and <see cref="DmTheme.ToPlatform"/>.
 	/// </summary>
 	/// <remarks>
-	///		CALL SITE IS DELIBERATE. This runs from the MAUI <c>App</c> constructor, and the
-	///		window either side of that point is narrow. Earlier — in this class's constructor
-	///		— <c>Application.Resources</c> is not yet available and its getter fails with
-	///		<c>E_FAIL</c>. Earlier than the MAUI <c>App</c> constructor in any form, including
-	///		the top of <c>OnLaunched</c> where this used to sit, <c>DmTheme</c> cannot resolve:
-	///		MAUI's <c>Application.Current</c> and its merged dictionaries are created inside
-	///		<c>MauiWinUIApplication.OnLaunched</c>, so every <c>DmTheme</c> read would throw.
-	///		Later, the first window has already been created. The MAUI <c>App</c> constructor,
-	///		after <c>InitializeComponent</c>, is the one point that satisfies both ends.
+	///		CALL SITE IS DELIBERATE.
+	///		This runs from the MAUI <c>App</c> constructor, and the window either side of that point is narrow.
+	///		Earlier — in this class's constructor — <c>Application.Resources</c> is not yet available and its getter fails with <c>E_FAIL</c>.
+	///		Earlier than the MAUI <c>App</c> constructor in any form, including the top of <c>OnLaunched</c> where this used to sit, <c>DmTheme</c> cannot resolve: MAUI's <c>Application.Current</c> and its merged dictionaries are created inside <c>MauiWinUIApplication.OnLaunched</c>, so every <c>DmTheme</c> read would throw.
+	///		Later, the first window has already been created.
+	///		The MAUI <c>App</c> constructor, after <c>InitializeComponent</c>, is the one point that satisfies both ends.
 	/// </remarks>
 	internal static void ApplyThemeResources()
 	{
@@ -91,33 +88,20 @@ public partial class App : MauiWinUIApplication
 	/// </summary>
 	/// <remarks>
 	///		<para>
-	///		The thumb names are <c>ScrollBarThumbFill*</c>. They were
-	///		<c>ScrollBarThumbFillBrush*</c> here and in <c>Platforms/Windows/App.xaml</c> before
-	///		it, and no such key exists in WinUI — verified against the shipped string tables in
-	///		<c>Microsoft.UI.Xaml.Controls.pri</c> and <c>Microsoft.ui.xaml.resources.19h1.dll</c>,
-	///		where all four <c>…FillBrush…</c> forms miss and all four <c>…Fill…</c> forms hit.
+	///		The thumb names are <c>ScrollBarThumbFill*</c>.
+	///		They were <c>ScrollBarThumbFillBrush*</c> here and in <c>Platforms/Windows/App.xaml</c> before it, and no such key exists in WinUI — verified against the shipped string tables in <c>Microsoft.UI.Xaml.Controls.pri</c> and <c>Microsoft.ui.xaml.resources.19h1.dll</c>, where all four <c>…FillBrush…</c> forms miss and all four <c>…Fill…</c> forms hit.
 	///		</para>
 	///		<para>
-	///		WHAT ACTUALLY PAINTS, MEASURED: the resting scrollbar — the thin bar a user sees
-	///		almost all of the time — is the ScrollBar's PANNING thumb, and it reads
-	///		<c>ScrollBarPanningThumbBackground</c>. That is the pixel every previous measurement
-	///		of this defect sampled: the object palette's bar at (231, 800) was
-	///		<c>0x6F5F42</c>, which is neither <c>DmScrollbarThumb</c> nor anything derived from it
-	///		— it is the WinUI default, black at ~45% over the parchment. Setting
-	///		<c>ScrollBarPanningThumbBackground</c> here was proved to reach it by writing a
-	///		saturated magenta and sampling the same pixel.
+	///		WHAT ACTUALLY PAINTS, MEASURED: the resting scrollbar — the thin bar a user sees almost all of the time — is the ScrollBar's PANNING thumb, and it reads <c>ScrollBarPanningThumbBackground</c>.
+	///		That is the pixel every previous measurement of this defect sampled: the object palette's bar at (231, 800) was <c>0x6F5F42</c>, which is neither <c>DmScrollbarThumb</c> nor anything derived from it — it is the WinUI default, black at ~45% over the parchment.
+	///		Setting <c>ScrollBarPanningThumbBackground</c> here was proved to reach it by writing a saturated magenta and sampling the same pixel.
 	///		</para>
 	///		<para>
-	///		THE EXPANDED THUMB IS STILL NOT REACHED, and the four <c>ScrollBarThumbFill*</c>
-	///		entries below are currently inert. Hovering expands the bar and the thumb paints
-	///		<c>0x87847D</c> on a <c>0xF4EEE1</c> track — the WinUI defaults — and it stays those
-	///		values when <c>ScrollBarThumbFill</c> is set to pure red at ALL THREE scopes: the
-	///		application dictionary, <c>ThemeDictionaries["Light"]</c>, and the palette
-	///		ScrollViewer's OWN <c>Resources</c>. An element-level entry is the highest-precedence
-	///		scope there is, so the expanded thumb in this Windows App SDK build does not read
-	///		<c>ScrollBarThumbFill</c> at all. The correct names are kept because they ARE the
-	///		correct names and because the entries cost nothing; what is NOT claimed is that they
-	///		do anything. Do not delete this paragraph without re-measuring.
+	///		THE EXPANDED THUMB IS STILL NOT REACHED, and the four <c>ScrollBarThumbFill*</c> entries below are currently inert.
+	///		Hovering expands the bar and the thumb paints <c>0x87847D</c> on a <c>0xF4EEE1</c> track — the WinUI defaults — and it stays those values when <c>ScrollBarThumbFill</c> is set to pure red at ALL THREE scopes: the application dictionary, <c>ThemeDictionaries["Light"]</c>, and the palette ScrollViewer's OWN <c>Resources</c>.
+	///		An element-level entry is the highest-precedence scope there is, so the expanded thumb in this Windows App SDK build does not read <c>ScrollBarThumbFill</c> at all.
+	///		The correct names are kept because they ARE the correct names and because the entries cost nothing; what is NOT claimed is that they do anything.
+	///		Do not delete this paragraph without re-measuring.
 	///		</para>
 	/// </remarks>
 	private static ResourceDictionary ScrollbarEntries()
