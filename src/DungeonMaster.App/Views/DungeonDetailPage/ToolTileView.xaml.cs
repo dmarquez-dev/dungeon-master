@@ -8,17 +8,12 @@ namespace DungeonMaster.App.Views.DungeonDetail;
 /// </summary>
 /// <remarks>
 ///		<para>
-///			This replaces six near-identical 33-line blocks of markup in
-///			<c>DungeonDetailPage.xaml</c>. A <c>Style</c> could not have factored them out because
-///			what repeated was element structure — a Border wrapping a stack of two Labels — not a
-///			set of property values.
+///		This replaces six near-identical 33-line blocks of markup in <c>DungeonDetailPage.xaml</c>.
+///		A <c>Style</c> could not have factored them out because what repeated was element structure — a Border wrapping a stack of two Labels — not a set of property values.
 ///		</para>
 ///		<para>
-///			The page's code-behind used to reach into all three parts of every chip by name
-///			(<c>ToolDrawBorder.Stroke</c>, <c>ToolDrawIcon.TextColor</c>,
-///			<c>ToolDrawLabel.TextColor</c>) — eighteen assignments for six chips. Setting
-///			<see cref="IsActive"/> now does the same work behind one property, which is why the
-///			inner Labels no longer need <c>x:Name</c>s the page can see.
+///		The page's code-behind used to reach into all three parts of every chip by name (<c>ToolDrawBorder.Stroke</c>, <c>ToolDrawIcon.TextColor</c>, <c>ToolDrawLabel.TextColor</c>) — eighteen assignments for six chips.
+///		Setting <see cref="IsActive"/> now does the same work behind one property, which is why the inner Labels no longer need <c>x:Name</c>s the page can see.
 ///		</para>
 /// </remarks>
 public partial class ToolTileView : ContentView

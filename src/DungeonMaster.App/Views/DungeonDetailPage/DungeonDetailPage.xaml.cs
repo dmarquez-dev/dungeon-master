@@ -59,10 +59,8 @@ public partial class DungeonDetailPage : ContentPage
 	///		Gets the command every floor row's area rows invoke with their own area when tapped: focuses that area, or clears the focus when it is already the focused one.
 	/// </summary>
 	/// <remarks>
-	///		This and the four commands below are read by the floor list's row template
-	///		(<c>DungeonDetailPage.xaml</c>) and handed to each <see cref="FloorSidebarItem"/>, which
-	///		hands them on to its area rows. They are the page's own rather than per row, so each one
-	///		resolves the area's floor from <c>FloorList.Items</c> when it runs.
+	///		This and the four commands below are read by the floor list's row template (<c>DungeonDetailPage.xaml</c>) and handed to each <see cref="FloorSidebarItem"/>, which hands them on to its area rows.
+	///		They are the page's own rather than per row, so each one resolves the area's floor from <c>FloorList.Items</c> when it runs.
 	/// </remarks>
 	public ICommand AreaSelectCommand { get; }
 
@@ -339,9 +337,8 @@ public partial class DungeonDetailPage : ContentPage
 
 	/// <inheritdoc/>
 	/// <remarks>
-	///		ApplyQueryAttributes starts the load and holds it on <c>LoadTask</c>; this is where the
-	///		page observes it. Without the await the load is a task nobody holds: a faulted one is
-	///		never seen, and the page sits empty with nothing anywhere saying why.
+	///		ApplyQueryAttributes starts the load and holds it on <c>LoadTask</c>; this is where the page observes it.
+	///		Without the await the load is a task nobody holds: a faulted one is never seen, and the page sits empty with nothing anywhere saying why.
 	/// </remarks>
 	protected override async void OnNavigatedTo(NavigatedToEventArgs args)
 	{
@@ -994,9 +991,7 @@ public partial class DungeonDetailPage : ContentPage
 	///		Starts a floor drag's visual state: clears whatever a lost earlier drag left behind, then dims the dragged card in its own slot.
 	/// </summary>
 	/// <remarks>
-	///		The reset runs first because a drag the platform never finished (no drop, no
-	///		<c>DropCompleted</c>) can leave the line shown and a card dimmed, and this is the next
-	///		moment the page is certain a drag is in progress.
+	///		The reset runs first because a drag the platform never finished (no drop, no <c>DropCompleted</c>) can leave the line shown and a card dimmed, and this is the next moment the page is certain a drag is in progress.
 	/// </remarks>
 	private void OnFloorDragStarted(object? sender, EventArgs e)
 	{
@@ -1024,8 +1019,7 @@ public partial class DungeonDetailPage : ContentPage
 	///		Ends a floor drag's visual state as soon as a card receives the drop, before that card decides whether the drop reorders anything.
 	/// </summary>
 	/// <remarks>
-	///		It runs for every outcome, including a drop on the dragged card itself, which reorders
-	///		nothing and which the platform may not follow with <c>DropCompleted</c>.
+	///		It runs for every outcome, including a drop on the dragged card itself, which reorders nothing and which the platform may not follow with <c>DropCompleted</c>.
 	/// </remarks>
 	private void OnFloorCardDropReceived(object? sender, EventArgs e) =>
 		EndFloorDragVisuals();
@@ -1382,11 +1376,8 @@ public partial class DungeonDetailPage : ContentPage
 	///		<see langword="true"/> once a floor is selected and the drawing tools apply.
 	/// </param>
 	/// <remarks>
-	///		Opacity rather than <c>IsVisible</c>, on purpose. The toolbar and the sidebar dungeon
-	///		card share one <c>Auto</c> row of the designer's grid, which is what makes their bottom
-	///		edges agree without a measured height token; a collapsed element contributes nothing to
-	///		an <c>Auto</c> row, so hiding this one with <c>IsVisible</c> would shrink that row to
-	///		the card and then jump the whole map down when the first floor was picked.
+	///		Opacity rather than <c>IsVisible</c>, on purpose.
+	///		The toolbar and the sidebar dungeon card share one <c>Auto</c> row of the designer's grid, which is what makes their bottom edges agree without a measured height token; a collapsed element contributes nothing to an <c>Auto</c> row, so hiding this one with <c>IsVisible</c> would shrink that row to the card and then jump the whole map down when the first floor was picked.
 	///		<c>InputTransparent</c> is what keeps it genuinely un-clickable in the meantime.
 	/// </remarks>
 	private void SetMapToolbarShown(bool shown)
@@ -2374,16 +2365,10 @@ public partial class DungeonDetailPage : ContentPage
 	///		Moves the floor card that holds keyboard focus one position up or down.
 	/// </summary>
 	/// <remarks>
-	///		The gate is the CARD and not its drag handle: contract C1 amendment A1 reverted the handle
-	///		to a Label, which takes no keyboard focus on WinUI, and MASTER-164 already made every card
-	///		reachable by Tab through its chevron.
+	///		The gate is the CARD and not its drag handle: contract C1 amendment A1 reverted the handle to a Label, which takes no keyboard focus on WinUI, and MASTER-164 already made every card reachable by Tab through its chevron.
 	///		<para>
-	///		Every rejected case returns silently and sets no error message: no card focused, more
-	///		than one reporting focus, a card with no floor, and the four cases
-	///		<see cref="FloorReorderKeys.Decide"/> rejects (fewer than two floors, a floor number
-	///		outside the list, the top floor moving up, the bottom floor moving down). The decision
-	///		itself lives in App.Core so it is testable without a MAUI host; this method is only the
-	///		focus gate, the call, and the focus restoration.
+	///		Every rejected case returns silently and sets no error message: no card focused, more than one reporting focus, a card with no floor, and the four cases <see cref="FloorReorderKeys.Decide"/> rejects (fewer than two floors, a floor number outside the list, the top floor moving up, the bottom floor moving down).
+	///		The decision itself lives in App.Core so it is testable without a MAUI host; this method is only the focus gate, the call, and the focus restoration.
 	///		</para>
 	/// </remarks>
 	private async Task ReorderFocusedFloorAsync(bool moveUp)
@@ -2467,10 +2452,8 @@ public partial class DungeonDetailPage : ContentPage
 	///		Accepts a floor drag anywhere over the floor list, including the gaps between cards, and moves the drop indicator line to the gap the floor would land in.
 	/// </summary>
 	/// <remarks>
-	///		<c>Copy</c> is the only non-<c>None</c> member MAUI's <c>DataPackageOperation</c> has —
-	///		<c>Move</c> does not exist there — and it is what the floor card's own drop target
-	///		accepts too. Contract C1 section 4 records this as a refuted candidate: a task must not
-	///		"fix" the reorder by reaching for <c>.Move</c>.
+	///		<c>Copy</c> is the only non-<c>None</c> member MAUI's <c>DataPackageOperation</c> has — <c>Move</c> does not exist there — and it is what the floor card's own drop target accepts too.
+	///		Contract C1 section 4 records this as a refuted candidate: a task must not "fix" the reorder by reaching for <c>.Move</c>.
 	/// </remarks>
 	private void OnFloorListDragOver(object? sender, DragEventArgs e)
 	{
@@ -2482,10 +2465,8 @@ public partial class DungeonDetailPage : ContentPage
 	///		Hides the drop indicator line when the drag has left the floor list itself.
 	/// </summary>
 	/// <remarks>
-	///		A card's drag-leave bubbles up to here while the pointer is still over the list, on its
-	///		way to a seam or the next card, so a leave whose position is still inside the
-	///		container's bounds keeps the line. The cards keep their opacity here because the drag
-	///		is still in progress; the drop, or the platform's <c>DropCompleted</c>, restores them.
+	///		A card's drag-leave bubbles up to here while the pointer is still over the list, on its way to a seam or the next card, so a leave whose position is still inside the container's bounds keeps the line.
+	///		The cards keep their opacity here because the drag is still in progress; the drop, or the platform's <c>DropCompleted</c>, restores them.
 	/// </remarks>
 	private void OnFloorListDragLeave(object? sender, DragEventArgs e)
 	{
@@ -2508,20 +2489,16 @@ public partial class DungeonDetailPage : ContentPage
 	/// </summary>
 	/// <remarks>
 	///		<para>
-	///		ESCALATION E6. This is the end of the silent discard. <c>FloorListContainer</c> carried
-	///		no drop target at all, so a release on the 4-DIU seam between two cards, or on any space
-	///		no handler owned, was discarded with no handler, no error and no trace — and because the
-	///		reorder itself works once the drop lands on a card, that silence is what made the whole
-	///		feature read as broken.
+	///		ESCALATION E6.
+	///		This is the end of the silent discard.
+	///		<c>FloorListContainer</c> carried no drop target at all, so a release on the 4-DIU seam between two cards, or on any space no handler owned, was discarded with no handler, no error and no trace — and because the reorder itself works once the drop lands on a card, that silence is what made the whole feature read as broken.
 	///		</para>
 	///		<para>
-	///		Every return path ends the drag's visual state first, whether or not this handler owns
-	///		the drop: a release anywhere over the list is the end of the drag.
+	///		Every return path ends the drag's visual state first, whether or not this handler owns the drop: a release anywhere over the list is the end of the drag.
 	///		</para>
 	///		<para>
-	///		async void: an escaping exception is UNOBSERVED and is rethrown on the synchronisation
-	///		context, which takes the process down. The try opens before the first await for that
-	///		reason, not as defensive style — the same shape as the page's other async handlers.
+	///		async void: an escaping exception is UNOBSERVED and is rethrown on the synchronisation context, which takes the process down.
+	///		The try opens before the first await for that reason, not as defensive style — the same shape as the page's other async handlers.
 	///		</para>
 	/// </remarks>
 	private async void OnFloorListDrop(object? sender, DropEventArgs e)
@@ -2581,12 +2558,9 @@ public partial class DungeonDetailPage : ContentPage
 	///		The element inside <paramref name="child"/> that actually carries a drop target, or <paramref name="child"/> itself when none does.
 	/// </summary>
 	/// <remarks>
-	///		A floor card is a <c>ContentView</c> 58 DIU tall whose root <c>Border</c> — the element
-	///		carrying the <c>DropGestureRecognizer</c> — is 54, the remaining 4 being that border's
-	///		bottom margin. THOSE 4 DIU ARE THE SEAM THIS WHOLE FIX IS ABOUT, so measuring the band
-	///		from the child's 58 would swallow the gap and report it as a hit on the card. Reading
-	///		the recogniser's own host rather than subtracting a hard-coded 4 keeps the two facts
-	///		from drifting if the card's margin ever changes.
+	///		A floor card is a <c>ContentView</c> 58 DIU tall whose root <c>Border</c> — the element carrying the <c>DropGestureRecognizer</c> — is 54, the remaining 4 being that border's bottom margin.
+	///		THOSE 4 DIU ARE THE SEAM THIS WHOLE FIX IS ABOUT, so measuring the band from the child's 58 would swallow the gap and report it as a hit on the card.
+	///		Reading the recogniser's own host rather than subtracting a hard-coded 4 keeps the two facts from drifting if the card's margin ever changes.
 	/// </remarks>
 	private static View DropTargetWithin(View child)
 	{
@@ -2611,10 +2585,8 @@ public partial class DungeonDetailPage : ContentPage
 	///		Measures <c>FloorListContainer</c>'s floor cards into the bands the drop resolvers read, with the card each band belongs to at the same index.
 	/// </summary>
 	/// <remarks>
-	///		This is the one place a <see cref="FloorListBand"/> is built, so the list's drop and the
-	///		drop indicator line always resolve against the same geometry. Each band is the card's
-	///		drop target, not the whole child (see <see cref="DropTargetWithin"/>), in the container's
-	///		own coordinates.
+	///		This is the one place a <see cref="FloorListBand"/> is built, so the list's drop and the drop indicator line always resolve against the same geometry.
+	///		Each band is the card's drop target, not the whole child (see <see cref="DropTargetWithin"/>), in the container's own coordinates.
 	/// </remarks>
 	/// <returns>
 	///		The bands in visual order, and the parallel list of cards.
@@ -2652,10 +2624,8 @@ public partial class DungeonDetailPage : ContentPage
 	///		The same drag reaches this twice when the platform bubbles a card's drag-over up to the list, and the method is idempotent so that costs nothing.
 	/// </param>
 	/// <remarks>
-	///		The dragged floor is read from the drag's payload rather than remembered from drag
-	///		start, so a row re-bound mid-drag cannot leave the page pointing at a stale card. A
-	///		missing position, an unreadable payload, a dragged floor no longer in the list, or a
-	///		drop that would change nothing all hide the line.
+	///		The dragged floor is read from the drag's payload rather than remembered from drag start, so a row re-bound mid-drag cannot leave the page pointing at a stale card.
+	///		A missing position, an unreadable payload, a dragged floor no longer in the list, or a drop that would change nothing all hide the line.
 	/// </remarks>
 	private void UpdateFloorDropIndicator(DragEventArgs e)
 	{
@@ -2697,9 +2667,8 @@ public partial class DungeonDetailPage : ContentPage
 	///		Ends a floor drag's visual state: hides the drop indicator line and draws every floor card at full opacity.
 	/// </summary>
 	/// <remarks>
-	///		The cards are reached by walking <c>FloorListContainer</c>'s children rather than through
-	///		a remembered dragged card, so a card re-bound or rebuilt mid-drag cannot be missed. No
-	///		card's <c>IsVisible</c> or visual state is touched.
+	///		The cards are reached by walking <c>FloorListContainer</c>'s children rather than through a remembered dragged card, so a card re-bound or rebuilt mid-drag cannot be missed.
+	///		No card's <c>IsVisible</c> or visual state is touched.
 	/// </remarks>
 	private void EndFloorDragVisuals()
 	{

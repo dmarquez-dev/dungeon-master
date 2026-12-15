@@ -25,8 +25,7 @@ public sealed class GuidEqualityConverter : IMultiValueConverter
 	///		The culture to use in the converter; unused.
 	/// </param>
 	/// <returns>
-	///		<see langword="true"/> if both values are the same <see cref="Guid"/>; otherwise
-	///		<see langword="false"/>.
+	///		<see langword="true"/> if both values are the same <see cref="Guid"/>; otherwise <see langword="false"/>.
 	/// </returns>
 	public object Convert(
 		object[] values,

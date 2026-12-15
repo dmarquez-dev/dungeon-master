@@ -1,0 +1,14 @@
+Behaviors/CanvasLongPressDetector.cs ONESPACE=0 I1=0 DESC=8 DTAB=0 DEND=0 DMID=0
+Behaviors/DispatcherLongPressTimer.cs ONESPACE=0 I1=0 DESC=10 DTAB=0 DEND=0 DMID=0
+Behaviors/HoverOrLongPressBehavior.cs ONESPACE=0 I1=0 DESC=9 DTAB=0 DEND=0 DMID=0
+Controls/BookmarkTabShape.cs ONESPACE=0 I1=0 DESC=3 DTAB=0 DEND=0 DMID=0
+Controls/DmCard/DmCard.xaml.cs ONESPACE=0 I1=0 DESC=3 DTAB=0 DEND=0 DMID=0
+Controls/DmInlineEditor/DmInlineEditor.xaml.cs ONESPACE=0 I1=0 DESC=3 DTAB=0 DEND=0 DMID=0
+Controls/DmPopup/DmPopup.xaml.cs ONESPACE=0 I1=0 DESC=8 DTAB=0 DEND=0 DMID=1
+Controls/NotebookAffordance.cs ONESPACE=0 I1=0 DESC=8 DTAB=0 DEND=0 DMID=0
+Controls/NotebookView/NotebookView.xaml.cs ONESPACE=0 I1=0 DESC=21 DTAB=0 DEND=1 DMID=0
+Converters/GuidEqualityConverter.cs ONESPACE=0 I1=0 DESC=10 DTAB=0 DEND=0 DMID=0
+Converters/NotNullConverter.cs ONESPACE=0 I1=0 DESC=10 DTAB=0 DEND=0 DMID=0
+Graphics/FloorMapDrawable.cs ONESPACE=0 I1=0 DESC=45 DTAB=0 DEND=0 DMID=0
+Graphics/FloorMapPalette.cs ONESPACE=0 I1=0 DESC=15 DTAB=0 DEND=0 DMID=0
+TOTAL FILES=13 ONESPACE=0 I1=0 DESC=153 DTAB=0 DEND=1 DMID=1 FILESOUT=2

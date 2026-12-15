@@ -263,12 +263,9 @@ public partial class DmInlineEditor : ContentView
 	///		Commits any in-progress edit without user interaction, then unfocuses the active input control.
 	/// </summary>
 	/// <remarks>
-	///		The commit happens synchronously, before the unfocus is requested. WinUI raises
-	///		<see cref="VisualElement.Unfocused"/> on a later tick, so a caller that unfocused and
-	///		waited for the event would see the commit land after whatever it did next — long enough
-	///		for the caller to have moved on to a different entity and for the edit to be saved
-	///		against the wrong one, or dropped entirely. Callers of this method expect the value to
-	///		be committed by the time it returns.
+	///		The commit happens synchronously, before the unfocus is requested.
+	///		WinUI raises <see cref="VisualElement.Unfocused"/> on a later tick, so a caller that unfocused and waited for the event would see the commit land after whatever it did next — long enough for the caller to have moved on to a different entity and for the edit to be saved against the wrong one, or dropped entirely.
+	///		Callers of this method expect the value to be committed by the time it returns.
 	/// </remarks>
 	public void TryCommit()
 	{

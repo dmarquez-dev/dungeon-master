@@ -8,12 +8,8 @@ namespace DungeonMaster.App.Views;
 ///		A themed popup that hosts the create-dungeon form, closing with <see langword="true"/> on success or <see langword="false"/> on cancellation.
 /// </summary>
 /// <remarks>
-///		The outcome arrives as ONE observable value —
-///		<see cref="CreateDungeonViewModel.Outcome"/> — rather than as a pair of events the popup
-///		converts into a result. There is therefore one subscription, one close site and one place
-///		a close failure can be reported; the subscription in the constructor and the
-///		unsubscription in <see cref="OnViewModelPropertyChanged"/> are the only two halves and
-///		they sit in this type together.
+///		The outcome arrives as ONE observable value — <see cref="CreateDungeonViewModel.Outcome"/> — rather than as a pair of events the popup converts into a result.
+///		There is therefore one subscription, one close site and one place a close failure can be reported; the subscription in the constructor and the unsubscription in <see cref="OnViewModelPropertyChanged"/> are the only two halves and they sit in this type together.
 /// </remarks>
 public partial class CreateDungeonPopup : Popup<bool>
 {

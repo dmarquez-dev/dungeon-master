@@ -7,15 +7,11 @@ namespace DungeonMaster.App.Graphics;
 ///		The colours and the one font size a single map frame is painted with, resolved together rather than read one at a time from the draw path.
 /// </summary>
 /// <remarks>
-///		LIFETIME: <see cref="FromTheme"/> reads <see cref="DmTheme"/>, so it must not be called
-///		before <c>Application.Current.Resources</c> exists. <see cref="FloorMapDrawable"/> holds it
-///		as a method group and invokes it at the top of <see cref="FloorMapDrawable.Draw"/> — inside
-///		the draw path — never at construction time. See the remarks on <see cref="DmTheme"/> and the
-///		guard test <c>DmThemeKeysResolveTests.NoEagerDmThemeRead</c>.
+///		LIFETIME: <see cref="FromTheme"/> reads <see cref="DmTheme"/>, so it must not be called before <c>Application.Current.Resources</c> exists.
+///		<see cref="FloorMapDrawable"/> holds it as a method group and invokes it at the top of <see cref="FloorMapDrawable.Draw"/> — inside the draw path — never at construction time.
+///		See the remarks on <see cref="DmTheme"/> and the guard test <c>DmThemeKeysResolveTests.NoEagerDmThemeRead</c>.
 ///		<para>
-///		The four dimmed and tinted variants are materialised HERE, once per frame, because
-///		<c>Color.WithAlpha</c> allocates: computing them at their use sites allocated one Color per
-///		area and per phantom-segment label on every frame (MASTER-097 / UIKIT-009).
+///		The four dimmed and tinted variants are materialised HERE, once per frame, because <c>Color.WithAlpha</c> allocates: computing them at their use sites allocated one Color per area and per phantom-segment label on every frame (MASTER-097 / UIKIT-009).
 ///		</para>
 /// </remarks>
 /// <param name="Grid">

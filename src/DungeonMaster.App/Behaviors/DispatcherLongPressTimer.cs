@@ -10,18 +10,17 @@ namespace DungeonMaster.App.Behaviors;
 /// </summary>
 /// <remarks>
 ///		<para>
-///		UIKIT-017 / MASTER-062 offered two fix shapes: mark the flags <c>volatile</c>, or move the
-///		tick onto the UI thread. This is the second. It removes the cross-thread read outright
-///		rather than making it safe, and it is testable through an injected double.
+///		UIKIT-017 / MASTER-062 offered two fix shapes: mark the flags <c>volatile</c>, or move the tick onto the UI thread.
+///		This is the second.
+///		It removes the cross-thread read outright rather than making it safe, and it is testable through an injected double.
 ///		</para>
 ///		<para>
-///		Nothing in this type, and no test of it, demonstrates the memory-visibility race UIKIT-017
-///		describes. That record itself says the misfire was never observed, and no test can force a
-///		reordering. What this shape gives is the absence of a cross-thread read to reorder.
+///		Nothing in this type, and no test of it, demonstrates the memory-visibility race UIKIT-017 describes.
+///		That record itself says the misfire was never observed, and no test can force a reordering.
+///		What this shape gives is the absence of a cross-thread read to reorder.
 ///		</para>
 ///		<para>
-///		<c>NotebookView</c> already builds its debounce on <c>Dispatcher.CreateTimer()</c>, so the
-///		pattern is this layer's own.
+///		<c>NotebookView</c> already builds its debounce on <c>Dispatcher.CreateTimer()</c>, so the pattern is this layer's own.
 ///		</para>
 /// </remarks>
 public sealed class DispatcherLongPressTimer : ILongPressTimer

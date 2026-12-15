@@ -6,9 +6,8 @@ namespace DungeonMaster.App.Controls;
 ///		A draggable parchment notebook for authoring a dungeon, floor, or area's name, read-aloud description, and DM-only notes.
 /// </summary>
 /// <remarks>
-///		The notebook autosaves: typing marks it unsaved, a short pause commits, and unfocusing
-///		an editor or closing the notebook commits immediately. Saving is therefore continuous
-///		rather than an explicit action, and the footer stamp is the user's proof it happened.
+///		The notebook autosaves: typing marks it unsaved, a short pause commits, and unfocusing an editor or closing the notebook commits immediately.
+///		Saving is therefore continuous rather than an explicit action, and the footer stamp is the user's proof it happened.
 /// </remarks>
 public partial class NotebookView : ContentView
 {
@@ -40,8 +39,7 @@ public partial class NotebookView : ContentView
 	///		How long a ribbon takes to grow or shrink between the two heights, in milliseconds.
 	/// </summary>
 	/// <remarks>
-	///		Snapping between the heights reads as an element resizing; over this duration it reads
-	///		as a bookmark sliding out of the book, which is the whole metaphor.
+	///		Snapping between the heights reads as an element resizing; over this duration it reads as a bookmark sliding out of the book, which is the whole metaphor.
 	/// </remarks>
 	private const uint RibbonTransitionMilliseconds = 140;
 
@@ -60,31 +58,19 @@ public partial class NotebookView : ContentView
 	/// </summary>
 	/// <remarks>
 	///		<para>
-	///		A ribbon has exactly two possible gradients and the theme is fixed for the process
-	///		lifetime, so neither needs rebuilding: without this, every tap allocated a fresh
-	///		<c>LinearGradientBrush</c> and two <c>GradientStop</c>s per ribbon.
+	///		A ribbon has exactly two possible gradients and the theme is fixed for the process lifetime, so neither needs rebuilding: without this, every tap allocated a fresh <c>LinearGradientBrush</c> and two <c>GradientStop</c>s per ribbon.
 	///		</para>
 	///		<para>
-	///		One holder PER RIBBON rather than one pair shared by both, even though the two ribbons
-	///		only ever differ in which of the two gradients they wear. This is not tidiness: it is
-	///		measured. With a single shared pair — so that each brush moves between the two ribbons
-	///		on every toggle — 35 of the 34400 pixels in the ribbon strip render differently from
-	///		the pre-change build, all of them glyph edges in a ribbon's label, up to 44 per channel
-	///		and reproducible across runs. With a pair per ribbon, 0 differ in the DM-only state and
-	///		2-3 at 1 per channel in the Read-aloud state. (Measured 2026-08-28 by screen-capturing
-	///		the ribbon strip from both builds and comparing pixel by pixel; the capture noise floor,
-	///		two captures of one build in one state, is 0-1 pixels at 1 per channel, so the 2-3 sits
-	///		at the floor and the 35 does not.) The likely cause is ownership:
-	///		<c>Brush</c> derives from <c>Element</c> and carries a single <c>Parent</c>, so a
-	///		shared instance is re-parented on every toggle, where a per-ribbon instance keeps one
-	///		owner for life — which is what the pre-change code got for free by allocating a new
-	///		brush per assignment.
+	///		One holder PER RIBBON rather than one pair shared by both, even though the two ribbons only ever differ in which of the two gradients they wear.
+	///		This is not tidiness: it is measured.
+	///		With a single shared pair — so that each brush moves between the two ribbons on every toggle — 35 of the 34400 pixels in the ribbon strip render differently from the pre-change build, all of them glyph edges in a ribbon's label, up to 44 per channel and reproducible across runs.
+	///		With a pair per ribbon, 0 differ in the DM-only state and 2-3 at 1 per channel in the Read-aloud state.
+	///		(Measured 2026-08-28 by screen-capturing the ribbon strip from both builds and comparing pixel by pixel; the capture noise floor, two captures of one build in one state, is 0-1 pixels at 1 per channel, so the 2-3 sits at the floor and the 35 does not.)
+	///		The likely cause is ownership: <c>Brush</c> derives from <c>Element</c> and carries a single <c>Parent</c>, so a shared instance is re-parented on every toggle, where a per-ribbon instance keeps one owner for life — which is what the pre-change code got for free by allocating a new brush per assignment.
 	///		</para>
 	///		<para>
-	///		Built lazily rather than in a field initialiser: an initialiser runs at
-	///		type-initialisation time, which can precede <c>Application.Current.Resources</c>, and
-	///		<c>DmTheme</c> throws when those resources are absent. See <c>DmTheme</c>'s remarks and
-	///		the guard test <c>NoEagerDmThemeRead</c>.
+	///		Built lazily rather than in a field initialiser: an initialiser runs at type-initialisation time, which can precede <c>Application.Current.Resources</c>, and <c>DmTheme</c> throws when those resources are absent.
+	///		See <c>DmTheme</c>'s remarks and the guard test <c>NoEagerDmThemeRead</c>.
 	///		</para>
 	/// </remarks>
 	private sealed class RibbonBrushes
@@ -176,8 +162,8 @@ public partial class NotebookView : ContentView
 	///		The entity to author, and the text to seed the panes with.
 	/// </param>
 	/// <remarks>
-	///		Any uncommitted edits to the previous target are committed first. Skipping that would
-	///		write one entity's text into another the moment the user retargets mid-edit.
+	///		Any uncommitted edits to the previous target are committed first.
+	///		Skipping that would write one entity's text into another the moment the user retargets mid-edit.
 	/// </remarks>
 	public void Open(NotebookTarget target)
 	{
@@ -220,8 +206,7 @@ public partial class NotebookView : ContentView
 	///		Commits any pending edit and hides the notebook.
 	/// </summary>
 	/// <remarks>
-	///		Closing is one more save point, not the only one — the debounce and unfocus commits
-	///		mean a crash or stray navigation costs the user nothing.
+	///		Closing is one more save point, not the only one — the debounce and unfocus commits mean a crash or stray navigation costs the user nothing.
 	/// </remarks>
 	public void Close()
 	{
@@ -240,13 +225,9 @@ public partial class NotebookView : ContentView
 	///		The name to display in place of whatever the name editor currently shows.
 	/// </param>
 	/// <remarks>
-	///		The host calls this when it substitutes a fallback name for a blank one the notebook sent
-	///		— clearing a name is intentionally not persisted, but the notebook still needs to stop
-	///		showing the blank text the user cleared. Reuses the populating guard so this does not trip
-	///		the text-changed or name-committed handlers and schedule a save, which would defeat the
-	///		whole point. A no-op while the notebook is closed, and the caller is responsible for
-	///		checking <see cref="CurrentId"/> first so a retargeted notebook never receives a stale
-	///		entity's name.
+	///		The host calls this when it substitutes a fallback name for a blank one the notebook sent — clearing a name is intentionally not persisted, but the notebook still needs to stop showing the blank text the user cleared.
+	///		Reuses the populating guard so this does not trip the text-changed or name-committed handlers and schedule a save, which would defeat the whole point.
+	///		A no-op while the notebook is closed, and the caller is responsible for checking <see cref="CurrentId"/> first so a retargeted notebook never receives a stale entity's name.
 	/// </remarks>
 	public void SyncName(string name)
 	{

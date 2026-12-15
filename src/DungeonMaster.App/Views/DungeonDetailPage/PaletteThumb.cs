@@ -54,14 +54,9 @@ internal static class PaletteThumb
 	///		The inset between a thumbnail's image and the chip edge that frames it.
 	/// </summary>
 	/// <remarks>
-	///		The two palettes used to disagree here by one device-independent unit — 2 in
-	///		<see cref="ObjectPaletteView"/>, 3 in <see cref="SecondaryPaletteView"/> — which is the
-	///		same drift, on the same chip, that moved the hover colours into this class. 2 wins:
-	///		Tokens.xaml's spacing scale has a step at 2 (DmSpaceXXS) and none at 3, and its
-	///		snapping table sends 3 to 4, which is a visibly wider inset on a 48x48 chip. It stays a
-	///		literal rather than a token read because DmTheme deliberately exposes only the five
-	///		geometry accessors code-behind actually asks for, and adding a sixth is not this
-	///		file's call.
+	///		The two palettes used to disagree here by one device-independent unit — 2 in <see cref="ObjectPaletteView"/>, 3 in <see cref="SecondaryPaletteView"/> — which is the same drift, on the same chip, that moved the hover colours into this class.
+	///		2 wins: Tokens.xaml's spacing scale has a step at 2 (DmSpaceXXS) and none at 3, and its snapping table sends 3 to 4, which is a visibly wider inset on a 48x48 chip.
+	///		It stays a literal rather than a token read because DmTheme deliberately exposes only the five geometry accessors code-behind actually asks for, and adding a sixth is not this file's call.
 	/// </remarks>
 	private const double ImageInset = 2;
 
@@ -72,10 +67,8 @@ internal static class PaletteThumb
 	///		The view to place inside the chip.
 	/// </param>
 	/// <remarks>
-	///		Separate from <see cref="Build"/> because the primary palette's category expander is
-	///		this same chip with an ellipsis in it, a different tap target and a semantic hint of
-	///		its own. It shares the frame, which is what drifted; it does not share the object
-	///		chip's tooltip, description or selection callback, none of which mean anything for it.
+	///		Separate from <see cref="Build"/> because the primary palette's category expander is this same chip with an ellipsis in it, a different tap target and a semantic hint of its own.
+	///		It shares the frame, which is what drifted; it does not share the object chip's tooltip, description or selection callback, none of which mean anything for it.
 	/// </remarks>
 	internal static Border CreateShell(View content)
 	{

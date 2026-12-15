@@ -5,14 +5,12 @@ namespace DungeonMaster.App;
 /// </summary>
 /// <remarks>
 ///		<para>
-///		Pure: <see cref="Select"/> reads no environment, no file system and no static state, and
-///		creates no directory. <see cref="MauiProgram.CreateMauiApp"/> hands it everything it reads
-///		and creates the directory itself.
+///		Pure: <see cref="Select"/> reads no environment, no file system and no static state, and creates no directory.
+///		<see cref="MauiProgram.CreateMauiApp"/> hands it everything it reads and creates the directory itself.
 ///		</para>
 ///		<para>
-///		A malformed switch fails startup rather than falling back to the default. The switch exists
-///		to keep a run off the real database, so a fallback would put the run on the real database
-///		while it looked redirected.
+///		A malformed switch fails startup rather than falling back to the default.
+///		The switch exists to keep a run off the real database, so a fallback would put the run on the real database while it looked redirected.
 ///		</para>
 /// </remarks>
 public static class DatabasePathSelection
@@ -38,17 +36,13 @@ public static class DatabasePathSelection
 	///		The local application data folder the default path is built under.
 	/// </param>
 	/// <returns>
-	///		The override when one is set; otherwise the fully qualified value following
-	///		<see cref="SwitchName"/> when the switch is present; otherwise
-	///		<c>Path.Combine(localApplicationDataFolder, "DungeonMaster", "dungeon-master.db")</c>.
+	///		The override when one is set; otherwise the fully qualified value following <see cref="SwitchName"/> when the switch is present; otherwise <c>Path.Combine(localApplicationDataFolder, "DungeonMaster", "dungeon-master.db")</c>.
 	/// </returns>
 	/// <exception cref="ArgumentNullException">
 	///		<paramref name="commandLineArgs"/> or <paramref name="localApplicationDataFolder"/> is null.
 	/// </exception>
 	/// <exception cref="ArgumentException">
-	///		No override is set and the switch is malformed: it is the last argument, its value is
-	///		blank, starts with <c>--</c> or is not fully qualified, it appears more than once, or an
-	///		argument starts with it without equalling it.
+	///		No override is set and the switch is malformed: it is the last argument, its value is blank, starts with <c>--</c> or is not fully qualified, it appears more than once, or an argument starts with it without equalling it.
 	/// </exception>
 	public static string Select(
 		string? inProcessOverride,
@@ -130,8 +124,7 @@ public static class DatabasePathSelection
 	///		What is wrong, including the offending argument where there is one.
 	/// </param>
 	/// <returns>
-	///		An <see cref="ArgumentException"/> whose <see cref="ArgumentException.ParamName"/> is
-	///		<paramref name="paramName"/>.
+	///		An <see cref="ArgumentException"/> whose <see cref="ArgumentException.ParamName"/> is <paramref name="paramName"/>.
 	/// </returns>
 	private static ArgumentException Malformed(string paramName, string detail) =>
 		new($"The {SwitchName} launch switch is malformed: {detail}.", paramName);

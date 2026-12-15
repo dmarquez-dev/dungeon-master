@@ -13,12 +13,8 @@ namespace DungeonMaster.App.ViewModels;
 ///		Composition root for the dungeon detail page.
 /// </summary>
 /// <remarks>
-///		This type owns four facts and nothing else: which dungeon is loaded, how to refresh one
-///		floor of it or reload all of it, where a failure is shown, and the editor's selection
-///		state (<see cref="Editor"/>). The editing surface lives on the three children it
-///		constructs — <see cref="Header"/>, <see cref="FloorList"/> and <see cref="Canvas"/> — and
-///		they reach back through <see cref="IDungeonEditingContext"/>, which is the seam that makes
-///		the refresh policy two members instead of a line copied into every command.
+///		This type owns four facts and nothing else: which dungeon is loaded, how to refresh one floor of it or reload all of it, where a failure is shown, and the editor's selection state (<see cref="Editor"/>).
+///		The editing surface lives on the three children it constructs — <see cref="Header"/>, <see cref="FloorList"/> and <see cref="Canvas"/> — and they reach back through <see cref="IDungeonEditingContext"/>, which is the seam that makes the refresh policy two members instead of a line copied into every command.
 /// </remarks>
 public partial class DungeonDetailViewModel
 	: ObservableObject, IQueryAttributable, IDungeonEditingContext
@@ -74,9 +70,8 @@ public partial class DungeonDetailViewModel
 	///		Gets the editor's interaction state, including the observable selection facts the sidebar rows bind to: which floor is selected and which area is focused.
 	/// </summary>
 	/// <remarks>
-	///		This is the one instance of the page's lifetime. It is constructed here, is never null
-	///		and is never replaced, and loading, reloading or refreshing does not reset its
-	///		selection; clearing the selection stays the page's responsibility.
+	///		This is the one instance of the page's lifetime.
+	///		It is constructed here, is never null and is never replaced, and loading, reloading or refreshing does not reset its selection; clearing the selection stays the page's responsibility.
 	/// </remarks>
 	public MapEditorState Editor { get; }
 
@@ -180,11 +175,8 @@ public partial class DungeonDetailViewModel
 
 	/// <inheritdoc/>
 	/// <remarks>
-	///		Every fallback condition is judged after the floor-scoped read completes, against the
-	///		state as it stands then, so a load that landed while the read was in flight is never
-	///		patched with an index taken before it. The floor list is replaced first and the
-	///		projection second, the same order <see cref="Repopulate"/> keeps, so a handler reacting
-	///		to <see cref="Dungeon"/> changing reads a floor list that already carries the new floor.
+	///		Every fallback condition is judged after the floor-scoped read completes, against the state as it stands then, so a load that landed while the read was in flight is never patched with an index taken before it.
+	///		The floor list is replaced first and the projection second, the same order <see cref="Repopulate"/> keeps, so a handler reacting to <see cref="Dungeon"/> changing reads a floor list that already carries the new floor.
 	/// </remarks>
 	public async Task RefreshFloorAsync(Guid floorId)
 	{

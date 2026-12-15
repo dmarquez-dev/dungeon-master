@@ -69,8 +69,7 @@ public partial class FloorListViewModel(
 	///		The unique identifier of the floor to find.
 	/// </param>
 	/// <returns>
-	///		The zero-based index of the floor, or -1 when no element of <see cref="Items"/> has that
-	///		identifier.
+	///		The zero-based index of the floor, or -1 when no element of <see cref="Items"/> has that identifier.
 	/// </returns>
 	internal int IndexOf(Guid floorId)
 	{
@@ -90,11 +89,8 @@ public partial class FloorListViewModel(
 	///		Called by the composition root when it refreshes one floor in place.
 	/// </summary>
 	/// <remarks>
-	///		The indexer assignment raises exactly one <c>CollectionChanged</c>, with
-	///		<c>Action == Replace</c> at <paramref name="index"/>, and leaves every other element
-	///		reference-identical, which is what lets a templated floor list rebuild one row instead
-	///		of every row. The floor goes through the same translation point as
-	///		<see cref="Populate"/>, so a refreshed floor and a loaded floor map identically.
+	///		The indexer assignment raises exactly one <c>CollectionChanged</c>, with <c>Action == Replace</c> at <paramref name="index"/>, and leaves every other element reference-identical, which is what lets a templated floor list rebuild one row instead of every row.
+	///		The floor goes through the same translation point as <see cref="Populate"/>, so a refreshed floor and a loaded floor map identically.
 	/// </remarks>
 	/// <param name="index">
 	///		The zero-based position of the floor being replaced.
@@ -116,9 +112,8 @@ public partial class FloorListViewModel(
 	///		A task that completes when the floor has been added and, on success, the detail reloaded.
 	/// </returns>
 	/// <remarks>
-	///		WHY THIS RELOADS THE WHOLE DETAIL rather than refreshing one floor: adding a floor
-	///		changes the floor list's membership. There is no existing floor to replace in place,
-	///		and the one-floor read cannot describe a list that has grown.
+	///		WHY THIS RELOADS THE WHOLE DETAIL rather than refreshing one floor: adding a floor changes the floor list's membership.
+	///		There is no existing floor to replace in place, and the one-floor read cannot describe a list that has grown.
 	/// </remarks>
 	[RelayCommand]
 	private async Task AddFloorAsync()
@@ -156,9 +151,7 @@ public partial class FloorListViewModel(
 	///		A task that completes when the floor has been removed and, on success, the detail reloaded.
 	/// </returns>
 	/// <remarks>
-	///		WHY THIS RELOADS THE WHOLE DETAIL rather than refreshing one floor: removing a floor
-	///		changes the floor list's membership, and it renumbers every later floor, so more than
-	///		one floor's projection changes and the removed one has nothing to be replaced by.
+	///		WHY THIS RELOADS THE WHOLE DETAIL rather than refreshing one floor: removing a floor changes the floor list's membership, and it renumbers every later floor, so more than one floor's projection changes and the removed one has nothing to be replaced by.
 	/// </remarks>
 	[RelayCommand]
 	private async Task RemoveFloorAsync(Guid floorId)
@@ -234,9 +227,7 @@ public partial class FloorListViewModel(
 	///		A task that completes when the floor has been moved and, on success, the detail reloaded.
 	/// </returns>
 	/// <remarks>
-	///		WHY THIS RELOADS THE WHOLE DETAIL rather than refreshing one floor: moving a floor
-	///		renumbers every floor between its old and new positions, so the change spans several
-	///		floors and their order, which a one-floor read cannot describe.
+	///		WHY THIS RELOADS THE WHOLE DETAIL rather than refreshing one floor: moving a floor renumbers every floor between its old and new positions, so the change spans several floors and their order, which a one-floor read cannot describe.
 	/// </remarks>
 	[RelayCommand]
 	private async Task ReorderFloorAsync(ReorderFloorArgs args)

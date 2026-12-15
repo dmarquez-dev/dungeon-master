@@ -7,20 +7,14 @@ namespace DungeonMaster.App.Behaviors;
 /// </summary>
 /// <remarks>
 ///		<para>
-///		Both gesture recognizers this behavior adds are held in fields and removed again in
-///		<see cref="OnDetachingFrom"/>. Behaviors "aren't implicitly removed from controls when pages
-///		are popped from the navigation stack" (UIKIT-003 / MASTER-006), so a recogniser left in the
-///		view's collection keeps the detached view alive through its handler chain, and a re-attach
-///		would stack a second recogniser on top of the first.
+///		Both gesture recognizers this behavior adds are held in fields and removed again in <see cref="OnDetachingFrom"/>.
+///		Behaviors "aren't implicitly removed from controls when pages are popped from the navigation stack" (UIKIT-003 / MASTER-006), so a recogniser left in the view's collection keeps the detached view alive through its handler chain, and a re-attach would stack a second recogniser on top of the first.
 ///		</para>
 ///		<para>
-///		The long-press delay runs on an <see cref="ILongPressTimer"/>, whose tick arrives on the
-///		thread that started it. That replaces the <c>System.Timers.Timer</c> plus
-///		<c>MainThread.BeginInvokeOnMainThread</c> shape UIKIT-017 / MASTER-062 records, and with it
-///		the cross-thread read of <c>_touching</c>: the flag is now written and read on one thread.
-///		Nothing here demonstrates the memory-visibility race that record describes, and no test can
-///		- UIKIT-017 itself says the misfire was never observed. What is gone is the cross-thread
-///		read there was to reorder.
+///		The long-press delay runs on an <see cref="ILongPressTimer"/>, whose tick arrives on the thread that started it.
+///		That replaces the <c>System.Timers.Timer</c> plus <c>MainThread.BeginInvokeOnMainThread</c> shape UIKIT-017 / MASTER-062 records, and with it the cross-thread read of <c>_touching</c>: the flag is now written and read on one thread.
+///		Nothing here demonstrates the memory-visibility race that record describes, and no test can - UIKIT-017 itself says the misfire was never observed.
+///		What is gone is the cross-thread read there was to reorder.
 ///		</para>
 /// </remarks>
 public sealed class HoverOrLongPressBehavior : Behavior<View>

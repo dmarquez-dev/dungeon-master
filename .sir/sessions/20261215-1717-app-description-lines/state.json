@@ -1,0 +1,68 @@
+{
+  "session": "20261215-1717-app-description-lines",
+  "updatedAt": "2026-12-15T18:20:38Z",
+  "worktree": "C:/dm-wt/20261215-1717-app-description-lines",
+  "branch": "docs/app-description-lines",
+  "verification": [
+    {
+      "command": "dotnet build C:/dm-wt/20261215-1717-app-description-lines/src/DungeonMaster.sln --no-incremental",
+      "runnable": true,
+      "probe": "Build succeeded. 0 Warning(s) 0 Error(s), EXIT=0, at 97dbf47; git status --short printed nothing afterwards"
+    },
+    {
+      "command": "dotnet test C:/dm-wt/20261215-1717-app-description-lines/src/DungeonMaster.sln --no-build",
+      "runnable": true,
+      "probe": "Passed! App.UnitTests 238/238, DungeonMaster.Tests 1065/1065, App.Tests 152/152, EXIT=0; App.UiTests is not in the solution and is not collected"
+    },
+    {
+      "command": "dotnet build C:/dm-wt/20261215-1717-app-description-lines/src/DungeonMaster.App.UiTests/DungeonMaster.App.UiTests.csproj --no-incremental",
+      "runnable": true,
+      "probe": "Build succeeded. 0 Warning(s) 0 Error(s), EXIT=0"
+    },
+    {
+      "command": "dotnet build C:/dm-wt/20261215-1717-app-description-lines/src/DungeonMaster.App/DungeonMaster.App.csproj --no-incremental -p:GenerateDocumentationFile=true -p:TreatWarningsAsErrors=false",
+      "runnable": true,
+      "probe": "EXIT=0; doc_diag.py (20261209-1756-app-summary-docs contracts): CS1591 DungeonMaster.App.csproj obj 112, CS1591 DungeonMaster.Domain.csproj src 74, TOTAL LINES=186 NON1591=0 APPSRC1591=0 APPCS1570=0; git status --short printed nothing afterwards"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T1",
+      "status": "done",
+      "revisionRounds": 0,
+      "model": "opus",
+      "startRef": "97dbf47e85a475880b634649a66f4f32802d7c4a",
+      "commit": "c7cf9f5ff9e98847e747a3593776797ce4d572fd"
+    },
+    {
+      "id": "T2",
+      "status": "done",
+      "revisionRounds": 0,
+      "model": "opus",
+      "startRef": "97dbf47e85a475880b634649a66f4f32802d7c4a",
+      "commit": "f2e54d7e0edb9a4cba9dd3dc5806cff25acf94de"
+    },
+    {
+      "id": "T3",
+      "status": "done",
+      "revisionRounds": 0,
+      "model": "opus",
+      "startRef": "97dbf47e85a475880b634649a66f4f32802d7c4a",
+      "commit": "4d8f7e575f8439d05c4c4d2a1152798bde74a59c"
+    },
+    {
+      "id": "T4",
+      "status": "done",
+      "revisionRounds": 0,
+      "model": "opus",
+      "startRef": "c7cf9f5ff9e98847e747a3593776797ce4d572fd"
+    }
+  ],
+  "escalations": [],
+  "amendments": [],
+  "metrics": {
+    "userInteractions": 3,
+    "escalationsRaised": 0,
+    "reviewRounds": 0
+  }
+}
