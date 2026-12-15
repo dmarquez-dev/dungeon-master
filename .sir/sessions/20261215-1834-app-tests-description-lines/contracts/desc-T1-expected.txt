@@ -1,0 +1,15 @@
+Behaviors/CanvasLongPressDetectorTests.cs ONESPACE=0 I1=0 DESC=5 DTAB=0 DEND=0 DMID=0
+Behaviors/FakeLongPressTimer.cs ONESPACE=0 I1=0 DESC=1 DTAB=0 DEND=0 DMID=0
+Behaviors/HoverOrLongPressBehaviorTests.cs ONESPACE=0 I1=0 DESC=9 DTAB=0 DEND=0 DMID=0
+Behaviors/LongPressTimerTests.cs ONESPACE=0 I1=0 DESC=9 DTAB=0 DEND=0 DMID=0
+Graphics/FakeAssetSource.cs ONESPACE=0 I1=0 DESC=11 DTAB=0 DEND=0 DMID=0
+Graphics/FloorMapDrawableAreaAlphaTests.cs ONESPACE=0 I1=0 DESC=2 DTAB=0 DEND=0 DMID=0
+Graphics/FloorMapDrawableDisposalTests.cs ONESPACE=0 I1=0 DESC=5 DTAB=0 DEND=0 DMID=0
+Graphics/FloorMapDrawableGeometryTests.cs ONESPACE=0 I1=0 DESC=2 DTAB=0 DEND=0 DMID=0
+Graphics/FloorMapDrawableNonFiniteTests.cs ONESPACE=0 I1=0 DESC=33 DTAB=0 DEND=6 DMID=0
+Graphics/FloorMapDrawableStateTests.cs ONESPACE=0 I1=0 DESC=2 DTAB=0 DEND=0 DMID=0
+Graphics/MapTestScene.cs ONESPACE=0 I1=0 DESC=2 DTAB=0 DEND=0 DMID=0
+Graphics/RecordingCanvas.cs ONESPACE=0 I1=0 DESC=2 DTAB=0 DEND=0 DMID=0
+Graphics/RecordingImage.cs ONESPACE=0 I1=0 DESC=3 DTAB=0 DEND=0 DMID=0
+Graphics/ShippedPackKindsTests.cs ONESPACE=0 I1=0 DESC=5 DTAB=0 DEND=0 DMID=0
+TOTAL FILES=14 ONESPACE=0 I1=0 DESC=91 DTAB=0 DEND=6 DMID=0 FILESOUT=1

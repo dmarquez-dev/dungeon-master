@@ -9,9 +9,8 @@ namespace DungeonMaster.App.Tests.Views;
 ///		Pins that the floor name in <see cref="FloorSidebarItem"/> carries a tooltip holding exactly the text the label shows, so a name the label tail-truncates can still be read in full.
 /// </summary>
 /// <remarks>
-///		The label is pinned to one line, and a name longer than its column is cut off. The tooltip
-///		is the recovery route, so it must hold the full name for a named floor and the same
-///		<c>Floor N</c> placeholder the label shows for an unnamed one, and it must follow a rename.
+///		The label is pinned to one line, and a name longer than its column is cut off.
+///		The tooltip is the recovery route, so it must hold the full name for a named floor and the same <c>Floor N</c> placeholder the label shows for an unnamed one, and it must follow a rename.
 /// </remarks>
 [Collection(MauiHostCollection.Name)]
 public sealed class FloorSidebarItemNameToolTipTests(MauiHostFixture host)

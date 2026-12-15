@@ -13,17 +13,11 @@ namespace DungeonMaster.App.Tests.Views;
 /// </summary>
 /// <remarks>
 ///		<para>
-///		Every test resolves a real page from the running application's container and populates
-///		it through its view model, as <see cref="DungeonDetailPageFloorListTests"/> does, so the
-///		rows asserted on are the ones the templated <c>BindableLayout</c> built and the handlers
-///		reached are the ones the row template wires.
+///		Every test resolves a real page from the running application's container and populates it through its view model, as <see cref="DungeonDetailPageFloorListTests"/> does, so the rows asserted on are the ones the templated <c>BindableLayout</c> built and the handlers reached are the ones the row template wires.
 ///		</para>
 ///		<para>
-///		The handlers are private and are reached by reflection on purpose: they are the names
-///		the card's and the page's XAML wire, so a rename reddens these tests. The page is never
-///		laid out and no event args carry platform arguments, so every <c>GetPosition</c> here
-///		returns <see langword="null"/>; these tests cover the opacity and child-list effects of
-///		the handlers, not where the line is drawn, which only a real drag can show.
+///		The handlers are private and are reached by reflection on purpose: they are the names the card's and the page's XAML wire, so a rename reddens these tests.
+///		The page is never laid out and no event args carry platform arguments, so every <c>GetPosition</c> here returns <see langword="null"/>; these tests cover the opacity and child-list effects of the handlers, not where the line is drawn, which only a real drag can show.
 ///		</para>
 /// </remarks>
 [Collection(MauiHostCollection.Name)]

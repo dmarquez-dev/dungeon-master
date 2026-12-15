@@ -1,0 +1,11 @@
+Views/DrawSessionResultGuardTests.cs ONESPACE=0 I1=0 DESC=4 DTAB=0 DEND=3 DMID=2
+Views/DungeonDetailPageFloorListTests.cs ONESPACE=0 I1=0 DESC=9 DTAB=0 DEND=6 DMID=1
+Views/DungeonDetailPageTeardownTests.cs ONESPACE=0 I1=0 DESC=7 DTAB=0 DEND=4 DMID=0
+Views/FloorDragIndicatorPageTests.cs ONESPACE=0 I1=0 DESC=9 DTAB=0 DEND=7 DMID=1
+Views/FloorReorderCommandArgsTests.cs ONESPACE=0 I1=0 DESC=9 DTAB=0 DEND=7 DMID=4
+Views/FloorReorderDropRoundTripTests.cs ONESPACE=0 I1=0 DESC=11 DTAB=0 DEND=7 DMID=2
+Views/FloorSidebarItemKeyboardFocusTests.cs ONESPACE=0 I1=0 DESC=2 DTAB=0 DEND=1 DMID=0
+Views/FloorSidebarItemNameToolTipTests.cs ONESPACE=0 I1=0 DESC=3 DTAB=0 DEND=2 DMID=1
+Views/FloorSidebarItemSelectionTests.cs ONESPACE=0 I1=0 DESC=2 DTAB=0 DEND=1 DMID=0
+Views/StartSessionButtonTests.cs ONESPACE=0 I1=0 DESC=7 DTAB=0 DEND=5 DMID=2
+TOTAL FILES=10 ONESPACE=0 I1=0 DESC=63 DTAB=0 DEND=43 DMID=13 FILESOUT=10

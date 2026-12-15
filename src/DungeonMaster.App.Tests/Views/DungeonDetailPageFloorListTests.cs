@@ -13,15 +13,11 @@ namespace DungeonMaster.App.Tests.Views;
 /// </summary>
 /// <remarks>
 ///		<para>
-///		Every test resolves a real page from the running application's container, exactly as
-///		<see cref="DungeonDetailPageTeardownTests"/> does, and drives it only through its view
-///		model: <c>FloorList.Populate</c>, an assignment into <c>FloorList.Items</c>, or a write to
-///		<c>Editor</c>. The rows are then read back off <c>FloorListContainer</c>, so what is
-///		asserted is what the templated <c>BindableLayout</c> built, not what the page meant to build.
+///		Every test resolves a real page from the running application's container, exactly as <see cref="DungeonDetailPageTeardownTests"/> does, and drives it only through its view model: <c>FloorList.Populate</c>, an assignment into <c>FloorList.Items</c>, or a write to <c>Editor</c>.
+///		The rows are then read back off <c>FloorListContainer</c>, so what is asserted is what the templated <c>BindableLayout</c> built, not what the page meant to build.
 ///		</para>
 ///		<para>
-///		No query is dispatched: <c>Populate</c> is a pure translation, and the chevron tests reach
-///		only the page's selection handler, which reads <c>FloorList.Items</c> and dispatches nothing.
+///		No query is dispatched: <c>Populate</c> is a pure translation, and the chevron tests reach only the page's selection handler, which reads <c>FloorList.Items</c> and dispatches nothing.
 ///		</para>
 /// </remarks>
 [Collection(MauiHostCollection.Name)]
@@ -82,8 +78,7 @@ public sealed class DungeonDetailPageFloorListTests(MauiHostFixture host)
 	///		Replacing the floor at index 1 touches only that row: rows 0 and 2 are the same instances as before, and row 1 is a row bound to the replacement.
 	/// </summary>
 	/// <remarks>
-	///		Whether row 1 is a new instance or the old one re-bound is the framework's choice and is
-	///		deliberately not asserted; what UI-016 asks for is that the OTHER rows survive.
+	///		Whether row 1 is a new instance or the old one re-bound is the framework's choice and is deliberately not asserted; what UI-016 asks for is that the OTHER rows survive.
 	/// </remarks>
 	[Fact]
 	public void ReplacingOneFloor_LeavesEveryOtherRowInstanceAndBindsThatRowToTheReplacement()

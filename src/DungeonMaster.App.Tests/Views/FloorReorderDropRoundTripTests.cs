@@ -11,21 +11,16 @@ namespace DungeonMaster.App.Tests.Views;
 /// </summary>
 /// <remarks>
 ///		<para>
-///		What this can and cannot reach, stated so no later reader mistakes its scope. It covers
-///		everything from <c>OnDragStarting</c> writing the data package to <c>OnDrop</c> deciding.
-///		It does NOT cover whether Windows delivers <c>DragOver</c> and <c>Drop</c> to the
-///		application at all: that is decided inside WinUI and MAUI's
-///		<c>GesturePlatformManager.Windows.cs</c>, needs a real pointer-driven drag session, and is
-///		verified by the human observation this session's T1 protocol describes.
+///		What this can and cannot reach, stated so no later reader mistakes its scope.
+///		It covers everything from <c>OnDragStarting</c> writing the data package to <c>OnDrop</c> deciding.
+///		It does NOT cover whether Windows delivers <c>DragOver</c> and <c>Drop</c> to the application at all: that is decided inside WinUI and MAUI's <c>GesturePlatformManager.Windows.cs</c>, needs a real pointer-driven drag session, and is verified by the human observation this session's T1 protocol describes.
 ///		</para>
 ///		<para>
-///		A host is required: nothing deriving from <c>Microsoft.Maui.Controls.Element</c> constructs
-///		off the host's STA thread, and <c>FloorSidebarItem</c> is a <c>ContentView</c>.
+///		A host is required: nothing deriving from <c>Microsoft.Maui.Controls.Element</c> constructs off the host's STA thread, and <c>FloorSidebarItem</c> is a <c>ContentView</c>.
 ///		</para>
 ///		<para>
-///		The two handlers are private and are reached by reflection on purpose. They are the XAML's
-///		own <c>DragStarting</c> and <c>Drop</c> handler names (contract C1 section 3 freezes those
-///		names), so a rename reddens this test, which is the coupling wanted here.
+///		The two handlers are private and are reached by reflection on purpose.
+///		They are the XAML's own <c>DragStarting</c> and <c>Drop</c> handler names (contract C1 section 3 freezes those names), so a rename reddens this test, which is the coupling wanted here.
 ///		</para>
 /// </remarks>
 [Collection(MauiHostCollection.Name)]

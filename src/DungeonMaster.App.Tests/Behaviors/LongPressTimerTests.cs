@@ -9,14 +9,12 @@ namespace DungeonMaster.App.Tests.Behaviors;
 /// </summary>
 /// <remarks>
 ///		<para>
-///		These facts are host-free and clock-free. <see cref="FakeLongPressTimer.Tick"/> is the only
-///		thing that makes a delay elapse, so a fact that passes did so because the timer behaved, not
-///		because a wall-clock wait happened to be long enough.
+///		These facts are host-free and clock-free.
+///		<see cref="FakeLongPressTimer.Tick"/> is the only thing that makes a delay elapse, so a fact that passes did so because the timer behaved, not because a wall-clock wait happened to be long enough.
 ///		</para>
 ///		<para>
-///		Nothing here demonstrates the memory-visibility race UIKIT-017 describes, and no test can:
-///		that record says the misfire was never observed, and a reordering cannot be forced. What is
-///		demonstrated is the behaviour of the shape that leaves no cross-thread read to reorder.
+///		Nothing here demonstrates the memory-visibility race UIKIT-017 describes, and no test can: that record says the misfire was never observed, and a reordering cannot be forced.
+///		What is demonstrated is the behaviour of the shape that leaves no cross-thread read to reorder.
 ///		</para>
 /// </remarks>
 public sealed class LongPressTimerTests
@@ -156,19 +154,15 @@ public sealed class LongPressTimerTests
 /// </summary>
 /// <remarks>
 ///		<para>
-///		This is what replaces the <c>System.Timers.Timer</c> plus
-///		<c>MainThread.BeginInvokeOnMainThread</c> shape UIKIT-017 / MASTER-062 records. The old shape
-///		read the pressed flag on a thread-pool thread; this one has no cross-thread read left.
+///		This is what replaces the <c>System.Timers.Timer</c> plus <c>MainThread.BeginInvokeOnMainThread</c> shape UIKIT-017 / MASTER-062 records.
+///		The old shape read the pressed flag on a thread-pool thread; this one has no cross-thread read left.
 ///		</para>
 ///		<para>
-///		It does not, and cannot, demonstrate the memory-visibility race itself. UIKIT-017 records
-///		that the misfire was never observed, and spike-host-report.md section 4 places the race at
-///		tier 3, meaning no test can force a reordering.
+///		It does not, and cannot, demonstrate the memory-visibility race itself.
+///		UIKIT-017 records that the misfire was never observed, and spike-host-report.md section 4 places the race at tier 3, meaning no test can force a reordering.
 ///		</para>
 ///		<para>
-///		A host is required: an <c>IDispatcher</c> comes from a <c>VisualElement</c>, and nothing
-///		deriving from <c>Microsoft.Maui.Controls.Element</c> constructs without a started WinUI
-///		application (spike-host-report.md section 3).
+///		A host is required: an <c>IDispatcher</c> comes from a <c>VisualElement</c>, and nothing deriving from <c>Microsoft.Maui.Controls.Element</c> constructs without a started WinUI application (spike-host-report.md section 3).
 ///		</para>
 /// </remarks>
 [Collection(MauiHostCollection.Name)]

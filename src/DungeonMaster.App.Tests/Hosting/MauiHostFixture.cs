@@ -12,37 +12,30 @@ namespace DungeonMaster.App.Tests.Hosting;
 /// </summary>
 /// <remarks>
 ///		<para>
-///			Three things are required and each was measured necessary by removing it and watching
-///			the host die (spike-host-report.md, sections 2b and 2d):
+///		Three things are required and each was measured necessary by removing it and watching the host die (spike-host-report.md, sections 2b and 2d):
 ///		</para>
 ///		<list type="number">
 ///			<item>
 ///				<description>
-///					<c>&lt;WindowsAppSdkBootstrapInitialize&gt;true&lt;/WindowsAppSdkBootstrapInitialize&gt;</c>
-///					in DungeonMaster.App.Tests.csproj, without which the Windows App SDK runtime is
-///					never loaded into testhost.exe.
+///		<c>&lt;WindowsAppSdkBootstrapInitialize&gt;true&lt;/WindowsAppSdkBootstrapInitialize&gt;</c> in DungeonMaster.App.Tests.csproj, without which the Windows App SDK runtime is never loaded into testhost.exe.
 ///				</description>
 ///			</item>
 ///			<item>
 ///				<description>
-///					A <c>testhost.pri</c> beside testhost.exe, copied from DungeonMaster.App.pri by
-///					the <c>CopyAppPriForTestHost</c> target in that same csproj. WinUI resolves the
-///					application PRI by the process executable name.
+///		A <c>testhost.pri</c> beside testhost.exe, copied from DungeonMaster.App.pri by the <c>CopyAppPriForTestHost</c> target in that same csproj.
+///		WinUI resolves the application PRI by the process executable name.
 ///				</description>
 ///			</item>
 ///			<item>
 ///				<description>
-///					A dedicated background STA thread. The xunit test thread is MTA, and
-///					<c>Microsoft.Maui.Controls.Element</c>'s static constructor fails on it with
-///					<c>RPC_E_WRONG_THREAD</c>.
+///		A dedicated background STA thread.
+///		The xunit test thread is MTA, and <c>Microsoft.Maui.Controls.Element</c>'s static constructor fails on it with <c>RPC_E_WRONG_THREAD</c>.
 ///				</description>
 ///			</item>
 ///		</list>
 ///		<para>
-///			The host runs <c>MauiProgram.CreateMauiApp()</c>, which applies EF migrations. The
-///			constructor points <see cref="MauiProgram.DatabasePathOverride"/> at a fresh file under
-///			<see cref="Path.GetTempPath"/> before the WinUI application starts, so no test run
-///			touches the user's real database.
+///		The host runs <c>MauiProgram.CreateMauiApp()</c>, which applies EF migrations.
+///		The constructor points <see cref="MauiProgram.DatabasePathOverride"/> at a fresh file under <see cref="Path.GetTempPath"/> before the WinUI application starts, so no test run touches the user's real database.
 ///		</para>
 /// </remarks>
 public sealed class MauiHostFixture : IDisposable
@@ -118,32 +111,17 @@ public sealed class MauiHostFixture : IDisposable
 	/// </summary>
 	/// <remarks>
 	///		<para>
-	///			The spike that established this host recipe found that an exception raised on the
-	///			WinUI dispatcher during startup fail-fasted the process, leaving VSTest reporting
-	///			nothing but "Test host process crashed", and that marking it handled was what kept
-	///			the host alive (spike-host-report.md, sections 2c and 5; the exception was never
-	///			identified there).
+	///		The spike that established this host recipe found that an exception raised on the WinUI dispatcher during startup fail-fasted the process, leaving VSTest reporting nothing but "Test host process crashed", and that marking it handled was what kept the host alive (spike-host-report.md, sections 2c and 5; the exception was never identified there).
 	///		</para>
 	///		<para>
-	///			Measured on 2026-09-01 in this configuration: nothing was raised on the dispatcher, so
-	///			this collection was empty after a full run and the <c>args.Handled = true</c> mask
-	///			was never exercised in that run. That is why removing the mask then left all four
-	///			host tests passing. The mask is load-bearing once an exception reaches the
-	///			<c>UnhandledException</c> handler: measured on 2026-12-01, with
-	///			<c>args.Handled = true</c> removed, the raise in
-	///			<see cref="HandledExceptionsRecorderTests.AThrowingDispatcherTimerTickIsRecordedAsHandledAndTheHostStillServesInvoke"/>
-	///			crashes the test host. An exception raised from a DispatcherQueue-posted callback,
-	///			such as <c>Dispatcher.Dispatch</c> or an <c>async void</c> continuation, fail-fasts the
-	///			process and never reaches the handler at all (spike-parallelism-report.md, Q5, for
-	///			<c>Dispatcher.Dispatch</c>; measured on 2026-12-01 for the <c>async void</c> case).
-	///			That fact is the test that proves the recorder fires, and every exception the mask
-	///			swallows lands here so the mask can never be blanket: a startup regression is
-	///			readable instead of silent.
+	///		Measured on 2026-09-01 in this configuration: nothing was raised on the dispatcher, so this collection was empty after a full run and the <c>args.Handled = true</c> mask was never exercised in that run.
+	///		That is why removing the mask then left all four host tests passing.
+	///		The mask is load-bearing once an exception reaches the <c>UnhandledException</c> handler: measured on 2026-12-01, with <c>args.Handled = true</c> removed, the raise in <see cref="HandledExceptionsRecorderTests.AThrowingDispatcherTimerTickIsRecordedAsHandledAndTheHostStillServesInvoke"/> crashes the test host.
+	///		An exception raised from a DispatcherQueue-posted callback, such as <c>Dispatcher.Dispatch</c> or an <c>async void</c> continuation, fail-fasts the process and never reaches the handler at all (spike-parallelism-report.md, Q5, for <c>Dispatcher.Dispatch</c>; measured on 2026-12-01 for the <c>async void</c> case).
+	///		That fact is the test that proves the recorder fires, and every exception the mask swallows lands here so the mask can never be blanket: a startup regression is readable instead of silent.
 	///		</para>
 	///		<para>
-	///			This member is an addition to section 1 of contracts/maui-host-fixture.md, made under
-	///			that contract's "Startup exception masking" clause, which requires the exposure and
-	///			leaves its shape to this task.
+	///		This member is an addition to section 1 of contracts/maui-host-fixture.md, made under that contract's "Startup exception masking" clause, which requires the exposure and leaves its shape to this task.
 	///		</para>
 	/// </remarks>
 	public IReadOnlyList<Exception> HandledExceptions => [.. _handledExceptions];
@@ -222,9 +200,7 @@ public sealed class MauiHostFixture : IDisposable
 	///		Resolves a service from the running application's DI container.
 	/// </summary>
 	/// <remarks>
-	///		Anything deriving from <c>Microsoft.Maui.Controls.Element</c> must be resolved from
-	///		inside <see cref="Invoke(Action)"/>: this method does not marshal, it only reads the
-	///		container.
+	///		Anything deriving from <c>Microsoft.Maui.Controls.Element</c> must be resolved from inside <see cref="Invoke(Action)"/>: this method does not marshal, it only reads the container.
 	/// </remarks>
 	public TService Resolve<TService>()
 		where TService : notnull

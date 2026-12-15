@@ -1,0 +1,53 @@
+{
+  "id": "20261215-1834-app-tests-description-lines",
+  "name": "app-tests-description-lines",
+  "scope": "standard",
+  "status": "WRAPPED",
+  "brief": "Bring the /// description lines outside <summary> in src/DungeonMaster.App.Tests into dotnet-format section 9 form, words unchanged: every description line on /// plus two tabs, one sentence per line, no sentence across lines. 28 files change (63 hunks, 251 lines to 123, per contract C1's targets); the 29th holds only a kept exception. App.Tests goes from DESC/DMID/DTAB/DEND/files out 305/56/60/191/29 to 179/0/0/8/3, the eight remaining lines being kept exceptions K5-K12 (a quoted sentence end, a colon lead-in, six single-line list items). Three test-engineer tasks edit disjoint folders in parallel without building; a fourth verifies the tip with the fresh solution build, every suite, the App.Tests documentation build and its injected control, and the App.Tests and src censuses. The orchestrator runs the git evidence after the verify task and trims the description-line backlog row to App.UnitTests and DungeonMaster.Tests at Gate 3.",
+  "integration": "pr",
+  "branchType": "docs",
+  "started": "2026-12-15T18:34:10Z",
+  "parent": null,
+  "children": [],
+  "runs": [
+    {
+      "phase": "discuss",
+      "cc": "a3b8da8e-356f-40fc-b91e-066fb8b5a207",
+      "sir": "1.0.62",
+      "started": "2026-12-15T18:34:10Z",
+      "ended": "2026-12-15T18:43:11Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "spec",
+      "cc": "e60c137c-d47d-48f8-bcb7-f38258d96459",
+      "sir": "1.0.62",
+      "started": "2026-12-15T18:49:59Z",
+      "ended": "2026-12-15T19:21:59Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "implement",
+      "cc": "915067b1-8da2-474c-abf5-4c73d773f9d2",
+      "sir": "1.0.62",
+      "started": "2026-12-15T19:24:29Z",
+      "ended": "2026-12-15T19:42:20Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "review",
+      "cc": "a566f4e5-c3ef-4be2-b256-797ea27c0f5b",
+      "sir": "1.0.62",
+      "started": "2026-12-15T19:53:29Z",
+      "ended": "2026-12-15T20:15:18Z",
+      "outcome": "complete"
+    }
+  ],
+  "metrics": {
+    "userInteractions": 3,
+    "escalationsRaised": 0,
+    "reviewRounds": 0
+  },
+  "pushed": true,
+  "ended": "2026-12-15T20:15:18Z"
+}

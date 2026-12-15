@@ -12,8 +12,7 @@ namespace DungeonMaster.App.Tests.Views;
 ///		Pins that <see cref="FloorSidebarItem"/> asks to be selected and never decides its own expanded state (MASTER-098 / UIKIT-011): the card tap and the chevron each raise <c>SelectRequested</c> once and write nothing to <c>IsExpanded</c>, so a binding on <c>IsExpanded</c> stays the only thing that drives it.
 /// </summary>
 /// <remarks>
-///		The two handlers are private and are reached by reflection, the route
-///		<see cref="FloorReorderCommandArgsTests"/> uses for <c>OnDrop</c>.
+///		The two handlers are private and are reached by reflection, the route <see cref="FloorReorderCommandArgsTests"/> uses for <c>OnDrop</c>.
 /// </remarks>
 [Collection(MauiHostCollection.Name)]
 public sealed class FloorSidebarItemSelectionTests(MauiHostFixture host)

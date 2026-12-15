@@ -7,10 +7,9 @@ namespace DungeonMaster.App.Tests.Graphics;
 ///		An <see cref="IImage"/> that does nothing but count the times it was disposed.
 /// </summary>
 /// <remarks>
-///		A real <c>PlatformImage</c> cannot answer the question these facts ask. It exposes no
-///		"was I disposed" signal, and it cannot even be decoded outside a MAUI host — Win2D throws a
-///		bare <c>COMException</c>. Handing this in through the drawable's image-factory seam is what
-///		makes the cached-handle lifetime (UIKIT-001 / MASTER-013, MASTER-160) observable at all.
+///		A real <c>PlatformImage</c> cannot answer the question these facts ask.
+///		It exposes no "was I disposed" signal, and it cannot even be decoded outside a MAUI host — Win2D throws a bare <c>COMException</c>.
+///		Handing this in through the drawable's image-factory seam is what makes the cached-handle lifetime (UIKIT-001 / MASTER-013, MASTER-160) observable at all.
 /// </remarks>
 internal sealed class RecordingImage : IImage
 {

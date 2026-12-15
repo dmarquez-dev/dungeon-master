@@ -6,11 +6,8 @@ namespace DungeonMaster.App.Tests.Graphics;
 ///		Pins the area dimming rule that MASTER-035 collapsed from two loops into one.
 /// </summary>
 /// <remarks>
-///		<c>DrawAreasViewMode</c> and <c>DrawAreasEditMode</c> were byte-identical apart from their
-///		alpha expression, and the collapsed loop must agree with BOTH on every combination of
-///		<c>HoveredAreaId</c> and <c>ActiveAreaId</c> being null or set. There are four such
-///		combinations and there is one fact per combination, because a collapse that got one of them
-///		wrong is a rendering change no build or type check would catch.
+///		<c>DrawAreasViewMode</c> and <c>DrawAreasEditMode</c> were byte-identical apart from their alpha expression, and the collapsed loop must agree with BOTH on every combination of <c>HoveredAreaId</c> and <c>ActiveAreaId</c> being null or set.
+///		There are four such combinations and there is one fact per combination, because a collapse that got one of them wrong is a rendering change no build or type check would catch.
 /// </remarks>
 public class FloorMapDrawableAreaAlphaTests
 {

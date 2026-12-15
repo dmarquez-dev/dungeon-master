@@ -9,14 +9,11 @@ namespace DungeonMaster.App.Tests.Behaviors;
 /// </summary>
 /// <remarks>
 ///		<para>
-///		The evidence is the view's own <c>GestureRecognizers</c> collection after a real attach and a
-///		real detach, not an assertion over source text. The unfixed behavior left 2 recognizers after
-///		attach and 1 after detach (spike-host-report.md section 2c, probe P22 A); 1 is the leak and 0
-///		is the fix.
+///		The evidence is the view's own <c>GestureRecognizers</c> collection after a real attach and a real detach, not an assertion over source text.
+///		The unfixed behavior left 2 recognizers after attach and 1 after detach (spike-host-report.md section 2c, probe P22 A); 1 is the leak and 0 is the fix.
 ///		</para>
 ///		<para>
-///		A host is required: <c>BoxView</c> derives from <c>Microsoft.Maui.Controls.Element</c> and
-///		does not construct without a started WinUI application (spike-host-report.md section 3).
+///		A host is required: <c>BoxView</c> derives from <c>Microsoft.Maui.Controls.Element</c> and does not construct without a started WinUI application (spike-host-report.md section 3).
 ///		</para>
 /// </remarks>
 [Collection(MauiHostCollection.Name)]
@@ -99,22 +96,16 @@ public sealed class HoverOrLongPressBehaviorTeardownTests(MauiHostFixture host)
 /// </summary>
 /// <remarks>
 ///		<para>
-///		The gesture is driven by casting the attached <c>PanGestureRecognizer</c> to
-///		<c>Microsoft.Maui.Controls.IPanGestureController</c> and calling <c>SendPanStarted</c> /
-///		<c>SendPanCompleted</c>, which is how the platform raises <c>PanUpdated</c>. Nothing here
-///		asserts over source text.
+///		The gesture is driven by casting the attached <c>PanGestureRecognizer</c> to <c>Microsoft.Maui.Controls.IPanGestureController</c> and calling <c>SendPanStarted</c> / <c>SendPanCompleted</c>, which is how the platform raises <c>PanUpdated</c>.
+///		Nothing here asserts over source text.
 ///		</para>
 ///		<para>
-///		Note on the namespace: this task's acceptance criterion names
-///		<c>Microsoft.Maui.Controls.Internals.IPanGestureController</c>. No such type exists in the
-///		MAUI version this solution builds against; the interface is public at
-///		<c>Microsoft.Maui.Controls.IPanGestureController</c>, and that is what is used here.
+///		Note on the namespace: this task's acceptance criterion names <c>Microsoft.Maui.Controls.Internals.IPanGestureController</c>.
+///		No such type exists in the MAUI version this solution builds against; the interface is public at <c>Microsoft.Maui.Controls.IPanGestureController</c>, and that is what is used here.
 ///		</para>
 ///		<para>
-///		Nothing in this class demonstrates the memory-visibility race UIKIT-017 describes, and no
-///		test can - that record says the misfire was never observed. What these facts show is that the
-///		timer tick arrives on the thread that started it, so there is no cross-thread read of the
-///		pressed flag left to reorder.
+///		Nothing in this class demonstrates the memory-visibility race UIKIT-017 describes, and no test can - that record says the misfire was never observed.
+///		What these facts show is that the timer tick arrives on the thread that started it, so there is no cross-thread read of the pressed flag left to reorder.
 ///		</para>
 /// </remarks>
 [Collection(MauiHostCollection.Name)]

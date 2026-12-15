@@ -9,19 +9,15 @@ namespace DungeonMaster.App.Tests.Graphics;
 /// </summary>
 /// <remarks>
 ///		<para>
-///		The literal stays a literal and is not derived from the manifest: the disposal facts need a
-///		fixed list they can name, and this fact is what keeps that list honest.
+///		The literal stays a literal and is not derived from the manifest: the disposal facts need a fixed list they can name, and this fact is what keeps that list honest.
 ///		</para>
 ///		<para>
-///		The manifest is read from the test build's output, where the App's <c>Resources/Raw</c>
-///		assets are copied, and deserialised into the App's own <c>PackManifest</c> record, the type
-///		<see cref="ObjectPackRegistry.LoadPackAsync"/> deserialises it into. That record is
-///		<c>internal</c>; the App assembly grants <c>InternalsVisibleTo("DungeonMaster.App.Tests")</c>.
+///		The manifest is read from the test build's output, where the App's <c>Resources/Raw</c> assets are copied, and deserialised into the App's own <c>PackManifest</c> record, the type <see cref="ObjectPackRegistry.LoadPackAsync"/> deserialises it into.
+///		That record is <c>internal</c>; the App assembly grants <c>InternalsVisibleTo("DungeonMaster.App.Tests")</c>.
 ///		</para>
 ///		<para>
-///		This fact only reads the static list. It never opens a catalogue scope and never touches the
-///		process-wide catalogue, so it shares no state with the disposal facts and can run beside
-///		them.
+///		This fact only reads the static list.
+///		It never opens a catalogue scope and never touches the process-wide catalogue, so it shares no state with the disposal facts and can run beside them.
 ///		</para>
 /// </remarks>
 public sealed class ShippedPackKindsTests

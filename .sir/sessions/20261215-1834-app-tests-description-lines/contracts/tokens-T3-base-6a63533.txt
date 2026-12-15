@@ -1,0 +1,11 @@
+Views/DrawSessionResultGuardTests.cs DOCN=143 DOCT=06fcdfd82d30998c
+Views/DungeonDetailPageFloorListTests.cs DOCN=358 DOCT=5eb2eeec56f6bc17
+Views/DungeonDetailPageTeardownTests.cs DOCN=165 DOCT=50e407d9da446ef9
+Views/FloorDragIndicatorPageTests.cs DOCN=297 DOCT=d5515e54c79e67f3
+Views/FloorReorderCommandArgsTests.cs DOCN=204 DOCT=0cd06d6605a90c49
+Views/FloorReorderDropRoundTripTests.cs DOCN=296 DOCT=ce3c88bc52efbd1c
+Views/FloorSidebarItemKeyboardFocusTests.cs DOCN=88 DOCT=45f8dbf746234079
+Views/FloorSidebarItemNameToolTipTests.cs DOCN=120 DOCT=3c131d0ae0677e51
+Views/FloorSidebarItemSelectionTests.cs DOCN=114 DOCT=a3472a06e1531365
+Views/StartSessionButtonTests.cs DOCN=266 DOCT=438d31015c0be767
+TOTAL FILES=10 DOCN=2051

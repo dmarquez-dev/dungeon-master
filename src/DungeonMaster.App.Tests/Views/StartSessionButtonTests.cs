@@ -12,15 +12,12 @@ namespace DungeonMaster.App.Tests.Views;
 /// </summary>
 /// <remarks>
 ///		<para>
-///		The evidence is the real button's <c>IsEnabled</c> and <c>Opacity</c> after its binding
-///		context resolves, on a page resolved from the running application's container - not an
-///		assertion over source text. A host is required because both pages, and the list page's item
-///		template content, derive from <c>Microsoft.Maui.Controls.Element</c>.
+///		The evidence is the real button's <c>IsEnabled</c> and <c>Opacity</c> after its binding context resolves, on a page resolved from the running application's container - not an assertion over source text.
+///		A host is required because both pages, and the list page's item template content, derive from <c>Microsoft.Maui.Controls.Element</c>.
 ///		</para>
 ///		<para>
-///		The zero-floor facts are controls: the button was already disabled there before A3, so they
-///		pass with or without the fix. They exist to show a floored failure is about the floor count,
-///		not about a binding context that never resolved.
+///		The zero-floor facts are controls: the button was already disabled there before A3, so they pass with or without the fix.
+///		They exist to show a floored failure is about the floor count, not about a binding context that never resolved.
 ///		</para>
 /// </remarks>
 [Collection(MauiHostCollection.Name)]

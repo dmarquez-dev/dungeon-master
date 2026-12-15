@@ -11,20 +11,15 @@ namespace DungeonMaster.App.Tests.Graphics;
 /// </summary>
 /// <remarks>
 ///		<para>
-///		UIKIT-001 / MASTER-013's drawable half: the drawable decoded <c>IImage</c> handles and had no
-///		way to release them, so nothing did when the owning page was torn down. MASTER-160: a stream
-///		that threw when it was closed, after a successful decode, left the load's catch storing
-///		<c>null</c> over a live handle.
+///		UIKIT-001 / MASTER-013's drawable half: the drawable decoded <c>IImage</c> handles and had no way to release them, so nothing did when the owning page was torn down.
+///		MASTER-160: a stream that threw when it was closed, after a successful decode, left the load's catch storing <c>null</c> over a live handle.
 ///		</para>
 ///		<para>
-///		Every fact here runs the real load path. The two platform calls it used to make inline —
-///		<c>FileSystem.OpenAppPackageFileAsync</c> and <c>PlatformImage.FromStream</c> — are now the
-///		defaults behind two constructor seams, and a <see cref="FakeAssetSource"/> is passed in
-///		instead, so what is exercised is the same code the app runs.
+///		Every fact here runs the real load path.
+///		The two platform calls it used to make inline — <c>FileSystem.OpenAppPackageFileAsync</c> and <c>PlatformImage.FromStream</c> — are now the defaults behind two constructor seams, and a <see cref="FakeAssetSource"/> is passed in instead, so what is exercised is the same code the app runs.
 ///		</para>
 ///		<para>
-///		All of them live in ONE class deliberately: they arrange <c>ObjectAssetCatalogue</c>, which
-///		is process-wide, and xunit runs the facts of one class one at a time.
+///		All of them live in ONE class deliberately: they arrange <c>ObjectAssetCatalogue</c>, which is process-wide, and xunit runs the facts of one class one at a time.
 ///		</para>
 /// </remarks>
 public class FloorMapDrawableDisposalTests

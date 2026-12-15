@@ -8,10 +8,9 @@ namespace DungeonMaster.App.Tests.Views;
 ///		The guard derives from nothing and touches no MAUI type, so it runs without an application host, as <see cref="Converters.NotNullConverterTests"/> already does (MASTER-179).
 /// </summary>
 /// <remarks>
-///		<c>ParamName</c> is deliberately not asserted anywhere below. <c>CA2208</c> is an error in
-///		this solution, so a wrong parameter name fails the build rather than reddening a test, and
-///		asserting it would look like cover it is not. The <c>ActualValue</c> and <c>Message</c>
-///		halves are what these tests actually protect.
+///		<c>ParamName</c> is deliberately not asserted anywhere below.
+///		<c>CA2208</c> is an error in this solution, so a wrong parameter name fails the build rather than reddening a test, and asserting it would look like cover it is not.
+///		The <c>ActualValue</c> and <c>Message</c> halves are what these tests actually protect.
 /// </remarks>
 public class DrawSessionResultGuardTests
 {

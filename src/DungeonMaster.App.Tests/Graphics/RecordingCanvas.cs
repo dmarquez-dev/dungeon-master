@@ -7,11 +7,8 @@ namespace DungeonMaster.App.Tests.Graphics;
 ///		A no-op <see cref="ICanvas"/> that records only what the map facts assert about, and that can be told to record nothing at all.
 /// </summary>
 /// <remarks>
-///		It is hand-written rather than substituted because
-///		<c>FloorMapDrawableAllocationTests</c> measures the bytes a frame allocates: a mocking
-///		framework records every call it receives, and those allocations would swamp the drawable's
-///		own by orders of magnitude. With <see cref="Recording"/> false this type allocates nothing
-///		per call, so the measured bytes are the drawable's alone.
+///		It is hand-written rather than substituted because <c>FloorMapDrawableAllocationTests</c> measures the bytes a frame allocates: a mocking framework records every call it receives, and those allocations would swamp the drawable's own by orders of magnitude.
+///		With <see cref="Recording"/> false this type allocates nothing per call, so the measured bytes are the drawable's alone.
 /// </remarks>
 internal sealed class RecordingCanvas : ICanvas
 {
