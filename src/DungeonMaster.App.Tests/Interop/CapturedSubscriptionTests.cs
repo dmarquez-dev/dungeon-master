@@ -7,11 +7,9 @@ namespace DungeonMaster.App.Tests.Interop;
 /// </summary>
 /// <remarks>
 ///		<para>
-///		Host-free on purpose. The real target is a native WinUI <c>FrameworkElement</c> reached
-///		through <c>MapCanvas.Handler.PlatformView</c>, and spike-host-report.md section 5 records
-///		that whether a <c>GraphicsView</c> acquires a real handler under the test host was never
-///		settled - so no test here asserts anything about that. What is asserted is the seam the page
-///		now goes through, exercised with a target that records the calls made on it.
+///		Host-free on purpose.
+///		The real target is a native WinUI <c>FrameworkElement</c> reached through <c>MapCanvas.Handler.PlatformView</c>, and spike-host-report.md section 5 records that whether a <c>GraphicsView</c> acquires a real handler under the test host was never settled - so no test here asserts anything about that.
+///		What is asserted is the seam the page now goes through, exercised with a target that records the calls made on it.
 ///		</para>
 /// </remarks>
 public sealed class CapturedSubscriptionTests
