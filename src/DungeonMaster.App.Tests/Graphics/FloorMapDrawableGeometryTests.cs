@@ -8,12 +8,8 @@ namespace DungeonMaster.App.Tests.Graphics;
 ///		Pins the pixel positions the map paints an offset area at.
 /// </summary>
 /// <remarks>
-///		MASTER-097 removed the per-segment and per-control-point <c>TilePoint</c> allocations by
-///		folding the tile offset into the pixel conversion instead of building a shifted
-///		<see cref="TilePoint"/> and handing it to
-///		<see cref="TileCoordinateHelper.ToPixel"/>. That is an arithmetic rewrite on the rendering
-///		path, so it is checked against the helper it replaced rather than against numbers typed by
-///		hand.
+///		MASTER-097 removed the per-segment and per-control-point <c>TilePoint</c> allocations by folding the tile offset into the pixel conversion instead of building a shifted <see cref="TilePoint"/> and handing it to <see cref="TileCoordinateHelper.ToPixel"/>.
+///		That is an arithmetic rewrite on the rendering path, so it is checked against the helper it replaced rather than against numbers typed by hand.
 /// </remarks>
 public class FloorMapDrawableGeometryTests
 {

@@ -7,11 +7,8 @@ namespace DungeonMaster.App.Tests.Behaviors;
 /// </summary>
 /// <remarks>
 ///		<para>
-///		These tests do NOT demonstrate the memory-visibility race UIKIT-017 / MASTER-062 describes,
-///		and no test can: that record says the misfire was never observed, and spike-host-report.md
-///		section 4 places forcing a reordering out of reach. What they demonstrate is the behaviour
-///		that survives the fix - a released press raises nothing, and the tick arrives on the thread
-///		that started it, so there is no cross-thread read left.
+///		These tests do NOT demonstrate the memory-visibility race UIKIT-017 / MASTER-062 describes, and no test can: that record says the misfire was never observed, and spike-host-report.md section 4 places forcing a reordering out of reach.
+///		What they demonstrate is the behaviour that survives the fix - a released press raises nothing, and the tick arrives on the thread that started it, so there is no cross-thread read left.
 ///		</para>
 /// </remarks>
 public sealed class CanvasLongPressDetectorTests
@@ -69,11 +66,8 @@ public sealed class CanvasLongPressDetectorTests
 	/// <remarks>
 	///		<para>
 	///		This test exists because the obvious one above cannot fail on its own account.
-	///		<c>TouchEnded</c> both clears the flag and stops the timer, and a stopped
-	///		<c>FakeLongPressTimer</c> ignores <c>Tick</c> - so removing the flag's clear leaves that
-	///		test green and proves nothing about the guard. Re-arming the timer after the release
-	///		isolates the flag, which is the whole of what MASTER-062 is about: a delivered tick must
-	///		not fire a press the user already let go.
+	///		<c>TouchEnded</c> both clears the flag and stops the timer, and a stopped <c>FakeLongPressTimer</c> ignores <c>Tick</c> - so removing the flag's clear leaves that test green and proves nothing about the guard.
+	///		Re-arming the timer after the release isolates the flag, which is the whole of what MASTER-062 is about: a delivered tick must not fire a press the user already let go.
 	///		</para>
 	/// </remarks>
 	[Fact]

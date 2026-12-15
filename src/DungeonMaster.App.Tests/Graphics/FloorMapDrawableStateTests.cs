@@ -8,11 +8,8 @@ namespace DungeonMaster.App.Tests.Graphics;
 ///		Pins the mutation seam MASTER-059 put in place of the four public collections.
 /// </summary>
 /// <remarks>
-///		UIKIT-008's concrete complaint was that the drawable could not observe its own state: the
-///		page mutated a handed-out <c>List</c> or <c>Dictionary</c> and had to remember to call
-///		<c>Invalidate()</c> afterwards. Every mutating member now raises
-///		<c>RedrawRequested</c>, so a forgotten invalidation is no longer possible; these facts are
-///		what would notice one of them losing the notification again.
+///		UIKIT-008's concrete complaint was that the drawable could not observe its own state: the page mutated a handed-out <c>List</c> or <c>Dictionary</c> and had to remember to call <c>Invalidate()</c> afterwards.
+///		Every mutating member now raises <c>RedrawRequested</c>, so a forgotten invalidation is no longer possible; these facts are what would notice one of them losing the notification again.
 /// </remarks>
 public class FloorMapDrawableStateTests
 {

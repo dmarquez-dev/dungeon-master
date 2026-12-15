@@ -8,11 +8,9 @@ namespace DungeonMaster.App.Tests.Graphics;
 ///		Stands in for the app package that <c>FloorMapDrawable</c> loads object images from: it opens the streams and decodes them, and it can be told to fail either half for one named kind.
 /// </summary>
 /// <remarks>
-///		This is the test side of the drawable's two load seams. The real ones —
-///		<c>FileSystem.OpenAppPackageFileAsync</c> and <c>PlatformImage.FromStream</c> — need a MAUI
-///		host and yield a handle whose release cannot be observed, so neither the teardown release
-///		(UIKIT-001 / MASTER-013) nor the overwrite-without-release (MASTER-160) is checkable through
-///		them. Every image it hands out is a <see cref="RecordingImage"/>.
+///		This is the test side of the drawable's two load seams.
+///		The real ones — <c>FileSystem.OpenAppPackageFileAsync</c> and <c>PlatformImage.FromStream</c> — need a MAUI host and yield a handle whose release cannot be observed, so neither the teardown release (UIKIT-001 / MASTER-013) nor the overwrite-without-release (MASTER-160) is checkable through them.
+///		Every image it hands out is a <see cref="RecordingImage"/>.
 /// </remarks>
 internal sealed class FakeAssetSource
 {
@@ -80,8 +78,7 @@ internal sealed class FakeAssetSource
 	///		A stream that knows which asset it is, and that can be told to throw when it is closed.
 	/// </summary>
 	/// <remarks>
-	///		A stream throwing from <c>Dispose</c> after handing out a decoded image is exactly the
-	///		MASTER-160 window: the load's catch then had to store <c>null</c> over a live handle.
+	///		A stream throwing from <c>Dispose</c> after handing out a decoded image is exactly the MASTER-160 window: the load's catch then had to store <c>null</c> over a live handle.
 	/// </remarks>
 	private sealed class LabelledStream(string path, bool throwOnDispose) : MemoryStream
 	{
@@ -102,19 +99,13 @@ internal sealed class FakeAssetSource
 /// </summary>
 /// <remarks>
 ///		<para>
-///		The catalogue is a static that only <c>ObjectPaletteView</c> fills, through an
-///		<c>internal</c> setter, after loading a pack under a MAUI host. Outside a host it is EMPTY,
-///		so <c>PreloadObjectImagesAsync</c> would iterate nothing and every disposal fact would pass
-///		vacuously. Calling the setter is what makes the load path reachable at all from a host-free
-///		fact; it arranges state and asserts nothing, so it is not the assertion-over-source evidence
-///		class this session exists to replace. The setter is reachable because the App assembly grants
-///		<c>InternalsVisibleTo("DungeonMaster.App.Tests")</c>, as the three other projects already do
-///		for <c>DungeonMaster.Tests</c>.
+///		The catalogue is a static that only <c>ObjectPaletteView</c> fills, through an <c>internal</c> setter, after loading a pack under a MAUI host.
+///		Outside a host it is EMPTY, so <c>PreloadObjectImagesAsync</c> would iterate nothing and every disposal fact would pass vacuously.
+///		Calling the setter is what makes the load path reachable at all from a host-free fact; it arranges state and asserts nothing, so it is not the assertion-over-source evidence class this session exists to replace.
+///		The setter is reachable because the App assembly grants <c>InternalsVisibleTo("DungeonMaster.App.Tests")</c>, as the three other projects already do for <c>DungeonMaster.Tests</c>.
 ///		</para>
 ///		<para>
-///		The catalogue is process-wide state, so every fact that uses this scope must live in ONE
-///		test class: xunit runs the facts of one class one at a time, and of different classes
-///		concurrently.
+///		The catalogue is process-wide state, so every fact that uses this scope must live in ONE test class: xunit runs the facts of one class one at a time, and of different classes concurrently.
 ///		</para>
 /// </remarks>
 internal sealed class ObjectCatalogueScope : IDisposable
@@ -128,11 +119,8 @@ internal sealed class ObjectCatalogueScope : IDisposable
 	///		The kinds the shipped pack declares, which is what the catalogue holds in the running app.
 	/// </summary>
 	/// <remarks>
-	///		Counted from <c>src/DungeonMaster.App/Resources/Raw/packs/2_Minute_Tabletop/pack.json</c>,
-	///		the one pack <c>ObjectPackRegistry.AvailablePacks</c> declares, and every one of its
-	///		entries parses to an <see cref="ObjectKind"/>, so the catalogue holds one path per kind
-	///		below. This is NOT the 37 members of the <see cref="ObjectKind"/> enum: the enum is the
-	///		ceiling, the pack is what actually loads.
+	///		Counted from <c>src/DungeonMaster.App/Resources/Raw/packs/2_Minute_Tabletop/pack.json</c>, the one pack <c>ObjectPackRegistry.AvailablePacks</c> declares, and every one of its entries parses to an <see cref="ObjectKind"/>, so the catalogue holds one path per kind below.
+	///		This is NOT the 37 members of the <see cref="ObjectKind"/> enum: the enum is the ceiling, the pack is what actually loads.
 	/// </remarks>
 	public static IReadOnlyList<ObjectKind> ShippedPackKinds { get; } =
 	[

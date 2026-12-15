@@ -7,8 +7,7 @@ namespace DungeonMaster.App.Tests.Behaviors;
 ///		Nothing here sleeps or waits: a test calls <see cref="Tick"/> to make the delay elapse, on the calling thread.
 /// </summary>
 /// <remarks>
-///		Frozen in contracts/long-press-timer.md section 3 and shared by the consumers of the
-///		abstraction, so their tests need neither a wall clock nor an application host.
+///		Frozen in contracts/long-press-timer.md section 3 and shared by the consumers of the abstraction, so their tests need neither a wall clock nor an application host.
 /// </remarks>
 public sealed class FakeLongPressTimer : ILongPressTimer
 {

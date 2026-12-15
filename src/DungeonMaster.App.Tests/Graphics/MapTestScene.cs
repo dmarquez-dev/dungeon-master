@@ -10,11 +10,8 @@ namespace DungeonMaster.App.Tests.Graphics;
 ///		Builds the floors and the palette the <see cref="FloorMapDrawable"/> facts draw.
 /// </summary>
 /// <remarks>
-///		The palette is a FIXED set of colours rather than the live theme, because
-///		<c>DmTheme</c> reads <c>Application.Current.Resources</c> and this project runs outside a
-///		MAUI host — constructing a <c>Microsoft.Maui.Controls.Application</c> here throws a
-///		<c>COMException</c> out of the WinUI <c>FocusManager</c>. Supplying the palette through the
-///		drawable's constructor is what makes <c>Draw</c> reachable at all from a test.
+///		The palette is a FIXED set of colours rather than the live theme, because <c>DmTheme</c> reads <c>Application.Current.Resources</c> and this project runs outside a MAUI host — constructing a <c>Microsoft.Maui.Controls.Application</c> here throws a <c>COMException</c> out of the WinUI <c>FocusManager</c>.
+///		Supplying the palette through the drawable's constructor is what makes <c>Draw</c> reachable at all from a test.
 /// </remarks>
 internal static class MapTestScene
 {
