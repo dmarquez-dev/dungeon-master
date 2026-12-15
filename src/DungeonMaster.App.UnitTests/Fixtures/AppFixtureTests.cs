@@ -8,10 +8,8 @@ namespace DungeonMaster.App.UnitTests.Fixtures;
 ///		Establishes each guarantee <see cref="AppFixture"/> makes, so that a consumer's failure can be read as a failure of the consumer rather than of the fixture underneath it.
 /// </summary>
 /// <remarks>
-///		These are not tests of MAUI. They are the fixture's own contract: an application is current,
-///		the merged theme dictionaries are reachable, a key that does not exist reads back as absent
-///		rather than as something, a XAML control constructs with its content and bindable properties
-///		working, and a whole XAML <c>Shell</c> constructs.
+///		These are not tests of MAUI.
+///		They are the fixture's own contract: an application is current, the merged theme dictionaries are reachable, a key that does not exist reads back as absent rather than as something, a XAML control constructs with its content and bindable properties working, and a whole XAML <c>Shell</c> constructs.
 /// </remarks>
 [Collection(AppTestCollection.Name)]
 public class AppFixtureTests
@@ -56,8 +54,7 @@ public class AppFixtureTests
 	///		A token the theme dictionaries do declare is reachable through the fixture.
 	/// </summary>
 	/// <remarks>
-	///		<c>DmStrokeHairline</c> is the specific key whose absence made <c>new DmCard()</c> throw
-	///		<c>XamlParseException</c> before the fixture constructed an application.
+	///		<c>DmStrokeHairline</c> is the specific key whose absence made <c>new DmCard()</c> throw <c>XamlParseException</c> before the fixture constructed an application.
 	/// </remarks>
 	[Fact]
 	public void FindResourceReachesAMergedThemeToken()
@@ -73,8 +70,7 @@ public class AppFixtureTests
 	/// </summary>
 	/// <remarks>
 	///		This is the negative control for <see cref="FindResourceReachesAMergedThemeToken"/>.
-	///		Without it, a lookup that returned something for every key would satisfy that test
-	///		exactly as a populated dictionary does, and the pair could not tell the two apart.
+	///		Without it, a lookup that returned something for every key would satisfy that test exactly as a populated dictionary does, and the pair could not tell the two apart.
 	/// </remarks>
 	[Fact]
 	public void FindResourceReturnsNullForAKeyNothingDeclares()
@@ -111,16 +107,13 @@ public class AppFixtureTests
 	/// </summary>
 	/// <remarks>
 	///		<para>
-	///		<c>AppShell</c> is the app's whole navigation graph and registers a route in its
-	///		constructor. A <c>Shell</c> is also a far heavier inflation than a single control.
+	///		<c>AppShell</c> is the app's whole navigation graph and registers a route in its constructor.
+	///		A <c>Shell</c> is also a far heavier inflation than a single control.
 	///		</para>
 	///		<para>
-	///		Its <c>Items</c> are asserted rather than only its non-nullness. <c>AppShell.xaml</c>
-	///		declares no <c>StaticResource</c> and attaches no dispatcher-dependent behaviour, so a
-	///		bare non-null check here would survive a fixture that supplied neither prerequisite —
-	///		measured: this fact stayed green under both the empty-resources injection and the
-	///		no-dispatcher injection. A populated <c>Items</c> is evidence the generated
-	///		<c>InitializeComponent</c> actually ran, which is the claim the fact is making.
+	///		Its <c>Items</c> are asserted rather than only its non-nullness.
+	///		<c>AppShell.xaml</c> declares no <c>StaticResource</c> and attaches no dispatcher-dependent behaviour, so a bare non-null check here would survive a fixture that supplied neither prerequisite — measured: this fact stayed green under both the empty-resources injection and the no-dispatcher injection.
+	///		A populated <c>Items</c> is evidence the generated <c>InitializeComponent</c> actually ran, which is the claim the fact is making.
 	///		</para>
 	/// </remarks>
 	[Fact]

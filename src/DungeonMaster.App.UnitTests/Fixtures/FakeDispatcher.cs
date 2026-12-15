@@ -7,16 +7,12 @@ namespace DungeonMaster.App.UnitTests.Fixtures;
 /// </summary>
 /// <remarks>
 ///		<para>
-///		This exists for one measured reason. Constructing a XAML control attaches its behaviours,
-///		and <c>HoverOrLongPressBehavior.OnAttachedTo</c> calls
-///		<c>DispatcherExtensions.FindDispatcher</c>, which throws
-///		<c>InvalidOperationException: BindableObject was not instantiated on a thread with a
-///		dispatcher nor does the current application have a dispatcher</c> when neither the
-///		<c>BindableObject</c> nor the ambient <c>DispatcherProvider</c> can supply one.
+///		This exists for one measured reason.
+///		Constructing a XAML control attaches its behaviours, and <c>HoverOrLongPressBehavior.OnAttachedTo</c> calls <c>DispatcherExtensions.FindDispatcher</c>, which throws <c>InvalidOperationException: BindableObject was not instantiated on a thread with a dispatcher nor does the current application have a dispatcher</c> when neither the <c>BindableObject</c> nor the ambient <c>DispatcherProvider</c> can supply one.
 ///		</para>
 ///		<para>
-///		It is not part of the frozen fixture surface and no consumer names its type. It is reached
-///		only through <see cref="AppFixture"/>.
+///		It is not part of the frozen fixture surface and no consumer names its type.
+///		It is reached only through <see cref="AppFixture"/>.
 ///		</para>
 /// </remarks>
 internal sealed class FakeDispatcher : IDispatcher
@@ -55,12 +51,9 @@ internal sealed class FakeDispatcher : IDispatcher
 	///		Always <see langword="false"/> — the work was not scheduled.
 	/// </returns>
 	/// <remarks>
-	///		Running it inline would collapse the delay to zero, which is a different behaviour from
-	///		the one the caller asked for and a worse one to debug than a refusal: a long-press timer
-	///		would fire the instant a control was constructed. <see langword="false"/> is the
-	///		interface's own way of saying the work was not scheduled, so a caller that checks the
-	///		result learns the truth. A test that needs delayed work to run needs a real dispatcher,
-	///		not this fixture.
+	///		Running it inline would collapse the delay to zero, which is a different behaviour from the one the caller asked for and a worse one to debug than a refusal: a long-press timer would fire the instant a control was constructed.
+	///		<see langword="false"/> is the interface's own way of saying the work was not scheduled, so a caller that checks the result learns the truth.
+	///		A test that needs delayed work to run needs a real dispatcher, not this fixture.
 	/// </remarks>
 	public bool DispatchDelayed(TimeSpan delay, Action action)
 	{
@@ -73,9 +66,8 @@ internal sealed class FakeDispatcher : IDispatcher
 ///		A timer that records its configuration and never ticks.
 /// </summary>
 /// <remarks>
-///		<see cref="Tick"/> is never raised. Behaviours that construct a timer during attachment get
-///		a well-formed object; behaviour that depends on a tick ARRIVING is out of reach of this
-///		fixture, and a test needing it needs a real dispatcher.
+///		<see cref="Tick"/> is never raised.
+///		Behaviours that construct a timer during attachment get a well-formed object; behaviour that depends on a tick ARRIVING is out of reach of this fixture, and a test needing it needs a real dispatcher.
 /// </remarks>
 internal sealed class FakeDispatcherTimer : IDispatcherTimer
 {
@@ -111,8 +103,7 @@ internal sealed class FakeDispatcherTimer : IDispatcherTimer
 ///		Hands the same <see cref="FakeDispatcher"/> to every thread that asks.
 /// </summary>
 /// <remarks>
-///		Registered with <c>DispatcherProvider.SetCurrent(...)</c> by <see cref="AppFixture"/>, which
-///		is what makes the ambient lookup in <c>DispatcherExtensions.FindDispatcher</c> succeed.
+///		Registered with <c>DispatcherProvider.SetCurrent(...)</c> by <see cref="AppFixture"/>, which is what makes the ambient lookup in <c>DispatcherExtensions.FindDispatcher</c> succeed.
 /// </remarks>
 internal sealed class FakeDispatcherProvider : IDispatcherProvider
 {
