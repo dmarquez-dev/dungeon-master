@@ -7,18 +7,13 @@ namespace DungeonMaster.App.Controls;
 /// </summary>
 /// <remarks>
 ///		<para>
-///		This existed as two character-identical copies, one in <see cref="AreaSidebarItem"/> and
-///		one in <see cref="FloorSidebarItem"/>. The duplication mattered more than its five lines
-///		suggest: the gold/muted swap is the ONLY sighted cue that a floor or an area has been
-///		written up, and a colour is not a text alternative, so the description has to change with
-///		it or the affordance exists for sighted users alone. Held by copy-paste, that contract
-///		survives exactly until someone edits one copy — and the two copies are in different files,
-///		so nothing would have reported the drift.
+///		This existed as two character-identical copies, one in <see cref="AreaSidebarItem"/> and one in <see cref="FloorSidebarItem"/>.
+///		The duplication mattered more than its five lines suggest: the gold/muted swap is the ONLY sighted cue that a floor or an area has been written up, and a colour is not a text alternative, so the description has to change with it or the affordance exists for sighted users alone.
+///		Held by copy-paste, that contract survives exactly until someone edits one copy — and the two copies are in different files, so nothing would have reported the drift.
 ///		</para>
 ///		<para>
-///		It is one method rather than a base class on purpose. The two controls share this one
-///		rule and nothing else — different DTOs, different layouts, different gestures — and a
-///		shared base would couple everything else about them in order to share five lines.
+///		It is one method rather than a base class on purpose.
+///		The two controls share this one rule and nothing else — different DTOs, different layouts, different gestures — and a shared base would couple everything else about them in order to share five lines.
 ///		</para>
 /// </remarks>
 internal static class NotebookAffordance
@@ -33,8 +28,7 @@ internal static class NotebookAffordance
 	///		Whether the entity has a description or notes authored against it.
 	/// </param>
 	/// <remarks>
-	///		Both halves are applied here rather than in XAML for the same reason: they depend on
-	///		the data, and the XAML values are only the unpopulated defaults.
+	///		Both halves are applied here rather than in XAML for the same reason: they depend on the data, and the XAML values are only the unpopulated defaults.
 	/// </remarks>
 	public static void Apply(Button notebookButton, bool hasContent)
 	{

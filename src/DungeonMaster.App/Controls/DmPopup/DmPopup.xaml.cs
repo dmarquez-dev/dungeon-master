@@ -6,21 +6,17 @@ namespace DungeonMaster.App.Controls;
 ///		A themed popup chrome control that wraps arbitrary body content inside a styled frame with a title header.
 /// </summary>
 /// <remarks>
-///		FORMATTING IS OWNED HERE, not by each popup. Body inset, the gap between body sections and
-///		the gap across a button row are three decisions every popup would otherwise re-make, and
-///		two hosts had already drifted apart on the second of them. A popup author who sets none of
-///		the three gets the shared values.
+///		FORMATTING IS OWNED HERE, not by each popup.
+///		Body inset, the gap between body sections and the gap across a button row are three decisions every popup would otherwise re-make, and two hosts had already drifted apart on the second of them.
+///		A popup author who sets none of the three gets the shared values.
 ///		<para>
-///		<see cref="ContentSpacing"/> is applied to the body only when the body is a stack layout
-///		that has NOT set <c>Spacing</c> itself. An author who does set it keeps it — deliberately,
-///		because silently overriding an attribute that is written in the markup would make the file
-///		lie about what renders. An override is therefore visible in the diff and can be removed to
-///		return the popup to the shared value.
+///		<see cref="ContentSpacing"/> is applied to the body only when the body is a stack layout that has NOT set <c>Spacing</c> itself.
+///		An author who does set it keeps it — deliberately, because silently overriding an attribute that is written in the markup would make the file lie about what renders.
+///		An override is therefore visible in the diff and can be removed to return the popup to the shared value.
 ///		</para>
 ///		<para>
-///		<see cref="ButtonRowSpacing"/> cannot be applied from here: the button row sits at an
-///		arbitrary depth inside content this control does not own. It is offered for the host to
-///		bind, e.g. <c>ColumnSpacing="{Binding ButtonRowSpacing, Source={x:Reference Chrome}}"</c>.
+///		<see cref="ButtonRowSpacing"/> cannot be applied from here: the button row sits at an arbitrary depth inside content this control does not own.
+///		It is offered for the host to bind, e.g. <c>ColumnSpacing="{Binding ButtonRowSpacing, Source={x:Reference Chrome}}"</c>.
 ///		</para>
 /// </remarks>
 public partial class DmPopup : ContentView

@@ -4,8 +4,7 @@ namespace DungeonMaster.App.Controls;
 ///		An <see cref="IShape"/> that draws a bookmark ribbon: a rectangle with an upward triangular notch cut into the centre of its bottom edge.
 /// </summary>
 /// <remarks>
-///		The path is computed from the measured bounds rather than being a fixed
-///		geometry, so a ribbon stretches correctly to whatever width its label needs.
+///		The path is computed from the measured bounds rather than being a fixed geometry, so a ribbon stretches correctly to whatever width its label needs.
 /// </remarks>
 public sealed class BookmarkTabShape : IShape
 {

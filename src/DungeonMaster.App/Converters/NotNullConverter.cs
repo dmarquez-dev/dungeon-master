@@ -26,8 +26,7 @@ public sealed class NotNullConverter : IValueConverter
 	///		The culture to use in the converter.
 	/// </param>
 	/// <returns>
-	///		<see langword="true"/> if <paramref name="value"/> is not null and is not
-	///		<see cref="BindableProperty.UnsetValue"/>; otherwise <see langword="false"/>.
+	///		<see langword="true"/> if <paramref name="value"/> is not null and is not <see cref="BindableProperty.UnsetValue"/>; otherwise <see langword="false"/>.
 	/// </returns>
 	public object Convert(
 		object? value,

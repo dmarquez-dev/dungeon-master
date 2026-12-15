@@ -7,17 +7,13 @@ namespace DungeonMaster.App.Behaviors;
 /// </summary>
 /// <remarks>
 ///		<para>
-///		The delay runs on an <see cref="ILongPressTimer"/>, whose tick arrives on the thread that
-///		started it. That replaces the <c>System.Timers.Timer</c> plus
-///		<c>MainThread.BeginInvokeOnMainThread</c> shape UIKIT-017 / MASTER-062 records: the press
-///		flag is now written and read on one thread.
+///		The delay runs on an <see cref="ILongPressTimer"/>, whose tick arrives on the thread that started it.
+///		That replaces the <c>System.Timers.Timer</c> plus <c>MainThread.BeginInvokeOnMainThread</c> shape UIKIT-017 / MASTER-062 records: the press flag is now written and read on one thread.
 ///		</para>
 ///		<para>
-///		What that does NOT mean: nothing in this type, and no test of it, demonstrates the
-///		memory-visibility race UIKIT-017 describes, and no test can. That record itself says "I have
-///		not observed the misfire and cannot state it as fact", and spike-host-report.md section 4
-///		places the race at tier 3 - no test can force a reordering. The claim here is only that
-///		there is no longer a cross-thread read to reorder.
+///		What that does NOT mean: nothing in this type, and no test of it, demonstrates the memory-visibility race UIKIT-017 describes, and no test can.
+///		That record itself says "I have not observed the misfire and cannot state it as fact", and spike-host-report.md section 4 places the race at tier 3 - no test can force a reordering.
+///		The claim here is only that there is no longer a cross-thread read to reorder.
 ///		</para>
 /// </remarks>
 public sealed class CanvasLongPressDetector : IDisposable
