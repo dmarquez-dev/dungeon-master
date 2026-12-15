@@ -1,0 +1,12 @@
+DatabasePathSelection.cs DOCN=300 DOCT=52565000fe8d5f8c
+MauiProgram.cs DOCN=414 DOCT=3ef43f4bf270c828
+Platforms/MacCatalyst/PlatformCanvasCursor.MacCatalyst.cs DOCN=66 DOCT=9c20cd2c13a2ad58
+Platforms/Windows/App.xaml.cs DOCN=460 DOCT=951fa7b12afa6f0b
+Platforms/Windows/PlatformCanvasCursor.Windows.cs DOCN=99 DOCT=49a454c5d0ba1c61
+Services/Navigation/ShellNavigationService.cs DOCN=67 DOCT=c30b7c4309bee95b
+Services/Platform/CanvasCursorShape.cs DOCN=148 DOCT=f1d6723b9237143b
+Services/Platform/PlatformCanvasCursor.Unsupported.cs DOCN=228 DOCT=c02dc707636b4ef4
+Services/Platform/PlatformPointer.Unsupported.cs DOCN=48 DOCT=3e57373454d21013
+Services/Platform/PlatformPointer.cs DOCN=115 DOCT=a4bf8db492e2400d
+Theme/DmTheme.cs DOCN=1792 DOCT=2328d799eda08fe3
+TOTAL FILES=11 DOCN=3737

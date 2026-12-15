@@ -1,0 +1,14 @@
+Behaviors/CanvasLongPressDetector.cs DOCN=265 DOCT=1f8b49f1ea5cd56a
+Behaviors/DispatcherLongPressTimer.cs DOCN=175 DOCT=689e91cbdde679b4
+Behaviors/HoverOrLongPressBehavior.cs DOCN=290 DOCT=932badeaef66119d
+Controls/BookmarkTabShape.cs DOCN=92 DOCT=ae9b4df059417595
+Controls/DmCard/DmCard.xaml.cs DOCN=252 DOCT=7a6f34adc4a44b9d
+Controls/DmInlineEditor/DmInlineEditor.xaml.cs DOCN=491 DOCT=3a5c074dcc5f2c1a
+Controls/DmPopup/DmPopup.xaml.cs DOCN=396 DOCT=1e7de348f7074413
+Controls/NotebookAffordance.cs DOCN=222 DOCT=7c4ceec371f77465
+Controls/NotebookView/NotebookView.xaml.cs DOCN=774 DOCT=086e2a11fd18558c
+Converters/GuidEqualityConverter.cs DOCN=225 DOCT=28768c5553954d89
+Converters/NotNullConverter.cs DOCN=234 DOCT=fe50f149105ea6cf
+Graphics/FloorMapDrawable.cs DOCN=1480 DOCT=70f3ba967da5f5a9
+Graphics/FloorMapPalette.cs DOCN=265 DOCT=da3251c27f995485
+TOTAL FILES=13 DOCN=5161

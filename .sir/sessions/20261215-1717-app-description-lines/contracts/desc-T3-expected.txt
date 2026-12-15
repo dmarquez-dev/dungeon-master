@@ -1,0 +1,15 @@
+ViewModels/CreateDungeonViewModel.cs ONESPACE=0 I1=0 DESC=3 DTAB=0 DEND=0 DMID=0
+ViewModels/DungeonDetailViewModel.cs ONESPACE=0 I1=0 DESC=20 DTAB=0 DEND=0 DMID=0
+ViewModels/DungeonHeaderViewModel.cs ONESPACE=0 I1=0 DESC=7 DTAB=0 DEND=1 DMID=0
+ViewModels/FloorListViewModel.cs ONESPACE=0 I1=0 DESC=20 DTAB=0 DEND=0 DMID=0
+ViewModels/IDungeonEditingContext.cs ONESPACE=0 I1=0 DESC=17 DTAB=0 DEND=1 DMID=0
+ViewModels/MapCanvasViewModel.cs ONESPACE=0 I1=0 DESC=24 DTAB=0 DEND=0 DMID=0
+ViewModels/UpdatePlacedObjectArgs.cs ONESPACE=0 I1=0 DESC=6 DTAB=0 DEND=0 DMID=0
+Views/CreateDungeonPopup/CreateDungeonPopup.xaml.cs ONESPACE=0 I1=0 DESC=3 DTAB=0 DEND=0 DMID=0
+Views/DungeonDetailPage/DrawSessionResultGuard.cs ONESPACE=0 I1=0 DESC=3 DTAB=0 DEND=0 DMID=0
+Views/DungeonDetailPage/DungeonDetailPage.xaml.cs ONESPACE=0 I1=0 DESC=36 DTAB=0 DEND=0 DMID=0
+Views/DungeonDetailPage/PaletteThumb.cs ONESPACE=0 I1=0 DESC=10 DTAB=0 DEND=0 DMID=0
+Views/DungeonDetailPage/ToolTileView.xaml.cs ONESPACE=0 I1=0 DESC=4 DTAB=0 DEND=0 DMID=0
+Views/DungeonDetailPage/ZoomLevelGuard.cs ONESPACE=0 I1=0 DESC=3 DTAB=0 DEND=0 DMID=0
+Views/DungeonListPage/DungeonListPage.xaml.cs ONESPACE=0 I1=0 DESC=8 DTAB=0 DEND=0 DMID=0
+TOTAL FILES=14 ONESPACE=0 I1=0 DESC=164 DTAB=0 DEND=2 DMID=0 FILESOUT=2

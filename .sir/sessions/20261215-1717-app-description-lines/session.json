@@ -1,0 +1,53 @@
+{
+  "id": "20261215-1717-app-description-lines",
+  "name": "app-description-lines",
+  "scope": "standard",
+  "status": "WRAPPED",
+  "integration": "pr",
+  "branchType": "docs",
+  "started": "2026-12-15T17:17:04Z",
+  "ended": "2026-12-15T18:27:47Z",
+  "brief": "Bring every /// description line outside <summary> in src/DungeonMaster.App into dotnet-format section 9 form, words unchanged: each on a /// plus two-tab line, one sentence per line, no sentence across lines. This is the App slice of backlog row 41 (20261210-2300-app-tests-summary-shape). At base 97dbf47 the project holds 778 description lines, 123 with a mid-line sentence boundary, 9 not on two tabs and 377 not ending in '.', in 38 of its 79 files. Every line moves by line breaks and indentation only; CRLF, BOM state, every non-/// line and the doc words stay byte-identical, proven per file with desc_shape.py, summary_shape.py and doc_tokens.py from earlier sessions' contracts. The 38 files are split into disjoint parallel editing tasks that never build; a final task verifies the tip with the solution build, every test suite, the App documentation build and the src census. Gate 3 trims row 41 to App.Tests, App.UnitTests and DungeonMaster.Tests.",
+  "parent": null,
+  "children": [],
+  "runs": [
+    {
+      "phase": "discuss",
+      "cc": "cbfd98c7-2848-437c-85de-8cfb324bb06a",
+      "sir": "1.0.62",
+      "started": "2026-12-15T17:17:04Z",
+      "ended": "2026-12-15T17:21:47Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "spec",
+      "cc": "6357986b-3bce-449e-b925-ead21c6b94c6",
+      "sir": "1.0.62",
+      "started": "2026-12-15T17:22:47Z",
+      "ended": "2026-12-15T17:55:56Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "implement",
+      "cc": "466cd7b3-b82a-4570-8649-924fc8b7a83c",
+      "sir": "1.0.62",
+      "started": "2026-12-15T17:57:29Z",
+      "ended": "2026-12-15T18:14:45Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "review",
+      "cc": "e732597f-7e3d-4303-9f2b-06e50f8d7be9",
+      "sir": "1.0.62",
+      "started": "2026-12-15T18:16:14Z",
+      "ended": "2026-12-15T18:27:47Z",
+      "outcome": "complete"
+    }
+  ],
+  "metrics": {
+    "userInteractions": 3,
+    "escalationsRaised": 0,
+    "reviewRounds": 0
+  },
+  "pushed": true
+}

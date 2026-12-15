@@ -1,0 +1,30 @@
+Assets/ObjectAssets/ObjectKindInfo.cs:32 END 'up.' | The kind of object to look up.
+Assets/ObjectAssets/ObjectKindInfo.cs:66 END 'up.' | The kind of object to look up.
+Assets/ObjectAssets/ObjectKindInfo.cs:124 END 'up.' | The kind of object to look up.
+Assets/ObjectAssets/ObjectKindInfo.cs:189 END 'up.' | The kind of object to look up.
+Assets/ObjectAssets/PackLoadResult.cs:9 END 'it.' | The pack's display name, as its manifest gives it.
+Behaviors/CanvasLongPressDetector.cs:11 MID 'it.' | started it. That replaces the <c>System.Timers.Timer</c> plus
+Behaviors/DispatcherLongPressTimer.cs:36 END 'on.' | The dispatcher whose thread the tick is delivered on.
+Behaviors/HoverOrLongPressBehavior.cs:18 MID 'it.' | thread that started it. That replaces the <c>System.Timers.Timer</c> plus
+Behaviors/HoverOrLongPressBehavior.cs:53 END 'it.' | Produces the timer for a view at the moment the behavior attaches to it.
+Controls/DmCard/DmCard.xaml.cs:38 END 'it.' | the rule where a theme dictionary can reach it.
+Controls/DmPopup/DmPopup.xaml.cs:23 MID 'e.g.' | bind, e.g. <c>ColumnSpacing="{Binding ButtonRowSpacing, Source={x:Reference Chrome}}"</c>.
+Controls/NotebookAffordance.cs:33 END 'it.' | Whether the entity has a description or notes authored against it.
+Controls/NotebookView/NotebookTarget.cs:11 END 'it.' | An area needs this to address the update command that saves it.
+DatabasePathSelection.cs:34 END 'it.' | The command line exactly as <see cref="Environment.GetCommandLineArgs"/> returns it.
+DatabasePathSelection.cs:51 END 'it.' | argument starts with it without equalling it.
+Graphics/FloorMapDrawable.cs:22 END 'it.' | <c>Invalidate()</c> afterwards left a stale frame with nothing to catch it.
+Graphics/FloorMapDrawable.cs:151 MID 'it.' | The scalar rendering properties on this type deliberately do NOT raise it. Those are
+Graphics/FloorMapDrawable.cs:293 END 'to.' | The area the offset applies to.
+Platforms/MacCatalyst/PlatformCanvasCursor.MacCatalyst.cs:10 END 'it.' | view, so the cursor is pushed once and the next hover event (or tool switch) pops it.
+Services/Navigation/INavigationService.cs:14 END 'to.' | The Shell route to navigate to.
+Theme/DmTheme.cs:319 END 'to.' | The colour the key is bound to.
+Theme/DmTheme.cs:442 END 'Tokens.xaml.' | The full reasoning, and the measurements behind it, are recorded beside the tokens in Tokens.xaml.
+Theme/DmTheme.cs:508 END 'up.' | The resource key to look up.
+ViewModels/DungeonDetailViewModel.cs:185 MID 'it.' | patched with an index taken before it. The floor list is replaced first and the
+ViewModels/FloorListViewModel.cs:161 END 'by.' | one floor's projection changes and the removed one has nothing to be replaced by.
+Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:94 END 'to.' | The page's view model, which becomes its binding context and supplies the editor state the page reacts to.
+Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:343 MID 'it.' | page observes it. Without the await the load is a task nobody holds: a faulted one is
+Views/DungeonDetailPage/PaletteThumb.cs:34 END 'to.' | The chip to attach the hover treatment to.
+Views/DungeonDetailPage/PaletteThumb.cs:78 END 'it.' | chip's tooltip, description or selection callback, none of which mean anything for it.
+TOTAL DESCLINES=778 SUSPECTS=29

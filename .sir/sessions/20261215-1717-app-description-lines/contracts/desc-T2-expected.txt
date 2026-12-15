@@ -1,0 +1,12 @@
+DatabasePathSelection.cs ONESPACE=0 I1=0 DESC=15 DTAB=0 DEND=0 DMID=0
+MauiProgram.cs ONESPACE=0 I1=0 DESC=13 DTAB=0 DEND=0 DMID=0
+Platforms/MacCatalyst/PlatformCanvasCursor.MacCatalyst.cs ONESPACE=0 I1=0 DESC=3 DTAB=0 DEND=0 DMID=0
+Platforms/Windows/App.xaml.cs ONESPACE=0 I1=0 DESC=16 DTAB=0 DEND=0 DMID=0
+Platforms/Windows/PlatformCanvasCursor.Windows.cs ONESPACE=0 I1=0 DESC=4 DTAB=0 DEND=0 DMID=0
+Services/Navigation/ShellNavigationService.cs ONESPACE=0 I1=0 DESC=2 DTAB=0 DEND=0 DMID=0
+Services/Platform/CanvasCursorShape.cs ONESPACE=0 I1=0 DESC=3 DTAB=0 DEND=0 DMID=0
+Services/Platform/PlatformCanvasCursor.Unsupported.cs ONESPACE=0 I1=0 DESC=12 DTAB=0 DEND=0 DMID=0
+Services/Platform/PlatformPointer.Unsupported.cs ONESPACE=0 I1=0 DESC=2 DTAB=0 DEND=0 DMID=0
+Services/Platform/PlatformPointer.cs ONESPACE=0 I1=0 DESC=4 DTAB=0 DEND=0 DMID=0
+Theme/DmTheme.cs ONESPACE=0 I1=0 DESC=32 DTAB=0 DEND=0 DMID=0
+TOTAL FILES=11 ONESPACE=0 I1=0 DESC=106 DTAB=0 DEND=0 DMID=0 FILESOUT=0
