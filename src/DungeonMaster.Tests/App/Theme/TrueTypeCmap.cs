@@ -8,24 +8,19 @@ namespace DungeonMaster.Tests.App.Theme;
 /// </summary>
 /// <remarks>
 ///		<para>
-///		MASTER-101 / TEST-015. This was a private nested class inside
-///		<see cref="IconFontCoverageTests"/>, reachable only through a fact about icon glyphs. Three
-///		of its four subtable branches — formats 0, 6 and 12 — were never executed by any test,
-///		because the one font the suite reads declares format 4 and nothing else. A parser living
-///		inside a test is a parser nobody tests; it is a named unit here so that
-///		<see cref="TrueTypeCmapTests"/> can drive every branch with a synthetic subtable.
+///		MASTER-101 / TEST-015.
+///		This was a private nested class inside <see cref="IconFontCoverageTests"/>, reachable only through a fact about icon glyphs.
+///		Three of its four subtable branches — formats 0, 6 and 12 — were never executed by any test, because the one font the suite reads declares format 4 and nothing else.
+///		A parser living inside a test is a parser nobody tests; it is a named unit here so that <see cref="TrueTypeCmapTests"/> can drive every branch with a synthetic subtable.
 ///		</para>
 ///		<para>
-///		All four formats are KEPT rather than narrowed to format 4. Narrowing would make the
-///		parser throw the moment a font carrying a Macintosh format 0 or a supplementary-plane
-///		format 12 subtable is added to <c>Resources/Fonts</c>, which is a normal thing for a font
-///		to carry; keeping them costs nothing now that each is covered.
+///		All four formats are KEPT rather than narrowed to format 4.
+///		Narrowing would make the parser throw the moment a font carrying a Macintosh format 0 or a supplementary-plane format 12 subtable is added to <c>Resources/Fonts</c>, which is a normal thing for a font to carry; keeping them costs nothing now that each is covered.
 ///		</para>
 ///		<para>
-///		Nothing here asserts and nothing here throws on malformed input. Every read is bounds
-///		checked and a table this reader cannot make sense of contributes no codepoints, so the
-///		caller's own guard fact — not an exception from inside a helper — is what reports a scan
-///		that reached nothing. See <c>contracts/anti-vacuity.md</c> section 1.
+///		Nothing here asserts and nothing here throws on malformed input.
+///		Every read is bounds checked and a table this reader cannot make sense of contributes no codepoints, so the caller's own guard fact — not an exception from inside a helper — is what reports a scan that reached nothing.
+///		See <c>contracts/anti-vacuity.md</c> section 1.
 ///		</para>
 /// </remarks>
 internal static class TrueTypeCmap
@@ -37,9 +32,8 @@ internal static class TrueTypeCmap
 	///		The whole font file as bytes.
 	/// </param>
 	/// <returns>
-	///		The covered codepoints. EMPTY when the font carries no <c>cmap</c>, when the table
-	///		directory does not fit, or when every subtable offset points outside the file — an
-	///		empty result is the honest answer to an unreadable font, never an exception.
+	///		The covered codepoints.
+	///		EMPTY when the font carries no <c>cmap</c>, when the table directory does not fit, or when every subtable offset points outside the file — an empty result is the honest answer to an unreadable font, never an exception.
 	/// </returns>
 	public static HashSet<int> Codepoints(byte[] font)
 	{
@@ -151,12 +145,9 @@ internal static class TrueTypeCmap
 	///		Format 4 — segmented coverage of the basic multilingual plane, and the branch the real font actually takes.
 	/// </summary>
 	/// <remarks>
-	///		The four parallel arrays follow the header back to back, separated only by the single
-	///		reserved padding word after <c>endCode</c>. Every one of those four offsets is an
-	///		off-by-one waiting to happen, and an off-by-one here does not throw: it returns a
-	///		plausible-looking codepoint set that the coverage fact then trusts as ground truth.
-	///		That is why <see cref="TrueTypeCmapTests"/> pins the arithmetic against a hand-built
-	///		subtable with a known expected answer.
+	///		The four parallel arrays follow the header back to back, separated only by the single reserved padding word after <c>endCode</c>.
+	///		Every one of those four offsets is an off-by-one waiting to happen, and an off-by-one here does not throw: it returns a plausible-looking codepoint set that the coverage fact then trusts as ground truth.
+	///		That is why <see cref="TrueTypeCmapTests"/> pins the arithmetic against a hand-built subtable with a known expected answer.
 	/// </remarks>
 	private static void ReadFormat4(
 		byte[] font,

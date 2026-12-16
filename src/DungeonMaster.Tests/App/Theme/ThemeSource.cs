@@ -15,8 +15,7 @@ namespace DungeonMaster.Tests.App.Theme;
 ///		The file's absolute path, exactly as <see cref="ThemeSource.ThemeFiles"/> returns it.
 /// </param>
 /// <param name="RelativePath">
-///		The path relative to the application project root, using forward slashes so it can be
-///		compared directly against an <c>App.xaml</c> <c>Source=</c> attribute.
+///		The path relative to the application project root, using forward slashes so it can be compared directly against an <c>App.xaml</c> <c>Source=</c> attribute.
 /// </param>
 /// <param name="Document">
 ///		The parsed document, loaded with <see cref="LoadOptions.SetLineInfo"/>.
@@ -277,13 +276,11 @@ internal static class ThemeSource
 	///		The element to test.
 	/// </param>
 	/// <param name="localName">
-	///		The bare local name to match, such as <c>Style</c>. It must be a valid XML name
-	///		without a prefix.
+	///		The bare local name to match, such as <c>Style</c>.
+	///		It must be a valid XML name without a prefix.
 	/// </param>
 	/// <exception cref="XmlException">
-	///		<paramref name="localName"/> carries a prefix, as the qualified spelling
-	///		<c>x:Style</c> does, so a caller still passing a <see cref="QualifiedElementName(XName)"/>
-	///		spelling fails loudly instead of silently matching nothing.
+	///		<paramref name="localName"/> carries a prefix, as the qualified spelling <c>x:Style</c> does, so a caller still passing a <see cref="QualifiedElementName(XName)"/> spelling fails loudly instead of silently matching nothing.
 	/// </exception>
 	/// <exception cref="ArgumentException">
 	///		<paramref name="localName"/> is the empty string.
@@ -434,8 +431,7 @@ internal static class ThemeSource
 	/// </param>
 	/// <exception cref="ArgumentOutOfRangeException">
 	///		A reference names a code point outside 0x0–0x10FFFF or inside the surrogate range.
-	///		The offending entity text is appended to the message; the reference is never
-	///		silently dropped.
+	///		The offending entity text is appended to the message; the reference is never silently dropped.
 	/// </exception>
 	public static string DecodeCharacterEntities(string attributeValue)
 	{
@@ -543,8 +539,8 @@ internal static class ThemeSource
 	///		Returns every Dm- or DM-prefixed string literal in the supplied C# source text.
 	/// </summary>
 	/// <param name="csharpSource">
-	///		The C# source to read. Blank its comments first; see
-	///		<see cref="ThemeSource.BlankCSharpComments"/>.
+	///		The C# source to read.
+	///		Blank its comments first; see <see cref="ThemeSource.BlankCSharpComments"/>.
 	/// </param>
 	public static IEnumerable<string> CodeKeyLiterals(string csharpSource)
 	{

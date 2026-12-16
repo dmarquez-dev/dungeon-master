@@ -28,8 +28,7 @@ public sealed record TokenDeclaration(
 ///		The file and line, as "<c>relative/path.xaml:12</c>".
 /// </param>
 /// <param name="Element">
-///		The element the binding lands on, qualified as <c>ThemeSource.QualifiedElementName</c>
-///		spells it.
+///		The element the binding lands on, qualified as <c>ThemeSource.QualifiedElementName</c> spells it.
 /// </param>
 /// <param name="Property">
 ///		The property name as written, including an attached property's dot.
@@ -48,17 +47,13 @@ public sealed record TokenBinding(
 /// </summary>
 /// <remarks>
 ///		<para>
-///		MASTER-068 / TEST-017. Four facts in that class each re-read and re-parsed every
-///		<c>.xaml</c> file under the application project and re-scanned every <c>.cs</c> file, so
-///		the same disk walk ran four times per run for one identical answer. As an
-///		<c>IClassFixture</c> this runs once; the XAML parse itself additionally goes through
-///		<c>ThemeSource.AppDocuments()</c>, whose cache is per process, so a second class asking
-///		the same question does not re-read the tree either.
+///		MASTER-068 / TEST-017.
+///		Four facts in that class each re-read and re-parsed every <c>.xaml</c> file under the application project and re-scanned every <c>.cs</c> file, so the same disk walk ran four times per run for one identical answer.
+///		As an <c>IClassFixture</c> this runs once; the XAML parse itself additionally goes through <c>ThemeSource.AppDocuments()</c>, whose cache is per process, so a second class asking the same question does not re-read the tree either.
 ///		</para>
 ///		<para>
-///		NOTHING HERE ASSERTS. Every scan may come back empty and say so by being empty;
-///		non-emptiness is a named <c>[Fact]</c> in the consuming class, per
-///		<c>contracts/anti-vacuity.md</c> section 1.
+///		NOTHING HERE ASSERTS.
+///		Every scan may come back empty and say so by being empty; non-emptiness is a named <c>[Fact]</c> in the consuming class, per <c>contracts/anti-vacuity.md</c> section 1.
 ///		</para>
 /// </remarks>
 public sealed class TokenBindingFixture

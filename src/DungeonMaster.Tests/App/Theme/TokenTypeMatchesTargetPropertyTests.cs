@@ -19,23 +19,17 @@ namespace DungeonMaster.Tests.App.Theme;
 ///		None of them reads the TYPE of the property on the far side of the binding, which is what decides whether the value lands at all.
 ///		</para>
 ///		<para>
-///		THE MAUI TABLES BELOW ARE A TRANSCRIPTION AND THIS ASSEMBLY CANNOT CHECK THEM. It may not
-///		reference <c>DungeonMaster.App</c> — doing so imports MAUI's global usings into a
-///		640-test project — so no reflection over <c>Microsoft.Maui.Controls</c> is possible here,
-///		and no result computed elsewhere can be handed in. MASTER-100 is therefore closed by TWO
-///		independent alarms, one per assembly, with no data crossing between them.
+///		THE MAUI TABLES BELOW ARE A TRANSCRIPTION AND THIS ASSEMBLY CANNOT CHECK THEM.
+///		It may not reference <c>DungeonMaster.App</c> — doing so imports MAUI's global usings into a 640-test project — so no reflection over <c>Microsoft.Maui.Controls</c> is possible here, and no result computed elsewhere can be handed in.
+///		MASTER-100 is therefore closed by TWO independent alarms, one per assembly, with no data crossing between them.
 ///		</para>
 ///		<para>
-///		ALARM ONE is
-///		<see cref="TheMauiControlsPackageVersionStillMatchesTheVersionTheTablesWereReadOff"/> in
-///		this file. A MAUI bump fails it and says the tables must be re-read, instead of leaving
-///		them stating the old truth as a false pass.
+///		ALARM ONE is <see cref="TheMauiControlsPackageVersionStillMatchesTheVersionTheTablesWereReadOff"/> in this file.
+///		A MAUI bump fails it and says the tables must be re-read, instead of leaving them stating the old truth as a false pass.
 ///		</para>
 ///		<para>
-///		ALARM TWO is <c>DungeonMaster.App.UnitTests.Theme.MauiPropertyTypeTests</c> and
-///		<c>MauiConversionMatrixTests</c>, which restate these same values next to reflection and
-///		live probes against the resolved assembly. That duplication is deliberate and its reason
-///		is recorded at that site.
+///		ALARM TWO is <c>DungeonMaster.App.UnitTests.Theme.MauiPropertyTypeTests</c> and <c>MauiConversionMatrixTests</c>, which restate these same values next to reflection and live probes against the resolved assembly.
+///		That duplication is deliberate and its reason is recorded at that site.
 ///		</para>
 /// </remarks>
 public class TokenTypeMatchesTargetPropertyTests : IClassFixture<TokenBindingFixture>
