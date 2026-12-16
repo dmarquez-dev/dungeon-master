@@ -99,6 +99,8 @@ public sealed class CanvasLongPressDetector : IDisposable
 			return;
 		}
 
-		LongPressed?.Invoke(this, EventArgs.Empty);
+		LongPressed?.Invoke(
+			this,
+			EventArgs.Empty);
 	}
 }

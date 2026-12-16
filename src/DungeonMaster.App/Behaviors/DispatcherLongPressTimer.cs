@@ -56,8 +56,13 @@ public sealed class DispatcherLongPressTimer : ILongPressTimer
 	/// <inheritdoc/>
 	public void Start(TimeSpan delay)
 	{
-		ObjectDisposedException.ThrowIf(_disposed, this);
-		ArgumentOutOfRangeException.ThrowIfLessThan(delay, TimeSpan.Zero);
+		ObjectDisposedException.ThrowIf(
+			_disposed,
+			this);
+
+		ArgumentOutOfRangeException.ThrowIfLessThan(
+			delay,
+			TimeSpan.Zero);
 
 		// Stop first: restarting a running dispatcher timer without stopping it leaves the
 		// original deadline in place on some platforms.
@@ -94,6 +99,8 @@ public sealed class DispatcherLongPressTimer : ILongPressTimer
 	{
 		// Raised straight through, on the dispatcher thread that the Start call was made on.
 		// No try: a subscriber's exception propagates unchanged, as the contract requires.
-		Elapsed?.Invoke(this, EventArgs.Empty);
+		Elapsed?.Invoke(
+			this,
+			EventArgs.Empty);
 	}
 }

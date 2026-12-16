@@ -79,7 +79,11 @@ public class HandCursorBehavior : Behavior<View>
 		}
 
 		var shape = Shape;
-		_hoverRecognizer = new UIKit.UIHoverGestureRecognizer(_ => ApplyNSCursor(shape, _hoverRecognizer!));
+		_hoverRecognizer = new UIKit.UIHoverGestureRecognizer(_ =>
+			ApplyNSCursor(
+				shape,
+				_hoverRecognizer!));
+
 		nativeView.AddGestureRecognizer(_hoverRecognizer);
 	}
 
@@ -159,7 +163,9 @@ public class HandCursorBehavior : Behavior<View>
 
 		if (_view?.Handler?.PlatformView is Microsoft.UI.Xaml.UIElement element)
 		{
-			ProtectedCursorProperty.SetValue(element, active ? CachedCursor(Shape) : ArrowCursor);
+			ProtectedCursorProperty.SetValue(
+				element,
+				active ? CachedCursor(Shape) : ArrowCursor);
 		}
 #endif
 	}

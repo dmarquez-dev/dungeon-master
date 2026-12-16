@@ -126,7 +126,11 @@ public static class MauiProgram
 					tv.BackgroundColor = UIKit.UIColor.Clear;
 					// UITextView draws a system border via its layer; clear it.
 					tv.Layer.BorderWidth = 0;
-					tv.Layer.BorderColor = CoreGraphics.CGColor.CreateSrgb(0, 0, 0, 0);
+					tv.Layer.BorderColor = CoreGraphics.CGColor.CreateSrgb(
+						0,
+						0,
+						0,
+						0);
 				}
 #endif
 			});

@@ -59,9 +59,17 @@ public partial class DungeonDetailViewModel
 		// The children are CONSTRUCTED here, not resolved from the container: they exist only in
 		// service of this page and have no independent lifetime, so registering them would put
 		// three types in the container that nothing else can legitimately ask for.
-		Header = new DungeonHeaderViewModel(dispatcher, this);
-		FloorList = new FloorListViewModel(dispatcher, this);
-		Canvas = new MapCanvasViewModel(dispatcher, this);
+		Header = new DungeonHeaderViewModel(
+			dispatcher,
+			this);
+
+		FloorList = new FloorListViewModel(
+			dispatcher,
+			this);
+
+		Canvas = new MapCanvasViewModel(
+			dispatcher,
+			this);
 
 		Editor = new MapEditorState();
 	}
@@ -127,7 +135,11 @@ public partial class DungeonDetailViewModel
 	{
 		ClearError();
 
-		if (!query.TryGetValue(ShellRoutes.IdQueryKey, out var val) || !Guid.TryParse(val?.ToString(), out var id))
+		if (!query.TryGetValue(
+			ShellRoutes.IdQueryKey,
+			out var val) || !Guid.TryParse(
+				val?.ToString(),
+				out var id))
 		{
 			_dungeonId = Guid.Empty;
 
@@ -181,7 +193,9 @@ public partial class DungeonDetailViewModel
 	public async Task RefreshFloorAsync(Guid floorId)
 	{
 		var floor = await _dispatcher.QueryAsync<FloorDto?>(
-			new GetFloorDetailQuery(_dungeonId, floorId),
+			new GetFloorDetailQuery(
+				_dungeonId,
+				floorId),
 			CancellationToken.None);
 
 		var dungeon = Dungeon;
