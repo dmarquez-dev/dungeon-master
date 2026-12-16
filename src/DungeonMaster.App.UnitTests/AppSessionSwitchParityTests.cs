@@ -9,17 +9,13 @@ namespace DungeonMaster.App.UnitTests;
 /// </summary>
 /// <remarks>
 ///		<para>
-///		<c>DungeonMaster.App.UiTests</c> has no reference to <c>DungeonMaster.App</c> and launches the
-///		app out of process, so its <c>AppSession.DatabasePathSwitch</c> restates
-///		<see cref="DatabasePathSelection.SwitchName"/> as a literal. Nothing compiled ties the two
-///		together: a rename of the app's switch that the harness did not follow would leave every
-///		Appium run launching the app with a switch it rejects, or ignores, instead of a run on its own
-///		database. This assembly can see the compiled switch, so the comparison lives here.
+///		<c>DungeonMaster.App.UiTests</c> has no reference to <c>DungeonMaster.App</c> and launches the app out of process, so its <c>AppSession.DatabasePathSwitch</c> restates <see cref="DatabasePathSelection.SwitchName"/> as a literal.
+///		Nothing compiled ties the two together: a rename of the app's switch that the harness did not follow would leave every Appium run launching the app with a switch it rejects, or ignores, instead of a run on its own database.
+///		This assembly can see the compiled switch, so the comparison lives here.
 ///		</para>
 ///		<para>
-///		The harness side is read from source, because that project is outside the solution and is
-///		not built beside this one. The fact never passes, returns early or skips when it cannot find
-///		the declaration: it fails, naming the path it read.
+///		The harness side is read from source, because that project is outside the solution and is not built beside this one.
+///		The fact never passes, returns early or skips when it cannot find the declaration: it fails, naming the path it read.
 ///		</para>
 /// </remarks>
 public sealed class AppSessionSwitchParityTests

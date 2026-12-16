@@ -17,10 +17,9 @@ namespace DungeonMaster.App.UnitTests.ViewModels;
 ///		Pins what a successful mutation leaves behind on the dungeon detail page (MASTER-094): the nine floor-scoped commands refresh their own floor in place, the four membership- and header-shaped commands keep the full reload, a failed command refreshes nothing, and the composition root owns the one <c>MapEditorState</c> of the page's lifetime (MASTER-098).
 /// </summary>
 /// <remarks>
-///		THIS CLASS JOINS NO COLLECTION. The view models under test derive from
-///		<c>ObservableObject</c> and touch no <c>Microsoft.Maui.Controls</c> type, so there is no
-///		process-global state to race. Every dispatcher and child-side context is a substitute, so
-///		no database and no running backend is involved.
+///		THIS CLASS JOINS NO COLLECTION.
+///		The view models under test derive from <c>ObservableObject</c> and touch no <c>Microsoft.Maui.Controls</c> type, so there is no process-global state to race.
+///		Every dispatcher and child-side context is a substitute, so no database and no running backend is involved.
 /// </remarks>
 public class FloorScopedRefreshTests
 {

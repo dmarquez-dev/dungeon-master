@@ -10,18 +10,16 @@ namespace DungeonMaster.App.UnitTests.Assets.ObjectAssets;
 /// </summary>
 /// <remarks>
 ///		<para>
-///		THE EXPECTED VALUES ARE LITERALS READ OFF THE CODE AT fd429e3. None of them is computed by
-///		calling <see cref="ObjectKindInfo"/>, so a change to any method's output for a real kind
-///		fails a row here rather than moving the expectation with it.
+///		THE EXPECTED VALUES ARE LITERALS READ OFF THE CODE AT fd429e3.
+///		None of them is computed by calling <see cref="ObjectKindInfo"/>, so a change to any method's output for a real kind fails a row here rather than moving the expectation with it.
 ///		</para>
 ///		<para>
-///		ONE TABLE FEEDS ALL FOUR THEORIES. Deleting a kind's row silently drops that kind from
-///		every theory, which is why <see cref="TheExpectedTable_CoversEveryDefinedKindExceptNone"/>
-///		exists: it fails until a newly declared kind is pinned.
+///		ONE TABLE FEEDS ALL FOUR THEORIES.
+///		Deleting a kind's row silently drops that kind from every theory, which is why <see cref="TheExpectedTable_CoversEveryDefinedKindExceptNone"/> exists: it fails until a newly declared kind is pinned.
 ///		</para>
 ///		<para>
-///		THIS CLASS JOINS NO COLLECTION. <see cref="ObjectKindInfo"/> is a plain static class that
-///		touches no <c>Microsoft.Maui.Controls</c> type, so it has no process-global state to race.
+///		THIS CLASS JOINS NO COLLECTION.
+///		<see cref="ObjectKindInfo"/> is a plain static class that touches no <c>Microsoft.Maui.Controls</c> type, so it has no process-global state to race.
 ///		</para>
 /// </remarks>
 public class ObjectKindInfoTests

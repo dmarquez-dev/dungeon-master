@@ -1,0 +1,5 @@
+Assets/ObjectAssets/ObjectKindInfoTests.cs:15 END 'it.' | fails a row here rather than moving the expectation with it.
+Fixtures/AppFixture.cs:124 MID 'it.' | <c>Microsoft.Maui.Controls</c> and there is no public way to reset it. Nothing in this
+Theme/BindablePropertyDefaultTests.cs:27 END 'it.' | with it.
+Theme/BindablePropertyDefaultTests.cs:41 END '3.1).' | unreachable from this assembly (contracts/app-unit-tests-project.md section 3.1).
+TOTAL DESCLINES=251 SUSPECTS=4

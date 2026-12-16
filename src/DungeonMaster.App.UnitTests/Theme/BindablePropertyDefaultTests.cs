@@ -15,30 +15,20 @@ namespace DungeonMaster.App.UnitTests.Theme;
 /// </summary>
 /// <remarks>
 ///		<para>
-///		THIS REPLACES A PAIR OF REGULAR EXPRESSIONS OVER APPLICATION C#. Its predecessor —
-///		<c>DungeonMaster.Tests.App.Theme.BindablePropertyDefaultsMatchTokensTests</c>'s
-///		<c>BindableDefault_EqualsTheTokenItMirrors</c> and its family sibling — required the literal
-///		sequence <c>nameof(X), typeof(double), typeof(Y), &lt;number&gt;</c> to appear in a named
-///		source file, and compared the captured text against a token value parsed out of XAML text.
-///		Neither half was a runtime value. Extracting the owner type to an alias, hoisting the
-///		default into a <c>const double</c>, or putting the arguments on one line each changed
-///		nothing observable and each broke the match; a renamed property broke it silently in the
-///		other direction. That is MASTER-109, and MASTER-063's last two <c>new Regex</c> sites went
-///		with it.
+///		THIS REPLACES A PAIR OF REGULAR EXPRESSIONS OVER APPLICATION C#.
+///		Its predecessor — <c>DungeonMaster.Tests.App.Theme.BindablePropertyDefaultsMatchTokensTests</c>'s <c>BindableDefault_EqualsTheTokenItMirrors</c> and its family sibling — required the literal sequence <c>nameof(X), typeof(double), typeof(Y), &lt;number&gt;</c> to appear in a named source file, and compared the captured text against a token value parsed out of XAML text.
+///		Neither half was a runtime value.
+///		Extracting the owner type to an alias, hoisting the default into a <c>const double</c>, or putting the arguments on one line each changed nothing observable and each broke the match; a renamed property broke it silently in the other direction.
+///		That is MASTER-109, and MASTER-063's last two <c>new Regex</c> sites went with it.
 ///		</para>
 ///		<para>
-///		BOTH HALVES ARE NOW REAL RUNTIME VALUES. The left-hand side is the <c>BindableProperty</c>
-///		object itself, read by reflection off the static field the compiler emitted, reporting its
-///		own <c>PropertyName</c>, <c>ReturnType</c>, <c>DeclaringType</c> and <c>DefaultValue</c>.
-///		The right-hand side is <c>AppFixture.FindResource</c>, a lookup in the LIVE merged
-///		<c>Application.Current.Resources</c> the running application would read. No spelling of the
-///		declaration and no formatting of the XAML can affect either.
+///		BOTH HALVES ARE NOW REAL RUNTIME VALUES.
+///		The left-hand side is the <c>BindableProperty</c> object itself, read by reflection off the static field the compiler emitted, reporting its own <c>PropertyName</c>, <c>ReturnType</c>, <c>DeclaringType</c> and <c>DefaultValue</c>.
+///		The right-hand side is <c>AppFixture.FindResource</c>, a lookup in the LIVE merged <c>Application.Current.Resources</c> the running application would read.
+///		No spelling of the declaration and no formatting of the XAML can affect either.
 ///		</para>
 ///		<para>
-///		<c>ThemeSource.DoubleToken</c> and <c>ThemeSource.StringToken</c>, which the predecessor
-///		used for the right-hand side, are deliberately NOT used here and could not be: they live in
-///		<c>DungeonMaster.Tests</c>, which may not reference <c>DungeonMaster.App</c> and is
-///		unreachable from this assembly (contracts/app-unit-tests-project.md section 3.1).
+///		<c>ThemeSource.DoubleToken</c> and <c>ThemeSource.StringToken</c>, which the predecessor used for the right-hand side, are deliberately NOT used here and could not be: they live in <c>DungeonMaster.Tests</c>, which may not reference <c>DungeonMaster.App</c> and is unreachable from this assembly (contracts/app-unit-tests-project.md section 3.1).
 ///		</para>
 /// </remarks>
 [Collection(AppTestCollection.Name)]
@@ -252,13 +242,10 @@ public class BindablePropertyDefaultTests
 	///		Asserts that <c>DefaultValue</c> reports what was registered rather than a value that merely happens to agree.
 	/// </summary>
 	/// <remarks>
-	///		The whole comparison above rests on <c>BindableProperty.DefaultValue</c> being genuinely
-	///		read back. Two registrations in the same file pin it from opposite ends:
-	///		<c>DmInlineEditor.Text</c> registers <c>string.Empty</c> explicitly, and
-	///		<c>DmInlineEditor.TextColor</c> registers no default at all and must therefore report
-	///		<see langword="null"/>. A <c>DefaultValue</c> that returned the type's own default for
-	///		everything would fail the first; one that returned some ambient non-null would fail the
-	///		second. This is the spike's measurement, kept as a fact.
+	///		The whole comparison above rests on <c>BindableProperty.DefaultValue</c> being genuinely read back.
+	///		Two registrations in the same file pin it from opposite ends: <c>DmInlineEditor.Text</c> registers <c>string.Empty</c> explicitly, and <c>DmInlineEditor.TextColor</c> registers no default at all and must therefore report <see langword="null"/>.
+	///		A <c>DefaultValue</c> that returned the type's own default for everything would fail the first; one that returned some ambient non-null would fail the second.
+	///		This is the spike's measurement, kept as a fact.
 	/// </remarks>
 	[Fact]
 	public void DefaultValueReportsTheRegisteredDefaultAndNotACoincidence()
