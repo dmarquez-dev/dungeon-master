@@ -46,6 +46,9 @@ internal static class ZoomLevelGuard
 			raw = 1.0f;
 		}
 
-		return Math.Clamp(raw, MinimumZoom, MaximumZoom);
+		return Math.Clamp(
+			raw,
+			MinimumZoom,
+			MaximumZoom);
 	}
 }

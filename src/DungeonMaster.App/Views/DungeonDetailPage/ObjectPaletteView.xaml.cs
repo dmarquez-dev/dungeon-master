@@ -96,7 +96,12 @@ public partial class ObjectPaletteView : ContentView
 
 			cb.RequestedTheme = Microsoft.UI.Xaml.ElementTheme.Light;
 			cb.MinWidth = 0;
-			cb.Margin = new Microsoft.UI.Xaml.Thickness(0, 0, 2, 0); // right gap keeps border visible
+			cb.Margin = new Microsoft.UI.Xaml.Thickness(
+				0,
+				0,
+				2,
+				0); // right gap keeps border visible
+
 			cb.BorderThickness = new Microsoft.UI.Xaml.Thickness(1);
 			cb.HorizontalAlignment = Microsoft.UI.Xaml.HorizontalAlignment.Stretch;
 			cb.BorderBrush = new Microsoft.UI.Xaml.Media.SolidColorBrush(
@@ -149,7 +154,9 @@ public partial class ObjectPaletteView : ContentView
 				}
 
 				// Walk the closed-state visual tree to set ellipsis trimming on the header TextBlock.
-				SetTextTrimmingOnChildren(cb, depth: 0);
+				SetTextTrimmingOnChildren(
+					cb,
+					depth: 0);
 			};
 		};
 #endif
@@ -168,13 +175,18 @@ public partial class ObjectPaletteView : ContentView
 		var count = Microsoft.UI.Xaml.Media.VisualTreeHelper.GetChildrenCount(parent);
 		for (var i = 0; i < count; i++)
 		{
-			var child = Microsoft.UI.Xaml.Media.VisualTreeHelper.GetChild(parent, i);
+			var child = Microsoft.UI.Xaml.Media.VisualTreeHelper.GetChild(
+				parent,
+				i);
+
 			if (child is Microsoft.UI.Xaml.Controls.TextBlock tb)
 			{
 				tb.TextTrimming = Microsoft.UI.Xaml.TextTrimming.CharacterEllipsis;
 			}
 
-			SetTextTrimmingOnChildren(child, depth + 1);
+			SetTextTrimmingOnChildren(
+				child,
+				depth + 1);
 		}
 	}
 #endif
@@ -198,7 +210,9 @@ public partial class ObjectPaletteView : ContentView
 		{
 			// No view model here, so the failure leaves on LoadFailed and DungeonDetailPage
 			// puts it on DungeonDetailViewModel.ErrorMessage.
-			LoadFailed?.Invoke(this, $"Could not load the object palette: {exception.Message}");
+			LoadFailed?.Invoke(
+				this,
+				$"Could not load the object palette: {exception.Message}");
 		}
 	}
 
@@ -219,7 +233,9 @@ public partial class ObjectPaletteView : ContentView
 		{
 			// No view model here, so the failure leaves on LoadFailed and DungeonDetailPage
 			// puts it on DungeonDetailViewModel.ErrorMessage.
-			LoadFailed?.Invoke(this, $"Could not switch object pack: {exception.Message}");
+			LoadFailed?.Invoke(
+				this,
+				$"Could not switch object pack: {exception.Message}");
 		}
 	}
 
@@ -235,7 +251,9 @@ public partial class ObjectPaletteView : ContentView
 		_categories = result.Categories;
 		ObjectAssetCatalogue.SetPaths(result.Paths);
 
-		PackChanged?.Invoke(this, EventArgs.Empty);
+		PackChanged?.Invoke(
+			this,
+			EventArgs.Empty);
 
 		RebuildCategoryRows();
 	}
@@ -246,12 +264,17 @@ public partial class ObjectPaletteView : ContentView
 
 		foreach (var category in _categoryOrder)
 		{
-			if (!_categories.TryGetValue(category, out var objects))
+			if (!_categories.TryGetValue(
+				category,
+				out var objects))
 			{
 				continue;
 			}
 
-			var row = BuildCategoryRow(category, objects);
+			var row = BuildCategoryRow(
+				category,
+				objects);
+
 			if (row is not null)
 			{
 				CategoriesContainer.Children.Add(row);
@@ -291,12 +314,20 @@ public partial class ObjectPaletteView : ContentView
 		var slots = available.Take(primaryCount).ToList();
 		for (var i = 0; i < slots.Count; i++)
 		{
-			grid.Add(BuildThumbButton(slots[i]), i % cols, i / cols);
+			grid.Add(
+				BuildThumbButton(slots[i]),
+				i % cols,
+				i / cols);
 		}
 
 		if (available.Count > primaryCount)
 		{
-			grid.Add(BuildExpanderButton(categoryName, available), primaryCount % cols, primaryCount / cols);
+			grid.Add(
+				BuildExpanderButton(
+					categoryName,
+					available),
+				primaryCount % cols,
+				primaryCount / cols);
 		}
 
 		// Was a bare 3, which is not a step on the spacing scale; snapped up to DmSpaceXS (4),
@@ -309,7 +340,9 @@ public partial class ObjectPaletteView : ContentView
 	///		The chip itself is <see cref="PaletteThumb"/>'s; this palette supplies only what is its own, which is that a tap selects the object directly rather than raising an event.
 	/// </summary>
 	private View BuildThumbButton(ObjectKind kind) =>
-		PaletteThumb.Build(kind, SelectObject);
+		PaletteThumb.Build(
+			kind,
+			SelectObject);
 
 	private Border BuildExpanderButton(string category, IReadOnlyList<ObjectKind> allObjects)
 	{
@@ -328,14 +361,20 @@ public partial class ObjectPaletteView : ContentView
 
 		// The label is an ellipsis and nothing else, so the description is the whole of what a
 		// reader gets; it names the category the expander opens.
-		SemanticProperties.SetDescription(border, $"More {category}");
+		SemanticProperties.SetDescription(
+			border,
+			$"More {category}");
+
 		SemanticProperties.SetHint(
 			border,
 			"Opens the full list of objects in this category.");
 
 		var tap = new TapGestureRecognizer();
 		tap.Tapped += (_, _) =>
-			OpenSecondaryPalette(category, allObjects);
+			OpenSecondaryPalette(
+				category,
+				allObjects);
+
 		border.GestureRecognizers.Add(tap);
 		PaletteThumb.AttachHover(border);
 		return border;
@@ -349,7 +388,10 @@ public partial class ObjectPaletteView : ContentView
 	{
 		if (_secondaryPalette?.IsVisible == true && _currentSecondaryCategory == category)
 		{
-			SecondaryPaletteDismissed?.Invoke(this, EventArgs.Empty);
+			SecondaryPaletteDismissed?.Invoke(
+				this,
+				EventArgs.Empty);
+
 			_currentSecondaryCategory = null;
 			return;
 		}
@@ -359,7 +401,10 @@ public partial class ObjectPaletteView : ContentView
 			_secondaryPalette = new SecondaryPaletteView();
 			_secondaryPalette.CloseRequested += (_, _) =>
 			{
-				SecondaryPaletteDismissed?.Invoke(this, EventArgs.Empty);
+				SecondaryPaletteDismissed?.Invoke(
+					this,
+					EventArgs.Empty);
+
 				_currentSecondaryCategory = null;
 			};
 		}
@@ -371,13 +416,21 @@ public partial class ObjectPaletteView : ContentView
 		_secondaryPaletteHandler = (_, kind) =>
 		{
 			SelectObject(kind);
-			SecondaryPaletteDismissed?.Invoke(this, EventArgs.Empty);
+			SecondaryPaletteDismissed?.Invoke(
+				this,
+				EventArgs.Empty);
+
 			_currentSecondaryCategory = null;
 		};
 		_secondaryPalette.ObjectSelected += _secondaryPaletteHandler;
-		_secondaryPalette.Populate(category, objects);
+		_secondaryPalette.Populate(
+			category,
+			objects);
+
 		_currentSecondaryCategory = category;
-		SecondaryPaletteRequested?.Invoke(this, _secondaryPalette);
+		SecondaryPaletteRequested?.Invoke(
+			this,
+			_secondaryPalette);
 	}
 
 	/// <summary>
@@ -389,7 +442,9 @@ public partial class ObjectPaletteView : ContentView
 	public void SelectObject(ObjectKind kind)
 	{
 		ActiveObject = kind;
-		ActiveObjectChanged?.Invoke(this, kind);
+		ActiveObjectChanged?.Invoke(
+			this,
+			kind);
 	}
 
 	/// <summary>
@@ -398,13 +453,20 @@ public partial class ObjectPaletteView : ContentView
 	public void ClearActiveObject()
 	{
 		ActiveObject = null;
-		ActiveObjectChanged?.Invoke(this, null);
+		ActiveObjectChanged?.Invoke(
+			this,
+			null);
 	}
 
 	private void OnClosePalette(object? sender, EventArgs e)
 	{
 		ActiveObject = null;
-		ActiveObjectChanged?.Invoke(this, null);
-		CloseRequested?.Invoke(this, EventArgs.Empty);
+		ActiveObjectChanged?.Invoke(
+			this,
+			null);
+
+		CloseRequested?.Invoke(
+			this,
+			EventArgs.Empty);
 	}
 }
