@@ -1,0 +1,61 @@
+App/Accessibility/SemanticDescriptionTests.cs:19 END 'so.' | app said so.
+App/Accessibility/SemanticDescriptionTests.cs:262 END 'at.' | being looked at.
+App/Accessibility/SemanticDescriptionTests.cs:361 END 'it.' | spells it.
+App/Layout/FloorDragHandleDropTargetTests.cs:171 END 'at.' | reorder a floor the user never aimed at.
+App/Layout/FloorDragHandleTests.cs:13 MID 'it.' | below is a guard on an input that produced it. In the running application at 900x640
+App/Layout/FloorDragHandleTests.cs:17 MID 'it.' | took no width from the cards and every card ran underneath it. The drag handle, the
+App/Layout/FloorDragHandleTests.cs:64 MID 'it.' | footprint squeezed the floor name beside it. Microsoft's drag-and-drop guidance
+App/Layout/FloorDragHandleTests.cs:66 MID 'it.' | makes a <c>Button</c> a drag source, so no fix kept it. A <c>Label</c> is therefore the
+App/Layout/FloorDragHandleTests.cs:222 MID 'it.' | Nothing else in the repository guards it. The route has no visible affordance at all:
+App/Layout/FloorDragHandleTests.cs:306 MID 'it.' | the row would have followed it. The invariant must hold for any name rather than for
+App/Theme/BindablePropertyDefaultsMatchTokensTests.cs:27 MID 'it.' | values, so no spelling of the declaration can affect it. They cannot live in this assembly:
+App/Theme/BindablePropertyDefaultsMatchTokensTests.cs:29 END '3.1).' | MAUI type (contracts/app-unit-tests-project.md section 3.1).
+App/Theme/ConfirmButtonStateParityTests.cs:13 END 'it.' | <c>DmConfirmButton</c> derives from <c>DmButtonBase</c> via <c>BasedOn</c> and then declares its own complete <c>CommonStates</c> group, because a derived style REPLACES the base group wholesale rather than merging into it.
+App/Theme/ConfirmButtonStateParityTests.cs:200 END '"Controls.Base.xaml".' | The declaring dictionary's file name, for example "Controls.Base.xaml".
+App/Theme/DmThemeKeysResolveTests.cs:14 MID 'it.' | edit can silence it. Where that limit exists it is written beside the code that carries it,
+App/Theme/DmThemeKeysResolveTests.cs:20 END '3.1).' | <c>DungeonMaster.App</c> (contracts/app-unit-tests-project.md section 3.1).
+App/Theme/GeometryScaleTests.cs:39 END 'up.' | Eight, because that is the real shape of the thing being matched: XAML in this project puts one attribute per line, so a comment closing above an element whose <c>Padding</c> is its fifth attribute already sits six or seven lines up.
+App/Theme/GeometryScaleTests.cs:282 END 'it.' | It is a file list rather than a (file, value) list because the offenders are dozens of nudges of one, two and three rather than a handful of measured shapes; naming every value would be a transcription of the tree rather than a decision about it.
+App/Theme/GeometryScaleTests.cs:1033 MID 'up.' | because its comment STARTED thirteen lines up while ending five lines up. What the
+App/Theme/GeometryScaleTests.cs:1039 END 'in.' | The document the match was found in.
+App/Theme/GeometryScaleTests.cs:1042 END 'on.' | The 1-based line the match falls on.
+App/Theme/GeometryScaleTests.cs:1209 END 'it.' | distinct failure mode in the words of the person who found it.
+App/Theme/IconButtonStyleParityTests.cs:18 END '0.35.' | <c>DmIconButton</c>'s ONLY state beyond the implicit style's is <c>Disabled</c>, at Opacity 0.35.
+App/Theme/IconFontCoverageTests.cs:20 MID 'it.' | by the person who wrote it. It has now been shipped twice: once in
+App/Theme/IconFontCoverageTests.cs:30 END 'it.' | the imperative writer with it.
+App/Theme/ImplicitStyleTests.cs:327 END 'it.' | Implicit.xaml carries no nested style today, so this fact is written against a synthetic document rather than against the file: the point is that the reader CANNOT produce the wrong answer, not that the file happens not to provoke it.
+App/Theme/RepoPaths.cs:45 END '"*.xaml".' | The file glob to match, for example "*.xaml".
+App/Theme/RepoPaths.cs:75 END '"*ViewModel.cs".' | The file glob to match, for example "*ViewModel.cs".
+App/Theme/ThemeDictionaryTests.cs:329 END 'Controls.Base.xaml.' | The hand census this fact replaces recorded <c>DmBorderTavernStyle</c> as live on the strength of a single grep hit — which turned out to be a mention of the key inside the prose comment at the top of Controls.Base.xaml.
+App/Theme/ThemeDictionaryTests.cs:466 END 'it.' | Comments are included here, unlike in the reference scan: a colour literal parked in a comment in a Controls dictionary is still a colour literal outside the token layer, and the raw-text scan this replaces caught it.
+App/Theme/ThemeHygieneTests.cs:359 END 'it.' | It is NOT dead code: it is a self-arming ratchet that starts checking the moment somebody adds the first new entry, which is exactly when it is needed and exactly when nobody would think to write it.
+App/Theme/ThemeHygieneTests.cs:785 END 'on.' | The scanned text and the line it starts on.
+App/Theme/ThemeSource.cs:15 END 'it.' | The file's absolute path, exactly as <see cref="ThemeSource.ThemeFiles"/> returns it.
+App/Theme/ThemeSource.cs:39 END 'on.' | The element name with its XAML prefix restored — "x:Double", "Color", "Style", and so on.
+App/Theme/ThemeSource.cs:304 END '"Typography.xaml".' | The declaring dictionary's file name, for example "Typography.xaml".
+App/Theme/ThemeSource.cs:335 END '"Tokens.xaml".' | The declaring dictionary's file name, for example "Tokens.xaml".
+App/Theme/ThemeSource.cs:359 END '"Typography.xaml".' | The declaring dictionary's file name, for example "Typography.xaml".
+App/Theme/TokenBindingFixture.cs:28 END '"<c>relative/path.xaml:12</c>".' | The file and line, as "<c>relative/path.xaml:12</c>".
+App/Theme/TokenBindingFixture.cs:32 END 'it.' | spells it.
+App/Theme/TokenBindingFixture.cs:265 END 'it.' | A setter inside a <c>VisualStateManager.VisualStateGroups</c> attached directly to an element — DmCard.xaml does this — applies to that element, so the walk skips the property-element and state scaffolding to find it.
+App/Theme/TokenBindingFixture.cs:270 END 'in.' | So <c>TargetName</c> is consulted first and resolved against the <c>x:Name</c>s in the same file, which is the scope MAUI resolves it in.
+App/Theme/TokenBindingFixture.cs:271 END 'is.' | A <c>TargetName</c> naming no element in the file resolves to the unknown marker rather than to whatever happens to be up the tree; the binding is then checked against the element-independent table alone, exactly as a <c>Style</c> with no <c>TargetType</c> is.
+App/Theme/TokenNamingTests.cs:13 END 'it.' | It is deliberately NOT "category-first everywhere": that mechanical reading produces <c>DmTextConfirm</c> and <c>DmSurfaceScrollbarThumb</c>, which are worse than the names they replace, and the fact below is what stops a later pass from applying it.
+App/Theme/TokenNamingTests.cs:25 END 'to.' | A new family, role or qualifier must be added here deliberately, and adding it is the moment to ask which family the token belongs to.
+App/Theme/TokenNamingTests.cs:207 END 'it.' | It was proved by construction on 2026-08-07 by renaming <c>DmSurfaceTavern</c> to <c>DmTavernSurface</c> in Tokens.xaml, reading the file back off disk to confirm the edit had actually landed — a proof run earlier in this project passed because a CRLF mismatch meant the violation was never written — and watching this fact report it.
+App/Theme/TokenNamingTests.cs:244 END 'it.' | Both halves are checked, because a register that keeps entries for tokens which no longer offend is how an exemption silently becomes a licence: the next token to be given that name inherits an exemption nobody granted it.
+App/Theme/TokenNamingTests.cs:337 END 'it.' | It is not the only one — <c>DmBorderParchmentStyle</c> has one too — and those two are exactly the two style keys that would collide with a colour token without it.
+App/Theme/TokenTypeMatchesTargetPropertyTests.cs:25 MID 'in.' | and no result computed elsewhere can be handed in. MASTER-100 is therefore closed by TWO
+App/Theme/TokenTypeMatchesTargetPropertyTests.cs:114 END 'at.' | It is the property this whole fact exists for, and it has no element-independent type; leaving it out means a <c>CornerRadius</c> binding onto an element nobody has taught this table about fails here rather than being guessed at.
+App/Theme/TrueTypeCmapTests.cs:56 END 'id.' | The <c>idDelta</c> added to a code to get its glyph id.
+AppCore/FloorReorderKeysTests.cs:30 END 'it.' | announcement is in place. It does NOT mean a key ever reaches it.
+Application/Common/Dispatch/DispatcherCancellationTests.cs:454 END 'to.' | The request type this behavior applies to.
+Application/Common/Dispatch/DispatcherTests.cs:237 END 'to.' | The request type this behavior applies to.
+Docs/AuditBoldParity/BoldParityScanner.cs:374 END 'in.' | The text to count in.
+Infrastructure/Async/ConfigureAwaitDisciplineTests.cs:17 END 'it.' | CA2007 is not enabled by default in .NET 10, and this repository's <c>AnalysisMode</c> is <c>Recommended</c>, which does not include it.
+Infrastructure/Persistence/Configurations/CanvasPointNonFinitePersistenceTests.cs:184 END 'it.' | <c>typeof()</c> SQLite reports for it.
+Infrastructure/Persistence/RenameObjectRotationClockwiseMembersMigrationTests.cs:146 END 'at.' | The migration ID to finish at.
+Infrastructure/Persistence/RenameObjectRotationClockwiseMembersMigrationTests.cs:167 END 'ID.' | The floor's ID.
+Infrastructure/Persistence/RenameObjectRotationClockwiseMembersMigrationTests.cs:194 END 'on.' | The floor the object is placed on.
+Infrastructure/Persistence/RenameObjectRotationClockwiseMembersMigrationTests.cs:200 END 'ID.' | The placed object's ID.
+TOTAL DESCLINES=1076 SUSPECTS=60

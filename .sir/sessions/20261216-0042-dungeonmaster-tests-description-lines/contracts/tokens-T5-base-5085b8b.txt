@@ -1,0 +1,10 @@
+App/ViewModels/FailureIsSurfacedTests.cs DOCN=286 DOCT=a8df9075c9e310a6
+App/ViewModels/ResultSentinelIsAbsentTests.cs DOCN=306 DOCT=99dd56cd0dea5c92
+App/Views/PlaceVertexOutcomeIsEnsuredTests.cs DOCN=382 DOCT=95eb9a83198611d2
+AppCore/FloorReorderKeysTests.cs DOCN=408 DOCT=54085cdfee465e14
+Application/Common/Handlers/CommandHandlerTestBase.cs DOCN=257 DOCT=a7b31f6c55cc6f78
+Application/Common/Handlers/DungeonNotFoundHandlerTestBase.cs DOCN=180 DOCT=ec65c9dfe4a38b38
+Application/Features/Dungeons/Validators/NonFiniteScaleRejectionTests.cs DOCN=255 DOCT=f688e2b3c9540f42
+Infrastructure/Persistence/Configurations/CanvasPointNonFinitePersistenceTests.cs DOCN=739 DOCT=c59cf455b3112ff4
+Infrastructure/Persistence/DateTimeNowIsAbsentTests.cs DOCN=531 DOCT=0c3daab8e3c84eb4
+TOTAL FILES=9 DOCN=3344
