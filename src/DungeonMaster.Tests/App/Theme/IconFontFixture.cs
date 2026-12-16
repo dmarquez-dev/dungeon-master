@@ -8,8 +8,7 @@ namespace DungeonMaster.Tests.App.Theme;
 ///		One literal <c>Text</c> declared on a control that also declares the icon font.
 /// </summary>
 /// <param name="Where">
-///		The file and line, as "<c>relative/path.xaml:12</c>", counted against the file as it is
-///		on disk.
+///		The file and line, as "<c>relative/path.xaml:12</c>", counted against the file as it is on disk.
 /// </param>
 /// <param name="Element">
 ///		The element name as written in the XAML.
@@ -27,17 +26,14 @@ public sealed record IconTextDeclaration(
 /// </summary>
 /// <remarks>
 ///		<para>
-///		MASTER-068 / TEST-017. Both facts in that class called <c>IconFontCodepoints()</c>, which
-///		re-read the 148,988-byte TTF off disk and re-parsed its <c>cmap</c> every time; the
-///		coverage fact additionally re-read and re-scanned every <c>.xaml</c> file under the
-///		application project. As an <c>IClassFixture</c> the font is read and parsed once and the
-///		XAML tree is walked once, for one identical answer.
+///		MASTER-068 / TEST-017.
+///		Both facts in that class called <c>IconFontCodepoints()</c>, which re-read the 148,988-byte TTF off disk and re-parsed its <c>cmap</c> every time; the coverage fact additionally re-read and re-scanned every <c>.xaml</c> file under the application project.
+///		As an <c>IClassFixture</c> the font is read and parsed once and the XAML tree is walked once, for one identical answer.
 ///		</para>
 ///		<para>
-///		NOTHING HERE ASSERTS. The font may be missing and the scan may come back empty, and each
-///		says so by a property rather than by a <c>.Should()</c> in somebody else's Arrange.
-///		Non-emptiness is a named <c>[Fact]</c> in the consuming class, per
-///		<c>contracts/anti-vacuity.md</c> section 1.
+///		NOTHING HERE ASSERTS.
+///		The font may be missing and the scan may come back empty, and each says so by a property rather than by a <c>.Should()</c> in somebody else's Arrange.
+///		Non-emptiness is a named <c>[Fact]</c> in the consuming class, per <c>contracts/anti-vacuity.md</c> section 1.
 ///		</para>
 /// </remarks>
 public sealed class IconFontFixture
@@ -111,18 +107,14 @@ public sealed class IconFontFixture
 	///		This is the scan the constructor runs once per application <c>.xaml</c> file.
 	/// </summary>
 	/// <remarks>
-	///		The document is parsed rather than pattern-matched, so a comment is never mistaken
-	///		for markup and a <c>&gt;</c> inside an attribute value cannot end an element early.
-	///		Each line comes from the element's own line info, so it is the line its start tag
-	///		begins on in the text as supplied; each value comes from the parser, so its
-	///		character entities are already decoded.
+	///		The document is parsed rather than pattern-matched, so a comment is never mistaken for markup and a <c>&gt;</c> inside an attribute value cannot end an element early.
+	///		Each line comes from the element's own line info, so it is the line its start tag begins on in the text as supplied; each value comes from the parser, so its character entities are already decoded.
 	/// </remarks>
 	/// <param name="xaml">
 	///		The XAML text to scan.
 	/// </param>
 	/// <param name="label">
-	///		The name each declaration's <see cref="IconTextDeclaration.Where"/> reports the text
-	///		under, ahead of the line number.
+	///		The name each declaration's <see cref="IconTextDeclaration.Where"/> reports the text under, ahead of the line number.
 	/// </param>
 	/// <exception cref="XmlException">
 	///		The text is not well-formed XML; the message is prefixed with <paramref name="label"/>.
