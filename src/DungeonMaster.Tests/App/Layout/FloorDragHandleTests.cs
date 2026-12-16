@@ -9,30 +9,20 @@ namespace DungeonMaster.Tests.App.Layout;
 /// </summary>
 /// <remarks>
 ///		<para>
-///			WHAT WAS MEASURED, because none of it can be measured from source and every assertion
-///			below is a guard on an input that produced it. In the running application at 900x640
-///			with 11 floors and the sidebar scrolling, the WinUI <c>ScrollViewer</c> lays its
-///			vertical scrollbar out in a <c>Grid</c> 14 DIU wide that paints OVER the content: the
-///			<c>ScrollContentPresenter</c> stayed the <c>ScrollViewer</c>'s full 300 DIU, so the bar
-///			took no width from the cards and every card ran underneath it. The drag handle, the
-///			rightmost thing in a card, was a 7x24 glyph at x 284-291 of that 300 — so the overlay
-///			covered five of its seven units. <c>Platforms/Windows/App.xaml.cs</c> overrides
-///			scrollbar COLOUR only and reserves nothing.
+///		WHAT WAS MEASURED, because none of it can be measured from source and every assertion below is a guard on an input that produced it.
+///		In the running application at 900x640 with 11 floors and the sidebar scrolling, the WinUI <c>ScrollViewer</c> lays its vertical scrollbar out in a <c>Grid</c> 14 DIU wide that paints OVER the content: the <c>ScrollContentPresenter</c> stayed the <c>ScrollViewer</c>'s full 300 DIU, so the bar took no width from the cards and every card ran underneath it.
+///		The drag handle, the rightmost thing in a card, was a 7x24 glyph at x 284-291 of that 300 — so the overlay covered five of its seven units.
+///		<c>Platforms/Windows/App.xaml.cs</c> overrides scrollbar COLOUR only and reserves nothing.
 ///		</para>
 ///		<para>
-///			THE SEVERITY IS UPWARD, NOT DOWNWARD. The reorder itself works end to end when the
-///			drop lands on a target — observed with the user on 2026-09-11 in a maximized window
-///			with no scrollbar rendered, UI and database agreeing. What fails is REACHING the
-///			target, and a drop that misses every target is discarded silently, with no handler, no
-///			error and no trace. That is why the feature reads as broken, and it is why this is not
-///			an ergonomics entry.
+///		THE SEVERITY IS UPWARD, NOT DOWNWARD.
+///		The reorder itself works end to end when the drop lands on a target — observed with the user on 2026-09-11 in a maximized window with no scrollbar rendered, UI and database agreeing.
+///		What fails is REACHING the target, and a drop that misses every target is discarded silently, with no handler, no error and no trace.
+///		That is why the feature reads as broken, and it is why this is not an ergonomics entry.
 ///		</para>
 ///		<para>
-///			THE THREE REMEDIES GUARDED HERE ARE ALL WIDTH OR HIT-AREA, and that is contract C3
-///			section 5's condition: a remedy that adds a row, wraps the handle below the row, or
-///			otherwise grows the card vertically is forbidden. Re-measured with the same instrument
-///			after the change: header row 44 DIU and floor card 54 DIU, both unchanged; the card's
-///			WIDTH went 300 to 286 and the handle went 7x24 to 23x44, which is permitted.
+///		THE THREE REMEDIES GUARDED HERE ARE ALL WIDTH OR HIT-AREA, and that is contract C3 section 5's condition: a remedy that adds a row, wraps the handle below the row, or otherwise grows the card vertically is forbidden.
+///		Re-measured with the same instrument after the change: header row 44 DIU and floor card 54 DIU, both unchanged; the card's WIDTH went 300 to 286 and the handle went 7x24 to 23x44, which is permitted.
 ///		</para>
 /// </remarks>
 public class FloorDragHandleTests
@@ -56,33 +46,20 @@ public class FloorDragHandleTests
 	/// </summary>
 	/// <remarks>
 	///		<para>
-	///		Contract C1 amendment A1 section 1A, which SUPERSEDES section 1. This element was
-	///		converted to a <c>Button</c> so it could take keyboard focus, and the conversion was
-	///		REVERTED: the human observation pass O1 on 2026-09-16 found that a WinUI <c>Button</c>
-	///		consumes the press, so MAUI's <c>DragGestureRecognizer</c> never started a drag from it
-	///		and the pointer reorder was broken outright, and that the <c>Button</c>'s wider
-	///		footprint squeezed the floor name beside it. Microsoft's drag-and-drop guidance
-	///		attaches that recogniser only to non-interactive elements and exposes no property that
-	///		makes a <c>Button</c> a drag source, so no fix kept it. A <c>Label</c> is therefore the
-	///		asserted type, and it is the exact element 6b-iv observed starting a drag on
-	///		2026-09-11. A second conversion to <c>Button</c> would break the drag the same way, and
-	///		that is what this assertion is here to catch.
+	///		Contract C1 amendment A1 section 1A, which SUPERSEDES section 1.
+	///		This element was converted to a <c>Button</c> so it could take keyboard focus, and the conversion was REVERTED: the human observation pass O1 on 2026-09-16 found that a WinUI <c>Button</c> consumes the press, so MAUI's <c>DragGestureRecognizer</c> never started a drag from it and the pointer reorder was broken outright, and that the <c>Button</c>'s wider footprint squeezed the floor name beside it.
+	///		Microsoft's drag-and-drop guidance attaches that recogniser only to non-interactive elements and exposes no property that makes a <c>Button</c> a drag source, so no fix kept it.
+	///		A <c>Label</c> is therefore the asserted type, and it is the exact element 6b-iv observed starting a drag on 2026-09-11.
+	///		A second conversion to <c>Button</c> would break the drag the same way, and that is what this assertion is here to catch.
 	///		</para>
 	///		<para>
-	///		THIS ELEMENT TAKES NO KEYBOARD FOCUS, and nothing here should be read as claiming it
-	///		does. Only <c>Control</c>-derived classes take WinUI keyboard focus, which is exactly
-	///		why amendment A1 section 3A moved the <c>Ctrl</c>+arrow gate OFF the handle and onto the
-	///		floor card — <c>FloorSidebarItem.ContainsKeyboardFocus</c>, which reports focus anywhere
-	///		within the card, reachable through the <c>ExpandToggle</c> <c>Button</c> that
-	///		<c>MASTER-164</c> already made focusable. The route is not asserted by this file at all;
-	///		it is a focus fact and this is a markup-shape test.
+	///		THIS ELEMENT TAKES NO KEYBOARD FOCUS, and nothing here should be read as claiming it does.
+	///		Only <c>Control</c>-derived classes take WinUI keyboard focus, which is exactly why amendment A1 section 3A moved the <c>Ctrl</c>+arrow gate OFF the handle and onto the floor card — <c>FloorSidebarItem.ContainsKeyboardFocus</c>, which reports focus anywhere within the card, reachable through the <c>ExpandToggle</c> <c>Button</c> that <c>MASTER-164</c> already made focusable.
+	///		The route is not asserted by this file at all; it is a focus fact and this is a markup-shape test.
 	///		</para>
 	///		<para>
-	///		The drag gesture rides on this <c>Label</c> with both handler names unchanged, and
-	///		amendment A1 section 1A freezes all three of those facts: the two handler names and that
-	///		this file declares exactly ONE drag source. Renaming either handler, or adding a second
-	///		source, is a contract change and both are invisible in a diff that also converts an
-	///		element.
+	///		The drag gesture rides on this <c>Label</c> with both handler names unchanged, and amendment A1 section 1A freezes all three of those facts: the two handler names and that this file declares exactly ONE drag source.
+	///		Renaming either handler, or adding a second source, is a contract change and both are invisible in a diff that also converts an element.
 	///		</para>
 	/// </remarks>
 	[Fact]
@@ -148,16 +125,11 @@ public class FloorDragHandleTests
 	/// </summary>
 	/// <remarks>
 	///		<para>
-	///			<c>BackgroundColor="Transparent"</c> is the load-bearing one and reads as cosmetic:
-	///			WinUI does not hit-test a null <c>Background</c>, so without it the padding is
-	///			inert and only the glyph itself takes the press — the target stays 7 DIU wide and
-	///			the remedy is a no-op that looks applied.
+	///		<c>BackgroundColor="Transparent"</c> is the load-bearing one and reads as cosmetic: WinUI does not hit-test a null <c>Background</c>, so without it the padding is inert and only the glyph itself takes the press — the target stays 7 DIU wide and the remedy is a no-op that looks applied.
 	///		</para>
 	///		<para>
-	///			A <c>FontSize</c> assertion is here for the opposite reason to the padding one.
-	///			Growing the GLYPH is the other way to reach a bigger target, and it is the way
-	///			that grows the header row — which contract C3 section 2 forbids, and on which
-	///			escalation E5's reversal was conditioned.
+	///		A <c>FontSize</c> assertion is here for the opposite reason to the padding one.
+	///		Growing the GLYPH is the other way to reach a bigger target, and it is the way that grows the header row — which contract C3 section 2 forbids, and on which escalation E5's reversal was conditioned.
 	///		</para>
 	/// </remarks>
 	[Fact]
@@ -202,29 +174,20 @@ public class FloorDragHandleTests
 	/// </summary>
 	/// <remarks>
 	///		<para>
-	///		Contract C1 amendment A1 section 5A freezes this string word for word, replacing the
-	///		wording section 5 froze. It is asserted whole rather than by a <c>Contain("Control")</c>,
-	///		because a hint that has drifted into naming only one of the two directions, or into
-	///		"Ctrl+Up", is still a passing substring match and still a defective announcement — the
-	///		contract spells the keys out precisely because a screen reader reads the string as
-	///		written, not as a keyboard shortcut.
+	///		Contract C1 amendment A1 section 5A freezes this string word for word, replacing the wording section 5 froze.
+	///		It is asserted whole rather than by a <c>Contain("Control")</c>, because a hint that has drifted into naming only one of the two directions, or into "Ctrl+Up", is still a passing substring match and still a defective announcement — the contract spells the keys out precisely because a screen reader reads the string as written, not as a keyboard shortcut.
 	///		</para>
 	///		<para>
-	///		WHY THE WORDING CHANGED. Section 5's string told the user to press the keys with the
-	///		handle in hand, which was true only while the handle was a <c>Button</c>. It is a
-	///		<c>Label</c> again and focus never rests on it, so A1 section 5A rewords the hint to say
-	///		"with a floor card focused" — the gate is now
-	///		<c>FloorSidebarItem.ContainsKeyboardFocus</c>, satisfied from any focusable control on
-	///		the card. The cost A1 discloses is that this handle is no longer its own tab stop, so a
-	///		screen-reader user meets this string as static text rather than on a focused control.
+	///		WHY THE WORDING CHANGED.
+	///		Section 5's string told the user to press the keys with the handle in hand, which was true only while the handle was a <c>Button</c>.
+	///		It is a <c>Label</c> again and focus never rests on it, so A1 section 5A rewords the hint to say "with a floor card focused" — the gate is now <c>FloorSidebarItem.ContainsKeyboardFocus</c>, satisfied from any focusable control on the card.
+	///		The cost A1 discloses is that this handle is no longer its own tab stop, so a screen-reader user meets this string as static text rather than on a focused control.
 	///		</para>
 	///		<para>
-	///		Nothing else in the repository guards it. The route has no visible affordance at all:
-	///		the handle looks exactly like the drag handle it already was, so a sighted user learns
-	///		the keys from the tooltip and a screen-reader user learns them from HERE or nowhere.
-	///		Silently losing this attribute would leave the feature shipped and undiscoverable,
-	///		which is the failure this test exists for. It does NOT establish that the keystroke
-	///		works — observation O1 settled that, and no test in this project could.
+	///		Nothing else in the repository guards it.
+	///		The route has no visible affordance at all: the handle looks exactly like the drag handle it already was, so a sighted user learns the keys from the tooltip and a screen-reader user learns them from HERE or nowhere.
+	///		Silently losing this attribute would leave the feature shipped and undiscoverable, which is the failure this test exists for.
+	///		It does NOT establish that the keystroke works — observation O1 settled that, and no test in this project could.
 	///		</para>
 	/// </remarks>
 	[Fact]
@@ -247,11 +210,8 @@ public class FloorDragHandleTests
 	///		The floor list reserves the overlay scrollbar's gutter, and reserves it on the right edge only.
 	/// </summary>
 	/// <remarks>
-	///		The inset is on the CONTENT rather than on the card, so everything the container holds
-	///		sits clear of the bar, and the page's code-behind reads this same padding to inset the
-	///		drop indicator line, a sibling of the container, by the same amount. A top or
-	///		bottom component here would be a vertical change, which contract C3 section 5 forbids,
-	///		so the shape is asserted and not merely the presence of a padding.
+	///		The inset is on the CONTENT rather than on the card, so everything the container holds sits clear of the bar, and the page's code-behind reads this same padding to inset the drop indicator line, a sibling of the container, by the same amount.
+	///		A top or bottom component here would be a vertical change, which contract C3 section 5 forbids, so the shape is asserted and not merely the presence of a padding.
 	/// </remarks>
 	[Fact]
 	public void TheFloorListReservesTheScrollbarGutterOnTheRightEdgeOnly()
@@ -298,13 +258,10 @@ public class FloorDragHandleTests
 	///		The floor name is pinned to one line, which is what keeps contract C3 section 2's height invariant true for a name of any length.
 	/// </summary>
 	/// <remarks>
-	///		A MAUI <c>Label</c> defaults to <c>WordWrap</c>, so this column's height is a function
-	///		of the name's length. Reserving the gutter and widening the handle took the column from
-	///		129 to 99 DIU, and "Main Tavern" — which measures 107 — went from one 22-DIU line to
-	///		two. Two lines still measure 44 and the row is 44 because of its three sibling
-	///		<c>Button</c>s, so nothing grew; a name needing three lines would have measured 66 and
-	///		the row would have followed it. The invariant must hold for any name rather than for
-	///		the eleven that happen to be in the database.
+	///		A MAUI <c>Label</c> defaults to <c>WordWrap</c>, so this column's height is a function of the name's length.
+	///		Reserving the gutter and widening the handle took the column from 129 to 99 DIU, and "Main Tavern" — which measures 107 — went from one 22-DIU line to two.
+	///		Two lines still measure 44 and the row is 44 because of its three sibling <c>Button</c>s, so nothing grew; a name needing three lines would have measured 66 and the row would have followed it.
+	///		The invariant must hold for any name rather than for the eleven that happen to be in the database.
 	/// </remarks>
 	[Fact]
 	public void TheFloorNameCannotWrapTheHeaderRowOntoASecondLine()

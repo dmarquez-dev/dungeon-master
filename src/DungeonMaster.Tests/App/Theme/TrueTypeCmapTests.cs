@@ -8,17 +8,13 @@ namespace DungeonMaster.Tests.App.Theme;
 /// </summary>
 /// <remarks>
 ///		<para>
-///		MASTER-101 / TEST-015. The parser used to be a private class inside a fact about icon
-///		glyphs, and the only font it ever read declares format 4 three times over — so the
-///		format 0, format 6 and format 12 branches had never executed. They execute here.
+///		MASTER-101 / TEST-015.
+///		The parser used to be a private class inside a fact about icon glyphs, and the only font it ever read declares format 4 three times over — so the format 0, format 6 and format 12 branches had never executed.
+///		They execute here.
 ///		</para>
 ///		<para>
-///		Every fixture is BYTES BUILT IN SOURCE rather than a binary file added to the repository,
-///		so a reviewer can read what each test feeds the parser out of the diff. The builders below
-///		lay out an sfnt table directory and a <c>cmap</c> exactly as the OpenType specification
-///		does; a builder that quietly disagreed with the specification would make every expectation
-///		here self-fulfilling, which is why the format 4 test also pins the arithmetic against a
-///		deliberate two-byte shift.
+///		Every fixture is BYTES BUILT IN SOURCE rather than a binary file added to the repository, so a reviewer can read what each test feeds the parser out of the diff.
+///		The builders below lay out an sfnt table directory and a <c>cmap</c> exactly as the OpenType specification does; a builder that quietly disagreed with the specification would make every expectation here self-fulfilling, which is why the format 4 test also pins the arithmetic against a deliberate two-byte shift.
 ///		</para>
 /// </remarks>
 public class TrueTypeCmapTests
@@ -56,9 +52,8 @@ public class TrueTypeCmapTests
 	///		The <c>idDelta</c> added to a code to get its glyph id.
 	/// </param>
 	/// <param name="Glyphs">
-	///		The glyph ids reached through <c>idRangeOffset</c>, one per code in the segment. EMPTY
-	///		selects the <c>idDelta</c> arm instead, which is the other half of format 4 and the
-	///		one the real font uses.
+	///		The glyph ids reached through <c>idRangeOffset</c>, one per code in the segment.
+	///		EMPTY selects the <c>idDelta</c> arm instead, which is the other half of format 4 and the one the real font uses.
 	/// </param>
 	private sealed record Segment(
 		int Start,
@@ -259,15 +254,12 @@ public class TrueTypeCmapTests
 	///		U+0041–U+0043 through <c>idDelta</c> — the arm the real font takes.
 	///		</para>
 	///		<para>
-	///		U+0050 through an <c>idDelta</c> of 0xFFB0, which wraps its glyph id to 0 and so means
-	///		"no glyph". MEASURED, not assumed: without this segment a two-byte shift of the
-	///		<c>idDelta</c> array is INVISIBLE, because every other segment's coverage depends only
-	///		on the glyph id being non-zero and a different delta is still non-zero. The first run of
-	///		this injection left the format 4 tests green.
+	///		U+0050 through an <c>idDelta</c> of 0xFFB0, which wraps its glyph id to 0 and so means "no glyph".
+	///		MEASURED, not assumed: without this segment a two-byte shift of the <c>idDelta</c> array is INVISIBLE, because every other segment's coverage depends only on the glyph id being non-zero and a different delta is still non-zero.
+	///		The first run of this injection left the format 4 tests green.
 	///		</para>
 	///		<para>
-	///		U+E000–U+E002 through <c>idRangeOffset</c>, with a 0 in the middle of its glyph id
-	///		array so that the range-offset arm has to read each entry rather than cover the span.
+	///		U+E000–U+E002 through <c>idRangeOffset</c>, with a 0 in the middle of its glyph id array so that the range-offset arm has to read each entry rather than cover the span.
 	///		</para>
 	///		<para>
 	///		The terminating U+FFFF segment the specification requires and the reader must skip.

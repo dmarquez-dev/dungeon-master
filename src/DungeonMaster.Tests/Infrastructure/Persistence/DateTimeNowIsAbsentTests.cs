@@ -230,7 +230,8 @@ public sealed class DateTimeNowIsAbsentTests
 	///		The directory to enumerate recursively.
 	/// </param>
 	/// <returns>
-	///		The matching paths in ordinal order. Empty when nothing matches; the caller guards against that.
+	///		The matching paths in ordinal order.
+	///		Empty when nothing matches; the caller guards against that.
 	/// </returns>
 	private static IReadOnlyList<string> SourceFilesUnder(string root) =>
 		Directory

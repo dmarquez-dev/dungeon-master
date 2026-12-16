@@ -9,28 +9,18 @@ namespace DungeonMaster.Tests.App.Theme;
 /// </summary>
 /// <remarks>
 ///		<para>
-///		THE BINDABLE-PROPERTY HALF OF THIS CLASS HAS MOVED. Two theories here —
-///		<c>BindableDefault_EqualsTheTokenItMirrors</c> and
-///		<c>BindableFamilyDefault_EqualsTheTokenItMirrors</c> — asserted against the LEXICAL FORM of
-///		application C#: each compiled a regular expression requiring the literal sequence
-///		<c>nameof(X), typeof(double), typeof(Y), &lt;number&gt;</c> to appear in a source file. Every
-///		behaviour-preserving edit that rewrote that sequence — extracting the owner type to an
-///		alias, hoisting the default into a <c>const double</c>, reordering the arguments onto one
-///		line — reddened a change that broke nothing, and a rename of the property would have made
-///		the match fail rather than report a drift. That is MASTER-109.
+///		THE BINDABLE-PROPERTY HALF OF THIS CLASS HAS MOVED.
+///		Two theories here — <c>BindableDefault_EqualsTheTokenItMirrors</c> and <c>BindableFamilyDefault_EqualsTheTokenItMirrors</c> — asserted against the LEXICAL FORM of application C#: each compiled a regular expression requiring the literal sequence <c>nameof(X), typeof(double), typeof(Y), &lt;number&gt;</c> to appear in a source file.
+///		Every behaviour-preserving edit that rewrote that sequence — extracting the owner type to an alias, hoisting the default into a <c>const double</c>, reordering the arguments onto one line — reddened a change that broke nothing, and a rename of the property would have made the match fail rather than report a drift.
+///		That is MASTER-109.
 ///		</para>
 ///		<para>
-///		They are now
-///		<c>DungeonMaster.App.UnitTests.Theme.BindablePropertyDefaultTests</c>, which reads the real
-///		<c>BindableProperty</c> by reflection and compares its <c>DefaultValue</c> against the LIVE
-///		merged <c>Application.Current.Resources</c>. Both halves of that comparison are runtime
-///		values, so no spelling of the declaration can affect it. They cannot live in this assembly:
-///		<c>DungeonMaster.Tests</c> may not reference <c>DungeonMaster.App</c> and so can never see a
-///		MAUI type (contracts/app-unit-tests-project.md section 3.1).
+///		They are now <c>DungeonMaster.App.UnitTests.Theme.BindablePropertyDefaultTests</c>, which reads the real <c>BindableProperty</c> by reflection and compares its <c>DefaultValue</c> against the LIVE merged <c>Application.Current.Resources</c>.
+///		Both halves of that comparison are runtime values, so no spelling of the declaration can affect it.
+///		They cannot live in this assembly: <c>DungeonMaster.Tests</c> may not reference <c>DungeonMaster.App</c> and so can never see a MAUI type (contracts/app-unit-tests-project.md section 3.1).
 ///		</para>
 ///		<para>
-///		What stays here is the fact below, which reads XAML rather than C# and has no MAUI type in
-///		it at all.
+///		What stays here is the fact below, which reads XAML rather than C# and has no MAUI type in it at all.
 ///		</para>
 /// </remarks>
 public class BindablePropertyDefaultsMatchTokensTests

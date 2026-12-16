@@ -1,0 +1,8 @@
+App/Theme/BindablePropertyDefaultsMatchTokensTests.cs ONESPACE=0 I1=0 DESC=8 DTAB=0 DEND=0 DMID=0
+App/Theme/DmThemeKeysResolveTests.cs ONESPACE=0 I1=0 DESC=24 DTAB=0 DEND=0 DMID=0
+App/Theme/GeometryScaleTests.cs ONESPACE=0 I1=0 DESC=80 DTAB=0 DEND=0 DMID=0
+App/Theme/IconFontCoverageTests.cs ONESPACE=0 I1=0 DESC=14 DTAB=0 DEND=0 DMID=0
+App/Theme/IconFontFixture.cs ONESPACE=0 I1=0 DESC=14 DTAB=0 DEND=0 DMID=0
+App/Theme/IconFontFixtureTests.cs ONESPACE=0 I1=0 DESC=2 DTAB=0 DEND=0 DMID=0
+App/Theme/ImplicitStyleTests.cs ONESPACE=0 I1=0 DESC=18 DTAB=0 DEND=0 DMID=0
+TOTAL FILES=7 ONESPACE=0 I1=0 DESC=160 DTAB=0 DEND=0 DMID=0 FILESOUT=0

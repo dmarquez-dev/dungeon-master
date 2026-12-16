@@ -6,10 +6,8 @@ namespace DungeonMaster.Tests.App.Theme;
 ///		Unit tests for the XAML scan <see cref="IconFontFixture"/> runs over the application tree.
 /// </summary>
 /// <remarks>
-///		Both facts call <see cref="IconFontFixture.ScanIconTexts"/>, the method the fixture's
-///		constructor calls once per <c>.xaml</c> file, on an inline document. They pin the case a
-///		tag scan cannot see: a literal <c>&gt;</c> inside an attribute value written before the
-///		icon-font attributes.
+///		Both facts call <see cref="IconFontFixture.ScanIconTexts"/>, the method the fixture's constructor calls once per <c>.xaml</c> file, on an inline document.
+///		They pin the case a tag scan cannot see: a literal <c>&gt;</c> inside an attribute value written before the icon-font attributes.
 /// </remarks>
 public class IconFontFixtureTests
 {

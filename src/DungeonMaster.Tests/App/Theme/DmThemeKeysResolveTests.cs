@@ -9,23 +9,15 @@ namespace DungeonMaster.Tests.App.Theme;
 /// </summary>
 /// <remarks>
 ///		<para>
-///		TWO OF THE FACTS HERE ARE SOURCE-TEXT LINTS AND SAY SO AT THEIR OWN SITE. A lint over
-///		application C# is not a behavioural claim: it asserts a SPELLING, so a behaviour-preserving
-///		edit can silence it. Where that limit exists it is written beside the code that carries it,
-///		together with the behavioural guard that compensates. The compensating guard for
-///		<c>DmTheme</c> resolution is
-///		<c>DungeonMaster.App.UnitTests.Theme.DmThemeResolutionTests</c>, which reads every accessor
-///		for real against the live merged resource dictionaries and therefore holds under any
-///		spelling. It cannot live in this assembly: <c>DungeonMaster.Tests</c> may not reference
-///		<c>DungeonMaster.App</c> (contracts/app-unit-tests-project.md section 3.1).
+///		TWO OF THE FACTS HERE ARE SOURCE-TEXT LINTS AND SAY SO AT THEIR OWN SITE.
+///		A lint over application C# is not a behavioural claim: it asserts a SPELLING, so a behaviour-preserving edit can silence it.
+///		Where that limit exists it is written beside the code that carries it, together with the behavioural guard that compensates.
+///		The compensating guard for <c>DmTheme</c> resolution is <c>DungeonMaster.App.UnitTests.Theme.DmThemeResolutionTests</c>, which reads every accessor for real against the live merged resource dictionaries and therefore holds under any spelling.
+///		It cannot live in this assembly: <c>DungeonMaster.Tests</c> may not reference <c>DungeonMaster.App</c> (contracts/app-unit-tests-project.md section 3.1).
 ///		</para>
 ///		<para>
-///		THE XAML HALF IS NO LONGER A LINT. The keyed-element scan below reads the parsed XAML object
-///		model through <c>ThemeSource.KeyedElements()</c> and compares
-///		<c>ThemeSource.QualifiedElementName</c> against <see cref="ExpectedDeclaringElement"/>, so a
-///		reformatted attribute, a keyed element split across lines, or an <c>x:Key</c> that is not
-///		the first attribute all read correctly where the previous regular expression would have
-///		missed them silently.
+///		THE XAML HALF IS NO LONGER A LINT.
+///		The keyed-element scan below reads the parsed XAML object model through <c>ThemeSource.KeyedElements()</c> and compares <c>ThemeSource.QualifiedElementName</c> against <see cref="ExpectedDeclaringElement"/>, so a reformatted attribute, a keyed element split across lines, or an <c>x:Key</c> that is not the first attribute all read correctly where the previous regular expression would have missed them silently.
 ///		</para>
 /// </remarks>
 public class DmThemeKeysResolveTests
@@ -34,26 +26,17 @@ public class DmThemeKeysResolveTests
 	///		Matches an inline <c>Resolve&lt;T&gt;("DmKey")</c> call in <c>DmTheme.cs</c>.
 	/// </summary>
 	/// <remarks>
-	///		THIS IS A SOURCE-TEXT LINT AND IT CANNOT BE ANYTHING ELSE. No test can enumerate the keys
-	///		the application WILL ask for at run time without executing every code path that asks, so
-	///		the set of requested keys is only legible from the source. That is why the pattern
-	///		survives MASTER-109 while the bindable-default patterns did not: those had a behavioural
-	///		equivalent and this has none.
+	///		THIS IS A SOURCE-TEXT LINT AND IT CANNOT BE ANYTHING ELSE.
+	///		No test can enumerate the keys the application WILL ask for at run time without executing every code path that asks, so the set of requested keys is only legible from the source.
+	///		That is why the pattern survives MASTER-109 while the bindable-default patterns did not: those had a behavioural equivalent and this has none.
 	///		<para>
-	///		ITS LIMIT, STATED PLAINLY: it matches the call as WRITTEN. Wrapping a
-	///		<c>Resolve&lt;T&gt;</c> call in a local helper, passing the key through a <c>const</c>, or
-	///		building the generic argument through an alias all leave the behaviour identical and make
-	///		the call invisible to this scan. The scan then reports fewer keys rather than failing,
-	///		which is a fail-open mode:
-	///		<see cref="TheDmThemeSourceScanReachesAtLeastOneResolveCall"/> catches the total collapse,
-	///		but not a partial one.
+	///		ITS LIMIT, STATED PLAINLY: it matches the call as WRITTEN.
+	///		Wrapping a <c>Resolve&lt;T&gt;</c> call in a local helper, passing the key through a <c>const</c>, or building the generic argument through an alias all leave the behaviour identical and make the call invisible to this scan.
+	///		The scan then reports fewer keys rather than failing, which is a fail-open mode: <see cref="TheDmThemeSourceScanReachesAtLeastOneResolveCall"/> catches the total collapse, but not a partial one.
 	///		</para>
 	///		<para>
-	///		THE COMPENSATING CONTROL for a call this pattern stops seeing is
-	///		<c>DungeonMaster.App.UnitTests.Theme.DmThemeResolutionTests</c>. It reads every public
-	///		<c>DmTheme</c> accessor for real, so a key that has become invisible here is still
-	///		resolved there — and a resolution that would throw at run time fails there whatever the
-	///		call site looks like.
+	///		THE COMPENSATING CONTROL for a call this pattern stops seeing is <c>DungeonMaster.App.UnitTests.Theme.DmThemeResolutionTests</c>.
+	///		It reads every public <c>DmTheme</c> accessor for real, so a key that has become invisible here is still resolved there — and a resolution that would throw at run time fails there whatever the call site looks like.
 	///		</para>
 	/// </remarks>
 	private static readonly Regex ResolveCallPattern =
@@ -181,21 +164,14 @@ public class DmThemeKeysResolveTests
 	///		Two lazy shapes are deliberately left alone: an expression-bodied member, and a lambda such as <c>defaultValueCreator</c> that sits inside a static field initialiser but does not run with it.
 	/// </summary>
 	/// <remarks>
-	///		DISPOSITION UNDER MASTER-109: KEPT, AS A DOCUMENTED SOURCE-TEXT LINT. It is a
-	///		PROHIBITION, not a value check — it asserts that a shape does NOT appear — and a
-	///		prohibition has no behavioural equivalent a unit test can express: proving that no static
-	///		initialiser anywhere reads <c>DmTheme</c> would mean running every type initialiser in
-	///		the application before <c>Application.Current</c> exists, which is the very fault being
-	///		prohibited.
+	///		DISPOSITION UNDER MASTER-109: KEPT, AS A DOCUMENTED SOURCE-TEXT LINT.
+	///		It is a PROHIBITION, not a value check — it asserts that a shape does NOT appear — and a prohibition has no behavioural equivalent a unit test can express: proving that no static initialiser anywhere reads <c>DmTheme</c> would mean running every type initialiser in the application before <c>Application.Current</c> exists, which is the very fault being prohibited.
 	///		<para>
-	///		IT FAILS OPEN, AND THAT IS THE WHOLE RISK. The pattern below matches declarations by
-	///		their spelling. Introducing an alias, a <c>const</c>, or an attribute between the
-	///		modifiers and the type stops an alternative matching, and the fact then reports NO
-	///		OFFENDERS — indistinguishable from an application that has none. So it is narrowed by a
-	///		guard rather than trusted: the <c>sourceFiles</c> assertion below establishes that the
-	///		C# scan reached files at all, which separates "the scan found nothing to complain about"
-	///		from "the scan read nothing". It does NOT separate a partially-stopped pattern from a
-	///		clean application, and no source-text lint can.
+	///		IT FAILS OPEN, AND THAT IS THE WHOLE RISK.
+	///		The pattern below matches declarations by their spelling.
+	///		Introducing an alias, a <c>const</c>, or an attribute between the modifiers and the type stops an alternative matching, and the fact then reports NO OFFENDERS — indistinguishable from an application that has none.
+	///		So it is narrowed by a guard rather than trusted: the <c>sourceFiles</c> assertion below establishes that the C# scan reached files at all, which separates "the scan found nothing to complain about" from "the scan read nothing".
+	///		It does NOT separate a partially-stopped pattern from a clean application, and no source-text lint can.
 	///		</para>
 	/// </remarks>
 	[Fact]

@@ -1,0 +1,53 @@
+{
+  "id": "20261216-0042-dungeonmaster-tests-description-lines",
+  "name": "dungeonmaster-tests-description-lines",
+  "scope": "standard",
+  "status": "WRAPPED",
+  "integration": "pr",
+  "branchType": "docs",
+  "brief": "Bring every /// description line outside <summary> in src/DungeonMaster.Tests into dotnet-format section 9 form, words unchanged: /// plus exactly two tabs, one sentence per line, no sentence across lines. At base 5085b8b the project has 1076 description lines in 139 files, 29 of them out of form (DMID 139, DTAB 102, DEND 372 as an upper bound). This is the last project of the description-line backlog row (.sir/backlog.md row 41, filed by 20261210-2300-app-tests-summary-shape), so Gate 3 removes that row. Parallel edit tasks on disjoint file sets never build; a final task verifies the tip with the solution build, every suite, the DungeonMaster.Tests documentation build with a must-fire control, and the censuses. Code, words, CRLF and BOM state are unchanged and proven by frozen instruments from earlier sessions.",
+  "started": "2026-12-16T00:42:11Z",
+  "ended": "2026-12-16T18:33:53Z",
+  "parent": null,
+  "children": [],
+  "runs": [
+    {
+      "phase": "discuss",
+      "cc": "72b3a3b6-445b-43f6-b839-08ce6101820e",
+      "sir": "1.0.62",
+      "started": "2026-12-16T00:42:11Z",
+      "ended": "2026-12-16T00:45:57Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "spec",
+      "cc": "9496dd9d-7af3-46eb-abf9-ed51ddc65277",
+      "sir": "1.0.62",
+      "started": "2026-12-16T16:26:39Z",
+      "ended": "2026-12-16T18:04:09Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "implement",
+      "cc": "c1632af0-0145-41f6-be2d-c04f9897391c",
+      "sir": "1.0.62",
+      "started": "2026-12-16T18:05:46Z",
+      "ended": "2026-12-16T18:26:08Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "review",
+      "cc": "6b6134fe-9599-40f5-8661-60e911549231",
+      "sir": "1.0.62",
+      "started": "2026-12-16T18:28:13Z",
+      "ended": "2026-12-16T18:33:53Z",
+      "outcome": "complete"
+    }
+  ],
+  "metrics": {
+    "userInteractions": 3,
+    "escalationsRaised": 0,
+    "reviewRounds": 0
+  },
+  "pushed": true
+}

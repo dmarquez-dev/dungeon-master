@@ -903,8 +903,7 @@ public class GeometryScaleTests
 	///		The properties and the optional value pattern that define this ratchet's shape.
 	/// </param>
 	/// <param name="relative">
-	///		The document's path relative to the application project root, in the native separator
-	///		form the allow lists and the reports use.
+	///		The document's path relative to the application project root, in the native separator form the allow lists and the reports use.
 	/// </param>
 	private static IEnumerable<GeometryMatch> MarkupMatches(
 		ThemeDocument document,
@@ -1020,19 +1019,12 @@ public class GeometryScaleTests
 	///		Whether a comment closing within <see cref="DocumentationWindowLines"/> lines above the match actually documents THIS literal.
 	/// </summary>
 	/// <remarks>
-	///		The original test was only whether the string <c>--&gt;</c> appeared in the window,
-	///		which in a tree this densely commented exempts almost every asymmetric padding: a
-	///		comment about <c>MinimumHeightRequest</c> excused a <c>Padding="7,3,9,5"</c> four lines
-	///		below it, proved by construction. A comment that documents a padding says so — it uses
-	///		the word, or it quotes the value — so that is what is required, and the check reads the
-	///		comment's own text rather than the fact that one exists.
+	///		The original test was only whether the string <c>--&gt;</c> appeared in the window, which in a tree this densely commented exempts almost every asymmetric padding: a comment about <c>MinimumHeightRequest</c> excused a <c>Padding="7,3,9,5"</c> four lines below it, proved by construction.
+	///		A comment that documents a padding says so — it uses the word, or it quotes the value — so that is what is required, and the check reads the comment's own text rather than the fact that one exists.
 	///		<para>
-	///		The window is bounded by the comment's CLOSING line, not its opening one. A one-line
-	///		comment carries both, so nothing is lost; but the prose blocks this project writes run
-	///		to six or eight lines, and keying on the opener made a fully documented padding fail
-	///		because its comment STARTED thirteen lines up while ending five lines up. What the
-	///		window should ask is "does a comment finish immediately above this attribute", and only
-	///		the closer answers that.
+	///		The window is bounded by the comment's CLOSING line, not its opening one.
+	///		A one-line comment carries both, so nothing is lost; but the prose blocks this project writes run to six or eight lines, and keying on the opener made a fully documented padding fail because its comment STARTED thirteen lines up while ending five lines up.
+	///		What the window should ask is "does a comment finish immediately above this attribute", and only the closer answers that.
 	///		</para>
 	/// </remarks>
 	/// <param name="document">
@@ -1176,12 +1168,11 @@ public class GeometryScaleTests
 	///		One ratchet's markup shape: the properties whose bare value it forbids, and an optional pattern applied to attribute VALUES for the one literal that is spelled inside a value rather than assigned to a property.
 	/// </summary>
 	/// <param name="Properties">
-	///		The property names, compared after any attached-property prefix, in both the attribute
-	///		and the <c>Setter</c> form.
+	///		The property names, compared after any attached-property prefix, in both the attribute and the <c>Setter</c> form.
 	/// </param>
 	/// <param name="ValuePattern">
-	///		The value pattern, or null when the ratchet has no such shape. It must capture a
-	///		<c>value</c> group.
+	///		The value pattern, or null when the ratchet has no such shape.
+	///		It must capture a <c>value</c> group.
 	/// </param>
 	private sealed record XamlGeometryProbe(
 		IReadOnlyList<string> Properties,
@@ -1191,8 +1182,8 @@ public class GeometryScaleTests
 	///		One geometry ratchet whose pipeline is the uniform one, as a row.
 	/// </summary>
 	/// <param name="Name">
-	///		The property family the ratchet guards. It is the theory's row key and what the
-	///		cardinality guard counts.
+	///		The property family the ratchet guards.
+	///		It is the theory's row key and what the cardinality guard counts.
 	/// </param>
 	/// <param name="XamlProbe">
 	///		The markup shape whose bare value the ratchet forbids.
@@ -1201,12 +1192,11 @@ public class GeometryScaleTests
 	///		The code-behind patterns, matched against the comment-blanked text.
 	/// </param>
 	/// <param name="PendingMigration">
-	///		The files this ratchet still excuses, each self-checked by
-	///		<see cref="EveryGeometryAllowListEntryStillOffends"/>.
+	///		The files this ratchet still excuses, each self-checked by <see cref="EveryGeometryAllowListEntryStillOffends"/>.
 	/// </param>
 	/// <param name="Because">
-	///		The sentence the ratchet fails with. The four are not interchangeable: each names a
-	///		distinct failure mode in the words of the person who found it.
+	///		The sentence the ratchet fails with.
+	///		The four are not interchangeable: each names a distinct failure mode in the words of the person who found it.
 	/// </param>
 	private sealed record UniformGeometryRatchet(
 		string Name,

@@ -1,0 +1,6 @@
+Infrastructure/Persistence/Configurations/CanvasPointNonFinitePersistenceTests.cs LF=203 CR=203 LONECR=0 BOM=0 SUMMARIES=6 SUMBLOCKS=6 NOTFORM=0 MIDSENT=0 XMLBAD=1 CODE=cb6ec17d1524b678 CODEX=dd26cc12dc10a116 DOCW=3e48bfab56424411 DOCX=78fcc17ac6105c4b
+TOTAL FILES=1 SUMMARIES=6 SUMBLOCKS=6 NOTFORM=0 FILESNOTFORM=0 MIDSENT=0 XMLBAD=1
+Infrastructure/Persistence/Configurations/CanvasPointNonFinitePersistenceTests.cs ONESPACE=0 I1=0 DESC=22 DTAB=0 DEND=3 DMID=0
+TOTAL FILES=1 ONESPACE=0 I1=0 DESC=22 DTAB=0 DEND=3 DMID=0 FILESOUT=1
+Infrastructure/Persistence/Configurations/CanvasPointNonFinitePersistenceTests.cs DOCN=739 DOCT=c59cf455b3112ff4
+TOTAL FILES=1 DOCN=739

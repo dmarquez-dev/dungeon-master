@@ -45,9 +45,8 @@ public static class RepoPaths
 	///		The file glob to match, for example "*.xaml".
 	/// </param>
 	/// <remarks>
-	///		Returns an EMPTY LIST when the pattern matches nothing. It does not throw and it does
-	///		not assert: non-emptiness is the caller's guard, so that a vacuous scan fails against the
-	///		fact that depended on it rather than against whichever fact happened to run first.
+	///		Returns an EMPTY LIST when the pattern matches nothing.
+	///		It does not throw and it does not assert: non-emptiness is the caller's guard, so that a vacuous scan fails against the fact that depended on it rather than against whichever fact happened to run first.
 	/// </remarks>
 	public static IReadOnlyList<string> AppSourceFiles(string searchPattern)
 	{
@@ -75,15 +74,15 @@ public static class RepoPaths
 	///		The file glob to match, for example "*ViewModel.cs".
 	/// </param>
 	/// <returns>
-	///		One element per matched file, holding its absolute path and its full text. Never empty.
+	///		One element per matched file, holding its absolute path and its full text.
+	///		Never empty.
 	/// </returns>
 	/// <exception cref="InvalidOperationException">
 	///		The pattern matched no file, or a matched file is empty or holds only whitespace.
 	/// </exception>
 	/// <remarks>
-	///		Unlike <see cref="AppSourceFiles"/>, this guards against a vacuous scan itself: a call
-	///		that returns has read at least one file, and every file it returns holds text. A fact
-	///		built on it therefore needs no count or non-emptiness guard of its own.
+	///		Unlike <see cref="AppSourceFiles"/>, this guards against a vacuous scan itself: a call that returns has read at least one file, and every file it returns holds text.
+	///		A fact built on it therefore needs no count or non-emptiness guard of its own.
 	/// </remarks>
 	public static IReadOnlyList<(string Path, string Text)> ReadAppSources(string searchPattern) =>
 		ReadAppSources(
@@ -94,8 +93,7 @@ public static class RepoPaths
 	///		Reads one named file under the application project, for a fact that must fail loudly if that file is renamed, removed or emptied rather than quietly scan whatever it finds.
 	/// </summary>
 	/// <param name="relativePath">
-	///		The file's path relative to the application project directory, for example
-	///		<c>Path.Combine("ViewModels", "MapCanvasViewModel.cs")</c>.
+	///		The file's path relative to the application project directory, for example <c>Path.Combine("ViewModels", "MapCanvasViewModel.cs")</c>.
 	/// </param>
 	/// <returns>
 	///		The file's full text, which is never empty or whitespace-only.
@@ -112,14 +110,14 @@ public static class RepoPaths
 	///		The glob reader's decision procedure, taking the directory to scan in place of <see cref="AppRoot"/> so that it can be exercised against a constructed layout.
 	/// </summary>
 	/// <param name="appRoot">
-	///		The directory to scan recursively. In production this is <see cref="AppRoot"/>.
+	///		The directory to scan recursively.
+	///		In production this is <see cref="AppRoot"/>.
 	/// </param>
 	/// <param name="searchPattern">
 	///		The file glob to match.
 	/// </param>
 	/// <exception cref="InvalidOperationException">
-	///		The pattern matched no file under <paramref name="appRoot"/>, or a matched file is empty
-	///		or holds only whitespace.
+	///		The pattern matched no file under <paramref name="appRoot"/>, or a matched file is empty or holds only whitespace.
 	/// </exception>
 	internal static IReadOnlyList<(string Path, string Text)> ReadAppSources(
 		string appRoot,
@@ -163,8 +161,8 @@ public static class RepoPaths
 	///		The named-file reader's decision procedure, taking the directory to read from in place of <see cref="AppRoot"/> so that it can be exercised against a constructed layout.
 	/// </summary>
 	/// <param name="appRoot">
-	///		The directory <paramref name="relativePath"/> is resolved against. In production this is
-	///		<see cref="AppRoot"/>.
+	///		The directory <paramref name="relativePath"/> is resolved against.
+	///		In production this is <see cref="AppRoot"/>.
 	/// </param>
 	/// <param name="relativePath">
 	///		The file's path relative to <paramref name="appRoot"/>.
@@ -204,12 +202,12 @@ public static class RepoPaths
 	///		Walks upward from <paramref name="startDirectory"/> and returns the first ancestor that satisfies BOTH conditions; an ancestor satisfying only the first is skipped and the walk continues.
 	/// </summary>
 	/// <param name="startDirectory">
-	///		The directory the walk starts from. In production this is
-	///		<see cref="AppContext.BaseDirectory"/>.
+	///		The directory the walk starts from.
+	///		In production this is <see cref="AppContext.BaseDirectory"/>.
 	/// </param>
 	/// <param name="gitEntryExists">
-	///		Tests the composed path of a candidate's <c>.git</c> entry. Must accept both the file and
-	///		the directory form; see <see cref="GitEntryExists"/>.
+	///		Tests the composed path of a candidate's <c>.git</c> entry.
+	///		Must accept both the file and the directory form; see <see cref="GitEntryExists"/>.
 	/// </param>
 	/// <param name="appProjectExists">
 	///		Tests the composed path of a candidate's <c>src/DungeonMaster.App</c> directory.

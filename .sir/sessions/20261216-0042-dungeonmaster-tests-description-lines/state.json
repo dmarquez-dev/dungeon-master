@@ -1,0 +1,38 @@
+{
+  "session": "20261216-0042-dungeonmaster-tests-description-lines",
+  "updatedAt": "2026-12-16T18:31:43Z",
+  "worktree": "C:/dm-wt/20261216-0042-dungeonmaster-tests-description-lines/",
+  "branch": "docs/dungeonmaster-tests-description-lines",
+  "verification": [
+    {
+      "command": "dotnet build C:/dm-wt/20261216-0042-dungeonmaster-tests-description-lines/src/DungeonMaster.sln",
+      "runnable": true,
+      "probe": "Build succeeded. 0 Warning(s) 0 Error(s), exit=0, at 5085b8b; git status --short printed nothing afterwards"
+    },
+    {
+      "command": "dotnet test C:/dm-wt/20261216-0042-dungeonmaster-tests-description-lines/src/DungeonMaster.sln --no-build",
+      "runnable": true,
+      "probe": "Passed! App.UnitTests 238/238, DungeonMaster.Tests 1065/1065, App.Tests 152/152, exit=0; git status --short printed nothing afterwards"
+    },
+    {
+      "command": "dotnet build C:/dm-wt/20261216-0042-dungeonmaster-tests-description-lines/src/DungeonMaster.Tests/DungeonMaster.Tests.csproj --no-incremental -p:GenerateDocumentationFile=true -p:TreatWarningsAsErrors=false",
+      "runnable": true,
+      "probe": "exit=0, 521 Warning(s) 0 Error(s); doc_diag.py (20261209-1756-app-summary-docs contracts): CS1591 DungeonMaster.Domain.csproj src 74, CS1591 DungeonMaster.Tests.csproj src 968, TOTAL LINES=1042 NON1591=0 APPSRC1591=0 APPCS1570=0; git status --short printed nothing afterwards"
+    }
+  ],
+  "tasks": [
+    { "id": "T1", "status": "done", "revisionRounds": 0, "startRef": "5085b8bd6c3bb56944baec4debae6bef99865be8", "commit": "1d59011", "model": "opus" },
+    { "id": "T2", "status": "done", "revisionRounds": 0, "startRef": "5085b8bd6c3bb56944baec4debae6bef99865be8", "commit": "7b6a0a0", "model": "opus" },
+    { "id": "T3", "status": "done", "revisionRounds": 0, "startRef": "5085b8bd6c3bb56944baec4debae6bef99865be8", "commit": "fccd8ec", "model": "opus" },
+    { "id": "T4", "status": "done", "revisionRounds": 0, "startRef": "5085b8bd6c3bb56944baec4debae6bef99865be8", "commit": "5561cfa", "model": "opus" },
+    { "id": "T5", "status": "done", "revisionRounds": 0, "startRef": "5085b8bd6c3bb56944baec4debae6bef99865be8", "commit": "60dd538", "model": "opus" },
+    { "id": "T6", "status": "done", "revisionRounds": 0, "startRef": "7b6a0a04ebe0d0ecce37a596e00d06d0b72393a8", "model": "opus" }
+  ],
+  "escalations": [],
+  "amendments": [],
+  "metrics": {
+    "userInteractions": 3,
+    "escalationsRaised": 0,
+    "reviewRounds": 0
+  }
+}

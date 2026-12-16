@@ -1,0 +1,8 @@
+App/Theme/BindablePropertyDefaultsMatchTokensTests.cs DOCN=266 DOCT=0badad2310906207
+App/Theme/DmThemeKeysResolveTests.cs DOCN=1096 DOCT=92e85ec5f41c5106
+App/Theme/GeometryScaleTests.cs DOCN=3030 DOCT=e95a1f9b89fc8f16
+App/Theme/IconFontCoverageTests.cs DOCN=523 DOCT=3f54cae6bef79d6a
+App/Theme/IconFontFixture.cs DOCN=449 DOCT=009e491858cf6543
+App/Theme/IconFontFixtureTests.cs DOCN=131 DOCT=77b482e64c77e2f6
+App/Theme/ImplicitStyleTests.cs DOCN=1167 DOCT=f57a71538aa14477
+TOTAL FILES=7 DOCN=6662

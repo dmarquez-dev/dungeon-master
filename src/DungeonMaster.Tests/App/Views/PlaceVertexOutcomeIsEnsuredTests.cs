@@ -38,8 +38,7 @@ public class PlaceVertexOutcomeIsEnsuredTests
 	///		Asserts that the application sources hold at least one <c>PlaceVertex(</c> call, and that every one of them is followed by <c>.EnsurePlacementOutcome()</c>.
 	/// </summary>
 	/// <remarks>
-	///		The containment check keeps the fact from passing vacuously: a rename of the call would
-	///		leave the scan with nothing to judge, and that is reported as a failure, not a pass.
+	///		The containment check keeps the fact from passing vacuously: a rename of the call would leave the scan with nothing to judge, and that is reported as a failure, not a pass.
 	/// </remarks>
 	[Fact]
 	public void TheAppSourcesHoldAPlaceVertexCallAndEveryOneIsFollowedByEnsurePlacementOutcome()

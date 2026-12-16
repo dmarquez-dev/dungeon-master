@@ -60,9 +60,7 @@ public class ResultSentinelIsAbsentTests
 	///		Asserts that none of the four dungeon-detail view models compares a dispatch result's <c>Value</c> against <c>Guid.Empty</c> or <c>default</c>.
 	/// </summary>
 	/// <remarks>
-	///		The read is guarded against vacuity by <see cref="RepoPaths.ReadAppSourceFile(string)"/>
-	///		itself: it throws when a named file is missing, empty or whitespace-only, so every one of
-	///		the four has been read and holds text before anything is asserted about its contents.
+	///		The read is guarded against vacuity by <see cref="RepoPaths.ReadAppSourceFile(string)"/> itself: it throws when a named file is missing, empty or whitespace-only, so every one of the four has been read and holds text before anything is asserted about its contents.
 	/// </remarks>
 	[Fact]
 	public void NoDungeonDetailViewModelComparesAResultValueAgainstGuidEmptyOrDefault()
@@ -153,7 +151,8 @@ public class ResultSentinelIsAbsentTests
 	///		The name reported alongside each finding.
 	/// </param>
 	/// <param name="text">
-	///		The source text to scan. Newlines are honoured; findings are reported per line.
+	///		The source text to scan.
+	///		Newlines are honoured; findings are reported per line.
 	/// </param>
 	internal static IReadOnlyList<string> SentinelFindings(
 		string fileName,

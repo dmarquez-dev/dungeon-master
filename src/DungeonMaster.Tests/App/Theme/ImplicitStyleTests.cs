@@ -505,8 +505,7 @@ public class ImplicitStyleTests
 	///		The style element to read.
 	/// </param>
 	/// <param name="localName">
-	///		The bare local name of the element to match, such as <c>VisualState</c>; the element
-	///		must be in the MAUI default namespace, <see cref="ThemeSource.MauiNamespace"/>.
+	///		The bare local name of the element to match, such as <c>VisualState</c>; the element must be in the MAUI default namespace, <see cref="ThemeSource.MauiNamespace"/>.
 	/// </param>
 	private static IReadOnlyList<string> XamlNames(
 		XElement style,

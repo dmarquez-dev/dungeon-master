@@ -57,7 +57,8 @@ public abstract class CommandHandlerTestBase<THandler>
 	///		The token to hand to the handler.
 	/// </param>
 	/// <returns>
-	///		A task that completes when the handler returns. The result is discarded.
+	///		A task that completes when the handler returns.
+	///		The result is discarded.
 	/// </returns>
 	protected abstract Task InvokeWithTokenAsync(CancellationToken cancellationToken);
 

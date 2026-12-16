@@ -8,26 +8,20 @@ namespace DungeonMaster.Tests.App.Layout;
 /// </summary>
 /// <remarks>
 ///		<para>
-///			WHAT WAS BROKEN. At <c>b3b1641</c> <c>FloorListContainer</c> carried no
-///			<c>DropGestureRecognizer</c> and <c>DungeonDetailPage.xaml</c> declared none at all, so
-///			a release landing on the seam between two cards — or on the reserved scrollbar strip,
-///			or on any space no handler owned — was discarded with no handler, no error and no
-///			trace. The reorder itself works end to end once the drop lands on a card, so that
-///			silence is the whole reason the feature read as broken.
+///		WHAT WAS BROKEN.
+///		At <c>b3b1641</c> <c>FloorListContainer</c> carried no <c>DropGestureRecognizer</c> and <c>DungeonDetailPage.xaml</c> declared none at all, so a release landing on the seam between two cards — or on the reserved scrollbar strip, or on any space no handler owned — was discarded with no handler, no error and no trace.
+///		The reorder itself works end to end once the drop lands on a card, so that silence is the whole reason the feature read as broken.
 ///		</para>
 ///		<para>
-///			THE GEOMETRY THESE CASES USE IS THE MEASURED ONE, not a convenient round number. In
-///			the running application at 900x640 with 11 floors, each floor card is a
-///			<c>ContentView</c> 58 DIU tall whose root <c>Border</c> — the element that carries the
-///			card's own drop target — is 54. The remaining 4 DIU are that border's bottom margin,
-///			and those 4 DIU ARE the seam. So card <c>i</c> occupies <c>[58i, 58i + 54)</c> and the
-///			dead strip is <c>[58i + 54, 58i + 58)</c>.
+///		THE GEOMETRY THESE CASES USE IS THE MEASURED ONE, not a convenient round number.
+///		In the running application at 900x640 with 11 floors, each floor card is a <c>ContentView</c> 58 DIU tall whose root <c>Border</c> — the element that carries the card's own drop target — is 54.
+///		The remaining 4 DIU are that border's bottom margin, and those 4 DIU ARE the seam.
+///		So card <c>i</c> occupies <c>[58i, 58i + 54)</c> and the dead strip is <c>[58i + 54, 58i + 58)</c>.
 ///		</para>
 ///		<para>
-///			WHY THE TIE MATTERS MORE THAN IT LOOKS. Every card in this list is the same height, so
-///			the centre of a seam is exactly equidistant from both neighbours' midpoints. A tie is
-///			therefore the COMMON case here rather than a corner one, and which way it falls must
-///			be a decision rather than an artefact of iteration order.
+///		WHY THE TIE MATTERS MORE THAN IT LOOKS.
+///		Every card in this list is the same height, so the centre of a seam is exactly equidistant from both neighbours' midpoints.
+///		A tie is therefore the COMMON case here rather than a corner one, and which way it falls must be a decision rather than an artefact of iteration order.
 ///		</para>
 /// </remarks>
 public class FloorDragHandleDropTargetTests
@@ -52,10 +46,8 @@ public class FloorDragHandleDropTargetTests
 	///		A drop that lands inside a card is that card's own handler's, and the list declines it.
 	/// </summary>
 	/// <remarks>
-	///		This is what makes the list's own drop target safe beside each card's. Whether the
-	///		platform bubbles a drop from the card up to the list is not something this code should
-	///		have to know: declining every drop that landed inside an existing target means the
-	///		reorder runs exactly once whichever answer the platform gives.
+	///		This is what makes the list's own drop target safe beside each card's.
+	///		Whether the platform bubbles a drop from the card up to the list is not something this code should have to know: declining every drop that landed inside an existing target means the reorder runs exactly once whichever answer the platform gives.
 	/// </remarks>
 	[Theory]
 	[InlineData(0, 0)]
@@ -118,9 +110,7 @@ public class FloorDragHandleDropTargetTests
 	///		A drop past the end of the list, or above its start, still resolves to the nearest card.
 	/// </summary>
 	/// <remarks>
-	///		No distance threshold is applied, and none is needed: the floor list lays out exactly as
-	///		tall as its content, so the container's own bounds already bound how far a release can
-	///		be from a card and still have landed on the list at all.
+	///		No distance threshold is applied, and none is needed: the floor list lays out exactly as tall as its content, so the container's own bounds already bound how far a release can be from a card and still have landed on the list at all.
 	/// </remarks>
 	[Theory]
 	[InlineData(-40, 0)]
@@ -165,10 +155,8 @@ public class FloorDragHandleDropTargetTests
 	///		Nothing to resolve against resolves to nothing, silently.
 	/// </summary>
 	/// <remarks>
-	///		Silence here is the same shape as contract C1 section 1's four silent returns: a drop
-	///		that means nothing is not a failure and raises no message. A non-finite position is what
-	///		an unresolvable platform coordinate degrades to, and resolving that to card zero would
-	///		reorder a floor the user never aimed at.
+	///		Silence here is the same shape as contract C1 section 1's four silent returns: a drop that means nothing is not a failure and raises no message.
+	///		A non-finite position is what an unresolvable platform coordinate degrades to, and resolving that to card zero would reorder a floor the user never aimed at.
 	/// </remarks>
 	[Fact]
 	public void NothingToResolveAgainstResolvesToNothing()

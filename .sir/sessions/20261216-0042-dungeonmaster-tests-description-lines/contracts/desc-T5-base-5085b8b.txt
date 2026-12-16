@@ -1,0 +1,10 @@
+App/ViewModels/FailureIsSurfacedTests.cs ONESPACE=0 I1=0 DESC=10 DTAB=0 DEND=8 DMID=3
+App/ViewModels/ResultSentinelIsAbsentTests.cs ONESPACE=0 I1=0 DESC=8 DTAB=0 DEND=2 DMID=1
+App/Views/PlaceVertexOutcomeIsEnsuredTests.cs ONESPACE=0 I1=0 DESC=8 DTAB=0 DEND=1 DMID=0
+AppCore/FloorReorderKeysTests.cs ONESPACE=0 I1=0 DESC=19 DTAB=0 DEND=15 DMID=7
+Application/Common/Handlers/CommandHandlerTestBase.cs ONESPACE=0 I1=0 DESC=5 DTAB=0 DEND=0 DMID=1
+Application/Common/Handlers/DungeonNotFoundHandlerTestBase.cs ONESPACE=0 I1=0 DESC=3 DTAB=0 DEND=0 DMID=1
+Application/Features/Dungeons/Validators/NonFiniteScaleRejectionTests.cs ONESPACE=0 I1=0 DESC=7 DTAB=0 DEND=0 DMID=1
+Infrastructure/Persistence/Configurations/CanvasPointNonFinitePersistenceTests.cs ONESPACE=0 I1=0 DESC=23 DTAB=0 DEND=4 DMID=0
+Infrastructure/Persistence/DateTimeNowIsAbsentTests.cs ONESPACE=0 I1=0 DESC=16 DTAB=0 DEND=0 DMID=1
+TOTAL FILES=9 ONESPACE=0 I1=0 DESC=99 DTAB=0 DEND=30 DMID=15 FILESOUT=9

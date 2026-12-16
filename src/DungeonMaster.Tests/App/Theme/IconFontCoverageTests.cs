@@ -8,32 +8,21 @@ namespace DungeonMaster.Tests.App.Theme;
 /// </summary>
 /// <remarks>
 ///		<para>
-///			<c>RpgAwesome</c> maps private-use codepoints and the space, and nothing else. A control
-///			that declares <c>FontFamily="{StaticResource DmFontIcon}"</c> and then sets its
-///			<c>Text</c> to an ordinary symbol — a close cross, a triangular disclosure arrow, a
-///			vertical ellipsis — is asking for a glyph the font does not have. Nothing goes missing
-///			on screen, because the platform silently substitutes a system font; only the metrics
-///			change, so the glyph lands off-centre and differently on every machine.
+///		<c>RpgAwesome</c> maps private-use codepoints and the space, and nothing else.
+///		A control that declares <c>FontFamily="{StaticResource DmFontIcon}"</c> and then sets its <c>Text</c> to an ordinary symbol — a close cross, a triangular disclosure arrow, a vertical ellipsis — is asking for a glyph the font does not have.
+///		Nothing goes missing on screen, because the platform silently substitutes a system font; only the metrics change, so the glyph lands off-centre and differently on every machine.
 ///		</para>
 ///		<para>
-///			That is invisible to a build, invisible to a launch and invisible to a screenshot taken
-///			by the person who wrote it. It has now been shipped twice: once in
-///			<c>DungeonDetailPage.xaml</c>, and once across six further controls that a hand audit
-///			scoped to the first file did not reach. A file-scoped audit cannot catch a class of
-///			defect; reading the font's own <c>cmap</c> can.
+///		That is invisible to a build, invisible to a launch and invisible to a screenshot taken by the person who wrote it.
+///		It has now been shipped twice: once in <c>DungeonDetailPage.xaml</c>, and once across six further controls that a hand audit scoped to the first file did not reach.
+///		A file-scoped audit cannot catch a class of defect; reading the font's own <c>cmap</c> can.
 ///		</para>
 ///		<para>
-///			Only the literal attribute form is checked. A <c>Text</c> assigned from code-behind or
-///			bound is outside a static scan, which is why the sibling facts in
-///			<c>DungeonMaster.Tests.App.Accessibility</c> exist — but a code-behind assignment still
-///			inherits the <c>FontFamily</c> its XAML declares, so fixing the declaration here fixes
-///			the imperative writer with it.
+///		Only the literal attribute form is checked.
+///		A <c>Text</c> assigned from code-behind or bound is outside a static scan, which is why the sibling facts in <c>DungeonMaster.Tests.App.Accessibility</c> exist — but a code-behind assignment still inherits the <c>FontFamily</c> its XAML declares, so fixing the declaration here fixes the imperative writer with it.
 ///		</para>
 ///		<para>
-///			Both scans live in <see cref="IconFontFixture"/> and run once per class rather than
-///			once per fact (MASTER-068), and the <c>cmap</c> reader they use is the named
-///			<see cref="TrueTypeCmap"/> rather than a private class buried in this file
-///			(MASTER-101).
+///		Both scans live in <see cref="IconFontFixture"/> and run once per class rather than once per fact (MASTER-068), and the <c>cmap</c> reader they use is the named <see cref="TrueTypeCmap"/> rather than a private class buried in this file (MASTER-101).
 ///		</para>
 /// </remarks>
 public class IconFontCoverageTests : IClassFixture<IconFontFixture>
@@ -55,9 +44,8 @@ public class IconFontCoverageTests : IClassFixture<IconFontFixture>
 	///		Asserts that the XAML scan <see cref="EveryDmFontIconTextIsInTheIconFontsCmap"/> reads reaches at least one control declaring <c>DmFontIcon</c> with a literal <c>Text</c>.
 	/// </summary>
 	/// <remarks>
-	///		That fact's offenders list is empty both when every icon is right and when the scan
-	///		reached nothing, so on its own it passes on an empty scan. This fact is the one that
-	///		fails then.
+	///		That fact's offenders list is empty both when every icon is right and when the scan reached nothing, so on its own it passes on an empty scan.
+	///		This fact is the one that fails then.
 	/// </remarks>
 	[Fact]
 	public void TheIconTextScanReachesAtLeastOneDmFontIconDeclaration()
