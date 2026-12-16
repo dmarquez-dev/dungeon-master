@@ -69,7 +69,10 @@ public sealed class FloorMapDrawable : IDrawable, IDisposable
 	///		<paramref name="paletteSource"/> is null.
 	/// </exception>
 	public FloorMapDrawable(Func<FloorMapPalette> paletteSource)
-		: this(paletteSource, FileSystem.OpenAppPackageFileAsync, stream => PlatformImage.FromStream(stream))
+		: this(
+			paletteSource,
+			FileSystem.OpenAppPackageFileAsync,
+			stream => PlatformImage.FromStream(stream))
 	{
 	}
 
@@ -196,7 +199,9 @@ public sealed class FloorMapDrawable : IDrawable, IDisposable
 		{
 			// A cached non-null image is already decoded. A cached null is a previous failed attempt
 			// (e.g. the Win2D resource creator was not ready yet) and is retried on the next call.
-			if (_imageCache.TryGetValue(kind, out var cached) && cached is not null)
+			if (_imageCache.TryGetValue(
+				kind,
+				out var cached) && cached is not null)
 			{
 				continue;
 			}
@@ -442,24 +447,45 @@ public sealed class FloorMapDrawable : IDrawable, IDisposable
 		var palette = _paletteSource();
 
 		canvas.SaveState();
-		canvas.Translate(PanOffset.X, PanOffset.Y);
-		canvas.Scale(ZoomLevel, ZoomLevel);
+		canvas.Translate(
+			PanOffset.X,
+			PanOffset.Y);
 
-		DrawGrid(canvas, dirtyRect, palette.Grid);
+		canvas.Scale(
+			ZoomLevel,
+			ZoomLevel);
+
+		DrawGrid(
+			canvas,
+			dirtyRect,
+			palette.Grid);
 
 		if (Floor is not null)
 		{
-			DrawAreas(canvas, in palette);
-			DrawPlacedObjects(canvas, in palette);
-			DrawGhostObject(canvas, palette.ObjectPlaceholder);
-			DrawInProgressOverlay(canvas, in palette);
+			DrawAreas(
+				canvas,
+				in palette);
+
+			DrawPlacedObjects(
+				canvas,
+				in palette);
+
+			DrawGhostObject(
+				canvas,
+				palette.ObjectPlaceholder);
+
+			DrawInProgressOverlay(
+				canvas,
+				in palette);
 		}
 
 		canvas.RestoreState();
 	}
 
 	private void RaiseRedrawRequested() =>
-		RedrawRequested?.Invoke(this, EventArgs.Empty);
+		RedrawRequested?.Invoke(
+			this,
+			EventArgs.Empty);
 
 	private void DrawGrid(ICanvas canvas, RectF dirtyRect, Color stroke)
 	{
@@ -475,12 +501,20 @@ public sealed class FloorMapDrawable : IDrawable, IDisposable
 
 		for (var x = left; x <= right; x += TileSize)
 		{
-			canvas.DrawLine(x, top, x, bottom);
+			canvas.DrawLine(
+				x,
+				top,
+				x,
+				bottom);
 		}
 
 		for (var y = top; y <= bottom; y += TileSize)
 		{
-			canvas.DrawLine(left, y, right, y);
+			canvas.DrawLine(
+				left,
+				y,
+				right,
+				y);
 		}
 	}
 
@@ -503,12 +537,20 @@ public sealed class FloorMapDrawable : IDrawable, IDisposable
 				: palette.AreaOutlineDimmed;
 
 			var (offsetCol, offsetRow) = GetEffectiveOffset(area.Id);
-			DrawAreaOutline(canvas, area.Outline, stroke, offsetCol, offsetRow);
+			DrawAreaOutline(
+				canvas,
+				area.Outline,
+				stroke,
+				offsetCol,
+				offsetRow);
 		}
 
 		foreach (var outline in _ghostAreas)
 		{
-			DrawAreaOutline(canvas, outline, palette.AreaOutline);
+			DrawAreaOutline(
+				canvas,
+				outline,
+				palette.AreaOutline);
 		}
 	}
 
@@ -518,7 +560,10 @@ public sealed class FloorMapDrawable : IDrawable, IDisposable
 	/// </summary>
 	private (int Col, int Row) GetEffectiveOffset(Guid areaId)
 	{
-		_pendingMoveOffsets.TryGetValue(areaId, out var pending);
+		_pendingMoveOffsets.TryGetValue(
+			areaId,
+			out var pending);
+
 		var drag = DragPreviewAreaId == areaId ? DragPreviewDelta : null;
 
 		return (
@@ -553,29 +598,53 @@ public sealed class FloorMapDrawable : IDrawable, IDisposable
 		canvas.StrokeSize = 1.5f;
 
 		// The polygon is closed, so the final segment's end point is also its start point.
-		var (ox, oy) = ToPixel(outline[^1].End, offsetCol, offsetRow);
+		var (ox, oy) = ToPixel(
+			outline[^1].End,
+			offsetCol,
+			offsetRow);
 
 		// NOT pooled across frames, deliberately: PathF exposes no reset — no Clear, no
 		// truncate-to-empty — and it caches a per-instance PlatformPath, so a shared instance
 		// cannot be emptied and refilled. UIKIT-009 names this allocation; it is declined here
 		// with that reason rather than addressed.
-		var path = new PathF(ox, oy);
+		var path = new PathF(
+			ox,
+			oy);
 
 		foreach (var segment in outline)
 		{
-			var (ex, ey) = ToPixel(segment.End, offsetCol, offsetRow);
+			var (ex, ey) = ToPixel(
+				segment.End,
+				offsetCol,
+				offsetRow);
 
 			if (segment.Kind == PathSegmentKind.Line)
 			{
-				path.LineTo(ex, ey);
+				path.LineTo(
+					ex,
+					ey);
 			}
 			else if (segment.Kind == PathSegmentKind.CubicBezier
 				&& segment.Ctrl1 is not null
 				&& segment.Ctrl2 is not null)
 			{
-				var (c1x, c1y) = ToPixel(segment.Ctrl1, offsetCol, offsetRow);
-				var (c2x, c2y) = ToPixel(segment.Ctrl2, offsetCol, offsetRow);
-				path.CurveTo(c1x, c1y, c2x, c2y, ex, ey);
+				var (c1x, c1y) = ToPixel(
+					segment.Ctrl1,
+					offsetCol,
+					offsetRow);
+
+				var (c2x, c2y) = ToPixel(
+					segment.Ctrl2,
+					offsetCol,
+					offsetRow);
+
+				path.CurveTo(
+					c1x,
+					c1y,
+					c2x,
+					c2y,
+					ex,
+					ey);
 			}
 		}
 
@@ -601,7 +670,9 @@ public sealed class FloorMapDrawable : IDrawable, IDisposable
 	///		A miss, or a cached null left by a load that failed, renders as the missing-object placeholder via DrawMissingObjectFallback — the same fallback a failed decode produced before the load moved off this path.
 	/// </remarks>
 	private Microsoft.Maui.Graphics.IImage? LoadOrGetImage(ObjectKind kind) =>
-		_imageCache.TryGetValue(kind, out var cached) ? cached : null;
+		_imageCache.TryGetValue(
+			kind,
+			out var cached) ? cached : null;
 
 	private void DrawPlacedObjects(ICanvas canvas, in FloorMapPalette palette)
 	{
@@ -612,7 +683,10 @@ public sealed class FloorMapDrawable : IDrawable, IDisposable
 
 		foreach (var placedObject in Floor.Objects)
 		{
-			DrawPlacedObject(canvas, placedObject, in palette);
+			DrawPlacedObject(
+				canvas,
+				placedObject,
+				in palette);
 		}
 	}
 
@@ -649,7 +723,10 @@ public sealed class FloorMapDrawable : IDrawable, IDisposable
 		{
 			var scaleW = boxW / image.Width;
 			var scaleH = boxH / image.Height;
-			var scale = Math.Min(scaleW, scaleH);
+			var scale = Math.Min(
+				scaleW,
+				scaleH);
+
 			imgW = image.Width * scale;
 			imgH = image.Height * scale;
 			imgX = drawX + (boxW - imgW) / 2f;
@@ -667,24 +744,51 @@ public sealed class FloorMapDrawable : IDrawable, IDisposable
 			canvas.Alpha = 0.55f;
 		}
 
-		ApplyRotation(canvas, placedObject.Rotation, centerX, centerY);
+		ApplyRotation(
+			canvas,
+			placedObject.Rotation,
+			centerX,
+			centerY);
 
 		if (!isDragging && HoveredObjectId == placedObject.Id)
 		{
 			canvas.FillColor = palette.ObjectHighlightFill;
-			canvas.FillRoundedRectangle(imgX - 2, imgY - 2, imgW + 4, imgH + 4, 3);
+			canvas.FillRoundedRectangle(
+				imgX - 2,
+				imgY - 2,
+				imgW + 4,
+				imgH + 4,
+				3);
+
 			canvas.StrokeColor = palette.ObjectHighlightStroke;
 			canvas.StrokeSize = 1.5f;
-			canvas.DrawRoundedRectangle(imgX - 2, imgY - 2, imgW + 4, imgH + 4, 3);
+			canvas.DrawRoundedRectangle(
+				imgX - 2,
+				imgY - 2,
+				imgW + 4,
+				imgH + 4,
+				3);
 		}
 
 		if (image is not null)
 		{
-			canvas.DrawImage(image, imgX, imgY, imgW, imgH);
+			canvas.DrawImage(
+				image,
+				imgX,
+				imgY,
+				imgW,
+				imgH);
 		}
 		else
 		{
-			DrawMissingObjectFallback(canvas, drawX, drawY, Math.Max(boxW, boxH), palette.ObjectPlaceholder);
+			DrawMissingObjectFallback(
+				canvas,
+				drawX,
+				drawY,
+				Math.Max(
+					boxW,
+					boxH),
+				palette.ObjectPlaceholder);
 		}
 
 		canvas.RestoreState();
@@ -702,9 +806,14 @@ public sealed class FloorMapDrawable : IDrawable, IDisposable
 
 		if (degrees != 0f)
 		{
-			canvas.Translate(cx, cy);
+			canvas.Translate(
+				cx,
+				cy);
+
 			canvas.Rotate(degrees);
-			canvas.Translate(-cx, -cy);
+			canvas.Translate(
+				-cx,
+				-cy);
 		}
 	}
 
@@ -712,10 +821,22 @@ public sealed class FloorMapDrawable : IDrawable, IDisposable
 	{
 		canvas.StrokeColor = placeholder;
 		canvas.StrokeSize = 1.5f;
-		canvas.DrawRectangle(x, y, size, size);
+		canvas.DrawRectangle(
+			x,
+			y,
+			size,
+			size);
+
 		canvas.FontColor = placeholder;
 		canvas.FontSize = size * 0.4f;
-		canvas.DrawString("?", x, y, size, size, HorizontalAlignment.Center, VerticalAlignment.Center);
+		canvas.DrawString(
+			"?",
+			x,
+			y,
+			size,
+			size,
+			HorizontalAlignment.Center,
+			VerticalAlignment.Center);
 	}
 
 	private void DrawGhostObject(ICanvas canvas, Color placeholder)
@@ -739,23 +860,39 @@ public sealed class FloorMapDrawable : IDrawable, IDisposable
 
 		canvas.SaveState();
 		canvas.Alpha = 0.5f;
-		ApplyRotation(canvas, GhostRotation, ghostCenterX, ghostCenterY);
+		ApplyRotation(
+			canvas,
+			GhostRotation,
+			ghostCenterX,
+			ghostCenterY);
 
 		if (image is not null)
 		{
 			var scaleW = boxW / image.Width;
 			var scaleH = boxH / image.Height;
-			var scale = Math.Min(scaleW, scaleH);
+			var scale = Math.Min(
+				scaleW,
+				scaleH);
+
 			var imgW = image.Width * scale;
 			var imgH = image.Height * scale;
-			canvas.DrawImage(image, drawX + (boxW - imgW) / 2f, drawY + (boxH - imgH) / 2f, imgW, imgH);
+			canvas.DrawImage(
+				image,
+				drawX + (boxW - imgW) / 2f,
+				drawY + (boxH - imgH) / 2f,
+				imgW,
+				imgH);
 		}
 		else
 		{
 			canvas.StrokeColor = placeholder;
 			canvas.StrokeDashPattern = [4f, 3f];
 			canvas.StrokeSize = 1.5f;
-			canvas.DrawRectangle(drawX, drawY, boxW, boxH);
+			canvas.DrawRectangle(
+				drawX,
+				drawY,
+				boxW,
+				boxH);
 		}
 
 		canvas.RestoreState();
@@ -774,16 +911,25 @@ public sealed class FloorMapDrawable : IDrawable, IDisposable
 			canvas.StrokeSize = 1.5f;
 			canvas.StrokeDashPattern = null;
 
-			var (sx, sy) = TileCoordinateHelper.ToPixel(_inProgressVertices[0], TileSize);
+			var (sx, sy) = TileCoordinateHelper.ToPixel(
+				_inProgressVertices[0],
+				TileSize);
 
 			// Not pooled across frames, for the same reason as the area outline path above:
 			// PathF has no reset.
-			var inProgressPath = new PathF(sx, sy);
+			var inProgressPath = new PathF(
+				sx,
+				sy);
 
 			for (var i = 1; i < _inProgressVertices.Count; i++)
 			{
-				var (ex, ey) = TileCoordinateHelper.ToPixel(_inProgressVertices[i], TileSize);
-				inProgressPath.LineTo(ex, ey);
+				var (ex, ey) = TileCoordinateHelper.ToPixel(
+					_inProgressVertices[i],
+					TileSize);
+
+				inProgressPath.LineTo(
+					ex,
+					ey);
 			}
 
 			canvas.DrawPath(inProgressPath);
@@ -793,22 +939,38 @@ public sealed class FloorMapDrawable : IDrawable, IDisposable
 
 		foreach (var vertex in _inProgressVertices)
 		{
-			var (vx, vy) = TileCoordinateHelper.ToPixel(vertex, TileSize);
-			canvas.FillCircle(vx, vy, 4f);
+			var (vx, vy) = TileCoordinateHelper.ToPixel(
+				vertex,
+				TileSize);
+
+			canvas.FillCircle(
+				vx,
+				vy,
+				4f);
 		}
 
 		if (PhantomEnd is not null)
 		{
 			var lastVert = _inProgressVertices[^1];
-			var (lastX, lastY) = TileCoordinateHelper.ToPixel(lastVert, TileSize);
+			var (lastX, lastY) = TileCoordinateHelper.ToPixel(
+				lastVert,
+				TileSize);
 
 			// Snap phantom end to nearest grid corner — same logic as actual vertex placement.
-			var snapped = TileCoordinateHelper.SnapToGrid(PhantomEnd.Value.X, PhantomEnd.Value.Y, TileSize);
+			var snapped = TileCoordinateHelper.SnapToGrid(
+				PhantomEnd.Value.X,
+				PhantomEnd.Value.Y,
+				TileSize);
 
 			canvas.StrokeColor = palette.PhantomSegment;
 			canvas.StrokeSize = 1f;
 			canvas.StrokeDashPattern = [4f, 4f];
-			canvas.DrawLine(lastX, lastY, PhantomEnd.Value.X, PhantomEnd.Value.Y);
+			canvas.DrawLine(
+				lastX,
+				lastY,
+				PhantomEnd.Value.X,
+				PhantomEnd.Value.Y);
+
 			canvas.StrokeDashPattern = null;
 
 			// Guard-equivalence note (bounded, currently unreachable divergence) — recorded, not fixed.
@@ -824,7 +986,11 @@ public sealed class FloorMapDrawable : IDrawable, IDisposable
 			// Distance label: integer feet to the snapped position, matching what clicking now would produce.
 			if (snapped != lastVert)
 			{
-				var distFeet = TileDistance.InFeet(lastVert, snapped, TileSizeInFeet);
+				var distFeet = TileDistance.InFeet(
+					lastVert,
+					snapped,
+					TileSizeInFeet);
+
 				var midX = (lastX + PhantomEnd.Value.X) / 2f;
 				var midY = (lastY + PhantomEnd.Value.Y) / 2f;
 				canvas.FontColor = palette.DistanceLabel;
