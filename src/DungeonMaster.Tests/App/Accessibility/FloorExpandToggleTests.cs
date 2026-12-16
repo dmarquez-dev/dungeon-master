@@ -9,36 +9,23 @@ namespace DungeonMaster.Tests.App.Accessibility;
 /// </summary>
 /// <remarks>
 ///		<para>
-///			MASTER-164. The toggle was a <c>Label</c> and the card body it pointed at is a
-///			<c>VerticalStackLayout</c> carrying a <c>TapGestureRecognizer</c>. Neither takes
-///			keyboard focus on WinUI — only <c>Control</c>-derived classes do — and expanding is
-///			the ONLY route to a floor's areas, so no floor's areas could be opened by keyboard at
-///			all. A 40-press Tab walk reached the chevron zero times.
+///		MASTER-164.
+///		The toggle was a <c>Label</c> and the card body it pointed at is a <c>VerticalStackLayout</c> carrying a <c>TapGestureRecognizer</c>.
+///		Neither takes keyboard focus on WinUI — only <c>Control</c>-derived classes do — and expanding is the ONLY route to a floor's areas, so no floor's areas could be opened by keyboard at all.
+///		A 40-press Tab walk reached the chevron zero times.
 ///		</para>
 ///		<para>
-///			MAKING THE CARD BODY FOCUSABLE IS NOT AN ALTERNATIVE REMEDY, which is why this fact
-///			asserts the element TYPE and not merely "something here is focusable":
-///			<c>IsTabStop</c>, <c>TabIndex</c> and <c>ITabStopElement</c> are absent from .NET MAUI
-///			10's public API, and MAUI 9 removed layout focus deliberately.
+///		MAKING THE CARD BODY FOCUSABLE IS NOT AN ALTERNATIVE REMEDY, which is why this fact asserts the element TYPE and not merely "something here is focusable": <c>IsTabStop</c>, <c>TabIndex</c> and <c>ITabStopElement</c> are absent from .NET MAUI 10's public API, and MAUI 9 removed layout focus deliberately.
 ///		</para>
 ///		<para>
-///			THE FOOTPRINT ASSERTIONS ARE NOT COSMETIC. This remedy was declined once, at
-///			sub-session 5c's escalation E5, precisely because a <c>Button</c> grows the header
-///			row, and it was re-taken only on the condition that the row's height does not change.
-///			The conditions that hold that line — the glyph's own font size, a transparent
-///			background, no border, no margin, and a padding — are what the second fact below
-///			pins; the implicit <c>Button</c> style's 44 minimum height, which the toggle leaves in
-///			place, is what the third fact pins. A rendered height cannot be measured from source, so
-///			this guards the inputs that produced the measured one: header row 44px and floor card
-///			54px, observed in the running app at 1920x1080 with 11 floors, unchanged from the
-///			<c>Label</c>.
+///		THE FOOTPRINT ASSERTIONS ARE NOT COSMETIC.
+///		This remedy was declined once, at sub-session 5c's escalation E5, precisely because a <c>Button</c> grows the header row, and it was re-taken only on the condition that the row's height does not change.
+///		The conditions that hold that line — the glyph's own font size, a transparent background, no border, no margin, and a padding — are what the second fact below pins; the implicit <c>Button</c> style's 44 minimum height, which the toggle leaves in place, is what the third fact pins.
+///		A rendered height cannot be measured from source, so this guards the inputs that produced the measured one: header row 44px and floor card 54px, observed in the running app at 1920x1080 with 11 floors, unchanged from the <c>Label</c>.
 ///		</para>
 ///		<para>
-///			The button's size comes from the implicit <c>Button</c> style's 44x44 minimum, not from
-///			its padding. Its hit WIDTH was later narrowed below Microsoft's 23-DIU minimum at the
-///			user's choice, to remove the visible space around the chevron: the toggle overrides
-///			the style's minimum width with 0 on this button only, and keeps the style's 44 minimum
-///			height, which is what holds the row's height.
+///		The button's size comes from the implicit <c>Button</c> style's 44x44 minimum, not from its padding.
+///		Its hit WIDTH was later narrowed below Microsoft's 23-DIU minimum at the user's choice, to remove the visible space around the chevron: the toggle overrides the style's minimum width with 0 on this button only, and keeps the style's 44 minimum height, which is what holds the row's height.
 ///		</para>
 /// </remarks>
 public class FloorExpandToggleTests
@@ -132,11 +119,8 @@ public class FloorExpandToggleTests
 	///		The toggle overrides the implicit <c>Button</c> style's minimum WIDTH and only that: the width minimum is zeroed so the button hugs its glyph, and the height minimum is left to the style.
 	/// </summary>
 	/// <remarks>
-	///		The implicit <c>Button</c> style in <c>Resources/Theme/Implicit.xaml</c> sets both
-	///		minimums to <c>DmTouchTargetMinimum</c>, 44, and that is what sized this button: it
-	///		measured 44 wide whatever its padding. The user chose to narrow the chevron below the
-	///		touch minimum, so the width override is deliberate, and the 44 height minimum the style
-	///		supplies is what keeps the header row's height.
+	///		The implicit <c>Button</c> style in <c>Resources/Theme/Implicit.xaml</c> sets both minimums to <c>DmTouchTargetMinimum</c>, 44, and that is what sized this button: it measured 44 wide whatever its padding.
+	///		The user chose to narrow the chevron below the touch minimum, so the width override is deliberate, and the 44 height minimum the style supplies is what keeps the header row's height.
 	/// </remarks>
 	[Fact]
 	public void ExpandToggleOverridesOnlyTheImplicitStylesMinimumWidth()
@@ -161,12 +145,9 @@ public class FloorExpandToggleTests
 	///		The card body keeps its tap gesture, and the card's root <c>Border</c> stays out of the accessibility tree as a described element.
 	/// </summary>
 	/// <remarks>
-	///		Two prohibitions, together because both are invisible when broken. The chevron's
-	///		visual is smaller than Microsoft's 23x23 minimum and is sanctioned only by their
-	///		redundancy carve-out — the card-body tap IS that redundancy, so deleting it retracts
-	///		the sanction. And setting a description on a control with children makes iOS and Mac
-	///		Catalyst screen readers unable to reach those children, which would take all three
-	///		header buttons out of VoiceOver.
+	///		Two prohibitions, together because both are invisible when broken.
+	///		The chevron's visual is smaller than Microsoft's 23x23 minimum and is sanctioned only by their redundancy carve-out — the card-body tap IS that redundancy, so deleting it retracts the sanction.
+	///		And setting a description on a control with children makes iOS and Mac Catalyst screen readers unable to reach those children, which would take all three header buttons out of VoiceOver.
 	/// </remarks>
 	[Fact]
 	public void CardBodyKeepsItsTapGestureAndTheBorderStaysUndescribed()

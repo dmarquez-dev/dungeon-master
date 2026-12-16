@@ -12,24 +12,17 @@ namespace DungeonMaster.Tests.App.Accessibility;
 /// </summary>
 /// <remarks>
 ///		<para>
-///			Before this fact the application declared zero <c>SemanticProperties</c> and zero
-///			<c>AutomationId</c>s, across roughly twenty controls whose entire label is a private-use
-///			codepoint out of an icon font. A screen reader announces nothing usable for any of them
-///			— not a wrong name, no name at all — and nothing in the build, the suite or the running
-///			app said so.
+///		Before this fact the application declared zero <c>SemanticProperties</c> and zero <c>AutomationId</c>s, across roughly twenty controls whose entire label is a private-use codepoint out of an icon font.
+///		A screen reader announces nothing usable for any of them — not a wrong name, no name at all — and nothing in the build, the suite or the running app said so.
 ///		</para>
 ///		<para>
-///			A <c>ToolTipProperties.Text</c> is not a substitute. It is a hover affordance, so it
-///			reaches a mouse user and nobody else.
+///		A <c>ToolTipProperties.Text</c> is not a substitute.
+///		It is a hover affordance, so it reaches a mouse user and nobody else.
 ///		</para>
 ///		<para>
-///			The scan reads the parsed XAML from <see cref="ThemeSource.AppDocuments"/> rather than
-///			matching regular expressions against the file text. The two patterns it replaces each
-///			lost controls silently: <c>ControlTag</c> matched <c>[^&gt;]*?</c> for a tag's
-///			attributes, so a literal <c>&gt;</c> anywhere in an earlier attribute value truncated
-///			the tag and the control was never examined, and <c>TextAttribute</c> matched only the
-///			double-quoted form, so a single-quoted <c>Text='…'</c> was invisible. Neither failure
-///			announced itself — the scan simply reached fewer controls and reported green.
+///		The scan reads the parsed XAML from <see cref="ThemeSource.AppDocuments"/> rather than matching regular expressions against the file text.
+///		The two patterns it replaces each lost controls silently: <c>ControlTag</c> matched <c>[^&gt;]*?</c> for a tag's attributes, so a literal <c>&gt;</c> anywhere in an earlier attribute value truncated the tag and the control was never examined, and <c>TextAttribute</c> matched only the double-quoted form, so a single-quoted <c>Text='…'</c> was invisible.
+///		Neither failure announced itself — the scan simply reached fewer controls and reported green.
 ///		</para>
 /// </remarks>
 public class SemanticDescriptionTests
@@ -58,8 +51,7 @@ public class SemanticDescriptionTests
 	///		Empty, and meant to stay that way: every offender this fact found when it was written was fixed rather than listed, so an entry here is a regression with a note attached, not a normal state.
 	/// </summary>
 	/// <remarks>
-	///		An entry is a path relative to <see cref="RepoPaths.AppRoot"/> written with FORWARD
-	///		slashes, because that is the spelling <see cref="ThemeDocument.RelativePath"/> carries.
+	///		An entry is a path relative to <see cref="RepoPaths.AppRoot"/> written with FORWARD slashes, because that is the spelling <see cref="ThemeDocument.RelativePath"/> carries.
 	/// </remarks>
 	private static readonly IReadOnlySet<string> PendingDescription =
 		new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -68,10 +60,8 @@ public class SemanticDescriptionTests
 	///		Every <c>Label</c> or <c>Button</c> whose entire <c>Text</c> is a single private-use or symbol codepoint must either carry a <c>SemanticProperties.Description</c> or be taken out of the accessibility tree outright.
 	/// </summary>
 	/// <remarks>
-	///		The second option is not a loophole. A glyph sitting on top of an already-labelled
-	///		button, or beside a wordmark that says the same thing, has no announcement of its own to
-	///		make, and <c>AutomationProperties.IsInAccessibleTree="False"</c> is how MAUI says so —
-	///		as opposed to leaving it in the tree with nothing to read out.
+	///		The second option is not a loophole.
+	///		A glyph sitting on top of an already-labelled button, or beside a wordmark that says the same thing, has no announcement of its own to make, and <c>AutomationProperties.IsInAccessibleTree="False"</c> is how MAUI says so — as opposed to leaving it in the tree with nothing to read out.
 	/// </remarks>
 	[Fact]
 	public void EveryIconOnlyControlHasASemanticDescription()
@@ -94,9 +84,8 @@ public class SemanticDescriptionTests
 	///		Asserts that the scan <see cref="EveryIconOnlyControlHasASemanticDescription"/> reads reaches at least one icon-only control.
 	/// </summary>
 	/// <remarks>
-	///		That fact's offenders list is empty both when every control is described and when the
-	///		scan reached nothing, so on its own it passes on an empty scan. This fact is the one
-	///		that fails then.
+	///		That fact's offenders list is empty both when every control is described and when the scan reached nothing, so on its own it passes on an empty scan.
+	///		This fact is the one that fails then.
 	/// </remarks>
 	[Fact]
 	public void TheIconOnlyControlScanReachesAtLeastOneControl()
@@ -123,10 +112,8 @@ public class SemanticDescriptionTests
 	///		Every file named by <see cref="PendingDescription"/> must exist, must be part of the application XAML scan, and must still contain an undescribed icon-only control.
 	/// </summary>
 	/// <remarks>
-	///		Without this, the allow-list decays into a list of files that were once a problem, and
-	///		the ratchet quietly stops applying to whatever is added to them later. It is the same
-	///		shape as the geometry suite's <c>EveryGeometryAllowListEntryStillOffends</c>, and it is
-	///		why the list above can safely be empty: an empty list has nothing to go stale.
+	///		Without this, the allow-list decays into a list of files that were once a problem, and the ratchet quietly stops applying to whatever is added to them later.
+	///		It is the same shape as the geometry suite's <c>EveryGeometryAllowListEntryStillOffends</c>, and it is why the list above can safely be empty: an empty list has nothing to go stale.
 	/// </remarks>
 	[Fact]
 	public void EverySemanticAllowListEntryStillOffends()
@@ -181,14 +168,9 @@ public class SemanticDescriptionTests
 	///		A <c>Label</c> whose <c>Text</c> is a supplementary-plane symbol and which carries no description is reported as an offender.
 	/// </summary>
 	/// <remarks>
-	///		This is the end-to-end consequence of <c>MASTER-040</c>, not a helper test. The previous
-	///		implementation decoded the entity through a <c>char</c> cast over a parsed hex
-	///		value, truncating
-	///		<c>U+1F6E1</c> to the unrelated BMP character <c>U+F6E1</c>, and then rejected anything
-	///		whose <c>string.Length</c> was not 1 — a surrogate pair is two <c>char</c>s and one
-	///		Rune, so the control was dropped from the scan entirely and passed the ratchet
-	///		undescribed. Both halves are arithmetic, so neither can be quietly satisfied by a second
-	///		mechanism.
+	///		This is the end-to-end consequence of <c>MASTER-040</c>, not a helper test.
+	///		The previous implementation decoded the entity through a <c>char</c> cast over a parsed hex value, truncating <c>U+1F6E1</c> to the unrelated BMP character <c>U+F6E1</c>, and then rejected anything whose <c>string.Length</c> was not 1 — a surrogate pair is two <c>char</c>s and one Rune, so the control was dropped from the scan entirely and passed the ratchet undescribed.
+	///		Both halves are arithmetic, so neither can be quietly satisfied by a second mechanism.
 	/// </remarks>
 	[Fact]
 	public void ASupplementaryPlaneIconWithNoDescriptionIsReportedAsAnOffender()
@@ -228,10 +210,8 @@ public class SemanticDescriptionTests
 	///		A control is examined even when an earlier attribute value contains a literal <c>&gt;</c>.
 	/// </summary>
 	/// <remarks>
-	///		A literal <c>&gt;</c> is legal in an XML attribute value — only <c>&lt;</c> and
-	///		<c>&amp;</c> must be escaped. The <c>[^&gt;]*?</c> attribute match the previous scan
-	///		used ended the tag at that character, so the <c>Text</c> that followed it was never
-	///		seen and the control was never examined.
+	///		A literal <c>&gt;</c> is legal in an XML attribute value — only <c>&lt;</c> and <c>&amp;</c> must be escaped.
+	///		The <c>[^&gt;]*?</c> attribute match the previous scan used ended the tag at that character, so the <c>Text</c> that followed it was never seen and the control was never examined.
 	/// </remarks>
 	[Fact]
 	public void AControlWithAGreaterThanSignInAnEarlierAttributeIsExamined()
@@ -257,9 +237,7 @@ public class SemanticDescriptionTests
 	///		A control whose <c>Text</c> is written with single quotes is examined.
 	/// </summary>
 	/// <remarks>
-	///		The previous scan matched only <c>Text="…"</c>, so a single-quoted attribute — legal
-	///		XML and legal XAML — was invisible and the control passed the ratchet without ever
-	///		being looked at.
+	///		The previous scan matched only <c>Text="…"</c>, so a single-quoted attribute — legal XML and legal XAML — was invisible and the control passed the ratchet without ever being looked at.
 	/// </remarks>
 	[Fact]
 	public void AControlWithASingleQuotedTextAttributeIsExamined()
@@ -284,10 +262,8 @@ public class SemanticDescriptionTests
 	///		An offender is reported against the line its element is declared on.
 	/// </summary>
 	/// <remarks>
-	///		The line comes from the parsed document's own line info, not from counting newlines
-	///		ahead of a regex match index. A reported line that is off by even one sends the next
-	///		reader to the wrong control, and the counting form this replaces was one of the three
-	///		identical copies <c>MASTER-138</c> names.
+	///		The line comes from the parsed document's own line info, not from counting newlines ahead of a regex match index.
+	///		A reported line that is off by even one sends the next reader to the wrong control, and the counting form this replaces was one of the three identical copies <c>MASTER-138</c> names.
 	/// </remarks>
 	[Fact]
 	public void TheScanReportsTheDeclaredLineOfAnOffendingControl()
@@ -357,8 +333,7 @@ public class SemanticDescriptionTests
 	///		The 1-based line the control's element starts on, from the parsed document's line info.
 	/// </param>
 	/// <param name="ElementName">
-	///		The qualified element name, as <see cref="ThemeSource.QualifiedElementName(XName)"/>
-	///		spells it.
+	///		The qualified element name, as <see cref="ThemeSource.QualifiedElementName(XName)"/> spells it.
 	/// </param>
 	/// <param name="Glyph">
 	///		The decoded <c>Text</c> value — exactly one Rune, by construction.
@@ -462,9 +437,8 @@ public class SemanticDescriptionTests
 	///		Whether the control carries a description a screen reader can actually read out.
 	/// </summary>
 	/// <remarks>
-	///		The value matters, not the attribute's presence. Testing only for presence passed
-	///		<c>SemanticProperties.Description=""</c> — proved by construction — and an empty
-	///		description announces exactly nothing, which is the state this fact exists to prevent.
+	///		The value matters, not the attribute's presence.
+	///		Testing only for presence passed <c>SemanticProperties.Description=""</c> — proved by construction — and an empty description announces exactly nothing, which is the state this fact exists to prevent.
 	/// </remarks>
 	private static bool HasUsableDescription(XElement element)
 	{
@@ -479,10 +453,7 @@ public class SemanticDescriptionTests
 	///		Whether the control is declared out of the accessibility tree.
 	/// </summary>
 	/// <remarks>
-	///		Parsed rather than string-compared against <c>"False"</c>: XAML's boolean conversion is
-	///		case-insensitive, so <c>"false"</c> takes the control out of the tree just as
-	///		<c>"False"</c> does, and a scan that only recognised one spelling would report a
-	///		correctly excluded control as an offender.
+	///		Parsed rather than string-compared against <c>"False"</c>: XAML's boolean conversion is case-insensitive, so <c>"false"</c> takes the control out of the tree just as <c>"False"</c> does, and a scan that only recognised one spelling would report a correctly excluded control as an offender.
 	/// </remarks>
 	private static bool IsExcludedFromAccessibilityTree(XElement element)
 	{
@@ -499,12 +470,8 @@ public class SemanticDescriptionTests
 	///		Returns the attribute's text with any character entity the XML parser left literal expanded, using the shared decoder.
 	/// </summary>
 	/// <remarks>
-	///		The parser resolves <c>&amp;#xNNNN;</c> and <c>&amp;#NNN;</c> itself, so on every form
-	///		present in this repository the call is an identity. It is here so that this class holds
-	///		no decoder of its own: the local one it replaces truncated a supplementary-plane
-	///		codepoint through a <c>char</c> cast over a parsed hex value and matched the hex
-	///		form only, and the whole
-	///		point of <c>MASTER-040</c> is that two decoders three files apart drifted.
+	///		The parser resolves <c>&amp;#xNNNN;</c> and <c>&amp;#NNN;</c> itself, so on every form present in this repository the call is an identity.
+	///		It is here so that this class holds no decoder of its own: the local one it replaces truncated a supplementary-plane codepoint through a <c>char</c> cast over a parsed hex value and matched the hex form only, and the whole point of <c>MASTER-040</c> is that two decoders three files apart drifted.
 	/// </remarks>
 	private static string DecodedValue(XAttribute attribute) =>
 		ThemeSource.DecodeCharacterEntities(attribute.Value);
@@ -513,10 +480,8 @@ public class SemanticDescriptionTests
 	///		Returns the 1-based line the element starts on, or 0 when line info is unavailable.
 	/// </summary>
 	/// <remarks>
-	///		This replaces an inline newline count over the text ahead of a regex match index,
-	///		one of
-	///		three identical copies <c>MASTER-138</c> names. The parsed document carries the real
-	///		line, so no counting is needed and no offset has to survive a comment-blanking pass.
+	///		This replaces an inline newline count over the text ahead of a regex match index, one of three identical copies <c>MASTER-138</c> names.
+	///		The parsed document carries the real line, so no counting is needed and no offset has to survive a comment-blanking pass.
 	/// </remarks>
 	private static int LineNumberOf(XElement element)
 	{
@@ -547,10 +512,9 @@ public class SemanticDescriptionTests
 	///		Letters and digits are excluded, so the toolbar's shortcut letters and the zoom readout are not swept up; a run of two or more characters is excluded too, because something like "&#x2190; Back" carries a word a screen reader can read.
 	/// </summary>
 	/// <remarks>
-	///		"One codepoint" is measured in Runes, not <c>char</c>s. A supplementary-plane glyph is
-	///		two <c>char</c>s and one Rune, and the <c>string.Length</c> test this replaces
-	///		rejected it outright — which let an undescribed supplementary-plane icon control pass
-	///		the ratchet. <c>MASTER-040</c>.
+	///		"One codepoint" is measured in Runes, not <c>char</c>s.
+	///		A supplementary-plane glyph is two <c>char</c>s and one Rune, and the <c>string.Length</c> test this replaces rejected it outright — which let an undescribed supplementary-plane icon control pass the ratchet.
+	///		<c>MASTER-040</c>.
 	/// </remarks>
 	private static bool IsIconOnly(string text)
 	{
