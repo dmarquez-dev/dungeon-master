@@ -139,7 +139,10 @@ public partial class DmInlineEditor : ContentView
 	public string? Text
 	{
 		get => (string?)GetValue(TextProperty);
-		set => SetValue(TextProperty, value);
+		set =>
+			SetValue(
+				TextProperty,
+				value);
 	}
 
 	/// <summary>
@@ -148,7 +151,10 @@ public partial class DmInlineEditor : ContentView
 	public string? Placeholder
 	{
 		get => (string?)GetValue(PlaceholderProperty);
-		set => SetValue(PlaceholderProperty, value);
+		set =>
+			SetValue(
+				PlaceholderProperty,
+				value);
 	}
 
 	/// <summary>
@@ -157,7 +163,10 @@ public partial class DmInlineEditor : ContentView
 	public string FontFamily
 	{
 		get => (string)GetValue(FontFamilyProperty);
-		set => SetValue(FontFamilyProperty, value);
+		set =>
+			SetValue(
+				FontFamilyProperty,
+				value);
 	}
 
 	/// <summary>
@@ -166,7 +175,10 @@ public partial class DmInlineEditor : ContentView
 	public double FontSize
 	{
 		get => (double)GetValue(FontSizeProperty);
-		set => SetValue(FontSizeProperty, value);
+		set =>
+			SetValue(
+				FontSizeProperty,
+				value);
 	}
 
 	/// <summary>
@@ -175,7 +187,10 @@ public partial class DmInlineEditor : ContentView
 	public Color TextColor
 	{
 		get => (Color)GetValue(TextColorProperty);
-		set => SetValue(TextColorProperty, value);
+		set =>
+			SetValue(
+				TextColorProperty,
+				value);
 	}
 
 	/// <summary>
@@ -184,7 +199,10 @@ public partial class DmInlineEditor : ContentView
 	public Color PlaceholderColor
 	{
 		get => (Color)GetValue(PlaceholderColorProperty);
-		set => SetValue(PlaceholderColorProperty, value);
+		set =>
+			SetValue(
+				PlaceholderColorProperty,
+				value);
 	}
 
 	/// <summary>
@@ -193,7 +211,10 @@ public partial class DmInlineEditor : ContentView
 	public TextAlignment TextHorizontalAlignment
 	{
 		get => (TextAlignment)GetValue(TextHorizontalAlignmentProperty);
-		set => SetValue(TextHorizontalAlignmentProperty, value);
+		set =>
+			SetValue(
+				TextHorizontalAlignmentProperty,
+				value);
 	}
 
 	/// <summary>
@@ -203,7 +224,10 @@ public partial class DmInlineEditor : ContentView
 	public bool AcceptsReturn
 	{
 		get => (bool)GetValue(AcceptsReturnProperty);
-		set => SetValue(AcceptsReturnProperty, value);
+		set =>
+			SetValue(
+				AcceptsReturnProperty,
+				value);
 	}
 
 	/// <summary>
@@ -327,7 +351,10 @@ public partial class DmInlineEditor : ContentView
 
 	private void OnLabelTapped(object? sender, TappedEventArgs e)
 	{
-		LabelTapped?.Invoke(this, EventArgs.Empty);
+		LabelTapped?.Invoke(
+			this,
+			EventArgs.Empty);
+
 		ActivateEditor();
 	}
 
@@ -350,7 +377,10 @@ public partial class DmInlineEditor : ContentView
 	private void OnInputFocused(object? sender, FocusEventArgs e)
 	{
 		BeginEditing();
-		EditingStarted?.Invoke(this, EventArgs.Empty);
+		EditingStarted?.Invoke(
+			this,
+			EventArgs.Empty);
+
 		ApplyFocusGlow();
 	}
 
@@ -385,7 +415,9 @@ public partial class DmInlineEditor : ContentView
 		FocusBorder.Shadow = new Shadow
 		{
 			Brush = new SolidColorBrush(gold),
-			Offset = new Point(0, 0),
+			Offset = new Point(
+				0,
+				0),
 			Radius = 10,
 			Opacity = 0.4f
 		};
@@ -411,7 +443,9 @@ public partial class DmInlineEditor : ContentView
 		HideInput(EditEntry);
 		DisplayLabel.Opacity = 1;
 		DisplayLabel.InputTransparent = false;
-		EditingEnded?.Invoke(this, EventArgs.Empty);
+		EditingEnded?.Invoke(
+			this,
+			EventArgs.Empty);
 	}
 
 	private void OnEditorUnfocused(object? sender, FocusEventArgs e)
@@ -428,7 +462,9 @@ public partial class DmInlineEditor : ContentView
 		HideInput(EditEditor);
 		DisplayLabel.Opacity = 1;
 		DisplayLabel.InputTransparent = false;
-		EditingEnded?.Invoke(this, EventArgs.Empty);
+		EditingEnded?.Invoke(
+			this,
+			EventArgs.Empty);
 	}
 
 	// Returns true when this unfocus belongs to a TryCommit that already committed, consuming
@@ -451,7 +487,10 @@ public partial class DmInlineEditor : ContentView
 		// an assignment equal to the current value, so a commit that changed nothing would leave
 		// the display unsynced. That no-op case is the one the explicit call here covers; calling
 		// it on both paths, as this method used to, syncs twice on every real edit.
-		if (string.Equals(Text, value, StringComparison.Ordinal))
+		if (string.Equals(
+			Text,
+			value,
+			StringComparison.Ordinal))
 		{
 			SyncDisplay(value);
 		}
@@ -460,7 +499,9 @@ public partial class DmInlineEditor : ContentView
 			Text = value;
 		}
 
-		TextCommitted?.Invoke(this, value);
+		TextCommitted?.Invoke(
+			this,
+			value);
 	}
 
 	// Painting only, and the exact counterpart of ApplyFocusGlow. Callers that also need the edit

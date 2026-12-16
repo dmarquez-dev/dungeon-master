@@ -98,7 +98,10 @@ public partial class AreaSidebarItem : ContentView
 	public AreaItem? Area
 	{
 		get => (AreaItem?)GetValue(AreaProperty);
-		set => SetValue(AreaProperty, value);
+		set =>
+			SetValue(
+				AreaProperty,
+				value);
 	}
 
 	/// <summary>
@@ -107,7 +110,10 @@ public partial class AreaSidebarItem : ContentView
 	public bool IsSelected
 	{
 		get => (bool)GetValue(IsSelectedProperty);
-		set => SetValue(IsSelectedProperty, value);
+		set =>
+			SetValue(
+				IsSelectedProperty,
+				value);
 	}
 
 	/// <summary>
@@ -117,7 +123,10 @@ public partial class AreaSidebarItem : ContentView
 	public ICommand? SelectCommand
 	{
 		get => (ICommand?)GetValue(SelectCommandProperty);
-		set => SetValue(SelectCommandProperty, value);
+		set =>
+			SetValue(
+				SelectCommandProperty,
+				value);
 	}
 
 	/// <summary>
@@ -126,7 +135,10 @@ public partial class AreaSidebarItem : ContentView
 	public ICommand? HoverStartedCommand
 	{
 		get => (ICommand?)GetValue(HoverStartedCommandProperty);
-		set => SetValue(HoverStartedCommandProperty, value);
+		set =>
+			SetValue(
+				HoverStartedCommandProperty,
+				value);
 	}
 
 	/// <summary>
@@ -135,7 +147,10 @@ public partial class AreaSidebarItem : ContentView
 	public ICommand? HoverEndedCommand
 	{
 		get => (ICommand?)GetValue(HoverEndedCommandProperty);
-		set => SetValue(HoverEndedCommandProperty, value);
+		set =>
+			SetValue(
+				HoverEndedCommandProperty,
+				value);
 	}
 
 	/// <summary>
@@ -144,7 +159,10 @@ public partial class AreaSidebarItem : ContentView
 	public ICommand? DeleteCommand
 	{
 		get => (ICommand?)GetValue(DeleteCommandProperty);
-		set => SetValue(DeleteCommandProperty, value);
+		set =>
+			SetValue(
+				DeleteCommandProperty,
+				value);
 	}
 
 	/// <summary>
@@ -153,7 +171,10 @@ public partial class AreaSidebarItem : ContentView
 	public ICommand? NotebookCommand
 	{
 		get => (ICommand?)GetValue(NotebookCommandProperty);
-		set => SetValue(NotebookCommandProperty, value);
+		set =>
+			SetValue(
+				NotebookCommandProperty,
+				value);
 	}
 
 	/// <summary>
@@ -192,7 +213,9 @@ public partial class AreaSidebarItem : ContentView
 
 		if (Area is not null)
 		{
-			Invoke(HoverStartedCommand, Area);
+			Invoke(
+				HoverStartedCommand,
+				Area);
 		}
 	}
 
@@ -203,7 +226,9 @@ public partial class AreaSidebarItem : ContentView
 
 		if (Area is not null)
 		{
-			Invoke(HoverEndedCommand, Area);
+			Invoke(
+				HoverEndedCommand,
+				Area);
 		}
 	}
 
@@ -211,7 +236,9 @@ public partial class AreaSidebarItem : ContentView
 	{
 		if (Area is not null)
 		{
-			Invoke(SelectCommand, Area);
+			Invoke(
+				SelectCommand,
+				Area);
 		}
 	}
 
@@ -219,7 +246,9 @@ public partial class AreaSidebarItem : ContentView
 	{
 		if (Area is not null)
 		{
-			Invoke(DeleteCommand, Area);
+			Invoke(
+				DeleteCommand,
+				Area);
 		}
 	}
 
@@ -227,7 +256,9 @@ public partial class AreaSidebarItem : ContentView
 	{
 		if (Area is not null)
 		{
-			Invoke(NotebookCommand, Area);
+			Invoke(
+				NotebookCommand,
+				Area);
 		}
 	}
 

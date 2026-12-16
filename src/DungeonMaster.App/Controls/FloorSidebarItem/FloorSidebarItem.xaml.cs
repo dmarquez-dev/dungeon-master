@@ -158,7 +158,10 @@ public partial class FloorSidebarItem : ContentView
 	public FloorItem? Floor
 	{
 		get => (FloorItem?)GetValue(FloorProperty);
-		set => SetValue(FloorProperty, value);
+		set =>
+			SetValue(
+				FloorProperty,
+				value);
 	}
 
 	/// <summary>
@@ -186,7 +189,10 @@ public partial class FloorSidebarItem : ContentView
 	public bool IsExpanded
 	{
 		get => (bool)GetValue(IsExpandedProperty);
-		set => SetValue(IsExpandedProperty, value);
+		set =>
+			SetValue(
+				IsExpandedProperty,
+				value);
 	}
 
 	/// <summary>
@@ -196,7 +202,10 @@ public partial class FloorSidebarItem : ContentView
 	public Guid? FocusedAreaId
 	{
 		get => (Guid?)GetValue(FocusedAreaIdProperty);
-		set => SetValue(FocusedAreaIdProperty, value);
+		set =>
+			SetValue(
+				FocusedAreaIdProperty,
+				value);
 	}
 
 	/// <summary>
@@ -208,7 +217,10 @@ public partial class FloorSidebarItem : ContentView
 	public ICommand? AreaSelectCommand
 	{
 		get => (ICommand?)GetValue(AreaSelectCommandProperty);
-		set => SetValue(AreaSelectCommandProperty, value);
+		set =>
+			SetValue(
+				AreaSelectCommandProperty,
+				value);
 	}
 
 	/// <summary>
@@ -217,7 +229,10 @@ public partial class FloorSidebarItem : ContentView
 	public ICommand? AreaHoverStartedCommand
 	{
 		get => (ICommand?)GetValue(AreaHoverStartedCommandProperty);
-		set => SetValue(AreaHoverStartedCommandProperty, value);
+		set =>
+			SetValue(
+				AreaHoverStartedCommandProperty,
+				value);
 	}
 
 	/// <summary>
@@ -226,7 +241,10 @@ public partial class FloorSidebarItem : ContentView
 	public ICommand? AreaHoverEndedCommand
 	{
 		get => (ICommand?)GetValue(AreaHoverEndedCommandProperty);
-		set => SetValue(AreaHoverEndedCommandProperty, value);
+		set =>
+			SetValue(
+				AreaHoverEndedCommandProperty,
+				value);
 	}
 
 	/// <summary>
@@ -235,7 +253,10 @@ public partial class FloorSidebarItem : ContentView
 	public ICommand? AreaDeleteCommand
 	{
 		get => (ICommand?)GetValue(AreaDeleteCommandProperty);
-		set => SetValue(AreaDeleteCommandProperty, value);
+		set =>
+			SetValue(
+				AreaDeleteCommandProperty,
+				value);
 	}
 
 	/// <summary>
@@ -244,7 +265,10 @@ public partial class FloorSidebarItem : ContentView
 	public ICommand? AreaNotebookCommand
 	{
 		get => (ICommand?)GetValue(AreaNotebookCommandProperty);
-		set => SetValue(AreaNotebookCommandProperty, value);
+		set =>
+			SetValue(
+				AreaNotebookCommandProperty,
+				value);
 	}
 
 	/// <summary>
@@ -407,7 +431,9 @@ public partial class FloorSidebarItem : ContentView
 			return;
 		}
 
-		SelectRequested?.Invoke(this, EventArgs.Empty);
+		SelectRequested?.Invoke(
+			this,
+			EventArgs.Empty);
 	}
 
 	// The chevron does exactly what a card tap does, and that is the point: it is the KEYBOARD
@@ -423,7 +449,9 @@ public partial class FloorSidebarItem : ContentView
 	// collapse, then a card-body click that did nothing, where the same card-body click expanded
 	// the floor in a control run with no chevron click before it.
 	private void OnExpandToggleClicked(object? sender, EventArgs e) =>
-		SelectRequested?.Invoke(this, EventArgs.Empty);
+		SelectRequested?.Invoke(
+			this,
+			EventArgs.Empty);
 
 	// THE DRAG HANDLE'S TAP HANDLER IS DELIBERATELY GONE, along with the tap recogniser that named
 	// it, and it is NOT coming back now that the handle is a Label again. It set _suppressCardTap,
@@ -452,7 +480,9 @@ public partial class FloorSidebarItem : ContentView
 
 		if (Floor is not null)
 		{
-			DeleteRequested?.Invoke(this, Floor);
+			DeleteRequested?.Invoke(
+				this,
+				Floor);
 		}
 	}
 
@@ -462,29 +492,39 @@ public partial class FloorSidebarItem : ContentView
 
 		if (Floor is not null)
 		{
-			NotebookRequested?.Invoke(this, Floor);
+			NotebookRequested?.Invoke(
+				this,
+				Floor);
 		}
 	}
 
 	private void OnAddAreaClicked(object? sender, EventArgs e) =>
-		AddAreaRequested?.Invoke(this, EventArgs.Empty);
+		AddAreaRequested?.Invoke(
+			this,
+			EventArgs.Empty);
 
 	private void OnDragStarting(object? sender, DragStartingEventArgs e)
 	{
 		if (Floor is not null)
 		{
 			e.Data.Properties["FloorId"] = Floor.Id.ToString();
-			DragStarted?.Invoke(this, EventArgs.Empty);
+			DragStarted?.Invoke(
+				this,
+				EventArgs.Empty);
 		}
 	}
 
 	private void OnDropCompleted(object? sender, DropCompletedEventArgs e) =>
-		DragEnded?.Invoke(this, EventArgs.Empty);
+		DragEnded?.Invoke(
+			this,
+			EventArgs.Empty);
 
 	private void OnDragOver(object? sender, DragEventArgs e)
 	{
 		e.AcceptedOperation = DataPackageOperation.Copy;
-		DragOverReceived?.Invoke(this, e);
+		DragOverReceived?.Invoke(
+			this,
+			e);
 
 		_isDragOver = true;
 		UpdateVisualState();
@@ -501,7 +541,9 @@ public partial class FloorSidebarItem : ContentView
 
 	private void OnDrop(object? sender, DropEventArgs e)
 	{
-		DropReceived?.Invoke(this, EventArgs.Empty);
+		DropReceived?.Invoke(
+			this,
+			EventArgs.Empty);
 
 		_isDragOver = false;
 		UpdateVisualState();
@@ -517,13 +559,18 @@ public partial class FloorSidebarItem : ContentView
 		// is worth knowing about for its own sake: when the platform cannot recover the source
 		// package it hands this handler an EMPTY one, which is indistinguishable here from a drop
 		// that carried no FloorId, and is therefore a silent return by design.
-		var decision = FloorReorderDrop.Decide(e.Data?.Properties, Floor?.Id, Floor?.Number ?? 0);
+		var decision = FloorReorderDrop.Decide(
+			e.Data?.Properties,
+			Floor?.Id,
+			Floor?.Number ?? 0);
 
 		if (!decision.ShouldReorder)
 		{
 			return;
 		}
 
-		ReorderRequested?.Invoke(this, (decision.DraggedFloorId, decision.TargetFloorNumber));
+		ReorderRequested?.Invoke(
+			this,
+			(decision.DraggedFloorId, decision.TargetFloorNumber));
 	}
 }

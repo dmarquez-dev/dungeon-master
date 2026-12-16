@@ -24,7 +24,10 @@ public partial class DmDivider : ContentView
 	public double IconFontSize
 	{
 		get => (double)GetValue(IconFontSizeProperty);
-		set => SetValue(IconFontSizeProperty, value);
+		set =>
+			SetValue(
+				IconFontSizeProperty,
+				value);
 	}
 
 	/// <summary>

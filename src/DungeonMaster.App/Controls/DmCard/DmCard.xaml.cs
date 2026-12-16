@@ -53,7 +53,9 @@ public partial class DmCard : ContentView
 				if (bindable is DmCard card)
 				{
 					card.TrailingPresenter.Content = newValue as View;
-					card.TrackTrailingFocus(oldValue as View, newValue as View);
+					card.TrackTrailingFocus(
+						oldValue as View,
+						newValue as View);
 				}
 			});
 
@@ -63,7 +65,10 @@ public partial class DmCard : ContentView
 	public string Title
 	{
 		get => (string)GetValue(TitleProperty);
-		set => SetValue(TitleProperty, value);
+		set =>
+			SetValue(
+				TitleProperty,
+				value);
 	}
 
 	/// <summary>
@@ -72,7 +77,10 @@ public partial class DmCard : ContentView
 	public string? Subtitle
 	{
 		get => (string?)GetValue(SubtitleProperty);
-		set => SetValue(SubtitleProperty, value);
+		set =>
+			SetValue(
+				SubtitleProperty,
+				value);
 	}
 
 	/// <summary>
@@ -81,7 +89,10 @@ public partial class DmCard : ContentView
 	public View? TrailingContent
 	{
 		get => (View?)GetValue(TrailingContentProperty);
-		set => SetValue(TrailingContentProperty, value);
+		set =>
+			SetValue(
+				TrailingContentProperty,
+				value);
 	}
 
 	/// <summary>
@@ -117,14 +128,20 @@ public partial class DmCard : ContentView
 
 	private void OnHoverEntered(object? sender, EventArgs e)
 	{
-		Microsoft.Maui.Controls.VisualStateManager.GoToState(CardBorder, "PointerOver");
+		Microsoft.Maui.Controls.VisualStateManager.GoToState(
+			CardBorder,
+			"PointerOver");
+
 		_pointerOver = true;
 		UpdateTrailingReveal();
 	}
 
 	private void OnHoverExited(object? sender, EventArgs e)
 	{
-		Microsoft.Maui.Controls.VisualStateManager.GoToState(CardBorder, "Normal");
+		Microsoft.Maui.Controls.VisualStateManager.GoToState(
+			CardBorder,
+			"Normal");
+
 		_pointerOver = false;
 		UpdateTrailingReveal();
 	}
@@ -210,7 +227,9 @@ public partial class DmCard : ContentView
 		{
 			if (child is Element childElement)
 			{
-				ForEachVisualElement(childElement, action);
+				ForEachVisualElement(
+					childElement,
+					action);
 			}
 		}
 	}
