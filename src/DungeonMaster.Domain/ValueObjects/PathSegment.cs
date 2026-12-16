@@ -33,7 +33,10 @@ public record PathSegment(
 	///		The geometric kind of this segment.
 	///		Redeclared so that the primary constructor validates the control points against it: a positional record has no constructor body, so the initializer is the only hook.
 	/// </summary>
-	public PathSegmentKind Kind { get; init; } = ValidateControlPoints(Kind, Ctrl1, Ctrl2);
+	public PathSegmentKind Kind { get; init; } = ValidateControlPoints(
+		Kind,
+		Ctrl1,
+		Ctrl2);
 
 	// The parameters deliberately carry the record's positional names rather than camel case: the reported
 	// ParamName must be Kind, Ctrl1 or Ctrl2, the names a caller wrote, and CA2208 requires that the paramName

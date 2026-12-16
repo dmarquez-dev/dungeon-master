@@ -43,18 +43,26 @@ public static class AreaOutlineGeometry
 
 		foreach (var segment in outline)
 		{
-			ArgumentNullException.ThrowIfNull(segment, nameof(outline));
+			ArgumentNullException.ThrowIfNull(
+				segment,
+				nameof(outline));
 
 			// The constructor, not a copy, so every output segment is re-validated against its Kind.
 			translated.Add(new PathSegment(
 				segment.Kind,
-				new TilePoint(segment.End.Col + delta.Col, segment.End.Row + delta.Row),
+				new TilePoint(
+					segment.End.Col + delta.Col,
+					segment.End.Row + delta.Row),
 				segment.Ctrl1 is null
 					? null
-					: new TilePoint(segment.Ctrl1.Col + delta.Col, segment.Ctrl1.Row + delta.Row),
+					: new TilePoint(
+						segment.Ctrl1.Col + delta.Col,
+						segment.Ctrl1.Row + delta.Row),
 				segment.Ctrl2 is null
 					? null
-					: new TilePoint(segment.Ctrl2.Col + delta.Col, segment.Ctrl2.Row + delta.Row)));
+					: new TilePoint(
+						segment.Ctrl2.Col + delta.Col,
+						segment.Ctrl2.Row + delta.Row)));
 		}
 
 		return translated;
@@ -100,16 +108,26 @@ public static class AreaOutlineGeometry
 		var vertices = new List<(float X, float Y)>(outline.Count + 1);
 
 		var closingSegment = outline[^1];
-		ArgumentNullException.ThrowIfNull(closingSegment, nameof(outline));
+		ArgumentNullException.ThrowIfNull(
+			closingSegment,
+			nameof(outline));
 
-		var (originX, originY) = TileCoordinateHelper.ToPixel(closingSegment.End, tileSize);
+		var (originX, originY) = TileCoordinateHelper.ToPixel(
+			closingSegment.End,
+			tileSize);
+
 		vertices.Add((originX, originY));
 
 		foreach (var segment in outline)
 		{
-			ArgumentNullException.ThrowIfNull(segment, nameof(outline));
+			ArgumentNullException.ThrowIfNull(
+				segment,
+				nameof(outline));
 
-			var (endX, endY) = TileCoordinateHelper.ToPixel(segment.End, tileSize);
+			var (endX, endY) = TileCoordinateHelper.ToPixel(
+				segment.End,
+				tileSize);
+
 			vertices.Add((endX, endY));
 		}
 

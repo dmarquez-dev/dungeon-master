@@ -178,7 +178,11 @@ public sealed partial class Dungeon
 			return MutationOutcome.NotFound;
 		}
 
-		floor.UpdateDetails(name, description, notes);
+		floor.UpdateDetails(
+			name,
+			description,
+			notes);
+
 		Touch();
 
 		return MutationOutcome.Success;
@@ -211,7 +215,10 @@ public sealed partial class Dungeon
 			return null;
 		}
 
-		var area = floor.AddArea(name, description);
+		var area = floor.AddArea(
+			name,
+			description);
+
 		Touch();
 
 		return area;

@@ -44,8 +44,12 @@ public record CanvasPoint(float X, float Y)
 	// parameters would be dropped on the floor (CS8907) and every point would read back as 0. The copy constructor
 	// a with-expression uses copies these fields directly and runs neither initializer, which is why the guard also
 	// lives in the init accessors.
-	private readonly float x = Finite(X, nameof(X));
-	private readonly float y = Finite(Y, nameof(Y));
+	private readonly float x = Finite(
+		X,
+		nameof(X));
+	private readonly float y = Finite(
+		Y,
+		nameof(Y));
 
 	/// <summary>
 	///		Horizontal pixel offset from the area origin.
@@ -58,7 +62,10 @@ public record CanvasPoint(float X, float Y)
 	public float X
 	{
 		get => x;
-		init => x = Finite(value, nameof(X));
+		init =>
+			x = Finite(
+				value,
+				nameof(X));
 	}
 
 	/// <summary>
@@ -70,7 +77,10 @@ public record CanvasPoint(float X, float Y)
 	public float Y
 	{
 		get => y;
-		init => y = Finite(value, nameof(Y));
+		init =>
+			y = Finite(
+				value,
+				nameof(Y));
 	}
 
 	/// <summary>

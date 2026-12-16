@@ -135,10 +135,18 @@ public sealed class MapDrawingSession
 
 		for (var index = 1; index < _vertices.Count; index++)
 		{
-			segments.Add(new PathSegment(PathSegmentKind.Line, _vertices[index], null, null));
+			segments.Add(new PathSegment(
+				PathSegmentKind.Line,
+				_vertices[index],
+				null,
+				null));
 		}
 
-		segments.Add(new PathSegment(PathSegmentKind.Line, _vertices[0], null, null));
+		segments.Add(new PathSegment(
+			PathSegmentKind.Line,
+			_vertices[0],
+			null,
+			null));
 
 		return segments;
 	}

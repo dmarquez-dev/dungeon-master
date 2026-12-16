@@ -79,6 +79,8 @@ public static class FloorReorderKeys
 			return FloorKeyboardReorderDecision.None;
 		}
 
-		return new FloorKeyboardReorderDecision(true, focusedFloorNumber + (moveUp ? -1 : 1));
+		return new FloorKeyboardReorderDecision(
+			true,
+			focusedFloorNumber + (moveUp ? -1 : 1));
 	}
 }

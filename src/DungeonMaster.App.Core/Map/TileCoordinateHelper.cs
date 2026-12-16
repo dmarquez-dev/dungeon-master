@@ -30,7 +30,9 @@ public static class TileCoordinateHelper
 		var col = (int)MathF.Floor(x / tileSize + 0.5f);
 		var row = (int)MathF.Floor(y / tileSize + 0.5f);
 
-		return new TilePoint(col, row);
+		return new TilePoint(
+			col,
+			row);
 	}
 
 	/// <summary>

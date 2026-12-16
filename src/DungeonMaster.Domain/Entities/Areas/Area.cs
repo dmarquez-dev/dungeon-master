@@ -109,7 +109,9 @@ public sealed partial class Area : Entity
 			var outline = _outline;
 			var view = _outlineView;
 
-			if (view is null || !ReferenceEquals(_outlineViewSource, outline))
+			if (view is null || !ReferenceEquals(
+				_outlineViewSource,
+				outline))
 			{
 				view = outline.AsReadOnly();
 				_outlineView = view;
