@@ -1,0 +1,53 @@
+{
+  "id": "20261215-2125-app-unittests-description-lines",
+  "name": "app-unittests-description-lines",
+  "scope": "standard",
+  "status": "WRAPPED",
+  "integration": "pr",
+  "branchType": "docs",
+  "started": "2026-12-15T21:25:01Z",
+  "ended": "2026-12-16T00:27:57Z",
+  "parent": null,
+  "children": [],
+  "runs": [
+    {
+      "phase": "discuss",
+      "cc": "a14a4425-2606-4f06-afcc-047538a07862",
+      "sir": "1.0.62",
+      "started": "2026-12-15T21:25:01Z",
+      "ended": "2026-12-15T22:09:08Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "spec",
+      "cc": "cb2bb8c9-ae12-4f86-9e4e-839a733349ea",
+      "sir": "1.0.62",
+      "started": "2026-12-15T22:12:37Z",
+      "ended": "2026-12-15T23:35:39Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "implement",
+      "cc": "571ed68e-fd6d-4743-8739-c004cddb3e70",
+      "sir": "1.0.62",
+      "started": "2026-12-15T23:37:26Z",
+      "ended": "2026-12-15T23:52:53Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "review",
+      "cc": "339c2e92-31c0-4f9d-b28a-8fcee4b83cbd",
+      "sir": "1.0.62",
+      "started": "2026-12-16T00:03:58Z",
+      "ended": "2026-12-16T00:27:57Z",
+      "outcome": "complete"
+    }
+  ],
+  "metrics": {
+    "userInteractions": 3,
+    "escalationsRaised": 0,
+    "reviewRounds": 0
+  },
+  "pushed": true,
+  "brief": "Bring every /// description line outside <summary> in src/DungeonMaster.App.UnitTests into dotnet-format section 9 form (/// plus two tabs, one sentence per line, no sentence across lines), words, code lines, CRLF and BOM unchanged, as the App.UnitTests slice of the description-line backlog row. At 74fa99c the project holds 251 description lines with 57 multi-sentence lines and 159 mid-sentence line ends in 12 files; all are fixed, with no kept exception, by 43 hunks in contracts/C1-targets.md (206 lines become 105). T1 (Theme), T2 (Fixtures) and T3 (the root, Assets, Controls, ViewModels) edit in parallel and never build; T4 verifies the tip: a fresh solution build, all three suites, the App.UnitTests documentation build and its injected control, and the censuses. The orchestrator runs the git evidence (only /// lines change) before T4's review, and at Gate 3 trims the backlog row to src/DungeonMaster.Tests and appends the user's release-build row R1 (a downloadable GitHub release with a versioning CI/CD workflow)."
+}

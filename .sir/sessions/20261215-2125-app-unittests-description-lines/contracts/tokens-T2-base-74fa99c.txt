@@ -1,0 +1,5 @@
+Fixtures/AppFixture.cs DOCN=400 DOCT=923dd5164209a8d1
+Fixtures/AppFixtureTests.cs DOCN=312 DOCT=cfbdc22c4b1ff21b
+Fixtures/AppTestCollection.cs DOCN=87 DOCT=b828ab4f13466736
+Fixtures/FakeDispatcher.cs DOCN=336 DOCT=38821fc2788828b3
+TOTAL FILES=4 DOCN=1135

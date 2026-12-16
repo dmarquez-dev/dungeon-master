@@ -1,0 +1,12 @@
+5	9	src/DungeonMaster.App.UnitTests/AppSessionSwitchParityTests.cs
+6	8	src/DungeonMaster.App.UnitTests/Assets/ObjectAssets/ObjectKindInfoTests.cs
+8	17	src/DungeonMaster.App.UnitTests/Controls/BookmarkTabShapeNotchTests.cs
+17	27	src/DungeonMaster.App.UnitTests/Fixtures/AppFixture.cs
+9	16	src/DungeonMaster.App.UnitTests/Fixtures/AppFixtureTests.cs
+3	6	src/DungeonMaster.App.UnitTests/Fixtures/AppTestCollection.cs
+10	19	src/DungeonMaster.App.UnitTests/Fixtures/FakeDispatcher.cs
+14	27	src/DungeonMaster.App.UnitTests/Theme/BindablePropertyDefaultTests.cs
+20	49	src/DungeonMaster.App.UnitTests/Theme/DmThemeResolutionTests.cs
+3	7	src/DungeonMaster.App.UnitTests/Theme/MauiConversionMatrixTests.cs
+7	17	src/DungeonMaster.App.UnitTests/Theme/MauiPropertyTypeTests.cs
+3	4	src/DungeonMaster.App.UnitTests/ViewModels/FloorScopedRefreshTests.cs

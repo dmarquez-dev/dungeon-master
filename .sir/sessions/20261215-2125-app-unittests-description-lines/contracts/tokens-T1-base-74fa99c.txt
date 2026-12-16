@@ -1,0 +1,5 @@
+Theme/BindablePropertyDefaultTests.cs DOCN=763 DOCT=446211f288c89ca4
+Theme/DmThemeResolutionTests.cs DOCN=750 DOCT=4f2990767a03c9e1
+Theme/MauiConversionMatrixTests.cs DOCN=487 DOCT=eda4e12370919906
+Theme/MauiPropertyTypeTests.cs DOCN=595 DOCT=24ac178a645f1436
+TOTAL FILES=4 DOCN=2595
