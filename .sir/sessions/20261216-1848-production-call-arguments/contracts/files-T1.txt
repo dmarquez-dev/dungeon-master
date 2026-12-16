@@ -1,0 +1,16 @@
+src/DungeonMaster.App.Core/Editor/FloorReorderDrop.cs
+src/DungeonMaster.App.Core/Editor/FloorReorderKeys.cs
+src/DungeonMaster.App.Core/Editor/FloorReorderNearest.cs
+src/DungeonMaster.App.Core/Editor/MapEditorState.cs
+src/DungeonMaster.App.Core/Map/AreaOutlineGeometry.cs
+src/DungeonMaster.App.Core/Map/MapDrawingSession.cs
+src/DungeonMaster.App.Core/Map/MapHitTester.cs
+src/DungeonMaster.App.Core/Map/TileCoordinateHelper.cs
+src/DungeonMaster.Domain/Entities/Areas/Area.cs
+src/DungeonMaster.Domain/Entities/Dungeons/DungeonMethods.cs
+src/DungeonMaster.Domain/Entities/Entity.cs
+src/DungeonMaster.Domain/Entities/Floors/ObjectScale.cs
+src/DungeonMaster.Domain/Entities/Floors/PlacedObject.cs
+src/DungeonMaster.Domain/Entities/Floors/PlacedObjectMethods.cs
+src/DungeonMaster.Domain/ValueObjects/CanvasPoint.cs
+src/DungeonMaster.Domain/ValueObjects/PathSegment.cs

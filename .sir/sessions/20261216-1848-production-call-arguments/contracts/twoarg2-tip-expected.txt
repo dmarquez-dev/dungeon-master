@@ -1,0 +1,3 @@
+src/DungeonMaster.Application/DependencyInjection.cs:158:79: Join args=2 | 				$"Handler registration validation failed:{Environment.NewLine}{string.Join(Environment.NewLine, problems)}");
+src/DungeonMaster.Application/DependencyInjection.cs:179:83: Join args=2 | 			? $"{requestType.Name} implements {markers.Count} request markers ({string.Join(", ", markers.Select(marker => marker.Name))}); exactly one is required."
+src/DungeonMaster.Infrastructure/Persistence/Repositories/DungeonWriteRepository.cs:52:51: FindAsync args=2 | 		var dungeon = await dbContext.Dungeons.FindAsync([id], cancellationToken).ConfigureAwait(false);

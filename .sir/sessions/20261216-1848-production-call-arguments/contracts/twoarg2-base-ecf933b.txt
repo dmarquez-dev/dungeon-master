@@ -1,0 +1,306 @@
+src/DungeonMaster.App.Core/Editor/FloorReorderDrop.cs:79:29: TryReadDraggedFloorId args=2 | 		if (!TryReadDraggedFloorId(payload, out var draggedFloorId))
+src/DungeonMaster.App.Core/Editor/FloorReorderDrop.cs:90:34: FloorReorderDecision args=3 | 		return new FloorReorderDecision(true, draggedFloorId, targetFloorNumber);
+src/DungeonMaster.App.Core/Editor/FloorReorderDrop.cs:113:46: TryGetValue args=2 | 		if (payload is null || !payload.TryGetValue(FloorIdKey, out var value))
+src/DungeonMaster.App.Core/Editor/FloorReorderDrop.cs:118:49: TryParse args=2 | 		if (value is not string text || !Guid.TryParse(text, out var parsed))
+src/DungeonMaster.App.Core/Editor/FloorReorderKeys.cs:82:42: FloorKeyboardReorderDecision args=2 | 		return new FloorKeyboardReorderDecision(true, focusedFloorNumber + (moveUp ? -1 : 1));
+src/DungeonMaster.App.Core/Editor/FloorReorderNearest.cs:54:6: new args=2 | 		new(FloorDropOwner.None, FloorReorderNearest.NoBand);
+src/DungeonMaster.App.Core/Editor/FloorReorderNearest.cs:153:35: FloorDropResolution args=2 | 				return new FloorDropResolution(FloorDropOwner.ExistingTarget, index);
+src/DungeonMaster.App.Core/Editor/FloorReorderNearest.cs:187:29: FloorDropResolution args=2 | 			: new FloorDropResolution(FloorDropOwner.FloorList, nearest);
+src/DungeonMaster.App.Core/Editor/MapEditorState.cs:261:24: ToolChange args=3 | 		return new ToolChange(abortInProgressDraw, clearHoveredArea, leavingPlaceTool);
+src/DungeonMaster.App.Core/Editor/MapEditorState.cs:396:26: Invoke args=2 | 		PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+src/DungeonMaster.App.Core/Map/AreaOutlineGeometry.cs:46:37: ThrowIfNull args=2 | 			ArgumentNullException.ThrowIfNull(segment, nameof(outline));
+src/DungeonMaster.App.Core/Map/AreaOutlineGeometry.cs:51:18: TilePoint args=2 | 				new TilePoint(segment.End.Col + delta.Col, segment.End.Row + delta.Row),
+src/DungeonMaster.App.Core/Map/AreaOutlineGeometry.cs:54:21: TilePoint args=2 | 					: new TilePoint(segment.Ctrl1.Col + delta.Col, segment.Ctrl1.Row + delta.Row),
+src/DungeonMaster.App.Core/Map/AreaOutlineGeometry.cs:57:21: TilePoint args=2 | 					: new TilePoint(segment.Ctrl2.Col + delta.Col, segment.Ctrl2.Row + delta.Row)));
+src/DungeonMaster.App.Core/Map/AreaOutlineGeometry.cs:103:36: ThrowIfNull args=2 | 		ArgumentNullException.ThrowIfNull(closingSegment, nameof(outline));
+src/DungeonMaster.App.Core/Map/AreaOutlineGeometry.cs:105:56: ToPixel args=2 | 		var (originX, originY) = TileCoordinateHelper.ToPixel(closingSegment.End, tileSize);
+src/DungeonMaster.App.Core/Map/AreaOutlineGeometry.cs:110:37: ThrowIfNull args=2 | 			ArgumentNullException.ThrowIfNull(segment, nameof(outline));
+src/DungeonMaster.App.Core/Map/AreaOutlineGeometry.cs:112:51: ToPixel args=2 | 			var (endX, endY) = TileCoordinateHelper.ToPixel(segment.End, tileSize);
+src/DungeonMaster.App.Core/Map/MapDrawingSession.cs:138:32: PathSegment args=4 | 			segments.Add(new PathSegment(PathSegmentKind.Line, _vertices[index], null, null));
+src/DungeonMaster.App.Core/Map/MapDrawingSession.cs:141:31: PathSegment args=4 | 		segments.Add(new PathSegment(PathSegmentKind.Line, _vertices[0], null, null));
+src/DungeonMaster.App.Core/Map/MapHitTester.cs:72:37: ThrowIfNull args=2 | 			ArgumentNullException.ThrowIfNull(area, nameof(areas));
+src/DungeonMaster.App.Core/Map/MapHitTester.cs:83:36: Translate args=2 | 				: AreaOutlineGeometry.Translate(area.Outline, dragDelta);
+src/DungeonMaster.App.Core/Map/MapHitTester.cs:85:47: ToPolygon args=2 | 			var polygon = AreaOutlineGeometry.ToPolygon(outline, tileSize);
+src/DungeonMaster.App.Core/Map/MapHitTester.cs:87:42: ContainsPoint args=3 | 			if (!AreaOutlineGeometry.ContainsPoint(polygon, pixelX, pixelY))
+src/DungeonMaster.App.Core/Map/MapHitTester.cs:155:37: ThrowIfNull args=2 | 			ArgumentNullException.ThrowIfNull(placedObject, nameof(objects));
+src/DungeonMaster.App.Core/Map/TileCoordinateHelper.cs:33:23: TilePoint args=2 | 		return new TilePoint(col, row);
+src/DungeonMaster.App/Assets/ObjectAssets/ObjectPackRegistry.cs:34:70: DeserializeAsync args=2 | 			var manifest = await JsonSerializer.DeserializeAsync<PackManifest>(stream, cancellationToken: cancellationToken);
+src/DungeonMaster.App/Assets/ObjectAssets/ObjectPackRegistry.cs:43:34: TryParse args=2 | 				if (Enum.TryParse<ObjectKind>(entry.Kind, out var kind))
+src/DungeonMaster.App/Assets/ObjectAssets/ObjectPackRegistry.cs:62:29: PackLoadResult args=4 | 			return new PackLoadResult(manifest.DisplayName, paths, ordered, byCat);
+src/DungeonMaster.App/Behaviors/CanvasLongPressDetector.cs:102:22: Invoke args=2 | 		LongPressed?.Invoke(this, EventArgs.Empty);
+src/DungeonMaster.App/Behaviors/DispatcherLongPressTimer.cs:59:34: ThrowIf args=2 | 		ObjectDisposedException.ThrowIf(_disposed, this);
+src/DungeonMaster.App/Behaviors/DispatcherLongPressTimer.cs:60:46: ThrowIfLessThan args=2 | 		ArgumentOutOfRangeException.ThrowIfLessThan(delay, TimeSpan.Zero);
+src/DungeonMaster.App/Behaviors/DispatcherLongPressTimer.cs:97:18: Invoke args=2 | 		Elapsed?.Invoke(this, EventArgs.Empty);
+src/DungeonMaster.App/Behaviors/HandCursorBehavior.cs:82:75: ApplyNSCursor args=2 | 		_hoverRecognizer = new UIKit.UIHoverGestureRecognizer(_ => ApplyNSCursor(shape, _hoverRecognizer!));
+src/DungeonMaster.App/Behaviors/HandCursorBehavior.cs:162:36: SetValue args=2 | 			ProtectedCursorProperty.SetValue(element, active ? CachedCursor(Shape) : ArrowCursor);
+src/DungeonMaster.App/Behaviors/HoverOrLongPressBehavior.cs:127:23: Invoke args=2 | 		HoverEntered?.Invoke(this, EventArgs.Empty);
+src/DungeonMaster.App/Behaviors/HoverOrLongPressBehavior.cs:130:22: Invoke args=2 | 		HoverExited?.Invoke(this, EventArgs.Empty);
+src/DungeonMaster.App/Behaviors/HoverOrLongPressBehavior.cs:158:22: Invoke args=2 | 		LongPressed?.Invoke(this, EventArgs.Empty);
+src/DungeonMaster.App/Controls/AreaSidebarItem/AreaSidebarItem.xaml.cs:101:18: SetValue args=2 | 		set => SetValue(AreaProperty, value);
+src/DungeonMaster.App/Controls/AreaSidebarItem/AreaSidebarItem.xaml.cs:110:18: SetValue args=2 | 		set => SetValue(IsSelectedProperty, value);
+src/DungeonMaster.App/Controls/AreaSidebarItem/AreaSidebarItem.xaml.cs:120:18: SetValue args=2 | 		set => SetValue(SelectCommandProperty, value);
+src/DungeonMaster.App/Controls/AreaSidebarItem/AreaSidebarItem.xaml.cs:129:18: SetValue args=2 | 		set => SetValue(HoverStartedCommandProperty, value);
+src/DungeonMaster.App/Controls/AreaSidebarItem/AreaSidebarItem.xaml.cs:138:18: SetValue args=2 | 		set => SetValue(HoverEndedCommandProperty, value);
+src/DungeonMaster.App/Controls/AreaSidebarItem/AreaSidebarItem.xaml.cs:147:18: SetValue args=2 | 		set => SetValue(DeleteCommandProperty, value);
+src/DungeonMaster.App/Controls/AreaSidebarItem/AreaSidebarItem.xaml.cs:156:18: SetValue args=2 | 		set => SetValue(NotebookCommandProperty, value);
+src/DungeonMaster.App/Controls/AreaSidebarItem/AreaSidebarItem.xaml.cs:195:10: Invoke args=2 | 			Invoke(HoverStartedCommand, Area);
+src/DungeonMaster.App/Controls/AreaSidebarItem/AreaSidebarItem.xaml.cs:206:10: Invoke args=2 | 			Invoke(HoverEndedCommand, Area);
+src/DungeonMaster.App/Controls/AreaSidebarItem/AreaSidebarItem.xaml.cs:214:10: Invoke args=2 | 			Invoke(SelectCommand, Area);
+src/DungeonMaster.App/Controls/AreaSidebarItem/AreaSidebarItem.xaml.cs:222:10: Invoke args=2 | 			Invoke(DeleteCommand, Area);
+src/DungeonMaster.App/Controls/AreaSidebarItem/AreaSidebarItem.xaml.cs:230:10: Invoke args=2 | 			Invoke(NotebookCommand, Area);
+src/DungeonMaster.App/Controls/BookmarkTabShape.cs:40:30: Min args=2 | 		var notch = (float)Math.Min(NotchDepth, bounds.Height * 0.5);
+src/DungeonMaster.App/Controls/BookmarkTabShape.cs:43:14: MoveTo args=2 | 		path.MoveTo(left, top);
+src/DungeonMaster.App/Controls/BookmarkTabShape.cs:44:14: LineTo args=2 | 		path.LineTo(right, top);
+src/DungeonMaster.App/Controls/BookmarkTabShape.cs:45:14: LineTo args=2 | 		path.LineTo(right, bottom);
+src/DungeonMaster.App/Controls/BookmarkTabShape.cs:46:14: LineTo args=2 | 		path.LineTo((float)bounds.Center.X, bottom - notch);
+src/DungeonMaster.App/Controls/BookmarkTabShape.cs:47:14: LineTo args=2 | 		path.LineTo(left, bottom);
+src/DungeonMaster.App/Controls/DmCard/DmCard.xaml.cs:56:29: TrackTrailingFocus args=2 | 					card.TrackTrailingFocus(oldValue as View, newValue as View);
+src/DungeonMaster.App/Controls/DmCard/DmCard.xaml.cs:66:18: SetValue args=2 | 		set => SetValue(TitleProperty, value);
+src/DungeonMaster.App/Controls/DmCard/DmCard.xaml.cs:75:18: SetValue args=2 | 		set => SetValue(SubtitleProperty, value);
+src/DungeonMaster.App/Controls/DmCard/DmCard.xaml.cs:84:18: SetValue args=2 | 		set => SetValue(TrailingContentProperty, value);
+src/DungeonMaster.App/Controls/DmCard/DmCard.xaml.cs:120:55: GoToState args=2 | 		Microsoft.Maui.Controls.VisualStateManager.GoToState(CardBorder, "PointerOver");
+src/DungeonMaster.App/Controls/DmCard/DmCard.xaml.cs:127:55: GoToState args=2 | 		Microsoft.Maui.Controls.VisualStateManager.GoToState(CardBorder, "Normal");
+src/DungeonMaster.App/Controls/DmCard/DmCard.xaml.cs:213:25: ForEachVisualElement args=2 | 				ForEachVisualElement(childElement, action);
+src/DungeonMaster.App/Controls/DmDivider/DmDivider.xaml.cs:27:18: SetValue args=2 | 		set => SetValue(IconFontSizeProperty, value);
+src/DungeonMaster.App/Controls/DmFlagBanner/DmFlagBanner.xaml.cs:24:18: SetValue args=2 | 		set => SetValue(TitleProperty, value);
+src/DungeonMaster.App/Controls/DmInlineEditor/DmInlineEditor.xaml.cs:142:18: SetValue args=2 | 		set => SetValue(TextProperty, value);
+src/DungeonMaster.App/Controls/DmInlineEditor/DmInlineEditor.xaml.cs:151:18: SetValue args=2 | 		set => SetValue(PlaceholderProperty, value);
+src/DungeonMaster.App/Controls/DmInlineEditor/DmInlineEditor.xaml.cs:160:18: SetValue args=2 | 		set => SetValue(FontFamilyProperty, value);
+src/DungeonMaster.App/Controls/DmInlineEditor/DmInlineEditor.xaml.cs:169:18: SetValue args=2 | 		set => SetValue(FontSizeProperty, value);
+src/DungeonMaster.App/Controls/DmInlineEditor/DmInlineEditor.xaml.cs:178:18: SetValue args=2 | 		set => SetValue(TextColorProperty, value);
+src/DungeonMaster.App/Controls/DmInlineEditor/DmInlineEditor.xaml.cs:187:18: SetValue args=2 | 		set => SetValue(PlaceholderColorProperty, value);
+src/DungeonMaster.App/Controls/DmInlineEditor/DmInlineEditor.xaml.cs:196:18: SetValue args=2 | 		set => SetValue(TextHorizontalAlignmentProperty, value);
+src/DungeonMaster.App/Controls/DmInlineEditor/DmInlineEditor.xaml.cs:206:18: SetValue args=2 | 		set => SetValue(AcceptsReturnProperty, value);
+src/DungeonMaster.App/Controls/DmInlineEditor/DmInlineEditor.xaml.cs:330:22: Invoke args=2 | 		LabelTapped?.Invoke(this, EventArgs.Empty);
+src/DungeonMaster.App/Controls/DmInlineEditor/DmInlineEditor.xaml.cs:353:25: Invoke args=2 | 		EditingStarted?.Invoke(this, EventArgs.Empty);
+src/DungeonMaster.App/Controls/DmInlineEditor/DmInlineEditor.xaml.cs:388:22: Point args=2 | 			Offset = new Point(0, 0),
+src/DungeonMaster.App/Controls/DmInlineEditor/DmInlineEditor.xaml.cs:414:23: Invoke args=2 | 		EditingEnded?.Invoke(this, EventArgs.Empty);
+src/DungeonMaster.App/Controls/DmInlineEditor/DmInlineEditor.xaml.cs:431:23: Invoke args=2 | 		EditingEnded?.Invoke(this, EventArgs.Empty);
+src/DungeonMaster.App/Controls/DmInlineEditor/DmInlineEditor.xaml.cs:454:20: Equals args=3 | 		if (string.Equals(Text, value, StringComparison.Ordinal))
+src/DungeonMaster.App/Controls/DmInlineEditor/DmInlineEditor.xaml.cs:463:24: Invoke args=2 | 		TextCommitted?.Invoke(this, value);
+src/DungeonMaster.App/Controls/DmPopup/DmPopup.xaml.cs:101:18: SetValue args=2 | 		set => SetValue(TitleProperty, value);
+src/DungeonMaster.App/Controls/DmPopup/DmPopup.xaml.cs:110:18: SetValue args=2 | 		set => SetValue(BodyProperty, value);
+src/DungeonMaster.App/Controls/DmPopup/DmPopup.xaml.cs:120:18: SetValue args=2 | 		set => SetValue(BodyPaddingProperty, value);
+src/DungeonMaster.App/Controls/DmPopup/DmPopup.xaml.cs:130:18: SetValue args=2 | 		set => SetValue(ContentSpacingProperty, value);
+src/DungeonMaster.App/Controls/DmPopup/DmPopup.xaml.cs:140:18: SetValue args=2 | 		set => SetValue(ButtonRowSpacingProperty, value);
+src/DungeonMaster.App/Controls/DmSearchBar/DmSearchBar.xaml.cs:28:18: SetValue args=2 | 		set => SetValue(SearchTextProperty, value);
+src/DungeonMaster.App/Controls/FloorSidebarItem/FloorSidebarItem.xaml.cs:161:18: SetValue args=2 | 		set => SetValue(FloorProperty, value);
+src/DungeonMaster.App/Controls/FloorSidebarItem/FloorSidebarItem.xaml.cs:189:18: SetValue args=2 | 		set => SetValue(IsExpandedProperty, value);
+src/DungeonMaster.App/Controls/FloorSidebarItem/FloorSidebarItem.xaml.cs:199:18: SetValue args=2 | 		set => SetValue(FocusedAreaIdProperty, value);
+src/DungeonMaster.App/Controls/FloorSidebarItem/FloorSidebarItem.xaml.cs:211:18: SetValue args=2 | 		set => SetValue(AreaSelectCommandProperty, value);
+src/DungeonMaster.App/Controls/FloorSidebarItem/FloorSidebarItem.xaml.cs:220:18: SetValue args=2 | 		set => SetValue(AreaHoverStartedCommandProperty, value);
+src/DungeonMaster.App/Controls/FloorSidebarItem/FloorSidebarItem.xaml.cs:229:18: SetValue args=2 | 		set => SetValue(AreaHoverEndedCommandProperty, value);
+src/DungeonMaster.App/Controls/FloorSidebarItem/FloorSidebarItem.xaml.cs:238:18: SetValue args=2 | 		set => SetValue(AreaDeleteCommandProperty, value);
+src/DungeonMaster.App/Controls/FloorSidebarItem/FloorSidebarItem.xaml.cs:247:18: SetValue args=2 | 		set => SetValue(AreaNotebookCommandProperty, value);
+src/DungeonMaster.App/Controls/FloorSidebarItem/FloorSidebarItem.xaml.cs:410:26: Invoke args=2 | 		SelectRequested?.Invoke(this, EventArgs.Empty);
+src/DungeonMaster.App/Controls/FloorSidebarItem/FloorSidebarItem.xaml.cs:426:26: Invoke args=2 | 		SelectRequested?.Invoke(this, EventArgs.Empty);
+src/DungeonMaster.App/Controls/FloorSidebarItem/FloorSidebarItem.xaml.cs:455:27: Invoke args=2 | 			DeleteRequested?.Invoke(this, Floor);
+src/DungeonMaster.App/Controls/FloorSidebarItem/FloorSidebarItem.xaml.cs:465:29: Invoke args=2 | 			NotebookRequested?.Invoke(this, Floor);
+src/DungeonMaster.App/Controls/FloorSidebarItem/FloorSidebarItem.xaml.cs:470:27: Invoke args=2 | 		AddAreaRequested?.Invoke(this, EventArgs.Empty);
+src/DungeonMaster.App/Controls/FloorSidebarItem/FloorSidebarItem.xaml.cs:477:23: Invoke args=2 | 			DragStarted?.Invoke(this, EventArgs.Empty);
+src/DungeonMaster.App/Controls/FloorSidebarItem/FloorSidebarItem.xaml.cs:482:20: Invoke args=2 | 		DragEnded?.Invoke(this, EventArgs.Empty);
+src/DungeonMaster.App/Controls/FloorSidebarItem/FloorSidebarItem.xaml.cs:487:27: Invoke args=2 | 		DragOverReceived?.Invoke(this, e);
+src/DungeonMaster.App/Controls/FloorSidebarItem/FloorSidebarItem.xaml.cs:504:23: Invoke args=2 | 		DropReceived?.Invoke(this, EventArgs.Empty);
+src/DungeonMaster.App/Controls/FloorSidebarItem/FloorSidebarItem.xaml.cs:520:41: Decide args=3 | 		var decision = FloorReorderDrop.Decide(e.Data?.Properties, Floor?.Id, Floor?.Number ?? 0);
+src/DungeonMaster.App/Controls/FloorSidebarItem/FloorSidebarItem.xaml.cs:527:27: Invoke args=2 | 		ReorderRequested?.Invoke(this, (decision.DraggedFloorId, decision.TargetFloorNumber));
+src/DungeonMaster.App/Controls/NotebookView/NotebookView.xaml.cs:154:21: ApplyRibbonVisuals args=2 | 		ApplyRibbonVisuals(NotebookPane.Description, animate: false);
+src/DungeonMaster.App/Controls/NotebookView/NotebookView.xaml.cs:200:15: SelectRibbon args=2 | 		SelectRibbon(NotebookPane.Description, animate: false);
+src/DungeonMaster.App/Controls/NotebookView/NotebookView.xaml.cs:340:15: SelectRibbon args=2 | 		SelectRibbon(NotebookPane.Description, animate: true);
+src/DungeonMaster.App/Controls/NotebookView/NotebookView.xaml.cs:343:15: SelectRibbon args=2 | 		SelectRibbon(NotebookPane.Notes, animate: true);
+src/DungeonMaster.App/Controls/NotebookView/NotebookView.xaml.cs:347:21: ApplyRibbonVisuals args=2 | 		ApplyRibbonVisuals(pane, animate);
+src/DungeonMaster.App/Controls/NotebookView/NotebookView.xaml.cs:357:18: SetRibbonHeight args=3 | 		SetRibbonHeight(ReadRibbon, readSelected ? SelectedRibbonHeight : UnselectedRibbonHeight, animate);
+src/DungeonMaster.App/Controls/NotebookView/NotebookView.xaml.cs:361:18: SetRibbonHeight args=3 | 		SetRibbonHeight(DmRibbon, readSelected ? UnselectedRibbonHeight : SelectedRibbonHeight, animate);
+src/DungeonMaster.App/Controls/NotebookView/NotebookView.xaml.cs:401:11: Commit args=3 | 			.Commit(ribbon, RibbonHeightAnimation, length: RibbonTransitionMilliseconds);
+src/DungeonMaster.App/Controls/NotebookView/NotebookView.xaml.cs:416:20: Darken args=2 | 		var foot = Darken(top, foldFactor);
+src/DungeonMaster.App/Controls/NotebookView/NotebookView.xaml.cs:420:21: GradientStop args=2 | 				new GradientStop(top, 0f),
+src/DungeonMaster.App/Controls/NotebookView/NotebookView.xaml.cs:421:21: GradientStop args=2 | 				new GradientStop(foot, 1f)
+src/DungeonMaster.App/Controls/NotebookView/NotebookView.xaml.cs:423:13: Point args=2 | 			new Point(0, 0),
+src/DungeonMaster.App/Controls/NotebookView/NotebookView.xaml.cs:424:13: Point args=2 | 			new Point(0, 1));
+src/DungeonMaster.App/Controls/NotebookView/NotebookView.xaml.cs:431:6: new args=4 | 		new(color.Red * factor, color.Green * factor, color.Blue * factor, color.Alpha);
+src/DungeonMaster.App/Converters/NotNullConverter.cs:37:47: ReferenceEquals args=2 | 		return value is not null && !ReferenceEquals(value, BindableProperty.UnsetValue);
+src/DungeonMaster.App/DatabasePathSelection.cs:67:28: StartsWith args=2 | 				|| !argument.StartsWith(SwitchName, StringComparison.OrdinalIgnoreCase))
+src/DungeonMaster.App/DatabasePathSelection.cs:74:20: Malformed args=2 | 				throw Malformed(nameof(commandLineArgs), $"the argument '{argument}' starts with {SwitchName} without equalling it");
+src/DungeonMaster.App/DatabasePathSelection.cs:89:23: Combine args=3 | 			return Path.Combine(localApplicationDataFolder, "DungeonMaster", "dungeon-master.db");
+src/DungeonMaster.App/DatabasePathSelection.cs:94:19: Malformed args=2 | 			throw Malformed(nameof(commandLineArgs), $"{SwitchName} is the last argument and has no value");
+src/DungeonMaster.App/DatabasePathSelection.cs:101:19: Malformed args=2 | 			throw Malformed(nameof(commandLineArgs), $"the value after {SwitchName} is empty or whitespace");
+src/DungeonMaster.App/DatabasePathSelection.cs:104:23: StartsWith args=2 | 		if (value.StartsWith("--", StringComparison.Ordinal))
+src/DungeonMaster.App/DatabasePathSelection.cs:106:19: Malformed args=2 | 			throw Malformed(nameof(commandLineArgs), $"the value after {SwitchName} is another switch, '{value}'");
+src/DungeonMaster.App/DatabasePathSelection.cs:111:19: Malformed args=2 | 			throw Malformed(nameof(commandLineArgs), $"the value after {SwitchName} is not a fully qualified path, '{value}'");
+src/DungeonMaster.App/DatabasePathSelection.cs:130:6: new args=2 | 		new($"The {SwitchName} launch switch is malformed: {detail}.", paramName);
+src/DungeonMaster.App/Graphics/FloorMapDrawable.cs:72:9: this args=3 | 		: this(paletteSource, FileSystem.OpenAppPackageFileAsync, stream => PlatformImage.FromStream(stream))
+src/DungeonMaster.App/Graphics/FloorMapDrawable.cs:199:31: TryGetValue args=2 | 			if (_imageCache.TryGetValue(kind, out var cached) && cached is not null)
+src/DungeonMaster.App/Graphics/FloorMapDrawable.cs:445:19: Translate args=2 | 		canvas.Translate(PanOffset.X, PanOffset.Y);
+src/DungeonMaster.App/Graphics/FloorMapDrawable.cs:446:15: Scale args=2 | 		canvas.Scale(ZoomLevel, ZoomLevel);
+src/DungeonMaster.App/Graphics/FloorMapDrawable.cs:448:11: DrawGrid args=3 | 		DrawGrid(canvas, dirtyRect, palette.Grid);
+src/DungeonMaster.App/Graphics/FloorMapDrawable.cs:452:13: DrawAreas args=2 | 			DrawAreas(canvas, in palette);
+src/DungeonMaster.App/Graphics/FloorMapDrawable.cs:453:21: DrawPlacedObjects args=2 | 			DrawPlacedObjects(canvas, in palette);
+src/DungeonMaster.App/Graphics/FloorMapDrawable.cs:454:19: DrawGhostObject args=2 | 			DrawGhostObject(canvas, palette.ObjectPlaceholder);
+src/DungeonMaster.App/Graphics/FloorMapDrawable.cs:455:25: DrawInProgressOverlay args=2 | 			DrawInProgressOverlay(canvas, in palette);
+src/DungeonMaster.App/Graphics/FloorMapDrawable.cs:462:26: Invoke args=2 | 		RedrawRequested?.Invoke(this, EventArgs.Empty);
+src/DungeonMaster.App/Graphics/FloorMapDrawable.cs:478:19: DrawLine args=4 | 			canvas.DrawLine(x, top, x, bottom);
+src/DungeonMaster.App/Graphics/FloorMapDrawable.cs:483:19: DrawLine args=4 | 			canvas.DrawLine(left, y, right, y);
+src/DungeonMaster.App/Graphics/FloorMapDrawable.cs:506:19: DrawAreaOutline args=5 | 			DrawAreaOutline(canvas, area.Outline, stroke, offsetCol, offsetRow);
+src/DungeonMaster.App/Graphics/FloorMapDrawable.cs:511:19: DrawAreaOutline args=3 | 			DrawAreaOutline(canvas, outline, palette.AreaOutline);
+src/DungeonMaster.App/Graphics/FloorMapDrawable.cs:521:34: TryGetValue args=2 | 		_pendingMoveOffsets.TryGetValue(areaId, out var pending);
+src/DungeonMaster.App/Graphics/FloorMapDrawable.cs:556:25: ToPixel args=3 | 		var (ox, oy) = ToPixel(outline[^1].End, offsetCol, offsetRow);
+src/DungeonMaster.App/Graphics/FloorMapDrawable.cs:562:23: PathF args=2 | 		var path = new PathF(ox, oy);
+src/DungeonMaster.App/Graphics/FloorMapDrawable.cs:566:26: ToPixel args=3 | 			var (ex, ey) = ToPixel(segment.End, offsetCol, offsetRow);
+src/DungeonMaster.App/Graphics/FloorMapDrawable.cs:570:16: LineTo args=2 | 				path.LineTo(ex, ey);
+src/DungeonMaster.App/Graphics/FloorMapDrawable.cs:576:29: ToPixel args=3 | 				var (c1x, c1y) = ToPixel(segment.Ctrl1, offsetCol, offsetRow);
+src/DungeonMaster.App/Graphics/FloorMapDrawable.cs:577:29: ToPixel args=3 | 				var (c2x, c2y) = ToPixel(segment.Ctrl2, offsetCol, offsetRow);
+src/DungeonMaster.App/Graphics/FloorMapDrawable.cs:578:17: CurveTo args=6 | 				path.CurveTo(c1x, c1y, c2x, c2y, ex, ey);
+src/DungeonMaster.App/Graphics/FloorMapDrawable.cs:604:26: TryGetValue args=2 | 		_imageCache.TryGetValue(kind, out var cached) ? cached : null;
+src/DungeonMaster.App/Graphics/FloorMapDrawable.cs:615:20: DrawPlacedObject args=3 | 			DrawPlacedObject(canvas, placedObject, in palette);
+src/DungeonMaster.App/Graphics/FloorMapDrawable.cs:652:24: Min args=2 | 			var scale = Math.Min(scaleW, scaleH);
+src/DungeonMaster.App/Graphics/FloorMapDrawable.cs:670:16: ApplyRotation args=4 | 		ApplyRotation(canvas, placedObject.Rotation, centerX, centerY);
+src/DungeonMaster.App/Graphics/FloorMapDrawable.cs:675:31: FillRoundedRectangle args=5 | 			canvas.FillRoundedRectangle(imgX - 2, imgY - 2, imgW + 4, imgH + 4, 3);
+src/DungeonMaster.App/Graphics/FloorMapDrawable.cs:678:31: DrawRoundedRectangle args=5 | 			canvas.DrawRoundedRectangle(imgX - 2, imgY - 2, imgW + 4, imgH + 4, 3);
+src/DungeonMaster.App/Graphics/FloorMapDrawable.cs:683:20: DrawImage args=5 | 			canvas.DrawImage(image, imgX, imgY, imgW, imgH);
+src/DungeonMaster.App/Graphics/FloorMapDrawable.cs:687:29: DrawMissingObjectFallback args=5 | 			DrawMissingObjectFallback(canvas, drawX, drawY, Math.Max(boxW, boxH), palette.ObjectPlaceholder);
+src/DungeonMaster.App/Graphics/FloorMapDrawable.cs:687:60: Max args=2 | 			DrawMissingObjectFallback(canvas, drawX, drawY, Math.Max(boxW, boxH), palette.ObjectPlaceholder);
+src/DungeonMaster.App/Graphics/FloorMapDrawable.cs:705:20: Translate args=2 | 			canvas.Translate(cx, cy);
+src/DungeonMaster.App/Graphics/FloorMapDrawable.cs:707:20: Translate args=2 | 			canvas.Translate(-cx, -cy);
+src/DungeonMaster.App/Graphics/FloorMapDrawable.cs:715:23: DrawRectangle args=4 | 		canvas.DrawRectangle(x, y, size, size);
+src/DungeonMaster.App/Graphics/FloorMapDrawable.cs:718:20: DrawString args=7 | 		canvas.DrawString("?", x, y, size, size, HorizontalAlignment.Center, VerticalAlignment.Center);
+src/DungeonMaster.App/Graphics/FloorMapDrawable.cs:742:16: ApplyRotation args=4 | 		ApplyRotation(canvas, GhostRotation, ghostCenterX, ghostCenterY);
+src/DungeonMaster.App/Graphics/FloorMapDrawable.cs:748:24: Min args=2 | 			var scale = Math.Min(scaleW, scaleH);
+src/DungeonMaster.App/Graphics/FloorMapDrawable.cs:751:20: DrawImage args=5 | 			canvas.DrawImage(image, drawX + (boxW - imgW) / 2f, drawY + (boxH - imgH) / 2f, imgW, imgH);
+src/DungeonMaster.App/Graphics/FloorMapDrawable.cs:758:24: DrawRectangle args=4 | 			canvas.DrawRectangle(drawX, drawY, boxW, boxH);
+src/DungeonMaster.App/Graphics/FloorMapDrawable.cs:777:47: ToPixel args=2 | 			var (sx, sy) = TileCoordinateHelper.ToPixel(_inProgressVertices[0], TileSize);
+src/DungeonMaster.App/Graphics/FloorMapDrawable.cs:781:34: PathF args=2 | 			var inProgressPath = new PathF(sx, sy);
+src/DungeonMaster.App/Graphics/FloorMapDrawable.cs:785:48: ToPixel args=2 | 				var (ex, ey) = TileCoordinateHelper.ToPixel(_inProgressVertices[i], TileSize);
+src/DungeonMaster.App/Graphics/FloorMapDrawable.cs:786:26: LineTo args=2 | 				inProgressPath.LineTo(ex, ey);
+src/DungeonMaster.App/Graphics/FloorMapDrawable.cs:796:47: ToPixel args=2 | 			var (vx, vy) = TileCoordinateHelper.ToPixel(vertex, TileSize);
+src/DungeonMaster.App/Graphics/FloorMapDrawable.cs:797:21: FillCircle args=3 | 			canvas.FillCircle(vx, vy, 4f);
+src/DungeonMaster.App/Graphics/FloorMapDrawable.cs:803:53: ToPixel args=2 | 			var (lastX, lastY) = TileCoordinateHelper.ToPixel(lastVert, TileSize);
+src/DungeonMaster.App/Graphics/FloorMapDrawable.cs:806:49: SnapToGrid args=3 | 			var snapped = TileCoordinateHelper.SnapToGrid(PhantomEnd.Value.X, PhantomEnd.Value.Y, TileSize);
+src/DungeonMaster.App/Graphics/FloorMapDrawable.cs:811:19: DrawLine args=4 | 			canvas.DrawLine(lastX, lastY, PhantomEnd.Value.X, PhantomEnd.Value.Y);
+src/DungeonMaster.App/Graphics/FloorMapDrawable.cs:827:39: InFeet args=3 | 				var distFeet = TileDistance.InFeet(lastVert, snapped, TileSizeInFeet);
+src/DungeonMaster.App/MauiProgram.cs:129:60: CreateSrgb args=4 | 					tv.Layer.BorderColor = CoreGraphics.CGColor.CreateSrgb(0, 0, 0, 0);
+src/DungeonMaster.App/Platforms/MacCatalyst/Program.cs:16:21: Main args=3 | 		UIApplication.Main(args, null, typeof(AppDelegate));
+src/DungeonMaster.App/Theme/DmTheme.cs:501:29: TryGetValue args=2 | 		if (!resources.TryGetValue(key, out var value))
+src/DungeonMaster.App/ViewModels/CreateDungeonViewModel.cs:63:28: CreateDungeonCommand args=2 | 			new CreateDungeonCommand(Name.Trim(), description),
+src/DungeonMaster.App/ViewModels/DungeonDetailViewModel.cs:62:38: DungeonHeaderViewModel args=2 | 		Header = new DungeonHeaderViewModel(dispatcher, this);
+src/DungeonMaster.App/ViewModels/DungeonDetailViewModel.cs:63:37: FloorListViewModel args=2 | 		FloorList = new FloorListViewModel(dispatcher, this);
+src/DungeonMaster.App/ViewModels/DungeonDetailViewModel.cs:64:34: MapCanvasViewModel args=2 | 		Canvas = new MapCanvasViewModel(dispatcher, this);
+src/DungeonMaster.App/ViewModels/DungeonDetailViewModel.cs:130:25: TryGetValue args=2 | 		if (!query.TryGetValue(ShellRoutes.IdQueryKey, out var val) || !Guid.TryParse(val?.ToString(), out var id))
+src/DungeonMaster.App/ViewModels/DungeonDetailViewModel.cs:130:80: TryParse args=2 | 		if (!query.TryGetValue(ShellRoutes.IdQueryKey, out var val) || !Guid.TryParse(val?.ToString(), out var id))
+src/DungeonMaster.App/ViewModels/DungeonDetailViewModel.cs:184:27: GetFloorDetailQuery args=2 | 			new GetFloorDetailQuery(_dungeonId, floorId),
+src/DungeonMaster.App/ViewModels/DungeonListViewModel.cs:54:26: Contains args=2 | 				dungeon.Name.Contains(search, StringComparison.OrdinalIgnoreCase));
+src/DungeonMaster.App/Views/DungeonDetailPage/ControlsPaletteView.xaml.cs:27:23: AttachButtonBehavior args=2 | 		AttachButtonBehavior(RotateCounterClockwiseButton, () => RotateRequested?.Invoke(this, RotationDirection.CounterClockwise));
+src/DungeonMaster.App/Views/DungeonDetailPage/ControlsPaletteView.xaml.cs:27:83: Invoke args=2 | 		AttachButtonBehavior(RotateCounterClockwiseButton, () => RotateRequested?.Invoke(this, RotationDirection.CounterClockwise));
+src/DungeonMaster.App/Views/DungeonDetailPage/ControlsPaletteView.xaml.cs:28:23: AttachButtonBehavior args=2 | 		AttachButtonBehavior(RotateClockwiseButton, () => RotateRequested?.Invoke(this, RotationDirection.Clockwise));
+src/DungeonMaster.App/Views/DungeonDetailPage/ControlsPaletteView.xaml.cs:28:76: Invoke args=2 | 		AttachButtonBehavior(RotateClockwiseButton, () => RotateRequested?.Invoke(this, RotationDirection.Clockwise));
+src/DungeonMaster.App/Views/DungeonDetailPage/ControlsPaletteView.xaml.cs:29:23: AttachButtonBehavior args=2 | 		AttachButtonBehavior(BtnScaleDown, () => ScaleRequested?.Invoke(this, ScaleDirection.Down));
+src/DungeonMaster.App/Views/DungeonDetailPage/ControlsPaletteView.xaml.cs:29:66: Invoke args=2 | 		AttachButtonBehavior(BtnScaleDown, () => ScaleRequested?.Invoke(this, ScaleDirection.Down));
+src/DungeonMaster.App/Views/DungeonDetailPage/ControlsPaletteView.xaml.cs:30:23: AttachButtonBehavior args=2 | 		AttachButtonBehavior(BtnScaleUp, () => ScaleRequested?.Invoke(this, ScaleDirection.Up));
+src/DungeonMaster.App/Views/DungeonDetailPage/ControlsPaletteView.xaml.cs:30:64: Invoke args=2 | 		AttachButtonBehavior(BtnScaleUp, () => ScaleRequested?.Invoke(this, ScaleDirection.Up));
+src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:104:48: Thickness args=4 | 		FloorDropIndicatorLine.Margin = new Thickness(0, 0, FloorListContainer.Padding.Right, 0);
+src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:415:44: ReferenceEquals args=2 | 		return current is null || ReferenceEquals(current, this);
+src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:575:44: Next args=2 | 		_drawable.ZoomLevel = ZoomLevelGuard.Next(_drawable.ZoomLevel, raw);
+src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:789:27: UpdateFloorArgs args=4 | 							new UpdateFloorArgs(e.Id, floorName, e.Description, e.Notes));
+src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:822:26: UpdateAreaArgs args=5 | 							new UpdateAreaArgs(e.FloorId.Value, e.Id, areaName, e.Description, e.Notes));
+src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:970:25: ReorderFloorArgs args=2 | 				new ReorderFloorArgs(args.DraggedFloorId, args.TargetNumber));
+src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:1076:12: FocusArea args=2 | 		FocusArea(floorId, area);
+src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:1092:25: DeleteAreaAsync args=2 | 			await DeleteAreaAsync(floorId, areaToDelete);
+src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:1146:22: RemoveAreaArgs args=2 | 			new RemoveAreaArgs(floorId, area.Id));
+src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:1241:32: SetShape args=2 | 		PlatformCanvasCursor.SetShape(MapCanvas.Handler?.PlatformView, shape);
+src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:1254:37: SetActiveTool args=2 | 		var change = _editor.SetActiveTool(tool, _viewModel.Canvas.DrawingSession.IsActive);
+src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:1281:31: OnSecondaryPaletteDismissed args=2 | 			OnSecondaryPaletteDismissed(null, EventArgs.Empty);
+src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:1318:22: RemoveAreaArgs args=2 | 			new RemoveAreaArgs(floorId, area.Id));
+src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:1334:23: PlaceObjectArgs args=5 | 			new PlaceObjectArgs(floorId, kind, position, rotation, scale));
+src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:1358:34: Thickness args=4 | 			palette.Margin = new Thickness(232, 0, 0, 8);
+src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:1489:36: CanvasPoint args=2 | 			var touchPoint = new CanvasPoint((float)e.Touches[0].X, (float)e.Touches[0].Y);
+src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:1496:28: Contains args=2 | 				&& popupBounds.Contains(touchPoint.X, touchPoint.Y))
+src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:1529:20: SetCanvasCursor args=2 | 				SetCanvasCursor(MapTool.Pan, isDragging: true);
+src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:1533:29: PointF args=2 | 			var rawPoint = new PointF((float)e.Touches[0].X, (float)e.Touches[0].Y);
+src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:1547:30: BeginObjectPress args=2 | 					_editor.BeginObjectPress(hitObjectId.Value, touchPoint);
+src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:1574:26: EraseAreaAsync args=2 | 					await EraseAreaAsync(_editor.SelectedFloorId.Value, hit);
+src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:1583:30: PointF args=2 | 				var placeRaw = new PointF((float)e.Touches[0].X, (float)e.Touches[0].Y);
+src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:1589:21: CanvasPoint args=2 | 					new CanvasPoint(placeCanvas.X, placeCanvas.Y),
+src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:1604:38: SnapToGrid args=3 | 						TileCoordinateHelper.SnapToGrid(canvasPoint.X, canvasPoint.Y, _drawable.TileSize));
+src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:1606:48: TilePoint args=2 | 					_drawable.DragPreviewDelta = new TilePoint(0, 0);
+src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:1617:49: SnapToGrid args=3 | 			var snapped = TileCoordinateHelper.SnapToGrid(canvasPoint.X, canvasPoint.Y, _drawable.TileSize);
+src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:1629:27: SetActiveTool args=2 | 					_editor.SetActiveTool(MapTool.Draw, drawingSessionIsActive: true);
+src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:1650:56: PointF args=2 | 		var canvasPoint = _drawable.ScreenToCanvas(new PointF(point.X, point.Y));
+src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:1682:48: PointF args=2 | 			var cp = _drawable.ScreenToCanvas(new PointF((float)e.Touches.FirstOrDefault().X, (float)e.Touches.FirstOrDefault().Y));
+src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:1759:28: PointF args=2 | 			var current = new PointF((float)e.Touches[0].X, (float)e.Touches[0].Y);
+src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:1765:64: CanvasPoint args=2 | 			if (_editor.ConfirmObjectDragIfPastThreshold(new CanvasPoint(current.X, current.Y)))
+src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:1778:53: CanvasPoint args=2 | 				_editor.ObjectDragTargetCanvas = new CanvasPoint(canvasPoint.X, canvasPoint.Y);
+src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:1787:28: PointF args=2 | 			var current = new PointF((float)e.Touches[0].X, (float)e.Touches[0].Y);
+src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:1788:26: PointF args=2 | 			var delta = new PointF(current.X - anchor.X, current.Y - anchor.Y);
+src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:1792:45: CanvasPoint args=2 | 			_editor.PanAnchorScreen = new CanvasPoint(current.X, current.Y);
+src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:1801:57: PointF args=2 | 			var canvasPoint = _drawable.ScreenToCanvas(new PointF(point.X, point.Y));
+src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:1802:53: SnapToGrid args=3 | 			var currentTile = TileCoordinateHelper.SnapToGrid(canvasPoint.X, canvasPoint.Y, _drawable.TileSize);
+src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:1813:57: PointF args=2 | 			var canvasPoint = _drawable.ScreenToCanvas(new PointF(point.X, point.Y));
+src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:1849:28: MoveObjectAsync args=2 | 						await MoveObjectAsync(clickId, targetPos);
+src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:1877:20: SetCanvasCursor args=2 | 				SetCanvasCursor(MapTool.Pan, isDragging: false);
+src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:1884:59: TilePoint args=2 | 				var drag = _drawable.DragPreviewDelta ?? new TilePoint(0, 0);
+src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:1896:36: SetPendingMoveOffset args=2 | 					_drawable.SetPendingMoveOffset(areaId, drag);
+src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:1901:52: Translate args=2 | 					var newOutline = AreaOutlineGeometry.Translate(area.Outline, drag);
+src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:1904:30: MoveAreaOutlineArgs args=3 | 						new MoveAreaOutlineArgs(floorId, areaId, newOutline));
+src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:1940:31: AddAreaWithOutlineArgs args=2 | 				new AddAreaWithOutlineArgs(_editor.SelectedFloorId.Value, outline));
+src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:2010:17: OnUndoClicked args=2 | 			OnUndoClicked(sender, e);
+src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:2069:56: PointF args=2 | 		var canvasPoint = _drawable.ScreenToCanvas(new PointF(lastTouch.X, lastTouch.Y));
+src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:2112:39: CanvasRect args=4 | 		_editor.PopupBounds = new CanvasRect(screenX, screenY, PopupWidth, PopupHeight);
+src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:2114:43: Thickness args=4 | 		ObjectActionPopup.Margin = new Thickness(screenX, screenY, 0, 0);
+src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:2298:30: RemovePlacedObjectArgs args=2 | 			new RemovePlacedObjectArgs(_editor.SelectedFloorId.Value, deleteId));
+src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:2415:24: ReorderFloorArgs args=2 | 			new ReorderFloorArgs(movedFloorId, decision.TargetFloorNumber));
+src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:2518:48: Resolve args=2 | 			var resolution = FloorReorderNearest.Resolve(bands, point.Y);
+src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:2544:25: ReorderFloorArgs args=2 | 				new ReorderFloorArgs(decision.DraggedFloorId, decision.TargetFloorNumber));
+src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:2610:30: ReferenceEquals args=2 | 				card.Y + (ReferenceEquals(target, card) ? 0 : target.Y),
+src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:2635:46: TryReadDraggedFloorId args=2 | 			|| !FloorReorderDrop.TryReadDraggedFloorId(e.Data?.View.Properties, out var draggedFloorId))
+src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:2643:42: Locate args=3 | 		var landing = FloorDropIndicator.Locate(bands, point.Y, draggedIndex);
+src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs:2656:12: Max args=2 | 			Math.Max(0, FloorListContainer.Height - 2));
+src/DungeonMaster.App/Views/DungeonDetailPage/ObjectPaletteView.xaml.cs:99:47: Thickness args=4 | 			cb.Margin = new Microsoft.UI.Xaml.Thickness(0, 0, 2, 0); // right gap keeps border visible
+src/DungeonMaster.App/Views/DungeonDetailPage/ObjectPaletteView.xaml.cs:152:30: SetTextTrimmingOnChildren args=2 | 				SetTextTrimmingOnChildren(cb, depth: 0);
+src/DungeonMaster.App/Views/DungeonDetailPage/ObjectPaletteView.xaml.cs:171:65: GetChild args=2 | 			var child = Microsoft.UI.Xaml.Media.VisualTreeHelper.GetChild(parent, i);
+src/DungeonMaster.App/Views/DungeonDetailPage/ObjectPaletteView.xaml.cs:177:29: SetTextTrimmingOnChildren args=2 | 			SetTextTrimmingOnChildren(child, depth + 1);
+src/DungeonMaster.App/Views/DungeonDetailPage/ObjectPaletteView.xaml.cs:201:22: Invoke args=2 | 			LoadFailed?.Invoke(this, $"Could not load the object palette: {exception.Message}");
+src/DungeonMaster.App/Views/DungeonDetailPage/ObjectPaletteView.xaml.cs:222:22: Invoke args=2 | 			LoadFailed?.Invoke(this, $"Could not switch object pack: {exception.Message}");
+src/DungeonMaster.App/Views/DungeonDetailPage/ObjectPaletteView.xaml.cs:238:22: Invoke args=2 | 		PackChanged?.Invoke(this, EventArgs.Empty);
+src/DungeonMaster.App/Views/DungeonDetailPage/ObjectPaletteView.xaml.cs:249:32: TryGetValue args=2 | 			if (!_categories.TryGetValue(category, out var objects))
+src/DungeonMaster.App/Views/DungeonDetailPage/ObjectPaletteView.xaml.cs:254:30: BuildCategoryRow args=2 | 			var row = BuildCategoryRow(category, objects);
+src/DungeonMaster.App/Views/DungeonDetailPage/ObjectPaletteView.xaml.cs:294:12: Add args=3 | 			grid.Add(BuildThumbButton(slots[i]), i % cols, i / cols);
+src/DungeonMaster.App/Views/DungeonDetailPage/ObjectPaletteView.xaml.cs:299:12: Add args=3 | 			grid.Add(BuildExpanderButton(categoryName, available), primaryCount % cols, primaryCount / cols);
+src/DungeonMaster.App/Views/DungeonDetailPage/ObjectPaletteView.xaml.cs:299:32: BuildExpanderButton args=2 | 			grid.Add(BuildExpanderButton(categoryName, available), primaryCount % cols, primaryCount / cols);
+src/DungeonMaster.App/Views/DungeonDetailPage/ObjectPaletteView.xaml.cs:312:21: Build args=2 | 		PaletteThumb.Build(kind, SelectObject);
+src/DungeonMaster.App/Views/DungeonDetailPage/ObjectPaletteView.xaml.cs:331:36: SetDescription args=2 | 		SemanticProperties.SetDescription(border, $"More {category}");
+src/DungeonMaster.App/Views/DungeonDetailPage/ObjectPaletteView.xaml.cs:338:24: OpenSecondaryPalette args=2 | 			OpenSecondaryPalette(category, allObjects);
+src/DungeonMaster.App/Views/DungeonDetailPage/ObjectPaletteView.xaml.cs:352:37: Invoke args=2 | 			SecondaryPaletteDismissed?.Invoke(this, EventArgs.Empty);
+src/DungeonMaster.App/Views/DungeonDetailPage/ObjectPaletteView.xaml.cs:362:38: Invoke args=2 | 				SecondaryPaletteDismissed?.Invoke(this, EventArgs.Empty);
+src/DungeonMaster.App/Views/DungeonDetailPage/ObjectPaletteView.xaml.cs:374:37: Invoke args=2 | 			SecondaryPaletteDismissed?.Invoke(this, EventArgs.Empty);
+src/DungeonMaster.App/Views/DungeonDetailPage/ObjectPaletteView.xaml.cs:378:29: Populate args=2 | 		_secondaryPalette.Populate(category, objects);
+src/DungeonMaster.App/Views/DungeonDetailPage/ObjectPaletteView.xaml.cs:380:36: Invoke args=2 | 		SecondaryPaletteRequested?.Invoke(this, _secondaryPalette);
+src/DungeonMaster.App/Views/DungeonDetailPage/ObjectPaletteView.xaml.cs:392:30: Invoke args=2 | 		ActiveObjectChanged?.Invoke(this, kind);
+src/DungeonMaster.App/Views/DungeonDetailPage/ObjectPaletteView.xaml.cs:401:30: Invoke args=2 | 		ActiveObjectChanged?.Invoke(this, null);
+src/DungeonMaster.App/Views/DungeonDetailPage/ObjectPaletteView.xaml.cs:407:30: Invoke args=2 | 		ActiveObjectChanged?.Invoke(this, null);
+src/DungeonMaster.App/Views/DungeonDetailPage/ObjectPaletteView.xaml.cs:408:25: Invoke args=2 | 		CloseRequested?.Invoke(this, EventArgs.Empty);
+src/DungeonMaster.App/Views/DungeonDetailPage/PaletteThumb.cs:104:40: BuildContent args=2 | 		var border = CreateShell(BuildContent(kind, displayName));
+src/DungeonMaster.App/Views/DungeonDetailPage/PaletteThumb.cs:108:28: SetText args=2 | 		ToolTipProperties.SetText(border, displayName);
+src/DungeonMaster.App/Views/DungeonDetailPage/PaletteThumb.cs:109:36: SetDescription args=2 | 		SemanticProperties.SetDescription(border, displayName);
+src/DungeonMaster.App/Views/DungeonDetailPage/PaletteThumb.cs:126:45: TryGetValue args=2 | 		if (ObjectAssetCatalogue.Paths.TryGetValue(kind, out var path))
+src/DungeonMaster.App/Views/DungeonDetailPage/SecondaryPaletteView.xaml.cs:30:25: Invoke args=2 | 		CloseRequested?.Invoke(this, EventArgs.Empty);
+src/DungeonMaster.App/Views/DungeonDetailPage/SecondaryPaletteView.xaml.cs:62:28: Invoke args=2 | 					ObjectSelected?.Invoke(this, kind));
+src/DungeonMaster.App/Views/DungeonDetailPage/SecondaryPaletteView.xaml.cs:64:18: Add args=3 | 			ObjectGrid.Add(border, i % 5, i / 5);
+src/DungeonMaster.App/Views/DungeonDetailPage/ToolTileView.xaml.cs:68:18: SetValue args=2 | 		set => SetValue(GlyphProperty, value);
+src/DungeonMaster.App/Views/DungeonDetailPage/ToolTileView.xaml.cs:77:18: SetValue args=2 | 		set => SetValue(ShortcutProperty, value);
+src/DungeonMaster.App/Views/DungeonDetailPage/ToolTileView.xaml.cs:86:18: SetValue args=2 | 		set => SetValue(IsActiveProperty, value);
+src/DungeonMaster.App/Views/DungeonDetailPage/ZoomLevelGuard.cs:49:20: Clamp args=3 | 		return Math.Clamp(raw, MinimumZoom, MaximumZoom);
+src/DungeonMaster.Application/DependencyInjection.cs:158:79: Join args=2 | 				$"Handler registration validation failed:{Environment.NewLine}{string.Join(Environment.NewLine, problems)}");
+src/DungeonMaster.Application/DependencyInjection.cs:179:83: Join args=2 | 			? $"{requestType.Name} implements {markers.Count} request markers ({string.Join(", ", markers.Select(marker => marker.Name))}); exactly one is required."
+src/DungeonMaster.Domain/Entities/Areas/Area.cs:112:40: ReferenceEquals args=2 | 			if (view is null || !ReferenceEquals(_outlineViewSource, outline))
+src/DungeonMaster.Domain/Entities/Dungeons/DungeonMethods.cs:181:22: UpdateDetails args=3 | 		floor.UpdateDetails(name, description, notes);
+src/DungeonMaster.Domain/Entities/Dungeons/DungeonMethods.cs:214:27: AddArea args=2 | 		var area = floor.AddArea(name, description);
+src/DungeonMaster.Domain/Entities/Entity.cs:54:22: ReferenceEquals args=2 | 		if (ReferenceEquals(this, other))
+src/DungeonMaster.Domain/Entities/Entity.cs:84:19: Combine args=2 | 		HashCode.Combine(GetType(), Id);
+src/DungeonMaster.Domain/Entities/Floors/ObjectScale.cs:37:56: Min args=2 | 	public static float StepUp(float current) => MathF.Min(current + Step, Max);
+src/DungeonMaster.Domain/Entities/Floors/ObjectScale.cs:48:58: Max args=2 | 	public static float StepDown(float current) => MathF.Max(current - Step, Min);
+src/DungeonMaster.Domain/Entities/Floors/PlacedObject.cs:30:16: ValidateScale args=2 | 		ValidateScale(scale, nameof(scale));
+src/DungeonMaster.Domain/Entities/Floors/PlacedObjectMethods.cs:24:16: ValidateScale args=2 | 		ValidateScale(newScale, nameof(newScale));
+src/DungeonMaster.Domain/ValueObjects/CanvasPoint.cs:47:35: Finite args=2 | 	private readonly float x = Finite(X, nameof(X));
+src/DungeonMaster.Domain/ValueObjects/CanvasPoint.cs:48:35: Finite args=2 | 	private readonly float y = Finite(Y, nameof(Y));
+src/DungeonMaster.Domain/ValueObjects/CanvasPoint.cs:61:21: Finite args=2 | 		init => x = Finite(value, nameof(X));
+src/DungeonMaster.Domain/ValueObjects/CanvasPoint.cs:73:21: Finite args=2 | 		init => y = Finite(value, nameof(Y));
+src/DungeonMaster.Domain/ValueObjects/PathSegment.cs:36:68: ValidateControlPoints args=3 | 	public PathSegmentKind Kind { get; init; } = ValidateControlPoints(Kind, Ctrl1, Ctrl2);
+src/DungeonMaster.Infrastructure/Persistence/Repositories/DungeonWriteRepository.cs:52:51: FindAsync args=2 | 		var dungeon = await dbContext.Dungeons.FindAsync([id], cancellationToken).ConfigureAwait(false);

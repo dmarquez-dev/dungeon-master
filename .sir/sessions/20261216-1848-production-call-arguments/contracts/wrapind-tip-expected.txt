@@ -1,0 +1,2 @@
+src/DungeonMaster.App.Core/Map/TileCoordinateHelper.cs:52: => arrowind
+src/DungeonMaster.App/Platforms/Windows/App.xaml.cs:132: TryGetValue args=2 wrapind

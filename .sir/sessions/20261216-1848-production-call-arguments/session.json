@@ -1,0 +1,53 @@
+{
+  "id": "20261216-1848-production-call-arguments",
+  "name": "production-call-arguments",
+  "scope": "standard",
+  "status": "WRAPPED",
+  "integration": "pr",
+  "branchType": "style",
+  "brief": "Wrap every one-line call or object construction with two or more arguments in the five production projects (Domain, Application, Infrastructure, App.Core, App) to dotnet-format section 3, one argument per line one tab deeper, with the section 5 blank line after each statement that then spans lines and the section 7 move of a `=>` body onto its own line, changing no token. The corrected census TWOARG2 counts 306 such calls at ecf933b; 303 in 47 files are wrapped and three stay on one line (two string.Join calls inside interpolation holes, and a FindAsync line the await guard test reads). Six parallel tasks edit disjoint file sets and prove each file with a token hash equal to the base, byte facts with predicted line counts, and partwrap and wrapind layout censuses; a seventh builds the solution fresh, runs every suite and re-checks the 210 production files. Gate 3 trims the call-site wrapping backlog row to the four test projects and files a row for the partly wrapped calls the census cannot see.",
+  "started": "2026-12-16T18:46:35Z",
+  "parent": null,
+  "children": [],
+  "runs": [
+    {
+      "phase": "discuss",
+      "cc": "8292b9d9-7712-4f6d-b5af-143abe762d36",
+      "sir": "1.0.62",
+      "started": "2026-12-16T18:46:35Z",
+      "ended": "2026-12-16T18:52:49Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "spec",
+      "cc": "2a1446cf-8335-44ba-b302-a31b5174ee12",
+      "sir": "1.0.62",
+      "started": "2026-12-16T18:54:55Z",
+      "ended": "2026-12-16T22:33:41Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "implement",
+      "cc": "9b96d058-77d5-4746-9a4c-f7934c405316",
+      "sir": "1.0.62",
+      "started": "2026-12-16T22:36:19Z",
+      "ended": "2026-12-16T23:01:50Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "review",
+      "cc": "08721ea6-7c85-47ed-912c-9e6e53b13c04",
+      "sir": "1.0.62",
+      "started": "2026-12-16T23:03:20Z",
+      "ended": "2026-12-16T23:15:09Z",
+      "outcome": "complete"
+    }
+  ],
+  "metrics": {
+    "userInteractions": 3,
+    "escalationsRaised": 0,
+    "reviewRounds": 0
+  },
+  "pushed": true,
+  "ended": "2026-12-16T23:15:09Z"
+}

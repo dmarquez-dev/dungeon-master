@@ -1,0 +1,2 @@
+src/DungeonMaster.App/Controls/BookmarkTabShape.cs
+src/DungeonMaster.App/Graphics/FloorMapDrawable.cs

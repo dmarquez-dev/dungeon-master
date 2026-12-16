@@ -1,0 +1,5 @@
+src/DungeonMaster.App/Controls/DmCard/DmCard.xaml.cs:156: ForEachVisualElement args=2 partwrap
+src/DungeonMaster.App/Controls/DmCard/DmCard.xaml.cs:167: ForEachVisualElement args=2 partwrap
+src/DungeonMaster.App/Controls/NotebookView/NotebookView.xaml.cs:306: Invoke args=2 partwrap
+src/DungeonMaster.App/Graphics/FloorMapDrawable.cs:661: new args=2 partwrap
+src/DungeonMaster.App/Graphics/FloorMapDrawable.cs:998: DrawString args=7 partwrap
