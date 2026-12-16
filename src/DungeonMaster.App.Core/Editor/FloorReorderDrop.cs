@@ -76,7 +76,9 @@ public static class FloorReorderDrop
 			return FloorReorderDecision.None;
 		}
 
-		if (!TryReadDraggedFloorId(payload, out var draggedFloorId))
+		if (!TryReadDraggedFloorId(
+			payload,
+			out var draggedFloorId))
 		{
 			return FloorReorderDecision.None;
 		}
@@ -87,7 +89,10 @@ public static class FloorReorderDrop
 			return FloorReorderDecision.None;
 		}
 
-		return new FloorReorderDecision(true, draggedFloorId, targetFloorNumber);
+		return new FloorReorderDecision(
+			true,
+			draggedFloorId,
+			targetFloorNumber);
 	}
 
 	/// <summary>
@@ -110,12 +115,16 @@ public static class FloorReorderDrop
 	{
 		draggedFloorId = Guid.Empty;
 
-		if (payload is null || !payload.TryGetValue(FloorIdKey, out var value))
+		if (payload is null || !payload.TryGetValue(
+			FloorIdKey,
+			out var value))
 		{
 			return false;
 		}
 
-		if (value is not string text || !Guid.TryParse(text, out var parsed))
+		if (value is not string text || !Guid.TryParse(
+			text,
+			out var parsed))
 		{
 			return false;
 		}

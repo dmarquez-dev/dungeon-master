@@ -1,0 +1,6 @@
+src/DungeonMaster.App/Views/DungeonDetailPage/ControlsPaletteView.xaml.cs
+src/DungeonMaster.App/Views/DungeonDetailPage/ObjectPaletteView.xaml.cs
+src/DungeonMaster.App/Views/DungeonDetailPage/PaletteThumb.cs
+src/DungeonMaster.App/Views/DungeonDetailPage/SecondaryPaletteView.xaml.cs
+src/DungeonMaster.App/Views/DungeonDetailPage/ToolTileView.xaml.cs
+src/DungeonMaster.App/Views/DungeonDetailPage/ZoomLevelGuard.cs

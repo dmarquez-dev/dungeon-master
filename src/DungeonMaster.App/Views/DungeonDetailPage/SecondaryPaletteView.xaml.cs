@@ -27,7 +27,9 @@ public partial class SecondaryPaletteView : ContentView
 	}
 
 	private void OnCloseClicked(object? sender, EventArgs e) =>
-		CloseRequested?.Invoke(this, EventArgs.Empty);
+		CloseRequested?.Invoke(
+			this,
+			EventArgs.Empty);
 
 	/// <summary>
 	///		Titles the panel for the given category and fills its grid with one chip per object, five to a row.
@@ -59,9 +61,14 @@ public partial class SecondaryPaletteView : ContentView
 			var border = PaletteThumb.Build(
 				objects[i],
 				kind =>
-					ObjectSelected?.Invoke(this, kind));
+					ObjectSelected?.Invoke(
+						this,
+						kind));
 
-			ObjectGrid.Add(border, i % 5, i / 5);
+			ObjectGrid.Add(
+				border,
+				i % 5,
+				i / 5);
 		}
 	}
 }

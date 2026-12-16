@@ -37,14 +37,31 @@ public sealed class BookmarkTabShape : IShape
 		// safe limit. Half keeps a strictly positive band of ribbon above the apex at
 		// every positive height, and it scales with the ribbon instead of reserving a
 		// fixed number of device-independent units.
-		var notch = (float)Math.Min(NotchDepth, bounds.Height * 0.5);
+		var notch = (float)Math.Min(
+			NotchDepth,
+			bounds.Height * 0.5);
 
 		var path = new PathF();
-		path.MoveTo(left, top);
-		path.LineTo(right, top);
-		path.LineTo(right, bottom);
-		path.LineTo((float)bounds.Center.X, bottom - notch);
-		path.LineTo(left, bottom);
+		path.MoveTo(
+			left,
+			top);
+
+		path.LineTo(
+			right,
+			top);
+
+		path.LineTo(
+			right,
+			bottom);
+
+		path.LineTo(
+			(float)bounds.Center.X,
+			bottom - notch);
+
+		path.LineTo(
+			left,
+			bottom);
+
 		path.Close();
 
 		return path;

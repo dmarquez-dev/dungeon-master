@@ -31,7 +31,10 @@ public static class ObjectPackRegistry
 		try
 		{
 			await using var stream = await FileSystem.OpenAppPackageFileAsync(manifestPath);
-			var manifest = await JsonSerializer.DeserializeAsync<PackManifest>(stream, cancellationToken: cancellationToken);
+			var manifest = await JsonSerializer.DeserializeAsync<PackManifest>(
+				stream,
+				cancellationToken: cancellationToken);
+
 			if (manifest is null)
 			{
 				return null;
@@ -40,7 +43,9 @@ public static class ObjectPackRegistry
 			var paths = new Dictionary<ObjectKind, string>();
 			foreach (var entry in manifest.Objects)
 			{
-				if (Enum.TryParse<ObjectKind>(entry.Kind, out var kind))
+				if (Enum.TryParse<ObjectKind>(
+					entry.Kind,
+					out var kind))
 				{
 					paths[kind] = $"{packId}/Objects/{entry.Path}";
 				}
@@ -59,7 +64,11 @@ public static class ObjectPackRegistry
 				.Concat(byCat.Keys.Except(manifest.CategoryOrder).OrderBy(c => c))
 				.ToList();
 
-			return new PackLoadResult(manifest.DisplayName, paths, ordered, byCat);
+			return new PackLoadResult(
+				manifest.DisplayName,
+				paths,
+				ordered,
+				byCat);
 		}
 		catch
 		{

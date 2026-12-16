@@ -34,7 +34,9 @@ public sealed class NotNullConverter : IValueConverter
 		object? parameter,
 		CultureInfo culture)
 	{
-		return value is not null && !ReferenceEquals(value, BindableProperty.UnsetValue);
+		return value is not null && !ReferenceEquals(
+			value,
+			BindableProperty.UnsetValue);
 	}
 
 	/// <summary>

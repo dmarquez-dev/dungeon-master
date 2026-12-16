@@ -258,7 +258,10 @@ public sealed class MapEditorState : INotifyPropertyChanged
 
 		ClearObjectInteraction();
 
-		return new ToolChange(abortInProgressDraw, clearHoveredArea, leavingPlaceTool);
+		return new ToolChange(
+			abortInProgressDraw,
+			clearHoveredArea,
+			leavingPlaceTool);
 	}
 
 	/// <summary>
@@ -393,5 +396,7 @@ public sealed class MapEditorState : INotifyPropertyChanged
 	}
 
 	private void OnPropertyChanged([CallerMemberName] string? propertyName = null) =>
-		PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+		PropertyChanged?.Invoke(
+			this,
+			new PropertyChangedEventArgs(propertyName));
 }

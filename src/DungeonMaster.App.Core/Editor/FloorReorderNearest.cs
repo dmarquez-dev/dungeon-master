@@ -51,7 +51,9 @@ public readonly record struct FloorDropResolution(FloorDropOwner Owner, int Band
 	///		The resolution that means "this drop resolves to nothing".
 	/// </summary>
 	public static FloorDropResolution None =>
-		new(FloorDropOwner.None, FloorReorderNearest.NoBand);
+		new(
+			FloorDropOwner.None,
+			FloorReorderNearest.NoBand);
 }
 
 /// <summary>
@@ -150,7 +152,9 @@ public static class FloorReorderNearest
 
 			if (y >= band.Top && y < band.Bottom)
 			{
-				return new FloorDropResolution(FloorDropOwner.ExistingTarget, index);
+				return new FloorDropResolution(
+					FloorDropOwner.ExistingTarget,
+					index);
 			}
 		}
 
@@ -184,6 +188,8 @@ public static class FloorReorderNearest
 
 		return nearest == NoBand
 			? FloorDropResolution.None
-			: new FloorDropResolution(FloorDropOwner.FloorList, nearest);
+			: new FloorDropResolution(
+				FloorDropOwner.FloorList,
+				nearest);
 	}
 }

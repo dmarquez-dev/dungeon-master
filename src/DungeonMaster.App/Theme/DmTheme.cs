@@ -498,7 +498,9 @@ public static class DmTheme
 				+ "See the remarks on DmTheme.");
 		}
 
-		if (!resources.TryGetValue(key, out var value))
+		if (!resources.TryGetValue(
+			key,
+			out var value))
 		{
 			throw new InvalidOperationException(
 				$"Theme resource '{key}' is not defined under Resources/Theme.");

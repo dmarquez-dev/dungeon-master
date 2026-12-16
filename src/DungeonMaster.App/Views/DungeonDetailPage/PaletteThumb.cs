@@ -101,12 +101,19 @@ internal static class PaletteThumb
 	internal static Border Build(ObjectKind kind, Action<ObjectKind> onSelected)
 	{
 		var displayName = ObjectKindInfo.GetDisplayName(kind);
-		var border = CreateShell(BuildContent(kind, displayName));
+		var border = CreateShell(BuildContent(
+			kind,
+			displayName));
 
 		// The tooltip is a hover affordance and reaches nobody who is not holding a mouse; the
 		// chip's only other content is an image, so the description is its one text alternative.
-		ToolTipProperties.SetText(border, displayName);
-		SemanticProperties.SetDescription(border, displayName);
+		ToolTipProperties.SetText(
+			border,
+			displayName);
+
+		SemanticProperties.SetDescription(
+			border,
+			displayName);
 
 		var tap = new TapGestureRecognizer();
 		tap.Tapped += (_, _) =>
@@ -123,7 +130,9 @@ internal static class PaletteThumb
 	/// </summary>
 	private static View BuildContent(ObjectKind kind, string displayName)
 	{
-		if (ObjectAssetCatalogue.Paths.TryGetValue(kind, out var path))
+		if (ObjectAssetCatalogue.Paths.TryGetValue(
+			kind,
+			out var path))
 		{
 			return new Image
 			{

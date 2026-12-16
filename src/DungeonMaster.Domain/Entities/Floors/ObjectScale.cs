@@ -34,7 +34,10 @@ public static class ObjectScale
 	/// <returns>
 	///		The stepped-up scale, never greater than <see cref="Max"/>.
 	/// </returns>
-	public static float StepUp(float current) => MathF.Min(current + Step, Max);
+	public static float StepUp(float current) =>
+		MathF.Min(
+			current + Step,
+			Max);
 
 	/// <summary>
 	///		Returns the next scale below the supplied one, clamped to <see cref="Min"/>.
@@ -45,5 +48,8 @@ public static class ObjectScale
 	/// <returns>
 	///		The stepped-down scale, never less than <see cref="Min"/>.
 	/// </returns>
-	public static float StepDown(float current) => MathF.Max(current - Step, Min);
+	public static float StepDown(float current) =>
+		MathF.Max(
+			current - Step,
+			Min);
 }

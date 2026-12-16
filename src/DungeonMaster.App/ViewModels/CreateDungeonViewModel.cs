@@ -60,7 +60,9 @@ public partial class CreateDungeonViewModel(
 		var description = string.IsNullOrWhiteSpace(Description) ? null : Description.Trim();
 
 		var result = await dispatcher.SendAsync<Guid>(
-			new CreateDungeonCommand(Name.Trim(), description),
+			new CreateDungeonCommand(
+				Name.Trim(),
+				description),
 			CancellationToken.None);
 
 		if (result.IsSuccess)

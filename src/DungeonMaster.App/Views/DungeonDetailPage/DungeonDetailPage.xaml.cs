@@ -101,7 +101,11 @@ public partial class DungeonDetailPage : ContentPage
 		// The drop indicator line is a sibling of FloorListContainer rather than a child, so the
 		// container's scrollbar-gutter padding does not reach it. Read that padding here instead
 		// of restating its value, so the line always stops where the cards do.
-		FloorDropIndicatorLine.Margin = new Thickness(0, 0, FloorListContainer.Padding.Right, 0);
+		FloorDropIndicatorLine.Margin = new Thickness(
+			0,
+			0,
+			FloorListContainer.Padding.Right,
+			0);
 
 		// Assigned before the BindingContext below is set, because setting it is what lets the
 		// floor row template build rows, and every row reads these five through its binding.
@@ -412,7 +416,9 @@ public partial class DungeonDetailPage : ContentPage
 		}
 
 		var current = Shell.Current?.CurrentPage;
-		return current is null || ReferenceEquals(current, this);
+		return current is null || ReferenceEquals(
+			current,
+			this);
 	}
 
 	private async void OnKeyDown(object? sender, KeyPressedEventArgs e)
@@ -572,7 +578,10 @@ public partial class DungeonDetailPage : ContentPage
 
 	private void ApplyZoom(float raw)
 	{
-		_drawable.ZoomLevel = ZoomLevelGuard.Next(_drawable.ZoomLevel, raw);
+		_drawable.ZoomLevel = ZoomLevelGuard.Next(
+			_drawable.ZoomLevel,
+			raw);
+
 		ZoomPercentLabel.Text = $"{(int)Math.Round(_drawable.ZoomLevel * 100)}%";
 		MapCanvas.Invalidate();
 	}
@@ -786,7 +795,11 @@ public partial class DungeonDetailPage : ContentPage
 						var floorName = string.IsNullOrWhiteSpace(e.Name) ? lastGoodName : e.Name;
 
 						await _viewModel.FloorList.UpdateFloorCommand.ExecuteAsync(
-							new UpdateFloorArgs(e.Id, floorName, e.Description, e.Notes));
+							new UpdateFloorArgs(
+								e.Id,
+								floorName,
+								e.Description,
+								e.Notes));
 
 						// Same fallback-visibility gap as the dungeon case above.
 						if (floorName != e.Name && Notebook.CurrentId == e.Id)
@@ -819,7 +832,12 @@ public partial class DungeonDetailPage : ContentPage
 						}
 
 						await _viewModel.Canvas.UpdateAreaCommand.ExecuteAsync(
-							new UpdateAreaArgs(e.FloorId.Value, e.Id, areaName, e.Description, e.Notes));
+							new UpdateAreaArgs(
+								e.FloorId.Value,
+								e.Id,
+								areaName,
+								e.Description,
+								e.Notes));
 
 						// Same fallback-visibility gap as the dungeon case above.
 						if (areaName != e.Name && Notebook.CurrentId == e.Id)
@@ -967,7 +985,9 @@ public partial class DungeonDetailPage : ContentPage
 		try
 		{
 			await _viewModel.FloorList.ReorderFloorCommand.ExecuteAsync(
-				new ReorderFloorArgs(args.DraggedFloorId, args.TargetNumber));
+				new ReorderFloorArgs(
+					args.DraggedFloorId,
+					args.TargetNumber));
 
 			// A reorder keeps the existing selection: it moves a floor, it does not pick one, so the
 			// dragged floor stays collapsed unless it was already the selected one, and no selection
@@ -1073,7 +1093,9 @@ public partial class DungeonDetailPage : ContentPage
 			return;
 		}
 
-		FocusArea(floorId, area);
+		FocusArea(
+			floorId,
+			area);
 	}
 
 	// Sidebar delete is the only way to remove an area with an empty outline —
@@ -1089,7 +1111,9 @@ public partial class DungeonDetailPage : ContentPage
 				return;
 			}
 
-			await DeleteAreaAsync(floorId, areaToDelete);
+			await DeleteAreaAsync(
+				floorId,
+				areaToDelete);
 		}
 		catch (Exception exception)
 		{
@@ -1143,7 +1167,10 @@ public partial class DungeonDetailPage : ContentPage
 		_drawable.HoveredAreaId = null;
 
 		await _viewModel.Canvas.RemoveAreaCommand.ExecuteAsync(
-			new RemoveAreaArgs(floorId, area.Id));
+			new RemoveAreaArgs(
+				floorId,
+				area.Id));
+
 		await RefreshFloorAsync();
 		CloseNotebookIfOrphaned();
 		MapCanvas.Invalidate();
@@ -1238,7 +1265,9 @@ public partial class DungeonDetailPage : ContentPage
 			_ => CanvasCursorShape.Arrow,
 		};
 
-		PlatformCanvasCursor.SetShape(MapCanvas.Handler?.PlatformView, shape);
+		PlatformCanvasCursor.SetShape(
+			MapCanvas.Handler?.PlatformView,
+			shape);
 	}
 
 	// ─── Toolbar handlers ────────────────────────────────────────────────────────
@@ -1251,7 +1280,9 @@ public partial class DungeonDetailPage : ContentPage
 	{
 		_viewModel.Canvas.ActiveTool = tool;
 
-		var change = _editor.SetActiveTool(tool, _viewModel.Canvas.DrawingSession.IsActive);
+		var change = _editor.SetActiveTool(
+			tool,
+			_viewModel.Canvas.DrawingSession.IsActive);
 
 		// ClearInProgressDraw, not AbortInProgressDraw: a tool change ends at Idle and the state
 		// machine has already put it there. Re-arming here would silently leave the Draw tool
@@ -1278,7 +1309,10 @@ public partial class DungeonDetailPage : ContentPage
 		ControlsPalette.IsVisible = tool == MapTool.Place && ObjectPalette.ActiveObject is not null;
 		if (change.LeavingPlaceTool)
 		{
-			OnSecondaryPaletteDismissed(null, EventArgs.Empty);
+			OnSecondaryPaletteDismissed(
+				null,
+				EventArgs.Empty);
+
 			_drawable.GhostObjectKind = null;
 			_drawable.GhostCanvasPosition = null;
 			_drawable.GhostRotation = ObjectRotation.None;
@@ -1315,7 +1349,10 @@ public partial class DungeonDetailPage : ContentPage
 		_drawable.HoveredAreaId = null;
 		MapCanvas.Invalidate();
 		await _viewModel.Canvas.RemoveAreaCommand.ExecuteAsync(
-			new RemoveAreaArgs(floorId, area.Id));
+			new RemoveAreaArgs(
+				floorId,
+				area.Id));
+
 		await RefreshFloorAsync();
 		CloseNotebookIfOrphaned();
 		MapCanvas.Invalidate();
@@ -1331,7 +1368,13 @@ public partial class DungeonDetailPage : ContentPage
 		float scale)
 	{
 		await _viewModel.Canvas.AddPlacedObjectCommand.ExecuteAsync(
-			new PlaceObjectArgs(floorId, kind, position, rotation, scale));
+			new PlaceObjectArgs(
+				floorId,
+				kind,
+				position,
+				rotation,
+				scale));
+
 		// Re-resolve only the floor — do NOT call RefreshMap(), which would reset tool/context state.
 		await RefreshFloorAsync();
 		MapCanvas.Invalidate();
@@ -1355,7 +1398,12 @@ public partial class DungeonDetailPage : ContentPage
 			palette.HorizontalOptions = LayoutOptions.Start;
 			palette.VerticalOptions = LayoutOptions.End;
 			// Main palette: 8px left margin + 216px wide = 224px right edge; 8px gap before secondary.
-			palette.Margin = new Thickness(232, 0, 0, 8);
+			palette.Margin = new Thickness(
+				232,
+				0,
+				0,
+				8);
+
 			MapOverlay.Children.Add(palette);
 		}
 		palette.IsVisible = true;
@@ -1486,14 +1534,19 @@ public partial class DungeonDetailPage : ContentPage
 		// first await for that reason, not as defensive style.
 		try
 		{
-			var touchPoint = new CanvasPoint((float)e.Touches[0].X, (float)e.Touches[0].Y);
+			var touchPoint = new CanvasPoint(
+				(float)e.Touches[0].X,
+				(float)e.Touches[0].Y);
+
 			_editor.LastTouchPoint = touchPoint;
 
 			// GraphicsView on WinUI consumes all pointer events, so overlaid MAUI buttons never
 			// fire Clicked. Instead we manually hit-test the popup rect and dispatch the action.
 			if (ObjectActionPopup.IsVisible
 				&& _editor.PopupBounds is CanvasRect popupBounds
-				&& popupBounds.Contains(touchPoint.X, touchPoint.Y))
+				&& popupBounds.Contains(
+					touchPoint.X,
+					touchPoint.Y))
 			{
 				_longPressDetector.TouchStarted();
 				var relX = touchPoint.X - popupBounds.X;
@@ -1526,11 +1579,17 @@ public partial class DungeonDetailPage : ContentPage
 			if (_viewModel.Canvas.ActiveTool == MapTool.Pan)
 			{
 				_editor.PanAnchorScreen = touchPoint;
-				SetCanvasCursor(MapTool.Pan, isDragging: true);
+				SetCanvasCursor(
+					MapTool.Pan,
+					isDragging: true);
+
 				return;
 			}
 
-			var rawPoint = new PointF((float)e.Touches[0].X, (float)e.Touches[0].Y);
+			var rawPoint = new PointF(
+				(float)e.Touches[0].X,
+				(float)e.Touches[0].Y);
+
 			var canvasHitPoint = _drawable.ScreenToCanvas(rawPoint);
 
 			// Object interaction: the Select tool, or Place mode with no active palette item.
@@ -1544,7 +1603,10 @@ public partial class DungeonDetailPage : ContentPage
 					// Enter pending state — we disambiguate click vs drag in EndInteraction.
 					// BeginObjectPress records the id and the drag anchor and clears the
 					// confirmation flag; the long-press flag is cleared alongside it.
-					_editor.BeginObjectPress(hitObjectId.Value, touchPoint);
+					_editor.BeginObjectPress(
+						hitObjectId.Value,
+						touchPoint);
+
 					_editor.ObjectLongPressHandled = false;
 					_editor.HoveredObjectId = hitObjectId;
 					_drawable.HoveredObjectId = hitObjectId;
@@ -1571,7 +1633,9 @@ public partial class DungeonDetailPage : ContentPage
 				var hit = HitTestArea(canvasHitPoint);
 				if (hit is not null)
 				{
-					await EraseAreaAsync(_editor.SelectedFloorId.Value, hit);
+					await EraseAreaAsync(
+						_editor.SelectedFloorId.Value,
+						hit);
 				}
 				return;
 			}
@@ -1580,15 +1644,21 @@ public partial class DungeonDetailPage : ContentPage
 				&& ObjectPalette.ActiveObject is ObjectKind placedKind
 				&& _editor.SelectedFloorId is not null)
 			{
-				var placeRaw = new PointF((float)e.Touches[0].X, (float)e.Touches[0].Y);
+				var placeRaw = new PointF(
+					(float)e.Touches[0].X,
+					(float)e.Touches[0].Y);
+
 				var placeCanvas = _drawable.ScreenToCanvas(placeRaw);
 
 				await PlaceObjectAsync(
 					_editor.SelectedFloorId.Value,
 					placedKind,
-					new CanvasPoint(placeCanvas.X, placeCanvas.Y),
+					new CanvasPoint(
+						placeCanvas.X,
+						placeCanvas.Y),
 					_editor.GhostRotation,
 					_drawable.GhostScale);
+
 				return;
 			}
 
@@ -1601,9 +1671,16 @@ public partial class DungeonDetailPage : ContentPage
 				{
 					_editor.BeginMoveDrag(
 						hit.Id,
-						TileCoordinateHelper.SnapToGrid(canvasPoint.X, canvasPoint.Y, _drawable.TileSize));
+						TileCoordinateHelper.SnapToGrid(
+							canvasPoint.X,
+							canvasPoint.Y,
+							_drawable.TileSize));
+
 					_drawable.DragPreviewAreaId = hit.Id;
-					_drawable.DragPreviewDelta = new TilePoint(0, 0);
+					_drawable.DragPreviewDelta = new TilePoint(
+						0,
+						0);
+
 					MapCanvas.Invalidate();
 				}
 				return;
@@ -1614,7 +1691,11 @@ public partial class DungeonDetailPage : ContentPage
 				return;
 			}
 
-			var snapped = TileCoordinateHelper.SnapToGrid(canvasPoint.X, canvasPoint.Y, _drawable.TileSize);
+			var snapped = TileCoordinateHelper.SnapToGrid(
+				canvasPoint.X,
+				canvasPoint.Y,
+				_drawable.TileSize);
+
 			var result = _viewModel.Canvas.DrawingSession.PlaceVertex(snapped).EnsurePlacementOutcome();
 
 			if (result == DrawSessionResult.Added)
@@ -1626,7 +1707,9 @@ public partial class DungeonDetailPage : ContentPage
 					// session, and it is the only frozen operation that produces the value — the
 					// page must not compute a DrawState of its own. The tool is unchanged, so
 					// _viewModel.Canvas.ActiveTool is deliberately not reassigned.
-					_editor.SetActiveTool(MapTool.Draw, drawingSessionIsActive: true);
+					_editor.SetActiveTool(
+						MapTool.Draw,
+						drawingSessionIsActive: true);
 				}
 
 				_drawable.SetInProgressVertices(_viewModel.Canvas.DrawingSession.Vertices);
@@ -1647,7 +1730,10 @@ public partial class DungeonDetailPage : ContentPage
 	private void OnMapMoveHover(object? sender, TouchEventArgs e)
 	{
 		var point = e.Touches.FirstOrDefault();
-		var canvasPoint = _drawable.ScreenToCanvas(new PointF(point.X, point.Y));
+		var canvasPoint = _drawable.ScreenToCanvas(new PointF(
+			point.X,
+			point.Y));
+
 		var needsInvalidate = false;
 
 		if (_viewModel.Canvas.ActiveTool == MapTool.Place && _drawable.GhostObjectKind is not null)
@@ -1679,7 +1765,10 @@ public partial class DungeonDetailPage : ContentPage
 		// Hover highlight for placed objects (canvas glow only — popup is click-driven).
 		if (_viewModel.Canvas.ActiveTool == MapTool.Place || _viewModel.Canvas.ActiveTool == MapTool.Select)
 		{
-			var cp = _drawable.ScreenToCanvas(new PointF((float)e.Touches.FirstOrDefault().X, (float)e.Touches.FirstOrDefault().Y));
+			var cp = _drawable.ScreenToCanvas(new PointF(
+				(float)e.Touches.FirstOrDefault().X,
+				(float)e.Touches.FirstOrDefault().Y));
+
 			var newHovered = GetObjectAtCanvasPoint(cp);
 			if (newHovered != _editor.HoveredObjectId)
 			{
@@ -1756,13 +1845,18 @@ public partial class DungeonDetailPage : ContentPage
 		if (_editor.PendingObjectClickId is not null
 			&& (_viewModel.Canvas.ActiveTool == MapTool.Place || _viewModel.Canvas.ActiveTool == MapTool.Select))
 		{
-			var current = new PointF((float)e.Touches[0].X, (float)e.Touches[0].Y);
+			var current = new PointF(
+				(float)e.Touches[0].X,
+				(float)e.Touches[0].Y);
+
 			// The distance test and the threshold live in MapEditorState; the page only reacts to
 			// the promotion. The id is read before the call because the state machine keeps it.
 			var draggingObjectId = _editor.PendingObjectClickId;
 			var wasAlreadyConfirmed = _editor.IsObjectDragConfirmed;
 
-			if (_editor.ConfirmObjectDragIfPastThreshold(new CanvasPoint(current.X, current.Y)))
+			if (_editor.ConfirmObjectDragIfPastThreshold(new CanvasPoint(
+				current.X,
+				current.Y)))
 			{
 				if (!wasAlreadyConfirmed)
 				{
@@ -1775,7 +1869,9 @@ public partial class DungeonDetailPage : ContentPage
 				var canvasPoint = _drawable.ScreenToCanvas(current);
 
 				_drawable.DraggingObjectTargetCanvas = canvasPoint;
-				_editor.ObjectDragTargetCanvas = new CanvasPoint(canvasPoint.X, canvasPoint.Y);
+				_editor.ObjectDragTargetCanvas = new CanvasPoint(
+					canvasPoint.X,
+					canvasPoint.Y);
 
 				MapCanvas.Invalidate();
 			}
@@ -1784,12 +1880,21 @@ public partial class DungeonDetailPage : ContentPage
 
 		if (_viewModel.Canvas.ActiveTool == MapTool.Pan && _editor.PanAnchorScreen is CanvasPoint anchor)
 		{
-			var current = new PointF((float)e.Touches[0].X, (float)e.Touches[0].Y);
-			var delta = new PointF(current.X - anchor.X, current.Y - anchor.Y);
+			var current = new PointF(
+				(float)e.Touches[0].X,
+				(float)e.Touches[0].Y);
+
+			var delta = new PointF(
+				current.X - anchor.X,
+				current.Y - anchor.Y);
+
 			_drawable.PanOffset = new PointF(
 				_drawable.PanOffset.X + delta.X,
 				_drawable.PanOffset.Y + delta.Y);
-			_editor.PanAnchorScreen = new CanvasPoint(current.X, current.Y);
+			_editor.PanAnchorScreen = new CanvasPoint(
+				current.X,
+				current.Y);
+
 			MapCanvas.Invalidate();
 			return;
 		}
@@ -1798,8 +1903,15 @@ public partial class DungeonDetailPage : ContentPage
 			&& _editor.MoveGrabTile is not null && _editor.DraggingAreaId is not null)
 		{
 			var point = e.Touches.FirstOrDefault();
-			var canvasPoint = _drawable.ScreenToCanvas(new PointF(point.X, point.Y));
-			var currentTile = TileCoordinateHelper.SnapToGrid(canvasPoint.X, canvasPoint.Y, _drawable.TileSize);
+			var canvasPoint = _drawable.ScreenToCanvas(new PointF(
+				point.X,
+				point.Y));
+
+			var currentTile = TileCoordinateHelper.SnapToGrid(
+				canvasPoint.X,
+				canvasPoint.Y,
+				_drawable.TileSize);
+
 			_drawable.DragPreviewDelta = new TilePoint(
 				currentTile.Col - _editor.MoveGrabTile.Col,
 				currentTile.Row - _editor.MoveGrabTile.Row);
@@ -1810,7 +1922,10 @@ public partial class DungeonDetailPage : ContentPage
 		if (_editor.DrawState == DrawState.Drawing)
 		{
 			var point = e.Touches.FirstOrDefault();
-			var canvasPoint = _drawable.ScreenToCanvas(new PointF(point.X, point.Y));
+			var canvasPoint = _drawable.ScreenToCanvas(new PointF(
+				point.X,
+				point.Y));
+
 			_drawable.PhantomEnd = canvasPoint;
 			MapCanvas.Invalidate();
 		}
@@ -1846,7 +1961,9 @@ public partial class DungeonDetailPage : ContentPage
 					_drawable.DraggingObjectTargetCanvas = null;
 					if (targetPos is not null)
 					{
-						await MoveObjectAsync(clickId, targetPos);
+						await MoveObjectAsync(
+							clickId,
+							targetPos);
 					}
 					return;
 				}
@@ -1874,14 +1991,20 @@ public partial class DungeonDetailPage : ContentPage
 			if (_viewModel.Canvas.ActiveTool == MapTool.Pan)
 			{
 				_editor.PanAnchorScreen = null;
-				SetCanvasCursor(MapTool.Pan, isDragging: false);
+				SetCanvasCursor(
+					MapTool.Pan,
+					isDragging: false);
+
 				return;
 			}
 
 			if (_viewModel.Canvas.ActiveTool == MapTool.Move && _editor.IsMoveDragging
 				&& _editor.DraggingAreaId is not null && _editor.SelectedFloorId is not null)
 			{
-				var drag = _drawable.DragPreviewDelta ?? new TilePoint(0, 0);
+				var drag = _drawable.DragPreviewDelta ?? new TilePoint(
+					0,
+					0);
+
 				var areaId = _editor.DraggingAreaId.Value;
 				var floorId = _editor.SelectedFloorId.Value;
 				var area = _drawable.Floor?.Areas.FirstOrDefault(areaItem => areaItem.Id == areaId);
@@ -1893,15 +2016,23 @@ public partial class DungeonDetailPage : ContentPage
 				if (area is not null && (drag.Col != 0 || drag.Row != 0))
 				{
 					// Keep visual preview via pending offset while the DB write completes
-					_drawable.SetPendingMoveOffset(areaId, drag);
+					_drawable.SetPendingMoveOffset(
+						areaId,
+						drag);
+
 					MapCanvas.Invalidate();
 
 					// The offset that gets persisted. Translating an outline is geometry, so it
 					// lives in App.Core where it is tested against the value the command writes.
-					var newOutline = AreaOutlineGeometry.Translate(area.Outline, drag);
+					var newOutline = AreaOutlineGeometry.Translate(
+						area.Outline,
+						drag);
 
 					await _viewModel.Canvas.MoveAreaOutlineCommand.ExecuteAsync(
-						new MoveAreaOutlineArgs(floorId, areaId, newOutline));
+						new MoveAreaOutlineArgs(
+							floorId,
+							areaId,
+							newOutline));
 
 					// MASTER-166, same shape as FinishDrawing: the pending offset is the
 					// optimistic visual here, so it survives until the reload has replaced it.
@@ -1937,7 +2068,9 @@ public partial class DungeonDetailPage : ContentPage
 			_drawable.AddGhostArea(outline);
 			MapCanvas.Invalidate();
 			await _viewModel.Canvas.AddAreaWithOutlineCommand.ExecuteAsync(
-				new AddAreaWithOutlineArgs(_editor.SelectedFloorId.Value, outline));
+				new AddAreaWithOutlineArgs(
+					_editor.SelectedFloorId.Value,
+					outline));
 		}
 
 		_viewModel.Canvas.DrawingSession.Reset();
@@ -2007,7 +2140,9 @@ public partial class DungeonDetailPage : ContentPage
 				return;
 			}
 
-			OnUndoClicked(sender, e);
+			OnUndoClicked(
+				sender,
+				e);
 		}
 		catch (Exception exception)
 		{
@@ -2066,7 +2201,10 @@ public partial class DungeonDetailPage : ContentPage
 			return;
 		}
 
-		var canvasPoint = _drawable.ScreenToCanvas(new PointF(lastTouch.X, lastTouch.Y));
+		var canvasPoint = _drawable.ScreenToCanvas(new PointF(
+			lastTouch.X,
+			lastTouch.Y));
+
 		var objectId = GetObjectAtCanvasPoint(canvasPoint);
 		if (objectId is not null)
 		{
@@ -2109,9 +2247,18 @@ public partial class DungeonDetailPage : ContentPage
 
 		// The hit-zone guard OnMapStartInteraction dispatches through. A CanvasRect rather than a
 		// RectF because it is interaction state and lives on MapEditorState with the rest of it.
-		_editor.PopupBounds = new CanvasRect(screenX, screenY, PopupWidth, PopupHeight);
+		_editor.PopupBounds = new CanvasRect(
+			screenX,
+			screenY,
+			PopupWidth,
+			PopupHeight);
 
-		ObjectActionPopup.Margin = new Thickness(screenX, screenY, 0, 0);
+		ObjectActionPopup.Margin = new Thickness(
+			screenX,
+			screenY,
+			0,
+			0);
+
 		ObjectActionPopup.HorizontalOptions = LayoutOptions.Start;
 		ObjectActionPopup.VerticalOptions = LayoutOptions.Start;
 		ObjectActionPopup.IsVisible = true;
@@ -2295,7 +2442,9 @@ public partial class DungeonDetailPage : ContentPage
 		MapCanvas.Invalidate();
 
 		await _viewModel.Canvas.RemovePlacedObjectCommand.ExecuteAsync(
-			new RemovePlacedObjectArgs(_editor.SelectedFloorId.Value, deleteId));
+			new RemovePlacedObjectArgs(
+				_editor.SelectedFloorId.Value,
+				deleteId));
 
 		await RefreshFloorAsync();
 		MapCanvas.Invalidate();
@@ -2412,7 +2561,9 @@ public partial class DungeonDetailPage : ContentPage
 		var movedFloorId = floor.Id;
 
 		await _viewModel.FloorList.ReorderFloorCommand.ExecuteAsync(
-			new ReorderFloorArgs(movedFloorId, decision.TargetFloorNumber));
+			new ReorderFloorArgs(
+				movedFloorId,
+				decision.TargetFloorNumber));
 
 		// The selection is kept. The reload replaced every FloorItem, so the drawable still holds the
 		// pre-reload instance of the selected floor; it is re-resolved by id and the map redrawn,
@@ -2515,7 +2666,9 @@ public partial class DungeonDetailPage : ContentPage
 			}
 
 			var (bands, cards) = MeasureFloorListBands();
-			var resolution = FloorReorderNearest.Resolve(bands, point.Y);
+			var resolution = FloorReorderNearest.Resolve(
+				bands,
+				point.Y);
 
 			// ExistingTarget means the release landed inside a card, which carries a handler of its
 			// own. Declining here is what keeps the reorder running exactly once regardless of
@@ -2541,7 +2694,9 @@ public partial class DungeonDetailPage : ContentPage
 			}
 
 			await _viewModel.FloorList.ReorderFloorCommand.ExecuteAsync(
-				new ReorderFloorArgs(decision.DraggedFloorId, decision.TargetFloorNumber));
+				new ReorderFloorArgs(
+					decision.DraggedFloorId,
+					decision.TargetFloorNumber));
 
 			// The selection is kept, for the reason given in OnFloorReorderRequested: only the
 			// drawable's floor is re-resolved, because the reload replaced every FloorItem.
@@ -2607,7 +2762,9 @@ public partial class DungeonDetailPage : ContentPage
 
 			bands.Add(new FloorListBand(
 				FloorListBandKind.FloorCard,
-				card.Y + (ReferenceEquals(target, card) ? 0 : target.Y),
+				card.Y + (ReferenceEquals(
+					target,
+					card) ? 0 : target.Y),
 				target.Height));
 
 			cards.Add(card);
@@ -2632,7 +2789,9 @@ public partial class DungeonDetailPage : ContentPage
 		// DataPackage.Properties is a mutable property set with no dictionary interface; its
 		// View is the read-only dictionary the payload parser takes.
 		if (e.GetPosition(FloorListContainer) is not Point point
-			|| !FloorReorderDrop.TryReadDraggedFloorId(e.Data?.View.Properties, out var draggedFloorId))
+			|| !FloorReorderDrop.TryReadDraggedFloorId(
+				e.Data?.View.Properties,
+				out var draggedFloorId))
 		{
 			HideFloorDropIndicator();
 			return;
@@ -2640,7 +2799,10 @@ public partial class DungeonDetailPage : ContentPage
 
 		var (bands, cards) = MeasureFloorListBands();
 		var draggedIndex = cards.FindIndex(card => card.Floor?.Id == draggedFloorId);
-		var landing = FloorDropIndicator.Locate(bands, point.Y, draggedIndex);
+		var landing = FloorDropIndicator.Locate(
+			bands,
+			point.Y,
+			draggedIndex);
 
 		if (!landing.HasLanding)
 		{
@@ -2653,7 +2815,10 @@ public partial class DungeonDetailPage : ContentPage
 		FloorDropIndicatorLine.TranslationY = Math.Clamp(
 			landing.LineY - 1,
 			0,
-			Math.Max(0, FloorListContainer.Height - 2));
+			Math.Max(
+				0,
+				FloorListContainer.Height - 2));
+
 		FloorDropIndicatorLine.Opacity = 1;
 	}
 

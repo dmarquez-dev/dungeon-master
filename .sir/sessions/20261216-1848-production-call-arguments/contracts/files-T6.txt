@@ -1,0 +1,13 @@
+src/DungeonMaster.App/Assets/ObjectAssets/ObjectPackRegistry.cs
+src/DungeonMaster.App/Behaviors/CanvasLongPressDetector.cs
+src/DungeonMaster.App/Behaviors/DispatcherLongPressTimer.cs
+src/DungeonMaster.App/Behaviors/HandCursorBehavior.cs
+src/DungeonMaster.App/Behaviors/HoverOrLongPressBehavior.cs
+src/DungeonMaster.App/Converters/NotNullConverter.cs
+src/DungeonMaster.App/DatabasePathSelection.cs
+src/DungeonMaster.App/MauiProgram.cs
+src/DungeonMaster.App/Platforms/MacCatalyst/Program.cs
+src/DungeonMaster.App/Theme/DmTheme.cs
+src/DungeonMaster.App/ViewModels/CreateDungeonViewModel.cs
+src/DungeonMaster.App/ViewModels/DungeonDetailViewModel.cs
+src/DungeonMaster.App/ViewModels/DungeonListViewModel.cs

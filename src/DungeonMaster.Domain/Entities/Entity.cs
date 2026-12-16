@@ -51,7 +51,9 @@ public abstract class Entity : IEquatable<Entity>
 			return false;
 		}
 
-		if (ReferenceEquals(this, other))
+		if (ReferenceEquals(
+			this,
+			other))
 		{
 			return true;
 		}
@@ -81,5 +83,7 @@ public abstract class Entity : IEquatable<Entity>
 	///		No mutable state takes part, <see cref="LastModified"/> in particular, so the hash code of an entity does not change when <see cref="Touch"/> mutates it while it sits in a hash-based collection.
 	/// </remarks>
 	public override int GetHashCode() =>
-		HashCode.Combine(GetType(), Id);
+		HashCode.Combine(
+			GetType(),
+			Id);
 }

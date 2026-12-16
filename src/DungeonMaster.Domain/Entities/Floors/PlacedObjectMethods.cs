@@ -21,7 +21,9 @@ public sealed partial class PlacedObject
 		ObjectRotation newRotation,
 		float newScale)
 	{
-		ValidateScale(newScale, nameof(newScale));
+		ValidateScale(
+			newScale,
+			nameof(newScale));
 
 		Position = newPosition;
 		Rotation = newRotation;

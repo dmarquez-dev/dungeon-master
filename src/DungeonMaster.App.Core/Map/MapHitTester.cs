@@ -69,7 +69,9 @@ public static class MapHitTester
 
 		foreach (var area in areas)
 		{
-			ArgumentNullException.ThrowIfNull(area, nameof(areas));
+			ArgumentNullException.ThrowIfNull(
+				area,
+				nameof(areas));
 
 			if (area.Outline.Count == 0)
 			{
@@ -80,11 +82,18 @@ public static class MapHitTester
 			var dragDelta = area.Id == dragPreviewAreaId ? dragPreviewDelta : null;
 			var outline = dragDelta is null
 				? area.Outline
-				: AreaOutlineGeometry.Translate(area.Outline, dragDelta);
+				: AreaOutlineGeometry.Translate(
+					area.Outline,
+					dragDelta);
 
-			var polygon = AreaOutlineGeometry.ToPolygon(outline, tileSize);
+			var polygon = AreaOutlineGeometry.ToPolygon(
+				outline,
+				tileSize);
 
-			if (!AreaOutlineGeometry.ContainsPoint(polygon, pixelX, pixelY))
+			if (!AreaOutlineGeometry.ContainsPoint(
+				polygon,
+				pixelX,
+				pixelY))
 			{
 				continue;
 			}
@@ -152,7 +161,9 @@ public static class MapHitTester
 
 		foreach (var placedObject in objects)
 		{
-			ArgumentNullException.ThrowIfNull(placedObject, nameof(objects));
+			ArgumentNullException.ThrowIfNull(
+				placedObject,
+				nameof(objects));
 
 			var (wTiles, hTiles) = objectSize(placedObject.Kind);
 			var halfW = wTiles * tileSize / 2f;

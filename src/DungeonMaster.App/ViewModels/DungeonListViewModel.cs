@@ -51,7 +51,9 @@ public partial class DungeonListViewModel(
 		var matches = string.IsNullOrWhiteSpace(search)
 			? _allDungeons
 			: _allDungeons.Where(dungeon =>
-				dungeon.Name.Contains(search, StringComparison.OrdinalIgnoreCase));
+				dungeon.Name.Contains(
+					search,
+					StringComparison.OrdinalIgnoreCase));
 
 		foreach (var dungeon in matches)
 		{

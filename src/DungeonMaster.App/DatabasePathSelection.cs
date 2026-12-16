@@ -64,14 +64,18 @@ public static class DatabasePathSelection
 			var argument = commandLineArgs[index];
 
 			if (argument is null
-				|| !argument.StartsWith(SwitchName, StringComparison.OrdinalIgnoreCase))
+				|| !argument.StartsWith(
+					SwitchName,
+					StringComparison.OrdinalIgnoreCase))
 			{
 				continue;
 			}
 
 			if (argument.Length != SwitchName.Length)
 			{
-				throw Malformed(nameof(commandLineArgs), $"the argument '{argument}' starts with {SwitchName} without equalling it");
+				throw Malformed(
+					nameof(commandLineArgs),
+					$"the argument '{argument}' starts with {SwitchName} without equalling it");
 			}
 
 			if (switchIndex >= 0)
@@ -86,29 +90,42 @@ public static class DatabasePathSelection
 
 		if (switchIndex < 0)
 		{
-			return Path.Combine(localApplicationDataFolder, "DungeonMaster", "dungeon-master.db");
+			return Path.Combine(
+				localApplicationDataFolder,
+				"DungeonMaster",
+				"dungeon-master.db");
 		}
 
 		if (switchIndex == commandLineArgs.Count - 1)
 		{
-			throw Malformed(nameof(commandLineArgs), $"{SwitchName} is the last argument and has no value");
+			throw Malformed(
+				nameof(commandLineArgs),
+				$"{SwitchName} is the last argument and has no value");
 		}
 
 		var value = commandLineArgs[switchIndex + 1];
 
 		if (string.IsNullOrWhiteSpace(value))
 		{
-			throw Malformed(nameof(commandLineArgs), $"the value after {SwitchName} is empty or whitespace");
+			throw Malformed(
+				nameof(commandLineArgs),
+				$"the value after {SwitchName} is empty or whitespace");
 		}
 
-		if (value.StartsWith("--", StringComparison.Ordinal))
+		if (value.StartsWith(
+			"--",
+			StringComparison.Ordinal))
 		{
-			throw Malformed(nameof(commandLineArgs), $"the value after {SwitchName} is another switch, '{value}'");
+			throw Malformed(
+				nameof(commandLineArgs),
+				$"the value after {SwitchName} is another switch, '{value}'");
 		}
 
 		if (!Path.IsPathFullyQualified(value))
 		{
-			throw Malformed(nameof(commandLineArgs), $"the value after {SwitchName} is not a fully qualified path, '{value}'");
+			throw Malformed(
+				nameof(commandLineArgs),
+				$"the value after {SwitchName} is not a fully qualified path, '{value}'");
 		}
 
 		return value;
@@ -127,5 +144,7 @@ public static class DatabasePathSelection
 	///		An <see cref="ArgumentException"/> whose <see cref="ArgumentException.ParamName"/> is <paramref name="paramName"/>.
 	/// </returns>
 	private static ArgumentException Malformed(string paramName, string detail) =>
-		new($"The {SwitchName} launch switch is malformed: {detail}.", paramName);
+		new(
+			$"The {SwitchName} launch switch is malformed: {detail}.",
+			paramName);
 }

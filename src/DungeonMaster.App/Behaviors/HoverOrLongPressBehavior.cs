@@ -124,10 +124,14 @@ public sealed class HoverOrLongPressBehavior : Behavior<View>
 	}
 
 	private void OnPointerEntered(object? sender, PointerEventArgs e) =>
-		HoverEntered?.Invoke(this, EventArgs.Empty);
+		HoverEntered?.Invoke(
+			this,
+			EventArgs.Empty);
 
 	private void OnPointerExited(object? sender, PointerEventArgs e) =>
-		HoverExited?.Invoke(this, EventArgs.Empty);
+		HoverExited?.Invoke(
+			this,
+			EventArgs.Empty);
 
 	private void OnPanUpdated(object? sender, PanUpdatedEventArgs e)
 	{
@@ -155,6 +159,8 @@ public sealed class HoverOrLongPressBehavior : Behavior<View>
 			return;
 		}
 
-		LongPressed?.Invoke(this, EventArgs.Empty);
+		LongPressed?.Invoke(
+			this,
+			EventArgs.Empty);
 	}
 }

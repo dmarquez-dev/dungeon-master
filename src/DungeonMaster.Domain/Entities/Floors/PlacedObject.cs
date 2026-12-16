@@ -27,7 +27,9 @@ public sealed partial class PlacedObject : Entity
 				$"Kind must be a defined {nameof(ObjectKind)} other than {nameof(ObjectKind.None)}.");
 		}
 
-		ValidateScale(scale, nameof(scale));
+		ValidateScale(
+			scale,
+			nameof(scale));
 
 		FloorId = floorId;
 		Kind = kind;

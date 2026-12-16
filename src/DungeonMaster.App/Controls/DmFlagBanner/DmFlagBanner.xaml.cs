@@ -21,7 +21,10 @@ public partial class DmFlagBanner : ContentView
 	public string Title
 	{
 		get => (string)GetValue(TitleProperty);
-		set => SetValue(TitleProperty, value);
+		set =>
+			SetValue(
+				TitleProperty,
+				value);
 	}
 
 	/// <summary>

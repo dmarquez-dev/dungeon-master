@@ -151,7 +151,10 @@ public partial class NotebookView : ContentView
 		_debounceTimer.IsRepeating = false;
 		_debounceTimer.Tick += OnDebounceTimerTick;
 
-		ApplyRibbonVisuals(NotebookPane.Description, animate: false);
+		ApplyRibbonVisuals(
+			NotebookPane.Description,
+			animate: false);
+
 		SetSaveState(dirty: false);
 	}
 
@@ -197,7 +200,10 @@ public partial class NotebookView : ContentView
 		ResetTranslationIfHeaderOffscreen();
 
 		// A freshly opened notebook has no previous state to slide out of, so it starts settled.
-		SelectRibbon(NotebookPane.Description, animate: false);
+		SelectRibbon(
+			NotebookPane.Description,
+			animate: false);
+
 		SetSaveState(dirty: false);
 		IsVisible = true;
 	}
@@ -337,14 +343,20 @@ public partial class NotebookView : ContentView
 	}
 
 	private void OnReadRibbonTapped(object? sender, TappedEventArgs e) =>
-		SelectRibbon(NotebookPane.Description, animate: true);
+		SelectRibbon(
+			NotebookPane.Description,
+			animate: true);
 
 	private void OnDmRibbonTapped(object? sender, TappedEventArgs e) =>
-		SelectRibbon(NotebookPane.Notes, animate: true);
+		SelectRibbon(
+			NotebookPane.Notes,
+			animate: true);
 
 	private void SelectRibbon(NotebookPane pane, bool animate)
 	{
-		ApplyRibbonVisuals(pane, animate);
+		ApplyRibbonVisuals(
+			pane,
+			animate);
 
 		DescriptionPane.IsVisible = pane == NotebookPane.Description;
 		NotesPane.IsVisible = pane == NotebookPane.Notes;
@@ -354,11 +366,19 @@ public partial class NotebookView : ContentView
 	{
 		var readSelected = pane == NotebookPane.Description;
 
-		SetRibbonHeight(ReadRibbon, readSelected ? SelectedRibbonHeight : UnselectedRibbonHeight, animate);
+		SetRibbonHeight(
+			ReadRibbon,
+			readSelected ? SelectedRibbonHeight : UnselectedRibbonHeight,
+			animate);
+
 		ReadRibbon.Background = _readRibbonBrushes.For(readSelected);
 		ReadRibbon.Opacity = readSelected ? 1 : 0.78;
 
-		SetRibbonHeight(DmRibbon, readSelected ? UnselectedRibbonHeight : SelectedRibbonHeight, animate);
+		SetRibbonHeight(
+			DmRibbon,
+			readSelected ? UnselectedRibbonHeight : SelectedRibbonHeight,
+			animate);
+
 		DmRibbon.Background = _dmRibbonBrushes.For(!readSelected);
 		DmRibbon.Opacity = readSelected ? 0.78 : 1;
 
@@ -398,7 +418,10 @@ public partial class NotebookView : ContentView
 			ribbon.HeightRequest,
 			height,
 			Easing.CubicInOut)
-			.Commit(ribbon, RibbonHeightAnimation, length: RibbonTransitionMilliseconds);
+			.Commit(
+				ribbon,
+				RibbonHeightAnimation,
+				length: RibbonTransitionMilliseconds);
 	}
 
 	/// <summary>
@@ -413,22 +436,36 @@ public partial class NotebookView : ContentView
 		// caught here: a missing or wrong-typed ribbon colour is a defect in the theme, not an
 		// expected failure this control can paint around, so there is no fallback and no try.
 		var top = DmTheme.ColorByKey(colorKey);
-		var foot = Darken(top, foldFactor);
+		var foot = Darken(
+			top,
+			foldFactor);
 
 		return new LinearGradientBrush(
 			[
-				new GradientStop(top, 0f),
-				new GradientStop(foot, 1f)
+				new GradientStop(
+					top,
+					0f),
+				new GradientStop(
+					foot,
+					1f)
 			],
-			new Point(0, 0),
-			new Point(0, 1));
+			new Point(
+				0,
+				0),
+			new Point(
+				0,
+				1));
 	}
 
 	/// <summary>
 	///		Mixes a colour toward black, matching the mock-up's <c>color-mix</c> fold shading.
 	/// </summary>
 	private static Color Darken(Color color, float factor) =>
-		new(color.Red * factor, color.Green * factor, color.Blue * factor, color.Alpha);
+		new(
+			color.Red * factor,
+			color.Green * factor,
+			color.Blue * factor,
+			color.Alpha);
 
 	private void OnCloseClicked(object? sender, EventArgs e) =>
 		Close();
