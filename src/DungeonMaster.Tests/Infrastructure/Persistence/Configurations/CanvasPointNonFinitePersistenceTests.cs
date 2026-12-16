@@ -180,8 +180,7 @@ public sealed class CanvasPointNonFinitePersistenceTests : SqliteInMemoryTestBas
 	///		A context over the fixture's one open connection.
 	/// </param>
 	/// <returns>
-	///		The stored <c>Position_X</c> and <c>Position_Y</c> of the single <c>PlacedObjects</c> row, each with the
-	///		<c>typeof()</c> SQLite reports for it.
+	///		The stored <c>Position_X</c> and <c>Position_Y</c> of the single <c>PlacedObjects</c> row, each with the <c>typeof()</c> SQLite reports for it.
 	/// </returns>
 	private static async Task<(double X, double Y, string TypeOfX, string TypeOfY)> ReadStoredPositionAsync(
 		AppDbContext context)

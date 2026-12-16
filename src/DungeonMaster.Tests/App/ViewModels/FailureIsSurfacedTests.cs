@@ -48,9 +48,8 @@ public class FailureIsSurfacedTests
 	///		MASTER-001: a discarded result is a rejected write the user is never told about, and the unconditional reload that follows repaints the pre-edit values over the edit that was lost.
 	/// </summary>
 	/// <remarks>
-	///		The editing surface was split out of <c>DungeonDetailViewModel</c> into a composition
-	///		root plus three children, so the dispatches this fact judges now live across four files
-	///		rather than one. The scan follows them; the fourteen it counts are the same fourteen.
+	///		The editing surface was split out of <c>DungeonDetailViewModel</c> into a composition root plus three children, so the dispatches this fact judges now live across four files rather than one.
+	///		The scan follows them; the fourteen it counts are the same fourteen.
 	/// </remarks>
 	[Fact]
 	public void EveryDungeonDetailViewModelDispatchBranchesOnItsResult()
@@ -123,13 +122,9 @@ public class FailureIsSurfacedTests
 	///		Asserts that every view model which dispatches a command also owns a channel on which to report a rejected one.
 	/// </summary>
 	/// <remarks>
-	///		There are two legitimate channels. A view model either declares
-	///		<c>ErrorMessage</c> itself, or it is a child of the dungeon-detail composition root and
-	///		routes every rejection through <c>IDungeonEditingContext.ReportFailure</c> to the one
-	///		<c>ErrorMessage</c> the root declares — the seam that keeps a single error channel on
-	///		screen instead of four competing ones. The second channel is held to a count: a child
-	///		must route at least as many failures as it dispatches commands, so removing one routing
-	///		site is caught here even though the <c>IsFailure</c> branch around it survives.
+	///		There are two legitimate channels.
+	///		A view model either declares <c>ErrorMessage</c> itself, or it is a child of the dungeon-detail composition root and routes every rejection through <c>IDungeonEditingContext.ReportFailure</c> to the one <c>ErrorMessage</c> the root declares — the seam that keeps a single error channel on screen instead of four competing ones.
+	///		The second channel is held to a count: a child must route at least as many failures as it dispatches commands, so removing one routing site is caught here even though the <c>IsFailure</c> branch around it survives.
 	/// </remarks>
 	[Fact]
 	public void EveryViewModelWithADispatchHasAnErrorMessageChannel()

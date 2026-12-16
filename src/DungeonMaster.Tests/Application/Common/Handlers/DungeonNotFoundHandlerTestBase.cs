@@ -19,7 +19,8 @@ public abstract class DungeonNotFoundHandlerTestBase<THandler> : CommandHandlerT
 	///		Dispatches this leaf's command against a dungeon identifier the repository will not resolve, and projects the outcome.
 	/// </summary>
 	/// <remarks>
-	///		<see cref="Result"/> and <see cref="Result{T}"/> are two unrelated sealed records with no common base and no shared interface, so a generic base cannot read <c>IsSuccess</c> or <c>ErrorCategory</c> off a type parameter. The leaf projects them instead.
+	///		<see cref="Result"/> and <see cref="Result{T}"/> are two unrelated sealed records with no common base and no shared interface, so a generic base cannot read <c>IsSuccess</c> or <c>ErrorCategory</c> off a type parameter.
+	///		The leaf projects them instead.
 	/// </remarks>
 	/// <returns>
 	///		The success flag and error category of the result the handler returned.
