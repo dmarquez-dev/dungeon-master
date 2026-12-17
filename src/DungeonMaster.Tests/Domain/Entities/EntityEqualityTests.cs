@@ -15,17 +15,32 @@ public class EntityEqualityTests
 		// Arrange
 		var dungeonId = Guid.NewGuid();
 		var sharedId = Guid.NewGuid();
-		var first = new Floor(dungeonId, 1, "Entry");
-		var second = new Floor(dungeonId, 2, "Cellar");
+		var first = new Floor(
+			dungeonId,
+			1,
+			"Entry");
 
-		ForceId(first, sharedId);
-		ForceId(second, sharedId);
+		var second = new Floor(
+			dungeonId,
+			2,
+			"Cellar");
+
+		ForceId(
+			first,
+			sharedId);
+
+		ForceId(
+			second,
+			sharedId);
 
 		// Act
 		var equal = first.Equals(second);
 
 		// Assert
-		ReferenceEquals(first, second).Should().BeFalse();
+		ReferenceEquals(
+			first,
+			second).Should().BeFalse();
+
 		equal.Should().BeTrue();
 		second.Equals(first).Should().BeTrue();
 	}
@@ -37,17 +52,32 @@ public class EntityEqualityTests
 		// Arrange
 		var dungeonId = Guid.NewGuid();
 		var sharedId = Guid.NewGuid();
-		var first = new Floor(dungeonId, 1, "Entry");
-		var second = new Floor(dungeonId, 2, "Cellar");
+		var first = new Floor(
+			dungeonId,
+			1,
+			"Entry");
 
-		ForceId(first, sharedId);
-		ForceId(second, sharedId);
+		var second = new Floor(
+			dungeonId,
+			2,
+			"Cellar");
+
+		ForceId(
+			first,
+			sharedId);
+
+		ForceId(
+			second,
+			sharedId);
 
 		// Act
 		var equal = first.Equals((object?)second);
 
 		// Assert
-		ReferenceEquals(first, second).Should().BeFalse();
+		ReferenceEquals(
+			first,
+			second).Should().BeFalse();
+
 		equal.Should().BeTrue();
 		second.Equals((object?)first).Should().BeTrue();
 	}
@@ -59,18 +89,33 @@ public class EntityEqualityTests
 		// Arrange
 		var dungeonId = Guid.NewGuid();
 		var sharedId = Guid.NewGuid();
-		var first = new Floor(dungeonId, 1, "Entry");
-		var second = new Floor(dungeonId, 2, "Cellar");
+		var first = new Floor(
+			dungeonId,
+			1,
+			"Entry");
 
-		ForceId(first, sharedId);
-		ForceId(second, sharedId);
+		var second = new Floor(
+			dungeonId,
+			2,
+			"Cellar");
+
+		ForceId(
+			first,
+			sharedId);
+
+		ForceId(
+			second,
+			sharedId);
 
 		// Act
 		var firstHash = first.GetHashCode();
 		var secondHash = second.GetHashCode();
 
 		// Assert
-		ReferenceEquals(first, second).Should().BeFalse();
+		ReferenceEquals(
+			first,
+			second).Should().BeFalse();
+
 		firstHash.Should().Be(secondHash);
 	}
 
@@ -82,15 +127,23 @@ public class EntityEqualityTests
 		// Arrange
 		var dungeon = new Dungeon("Test Dungeon");
 		var tracked = dungeon.AddFloor("Entry");
-		var clone = new Floor(dungeon.Id, 1, "Entry");
+		var clone = new Floor(
+			dungeon.Id,
+			1,
+			"Entry");
 
-		ForceId(clone, tracked.Id);
+		ForceId(
+			clone,
+			tracked.Id);
 
 		// Act
 		var contains = dungeon.Floors.Contains(clone);
 
 		// Assert
-		ReferenceEquals(tracked, clone).Should().BeFalse();
+		ReferenceEquals(
+			tracked,
+			clone).Should().BeFalse();
+
 		contains.Should().BeTrue();
 	}
 
@@ -100,8 +153,15 @@ public class EntityEqualityTests
 	{
 		// Arrange
 		var dungeonId = Guid.NewGuid();
-		var first = new Floor(dungeonId, 1, "Entry");
-		var second = new Floor(dungeonId, 2, "Cellar");
+		var first = new Floor(
+			dungeonId,
+			1,
+			"Entry");
+
+		var second = new Floor(
+			dungeonId,
+			2,
+			"Cellar");
 
 		// Act
 		var equal = first.Equals(second);
@@ -118,11 +178,23 @@ public class EntityEqualityTests
 	{
 		// Arrange
 		var sharedId = Guid.NewGuid();
-		var floor = new Floor(Guid.NewGuid(), 1, "Entry");
-		var area = new Area(floor.Id, "Guard Room", null);
+		var floor = new Floor(
+			Guid.NewGuid(),
+			1,
+			"Entry");
 
-		ForceId(floor, sharedId);
-		ForceId(area, sharedId);
+		var area = new Area(
+			floor.Id,
+			"Guard Room",
+			null);
+
+		ForceId(
+			floor,
+			sharedId);
+
+		ForceId(
+			area,
+			sharedId);
 
 		// Act
 		var equal = floor.Equals(area);
@@ -141,8 +213,15 @@ public class EntityEqualityTests
 		// A second instance carries the object-overload null case: the compiler's nullable flow
 		// analysis marks a receiver maybe-null after it has been compared against null, so two
 		// consecutive null comparisons on one receiver would not compile.
-		var floor = new Floor(Guid.NewGuid(), 1, "Entry");
-		var another = new Floor(Guid.NewGuid(), 2, "Cellar");
+		var floor = new Floor(
+			Guid.NewGuid(),
+			1,
+			"Entry");
+
+		var another = new Floor(
+			Guid.NewGuid(),
+			2,
+			"Cellar");
 
 		// Act
 		var againstItself = floor.Equals(floor);
@@ -165,10 +244,25 @@ public class EntityEqualityTests
 		// Arrange
 		var dungeon = new Dungeon("Test Dungeon");
 		var floor = dungeon.AddFloor("Entry");
-		var clone = new Floor(dungeon.Id, 1, "Entry");
+		var clone = new Floor(
+			dungeon.Id,
+			1,
+			"Entry");
 
-		ForceId(clone, floor.Id);
-		BackdateLastModified(floor, new DateTime(2000, 1, 1, 0, 0, 0, DateTimeKind.Utc));
+		ForceId(
+			clone,
+			floor.Id);
+
+		BackdateLastModified(
+			floor,
+			new DateTime(
+				2000,
+				1,
+				1,
+				0,
+				0,
+				0,
+				DateTimeKind.Utc));
 
 		var hashBefore = floor.GetHashCode();
 		var modifiedBefore = floor.LastModified;
@@ -191,10 +285,14 @@ public class EntityEqualityTests
 	private static void ForceId(Entity entity, Guid id) =>
 		typeof(Entity)
 			.GetProperty(nameof(Entity.Id))!
-			.SetValue(entity, id);
+			.SetValue(
+				entity,
+				id);
 
 	private static void BackdateLastModified(Entity entity, DateTime lastModified) =>
 		typeof(Entity)
 			.GetProperty(nameof(Entity.LastModified))!
-			.SetValue(entity, lastModified);
+			.SetValue(
+				entity,
+				lastModified);
 }
