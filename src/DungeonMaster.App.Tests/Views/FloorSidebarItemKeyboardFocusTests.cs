@@ -24,10 +24,15 @@ public sealed class FloorSidebarItemKeyboardFocusTests(MauiHostFixture host)
 			var toggle = item.FindByName<Button>("ExpandToggle");
 
 			Assert.NotNull(toggle);
-			Assert.True(VisualDepthBelow(item, toggle) >= 2);
+			Assert.True(VisualDepthBelow(
+				item,
+				toggle) >= 2);
+
 			Assert.False(item.ContainsKeyboardFocus);
 
-			toggle.SetValue(VisualElement.IsFocusedPropertyKey, true);
+			toggle.SetValue(
+				VisualElement.IsFocusedPropertyKey,
+				true);
 
 			Assert.True(item.ContainsKeyboardFocus);
 		});
@@ -54,7 +59,9 @@ public sealed class FloorSidebarItemKeyboardFocusTests(MauiHostFixture host)
 		var depth = 0;
 		var current = descendant;
 
-		while (!ReferenceEquals(current, ancestor))
+		while (!ReferenceEquals(
+			current,
+			ancestor))
 		{
 			current = current.GetVisualParent();
 

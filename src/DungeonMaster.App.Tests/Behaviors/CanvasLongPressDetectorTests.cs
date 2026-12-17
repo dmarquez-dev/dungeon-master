@@ -37,8 +37,13 @@ public sealed class CanvasLongPressDetectorTests
 
 		timer.Tick();
 
-		Assert.Equal(1, raised);
-		Assert.Equal(tickThreadId, handlerThreadId);
+		Assert.Equal(
+			1,
+			raised);
+
+		Assert.Equal(
+			tickThreadId,
+			handlerThreadId);
 	}
 
 	/// <summary>
@@ -57,7 +62,9 @@ public sealed class CanvasLongPressDetectorTests
 		detector.TouchEnded();
 		timer.Tick();
 
-		Assert.Equal(0, raised);
+		Assert.Equal(
+			0,
+			raised);
 	}
 
 	/// <summary>
@@ -87,7 +94,9 @@ public sealed class CanvasLongPressDetectorTests
 		timer.Start(TimeSpan.FromMilliseconds(450));
 		timer.Tick();
 
-		Assert.Equal(0, raised);
+		Assert.Equal(
+			0,
+			raised);
 	}
 
 	/// <summary>
@@ -110,7 +119,9 @@ public sealed class CanvasLongPressDetectorTests
 
 		timer.Tick();
 
-		Assert.Equal(0, raised);
+		Assert.Equal(
+			0,
+			raised);
 	}
 
 	/// <summary>
@@ -136,6 +147,8 @@ public sealed class CanvasLongPressDetectorTests
 	{
 		var exception = Assert.Throws<ArgumentNullException>(() => new CanvasLongPressDetector(null!));
 
-		Assert.Equal("timer", exception.ParamName);
+		Assert.Equal(
+			"timer",
+			exception.ParamName);
 	}
 }

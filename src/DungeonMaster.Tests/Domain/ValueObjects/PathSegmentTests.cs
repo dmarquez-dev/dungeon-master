@@ -16,15 +16,29 @@ public class PathSegmentTests
 		// Act
 		var segment = new PathSegment(
 			PathSegmentKind.CubicBezier,
-			new TilePoint(4, 4),
-			new TilePoint(6, 1),
-			new TilePoint(6, 3));
+			new TilePoint(
+				4,
+				4),
+			new TilePoint(
+				6,
+				1),
+			new TilePoint(
+				6,
+				3));
 
 		// Assert
 		segment.Kind.Should().Be(PathSegmentKind.CubicBezier);
-		segment.End.Should().Be(new TilePoint(4, 4));
-		segment.Ctrl1.Should().Be(new TilePoint(6, 1));
-		segment.Ctrl2.Should().Be(new TilePoint(6, 3));
+		segment.End.Should().Be(new TilePoint(
+			4,
+			4));
+
+		segment.Ctrl1.Should().Be(new TilePoint(
+			6,
+			1));
+
+		segment.Ctrl2.Should().Be(new TilePoint(
+			6,
+			3));
 	}
 
 	[Fact]
@@ -33,9 +47,13 @@ public class PathSegmentTests
 		// Act
 		var act = () => new PathSegment(
 			PathSegmentKind.CubicBezier,
-			new TilePoint(4, 4),
+			new TilePoint(
+				4,
+				4),
 			null,
-			new TilePoint(6, 3));
+			new TilePoint(
+				6,
+				3));
 
 		// Assert
 		act.Should().ThrowExactly<ArgumentException>()
@@ -48,8 +66,12 @@ public class PathSegmentTests
 		// Act
 		var act = () => new PathSegment(
 			PathSegmentKind.CubicBezier,
-			new TilePoint(4, 4),
-			new TilePoint(6, 1),
+			new TilePoint(
+				4,
+				4),
+			new TilePoint(
+				6,
+				1),
 			null);
 
 		// Assert
@@ -63,7 +85,9 @@ public class PathSegmentTests
 		// Act
 		var act = () => new PathSegment(
 			PathSegmentKind.CubicBezier,
-			new TilePoint(4, 4),
+			new TilePoint(
+				4,
+				4),
 			null,
 			null);
 
@@ -78,13 +102,18 @@ public class PathSegmentTests
 		// Act
 		var segment = new PathSegment(
 			PathSegmentKind.Line,
-			new TilePoint(2, 3),
+			new TilePoint(
+				2,
+				3),
 			null,
 			null);
 
 		// Assert
 		segment.Kind.Should().Be(PathSegmentKind.Line);
-		segment.End.Should().Be(new TilePoint(2, 3));
+		segment.End.Should().Be(new TilePoint(
+			2,
+			3));
+
 		segment.Ctrl1.Should().BeNull();
 		segment.Ctrl2.Should().BeNull();
 	}
@@ -95,8 +124,12 @@ public class PathSegmentTests
 		// Act
 		var act = () => new PathSegment(
 			PathSegmentKind.Line,
-			new TilePoint(2, 3),
-			new TilePoint(1, 1),
+			new TilePoint(
+				2,
+				3),
+			new TilePoint(
+				1,
+				1),
 			null);
 
 		// Assert
@@ -110,9 +143,13 @@ public class PathSegmentTests
 		// Act
 		var act = () => new PathSegment(
 			PathSegmentKind.Line,
-			new TilePoint(2, 3),
+			new TilePoint(
+				2,
+				3),
 			null,
-			new TilePoint(1, 1));
+			new TilePoint(
+				1,
+				1));
 
 		// Assert
 		act.Should().ThrowExactly<ArgumentException>()
@@ -123,10 +160,17 @@ public class PathSegmentTests
 	public void UndefinedKind_ThrowsArgumentOutOfRangeExceptionNamingKind()
 	{
 		// Arrange
-		var end = new TilePoint(2, 3);
+		var end = new TilePoint(
+			2,
+			3);
 
 		// Act
-		var act = () => new PathSegment((PathSegmentKind)2, end, null, null);
+		var act = () =>
+			new PathSegment(
+				(PathSegmentKind)2,
+				end,
+				null,
+				null);
 
 		// Assert
 		act.Should().ThrowExactly<ArgumentOutOfRangeException>()

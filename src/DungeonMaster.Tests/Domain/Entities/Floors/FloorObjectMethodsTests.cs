@@ -19,7 +19,9 @@ public class FloorObjectMethodsTests
 	{
 		// Arrange
 		var floor = CreateFloor();
-		var pos = new CanvasPoint(80f, 120f);
+		var pos = new CanvasPoint(
+			80f,
+			120f);
 
 		// Act
 		var addedObject = floor.AddObject(
@@ -45,7 +47,9 @@ public class FloorObjectMethodsTests
 		// Act
 		var addedObject = floor.AddObject(
 			ObjectKind.Barrel,
-			new CanvasPoint(10f, 10f),
+			new CanvasPoint(
+				10f,
+				10f),
 			ObjectRotation.None,
 			ObjectScale.Default);
 
@@ -61,7 +65,9 @@ public class FloorObjectMethodsTests
 		var floor = CreateFloor();
 		var addedObject = floor.AddObject(
 			ObjectKind.Barrel,
-			new CanvasPoint(40f, 40f),
+			new CanvasPoint(
+				40f,
+				40f),
 			ObjectRotation.None,
 			ObjectScale.Default);
 
@@ -93,10 +99,15 @@ public class FloorObjectMethodsTests
 		var floor = CreateFloor();
 		var addedObject = floor.AddObject(
 			ObjectKind.Chair,
-			new CanvasPoint(0f, 0f),
+			new CanvasPoint(
+				0f,
+				0f),
 			ObjectRotation.None,
 			ObjectScale.Default);
-		var newPos = new CanvasPoint(200f, 300f);
+
+		var newPos = new CanvasPoint(
+			200f,
+			300f);
 
 		// Act
 		var updated = floor.UpdateObject(
@@ -121,7 +132,9 @@ public class FloorObjectMethodsTests
 		// Act
 		var updated = floor.UpdateObject(
 			Guid.NewGuid(),
-			new CanvasPoint(1f, 1f),
+			new CanvasPoint(
+				1f,
+				1f),
 			ObjectRotation.None,
 			1.0f);
 
@@ -135,15 +148,23 @@ public class FloorObjectMethodsTests
 		// Arrange
 		var dungeon = new Dungeon("Test");
 		var floor = dungeon.AddFloor(null);
-		var area = dungeon.AddArea(floor.Id, "Chapel", null)!;
+		var area = dungeon.AddArea(
+			floor.Id,
+			"Chapel",
+			null)!;
+
 		var addedObject = floor.AddObject(
 			ObjectKind.Chair,
-			new CanvasPoint(50f, 50f),
+			new CanvasPoint(
+				50f,
+				50f),
 			ObjectRotation.None,
 			ObjectScale.Default);
 
 		// Act
-		dungeon.RemoveArea(floor.Id, area.Id);
+		dungeon.RemoveArea(
+			floor.Id,
+			area.Id);
 
 		// Assert
 		floor.Areas.Should().BeEmpty();

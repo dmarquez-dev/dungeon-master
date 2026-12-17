@@ -63,7 +63,9 @@ public class AddFloorCommandValidatorTests
 		// Arrange
 		var command = new AddFloorCommand(
 			Guid.NewGuid(),
-			new string('A', 101));
+			new string(
+				'A',
+				101));
 
 		// Act
 		var result = _validator.Validate(command);

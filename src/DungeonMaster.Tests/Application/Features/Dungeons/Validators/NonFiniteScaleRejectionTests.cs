@@ -107,7 +107,9 @@ public class NonFiniteScaleRejectionTests
 			Guid.NewGuid(),
 			Guid.NewGuid(),
 			ObjectKind.DoorWood,
-			new CanvasPoint(0f, 0f),
+			new CanvasPoint(
+				0f,
+				0f),
 			ObjectRotation.None,
 			scale);
 
@@ -116,7 +118,9 @@ public class NonFiniteScaleRejectionTests
 			Guid.NewGuid(),
 			Guid.NewGuid(),
 			Guid.NewGuid(),
-			new CanvasPoint(0f, 0f),
+			new CanvasPoint(
+				0f,
+				0f),
 			ObjectRotation.None,
 			newScale);
 }

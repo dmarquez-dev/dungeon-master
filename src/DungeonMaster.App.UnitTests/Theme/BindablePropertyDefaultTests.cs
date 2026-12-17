@@ -53,8 +53,14 @@ public class BindablePropertyDefaultTests
 	/// </summary>
 	private static readonly MirroredDefault[] NumericMirroredDefaults =
 	[
-		new(typeof(DmDivider), "IconFontSize", "DmIconSizeMedium"),
-		new(typeof(DmInlineEditor), "FontSize", "DmFontSizeBody"),
+		new(
+			typeof(DmDivider),
+			"IconFontSize",
+			"DmIconSizeMedium"),
+		new(
+			typeof(DmInlineEditor),
+			"FontSize",
+			"DmFontSizeBody"),
 	];
 
 	/// <summary>
@@ -63,7 +69,10 @@ public class BindablePropertyDefaultTests
 	/// </summary>
 	private static readonly MirroredDefault[] FamilyMirroredDefaults =
 	[
-		new(typeof(DmInlineEditor), "FontFamily", "DmFontBody"),
+		new(
+			typeof(DmInlineEditor),
+			"FontFamily",
+			"DmFontBody"),
 	];
 
 	/// <summary>
@@ -251,8 +260,8 @@ public class BindablePropertyDefaultTests
 	public void DefaultValueReportsTheRegisteredDefaultAndNotACoincidence()
 	{
 		BindablePropertyOf(
-				typeof(DmInlineEditor),
-				"Text")
+			typeof(DmInlineEditor),
+			"Text")
 			.DefaultValue
 			.Should()
 			.Be(
@@ -261,8 +270,8 @@ public class BindablePropertyDefaultTests
 				+ "not the same reading as no default at all");
 
 		BindablePropertyOf(
-				typeof(DmInlineEditor),
-				"TextColor")
+			typeof(DmInlineEditor),
+			"TextColor")
 			.DefaultValue
 			.Should()
 			.BeNull(

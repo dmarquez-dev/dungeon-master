@@ -19,13 +19,23 @@ public sealed class UpdateDungeonCommandValidatorTests
 
 	/// <inheritdoc/>
 	protected override UpdateDungeonCommand CreateCommandWithName(string? name) =>
-		new(Guid.NewGuid(), name!, null, null);
+		new(
+			Guid.NewGuid(),
+			name!,
+			null,
+			null);
 
 	[Fact]
 	public void Validate_WithDescriptionOf2001Characters_FailsWithSingleDescriptionError()
 	{
 		// Arrange
-		var command = new UpdateDungeonCommand(Guid.NewGuid(), "Valid Name", new string('A', 2001), null);
+		var command = new UpdateDungeonCommand(
+			Guid.NewGuid(),
+			"Valid Name",
+			new string(
+				'A',
+				2001),
+			null);
 
 		// Act
 		var result = Validator.Validate(command);
@@ -40,7 +50,13 @@ public sealed class UpdateDungeonCommandValidatorTests
 	public void Validate_WithDescriptionOfExactly2000Characters_Passes()
 	{
 		// Arrange
-		var command = new UpdateDungeonCommand(Guid.NewGuid(), "Valid Name", new string('A', 2000), null);
+		var command = new UpdateDungeonCommand(
+			Guid.NewGuid(),
+			"Valid Name",
+			new string(
+				'A',
+				2000),
+			null);
 
 		// Act
 		var result = Validator.Validate(command);
@@ -53,7 +69,11 @@ public sealed class UpdateDungeonCommandValidatorTests
 	public void Validate_WithNullDescription_Passes()
 	{
 		// Arrange
-		var command = new UpdateDungeonCommand(Guid.NewGuid(), "Valid Name", null, null);
+		var command = new UpdateDungeonCommand(
+			Guid.NewGuid(),
+			"Valid Name",
+			null,
+			null);
 
 		// Act
 		var result = Validator.Validate(command);
@@ -66,7 +86,13 @@ public sealed class UpdateDungeonCommandValidatorTests
 	public void Validate_WithNotesOf4001Characters_FailsWithSingleNotesError()
 	{
 		// Arrange
-		var command = new UpdateDungeonCommand(Guid.NewGuid(), "Valid Name", null, new string('A', 4001));
+		var command = new UpdateDungeonCommand(
+			Guid.NewGuid(),
+			"Valid Name",
+			null,
+			new string(
+				'A',
+				4001));
 
 		// Act
 		var result = Validator.Validate(command);
@@ -81,7 +107,13 @@ public sealed class UpdateDungeonCommandValidatorTests
 	public void Validate_WithNotesOfExactly4000Characters_Passes()
 	{
 		// Arrange
-		var command = new UpdateDungeonCommand(Guid.NewGuid(), "Valid Name", null, new string('A', 4000));
+		var command = new UpdateDungeonCommand(
+			Guid.NewGuid(),
+			"Valid Name",
+			null,
+			new string(
+				'A',
+				4000));
 
 		// Act
 		var result = Validator.Validate(command);
@@ -94,7 +126,11 @@ public sealed class UpdateDungeonCommandValidatorTests
 	public void Validate_WithNullNotes_Passes()
 	{
 		// Arrange
-		var command = new UpdateDungeonCommand(Guid.NewGuid(), "Valid Name", null, null);
+		var command = new UpdateDungeonCommand(
+			Guid.NewGuid(),
+			"Valid Name",
+			null,
+			null);
 
 		// Act
 		var result = Validator.Validate(command);

@@ -75,7 +75,9 @@ public class AsyncVoidUnitsAreGuardedTests
 		var lines = AsyncDisciplineScanner.ToLines(MethodAwaitingWithNoTry);
 
 		// Act
-		var violations = AsyncDisciplineScanner.ScanG1(lines, "fixture");
+		var violations = AsyncDisciplineScanner.ScanG1(
+			lines,
+			"fixture");
 
 		// Assert
 		violations
@@ -97,7 +99,9 @@ public class AsyncVoidUnitsAreGuardedTests
 		var lines = AsyncDisciplineScanner.ToLines(MethodOpeningTryBeforeItsAwait);
 
 		// Act
-		var violations = AsyncDisciplineScanner.ScanG1(lines, "fixture");
+		var violations = AsyncDisciplineScanner.ScanG1(
+			lines,
+			"fixture");
 
 		// Assert
 		violations
@@ -115,7 +119,9 @@ public class AsyncVoidUnitsAreGuardedTests
 		var lines = AsyncDisciplineScanner.ToLines(LambdaAwaitingWithNoTry);
 
 		// Act
-		var violations = AsyncDisciplineScanner.ScanG1(lines, "fixture");
+		var violations = AsyncDisciplineScanner.ScanG1(
+			lines,
+			"fixture");
 
 		// Assert
 		violations
@@ -137,7 +143,9 @@ public class AsyncVoidUnitsAreGuardedTests
 		var lines = AsyncDisciplineScanner.ToLines(MethodWhoseOnlyAwaitIsCommentedOut);
 
 		// Act
-		var violations = AsyncDisciplineScanner.ScanG1(lines, "fixture");
+		var violations = AsyncDisciplineScanner.ScanG1(
+			lines,
+			"fixture");
 
 		// Assert
 		violations
@@ -165,6 +173,8 @@ public class AsyncVoidUnitsAreGuardedTests
 			.Should()
 			.BeEmpty(
 				"G1 requires a try above the first await in every async void unit, but these units do not state one: {0}",
-				string.Join(" | ", violations.Select(violation => violation.Describe())));
+				string.Join(
+					" | ",
+					violations.Select(violation => violation.Describe())));
 	}
 }

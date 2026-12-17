@@ -93,7 +93,9 @@ public class UpdateFloorCommandValidatorTests
 		var command = new UpdateFloorCommand(
 			Guid.NewGuid(),
 			Guid.NewGuid(),
-			new string('A', 101),
+			new string(
+				'A',
+				101),
 			null,
 			null);
 
@@ -114,7 +116,9 @@ public class UpdateFloorCommandValidatorTests
 			Guid.NewGuid(),
 			Guid.NewGuid(),
 			"Cellar",
-			new string('A', 2001),
+			new string(
+				'A',
+				2001),
 			null);
 
 		// Act
@@ -134,7 +138,9 @@ public class UpdateFloorCommandValidatorTests
 			Guid.NewGuid(),
 			Guid.NewGuid(),
 			"Cellar",
-			new string('A', 2000),
+			new string(
+				'A',
+				2000),
 			null);
 
 		// Act
@@ -171,7 +177,9 @@ public class UpdateFloorCommandValidatorTests
 			Guid.NewGuid(),
 			"Cellar",
 			null,
-			new string('A', 2001));
+			new string(
+				'A',
+				2001));
 
 		// Act
 		var result = _validator.Validate(command);
@@ -191,7 +199,9 @@ public class UpdateFloorCommandValidatorTests
 			Guid.NewGuid(),
 			"Cellar",
 			null,
-			new string('A', 2000));
+			new string(
+				'A',
+				2000));
 
 		// Act
 		var result = _validator.Validate(command);

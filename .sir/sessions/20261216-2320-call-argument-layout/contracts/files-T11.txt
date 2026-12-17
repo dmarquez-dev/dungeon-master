@@ -1,0 +1,3 @@
+src/DungeonMaster.Tests/AppCore/Map/MapHitTesterTests.cs
+src/DungeonMaster.Tests/AppCore/Presentation/DungeonDetailPresentationMapperTests.cs
+src/DungeonMaster.Tests/AppCore/Presentation/PresentationItemTests.cs

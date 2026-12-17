@@ -23,7 +23,14 @@ namespace DungeonMaster.App.UnitTests.ViewModels;
 /// </remarks>
 public class FloorScopedRefreshTests
 {
-	private static readonly DateTime FixedTimestamp = new(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+	private static readonly DateTime FixedTimestamp = new(
+		2026,
+		1,
+		1,
+		0,
+		0,
+		0,
+		DateTimeKind.Utc);
 
 	// -- Child view models against a substituted context --------------------------------------
 
@@ -45,7 +52,11 @@ public class FloorScopedRefreshTests
 		var context = LoadedContext();
 
 		// Act
-		await ExecuteFloorScopedAsync(command, dispatcher, context, floorId);
+		await ExecuteFloorScopedAsync(
+			command,
+			dispatcher,
+			context,
+			floorId);
 
 		// Assert
 		await context.Received(1).RefreshFloorAsync(floorId);
@@ -65,7 +76,11 @@ public class FloorScopedRefreshTests
 		var context = LoadedContext();
 
 		// Act
-		await ExecuteFullReloadAsync(command, dispatcher, context, Guid.NewGuid());
+		await ExecuteFullReloadAsync(
+			command,
+			dispatcher,
+			context,
+			Guid.NewGuid());
 
 		// Assert
 		await context.Received(1).ReloadAsync();
@@ -89,7 +104,11 @@ public class FloorScopedRefreshTests
 		var context = LoadedContext();
 
 		// Act
-		await ExecuteFloorScopedAsync(command, dispatcher, context, Guid.NewGuid());
+		await ExecuteFloorScopedAsync(
+			command,
+			dispatcher,
+			context,
+			Guid.NewGuid());
 
 		// Assert
 		context.Received(1).ReportFailure(Arg.Any<Result>());
@@ -166,11 +185,16 @@ public class FloorScopedRefreshTests
 		await scenario.UpdateMiddleFloorAsync();
 
 		// Assert
-		scenario.WholeDetailQueryCount().Should().Be(1, "the only whole-detail query is the load's");
+		scenario.WholeDetailQueryCount().Should().Be(
+			1,
+			"the only whole-detail query is the load's");
+
 		await scenario.Dispatcher
 			.Received(1)
 			.QueryAsync(
-				new GetFloorDetailQuery(scenario.DungeonId, scenario.Floors[1].Id),
+				new GetFloorDetailQuery(
+					scenario.DungeonId,
+					scenario.Floors[1].Id),
 				Arg.Any<CancellationToken>());
 	}
 
@@ -203,7 +227,10 @@ public class FloorScopedRefreshTests
 		await scenario.UpdateMiddleFloorAsync();
 
 		// Assert
-		scenario.WholeDetailQueryCount().Should().Be(2, "the load's query and the fallback reload's");
+		scenario.WholeDetailQueryCount().Should().Be(
+			2,
+			"the load's query and the fallback reload's");
+
 		raised.Should().NotContain(change => change.Action == NotifyCollectionChangedAction.Replace);
 	}
 
@@ -218,10 +245,17 @@ public class FloorScopedRefreshTests
 
 		// Act
 		await scenario.ViewModel.FloorList.UpdateFloorCommand.ExecuteAsync(
-			new UpdateFloorArgs(unknownFloorId, "Renamed", null, null));
+			new UpdateFloorArgs(
+				unknownFloorId,
+				"Renamed",
+				null,
+				null));
 
 		// Assert
-		scenario.WholeDetailQueryCount().Should().Be(2, "the load's query and the fallback reload's");
+		scenario.WholeDetailQueryCount().Should().Be(
+			2,
+			"the load's query and the fallback reload's");
+
 		raised.Should().NotContain(change => change.Action == NotifyCollectionChangedAction.Replace);
 	}
 
@@ -240,7 +274,10 @@ public class FloorScopedRefreshTests
 		await scenario.UpdateMiddleFloorAsync();
 
 		// Assert
-		scenario.WholeDetailQueryCount().Should().Be(2, "the load's query and the fallback reload's");
+		scenario.WholeDetailQueryCount().Should().Be(
+			2,
+			"the load's query and the fallback reload's");
+
 		raised.Should().NotContain(change => change.Action == NotifyCollectionChangedAction.Replace);
 	}
 
@@ -251,16 +288,24 @@ public class FloorScopedRefreshTests
 		var dispatcher = Substitute.For<AppDispatcher>();
 
 		dispatcher
-			.SendAsync(Arg.Any<ICommand>(), Arg.Any<CancellationToken>())
+			.SendAsync(
+				Arg.Any<ICommand>(),
+				Arg.Any<CancellationToken>())
 			.Returns(Task.FromResult(succeed
 				? Result.Success()
-				: Result.Failure("Rejected by the test.", ErrorCategory.Validation)));
+				: Result.Failure(
+					"Rejected by the test.",
+					ErrorCategory.Validation)));
 
 		dispatcher
-			.SendAsync(Arg.Any<ICommand<Guid>>(), Arg.Any<CancellationToken>())
+			.SendAsync(
+				Arg.Any<ICommand<Guid>>(),
+				Arg.Any<CancellationToken>())
 			.Returns(Task.FromResult(succeed
 				? Result<Guid>.Success(Guid.NewGuid())
-				: Result<Guid>.Failure("Rejected by the test.", ErrorCategory.Validation)));
+				: Result<Guid>.Failure(
+					"Rejected by the test.",
+					ErrorCategory.Validation)));
 
 		return dispatcher;
 	}
@@ -279,31 +324,70 @@ public class FloorScopedRefreshTests
 		IDungeonEditingContext context,
 		Guid floorId)
 	{
-		var canvas = new MapCanvasViewModel(dispatcher, context);
-		var floorList = new FloorListViewModel(dispatcher, context);
-		var position = new CanvasPoint(1f, 2f);
+		var canvas = new MapCanvasViewModel(
+			dispatcher,
+			context);
+
+		var floorList = new FloorListViewModel(
+			dispatcher,
+			context);
+
+		var position = new CanvasPoint(
+			1f,
+			2f);
 
 		return command switch
 		{
 			nameof(MapCanvasViewModel.AddAreaCommand) =>
 				canvas.AddAreaCommand.ExecuteAsync(floorId),
 			nameof(MapCanvasViewModel.RemoveAreaCommand) =>
-				canvas.RemoveAreaCommand.ExecuteAsync(new RemoveAreaArgs(floorId, Guid.NewGuid())),
+				canvas.RemoveAreaCommand.ExecuteAsync(new RemoveAreaArgs(
+					floorId,
+					Guid.NewGuid())),
 			nameof(MapCanvasViewModel.UpdateAreaCommand) =>
-				canvas.UpdateAreaCommand.ExecuteAsync(new UpdateAreaArgs(floorId, Guid.NewGuid(), "Area", null, null)),
+				canvas.UpdateAreaCommand.ExecuteAsync(new UpdateAreaArgs(
+					floorId,
+					Guid.NewGuid(),
+					"Area",
+					null,
+					null)),
 			nameof(MapCanvasViewModel.AddAreaWithOutlineCommand) =>
-				canvas.AddAreaWithOutlineCommand.ExecuteAsync(new AddAreaWithOutlineArgs(floorId, [])),
+				canvas.AddAreaWithOutlineCommand.ExecuteAsync(new AddAreaWithOutlineArgs(
+					floorId,
+					[])),
 			nameof(MapCanvasViewModel.MoveAreaOutlineCommand) =>
-				canvas.MoveAreaOutlineCommand.ExecuteAsync(new MoveAreaOutlineArgs(floorId, Guid.NewGuid(), [])),
+				canvas.MoveAreaOutlineCommand.ExecuteAsync(new MoveAreaOutlineArgs(
+					floorId,
+					Guid.NewGuid(),
+					[])),
 			nameof(MapCanvasViewModel.AddPlacedObjectCommand) =>
-				canvas.AddPlacedObjectCommand.ExecuteAsync(new PlaceObjectArgs(floorId, ObjectKind.Chest, position, ObjectRotation.None, 1f)),
+				canvas.AddPlacedObjectCommand.ExecuteAsync(new PlaceObjectArgs(
+					floorId,
+					ObjectKind.Chest,
+					position,
+					ObjectRotation.None,
+					1f)),
 			nameof(MapCanvasViewModel.RemovePlacedObjectCommand) =>
-				canvas.RemovePlacedObjectCommand.ExecuteAsync(new RemovePlacedObjectArgs(floorId, Guid.NewGuid())),
+				canvas.RemovePlacedObjectCommand.ExecuteAsync(new RemovePlacedObjectArgs(
+					floorId,
+					Guid.NewGuid())),
 			nameof(MapCanvasViewModel.UpdatePlacedObjectCommand) =>
-				canvas.UpdatePlacedObjectCommand.ExecuteAsync(new UpdatePlacedObjectArgs(floorId, Guid.NewGuid(), position, ObjectRotation.None)),
+				canvas.UpdatePlacedObjectCommand.ExecuteAsync(new UpdatePlacedObjectArgs(
+					floorId,
+					Guid.NewGuid(),
+					position,
+					ObjectRotation.None)),
 			nameof(FloorListViewModel.UpdateFloorCommand) =>
-				floorList.UpdateFloorCommand.ExecuteAsync(new UpdateFloorArgs(floorId, "Floor", null, null)),
-			_ => throw new ArgumentOutOfRangeException(nameof(command), command, "Not a floor-scoped command."),
+				floorList.UpdateFloorCommand.ExecuteAsync(new UpdateFloorArgs(
+					floorId,
+					"Floor",
+					null,
+					null)),
+			_ =>
+				throw new ArgumentOutOfRangeException(
+					nameof(command),
+					command,
+					"Not a floor-scoped command."),
 		};
 	}
 
@@ -313,8 +397,13 @@ public class FloorScopedRefreshTests
 		IDungeonEditingContext context,
 		Guid floorId)
 	{
-		var floorList = new FloorListViewModel(dispatcher, context);
-		var header = new DungeonHeaderViewModel(dispatcher, context);
+		var floorList = new FloorListViewModel(
+			dispatcher,
+			context);
+
+		var header = new DungeonHeaderViewModel(
+			dispatcher,
+			context);
 
 		return command switch
 		{
@@ -323,10 +412,16 @@ public class FloorScopedRefreshTests
 			nameof(FloorListViewModel.RemoveFloorCommand) =>
 				floorList.RemoveFloorCommand.ExecuteAsync(floorId),
 			nameof(FloorListViewModel.ReorderFloorCommand) =>
-				floorList.ReorderFloorCommand.ExecuteAsync(new ReorderFloorArgs(floorId, 2)),
+				floorList.ReorderFloorCommand.ExecuteAsync(new ReorderFloorArgs(
+					floorId,
+					2)),
 			nameof(DungeonHeaderViewModel.SaveCommand) =>
 				header.SaveCommand.ExecuteAsync(null),
-			_ => throw new ArgumentOutOfRangeException(nameof(command), command, "Not a full-reload command."),
+			_ =>
+				throw new ArgumentOutOfRangeException(
+					nameof(command),
+					command,
+					"Not a full-reload command."),
 		};
 	}
 
@@ -346,9 +441,30 @@ public class FloorScopedRefreshTests
 		{
 			Floors =
 			[
-				new FloorDto(Guid.NewGuid(), 1, "First", null, null, [], []),
-				new FloorDto(Guid.NewGuid(), 2, "Second", null, null, [], []),
-				new FloorDto(Guid.NewGuid(), 3, "Third", null, null, [], []),
+				new FloorDto(
+					Guid.NewGuid(),
+					1,
+					"First",
+					null,
+					null,
+					[],
+					[]),
+				new FloorDto(
+					Guid.NewGuid(),
+					2,
+					"Second",
+					null,
+					null,
+					[],
+					[]),
+				new FloorDto(
+					Guid.NewGuid(),
+					3,
+					"Third",
+					null,
+					null,
+					[],
+					[]),
 			];
 
 			RefreshedFloor = Floors[1] with { Name = "Renamed" };
@@ -356,7 +472,9 @@ public class FloorScopedRefreshTests
 			Dispatcher = DispatcherReturning(succeed: true);
 
 			Dispatcher
-				.QueryAsync(Arg.Any<IQuery<DungeonDetailDto?>>(), Arg.Any<CancellationToken>())
+				.QueryAsync(
+					Arg.Any<IQuery<DungeonDetailDto?>>(),
+					Arg.Any<CancellationToken>())
 				.Returns(_ => Task.FromResult<DungeonDetailDto?>(new DungeonDetailDto(
 					DungeonId,
 					"Dungeon",
@@ -393,12 +511,18 @@ public class FloorScopedRefreshTests
 
 		public void FloorReadReturns(FloorDto? floor) =>
 			Dispatcher
-				.QueryAsync(Arg.Any<IQuery<FloorDto?>>(), Arg.Any<CancellationToken>())
+				.QueryAsync(
+					Arg.Any<IQuery<FloorDto?>>(),
+					Arg.Any<CancellationToken>())
 				.Returns(Task.FromResult(floor));
 
 		public Task UpdateMiddleFloorAsync() =>
 			ViewModel.FloorList.UpdateFloorCommand.ExecuteAsync(
-				new UpdateFloorArgs(Floors[1].Id, RefreshedFloor.Name, null, null));
+				new UpdateFloorArgs(
+					Floors[1].Id,
+					RefreshedFloor.Name,
+					null,
+					null));
 
 		public int WholeDetailQueryCount() =>
 			Dispatcher

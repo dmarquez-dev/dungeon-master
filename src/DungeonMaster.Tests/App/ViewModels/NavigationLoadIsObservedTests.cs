@@ -43,7 +43,9 @@ public class NavigationLoadIsObservedTests
 			.Where(line =>
 				line
 					.TrimStart()
-					.StartsWith("_ =", StringComparison.Ordinal))
+					.StartsWith(
+						"_ =",
+						StringComparison.Ordinal))
 			.ToList();
 
 		// Assert
@@ -51,7 +53,9 @@ public class NavigationLoadIsObservedTests
 			.Should()
 			.BeEmpty(
 				"ApplyQueryAttributes must hold the load it starts in a field the page can await, but it discards it at: {0}",
-				string.Join(" | ", discards.Select(line => line.Trim())));
+				string.Join(
+					" | ",
+					discards.Select(line => line.Trim())));
 	}
 
 	/// <summary>
@@ -66,7 +70,9 @@ public class NavigationLoadIsObservedTests
 
 		// Act
 		var assignsLoadTask = body.Any(line =>
-			line.Contains("LoadTask = LoadDungeonCommand.ExecuteAsync(", StringComparison.Ordinal));
+			line.Contains(
+				"LoadTask = LoadDungeonCommand.ExecuteAsync(",
+				StringComparison.Ordinal));
 
 		// Assert
 		source
@@ -94,31 +100,41 @@ public class NavigationLoadIsObservedTests
 		var guardIndex = body
 			.ToList()
 			.FindIndex(line =>
-				line.Contains("Guid.TryParse", StringComparison.Ordinal));
+				line.Contains(
+					"Guid.TryParse",
+					StringComparison.Ordinal));
 
 		var failureBranch = body
 			.Skip(guardIndex + 1)
 			.TakeWhile(line =>
-				!line.Contains("LoadDungeonCommand.ExecuteAsync(", StringComparison.Ordinal))
+				!line.Contains(
+					"LoadDungeonCommand.ExecuteAsync(",
+					StringComparison.Ordinal))
 			.ToList();
 
 		// Assert
 		guardIndex
 			.Should()
-			.BeGreaterThanOrEqualTo(0, "ApplyQueryAttributes must still parse the id it is handed");
+			.BeGreaterThanOrEqualTo(
+				0,
+				"ApplyQueryAttributes must still parse the id it is handed");
 
 		failureBranch
 			.Should()
 			.Contain(
 				line =>
-					line.Contains("ErrorMessage = ResultMessage.ForFailure(", StringComparison.Ordinal),
+					line.Contains(
+						"ErrorMessage = ResultMessage.ForFailure(",
+						StringComparison.Ordinal),
 				"the missing-or-unparsable id branch must report the failure on the ErrorMessage channel Session 2 established");
 
 		failureBranch
 			.Should()
 			.Contain(
 				line =>
-					line.Contains("_dungeonId = Guid.Empty;", StringComparison.Ordinal),
+					line.Contains(
+						"_dungeonId = Guid.Empty;",
+						StringComparison.Ordinal),
 				"the branch must state the empty identifier explicitly rather than leaving it implicit");
 	}
 
@@ -143,7 +159,9 @@ public class NavigationLoadIsObservedTests
 
 			for (var index = 0; index < lines.Length; index++)
 			{
-				if (!lines[index].Contains(DispatchToken, StringComparison.Ordinal))
+				if (!lines[index].Contains(
+					DispatchToken,
+					StringComparison.Ordinal))
 				{
 					continue;
 				}
@@ -172,7 +190,9 @@ public class NavigationLoadIsObservedTests
 				"a command dispatched while the loaded dungeon identifier is Guid.Empty targets a dungeon that does not exist, but {0} of {1} dispatches reach the dispatcher with no NoDungeonIsLoaded guard ahead of them in their own member, at {2}",
 				unguarded.Count,
 				dispatchTotal,
-				string.Join(", ", unguarded));
+				string.Join(
+					", ",
+					unguarded));
 	}
 
 	private static IReadOnlyList<(string Name, string Path)> DetailViewModelSources() =>
@@ -200,8 +220,12 @@ public class NavigationLoadIsObservedTests
 				return false;
 			}
 
-			if (line.TrimStart().StartsWith("if (", StringComparison.Ordinal)
-				&& line.Contains(GuardToken, StringComparison.Ordinal))
+			if (line.TrimStart().StartsWith(
+				"if (",
+				StringComparison.Ordinal)
+				&& line.Contains(
+					GuardToken,
+					StringComparison.Ordinal))
 			{
 				return true;
 			}
@@ -228,7 +252,9 @@ public class NavigationLoadIsObservedTests
 		var start = lines
 			.ToList()
 			.FindIndex(line =>
-				line.Contains(MethodSignature, StringComparison.Ordinal));
+				line.Contains(
+					MethodSignature,
+					StringComparison.Ordinal));
 
 		if (start < 0)
 		{

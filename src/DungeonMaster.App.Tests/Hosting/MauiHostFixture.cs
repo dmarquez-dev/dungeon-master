@@ -50,7 +50,9 @@ public sealed class MauiHostFixture : IDisposable
 	private static int _constructed;
 
 	private readonly ConcurrentQueue<Exception> _handledExceptions = new();
-	private readonly SemaphoreSlim _dispatchGate = new(1, 1);
+	private readonly SemaphoreSlim _dispatchGate = new(
+		1,
+		1);
 	private readonly Microsoft.Maui.Controls.Application? _application;
 	private readonly Exception? _startupFailure;
 	private readonly string _databaseDirectory;
@@ -65,7 +67,9 @@ public sealed class MauiHostFixture : IDisposable
 	/// </exception>
 	public MauiHostFixture()
 	{
-		if (Interlocked.Exchange(ref _constructed, 1) is not 0)
+		if (Interlocked.Exchange(
+			ref _constructed,
+			1) is not 0)
 		{
 			throw new InvalidOperationException(
 				"A MauiHostFixture already exists in this process. Microsoft.UI.Xaml.Application.Start "
@@ -80,7 +84,9 @@ public sealed class MauiHostFixture : IDisposable
 			"DungeonMaster.App.Tests",
 			Guid.NewGuid().ToString("N"));
 
-		MauiProgram.DatabasePathOverride = Path.Combine(_databaseDirectory, "dungeon-master.db");
+		MauiProgram.DatabasePathOverride = Path.Combine(
+			_databaseDirectory,
+			"dungeon-master.db");
 
 		var uiThread = new Thread(RunHost)
 		{
@@ -236,7 +242,9 @@ public sealed class MauiHostFixture : IDisposable
 		{
 			if (Directory.Exists(_databaseDirectory))
 			{
-				Directory.Delete(_databaseDirectory, recursive: true);
+				Directory.Delete(
+					_databaseDirectory,
+					recursive: true);
 			}
 		}
 		catch (Exception)
@@ -265,7 +273,9 @@ public sealed class MauiHostFixture : IDisposable
 
 	private Microsoft.Maui.Controls.Application EnsureUp()
 	{
-		ObjectDisposedException.ThrowIf(_disposed, this);
+		ObjectDisposedException.ThrowIf(
+			_disposed,
+			this);
 
 		return _application
 			?? throw new InvalidOperationException(

@@ -60,15 +60,22 @@ public sealed class HandledExceptionsRecorderTests(MauiHostFixture host)
 				() => host.HandledExceptions.Count > before,
 				RecordedTimeout);
 
-			Assert.True(recorded, $"No exception was recorded within {RecordedTimeout}.");
+			Assert.True(
+				recorded,
+				$"No exception was recorded within {RecordedTimeout}.");
 
 			var handled = host.HandledExceptions;
 
-			Assert.Equal(before + 1, handled.Count);
+			Assert.Equal(
+				before + 1,
+				handled.Count);
 
 			var exception = Assert.IsType<System.InvalidOperationException>(handled[before]);
 
-			Assert.Contains(marker, exception.Message, StringComparison.Ordinal);
+			Assert.Contains(
+				marker,
+				exception.Message,
+				StringComparison.Ordinal);
 
 			Assert.True(host.Invoke(() => new ContentPage() is not null));
 		}

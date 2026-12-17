@@ -109,9 +109,9 @@ public class ConfirmButtonStateParityTests
 			"PointerOver");
 
 		StateOpacity(
-				SemanticDictionary,
-				ConfirmStyleKey,
-				"PointerOver")
+			SemanticDictionary,
+			ConfirmStyleKey,
+			"PointerOver")
 			.Should()
 			.Be(
 				baseOpacity,
@@ -132,9 +132,9 @@ public class ConfirmButtonStateParityTests
 			"Pressed");
 
 		StateOpacity(
-				SemanticDictionary,
-				ConfirmStyleKey,
-				"Pressed")
+			SemanticDictionary,
+			ConfirmStyleKey,
+			"Pressed")
 			.Should()
 			.Be(
 				baseOpacity,

@@ -101,7 +101,11 @@ internal sealed record DisplayScale
 		long value;
 		bool parsed;
 		if (nativeWindowHandle is not null
-			&& (nativeWindowHandle.StartsWith("0x", StringComparison.Ordinal) || nativeWindowHandle.StartsWith("0X", StringComparison.Ordinal)))
+			&& (nativeWindowHandle.StartsWith(
+				"0x",
+				StringComparison.Ordinal) || nativeWindowHandle.StartsWith(
+					"0X",
+					StringComparison.Ordinal)))
 		{
 			parsed = long.TryParse(
 				nativeWindowHandle.AsSpan(2),

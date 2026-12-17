@@ -98,8 +98,10 @@ public class AppFixtureTests
 
 		card.GetValue(DmCard.TitleProperty)
 			.Should()
-			.Be("Spike", "the bindable property has to round-trip through the MAUI property store, " +
-				"not merely through a CLR field");
+			.Be(
+				"Spike",
+				"the bindable property has to round-trip through the MAUI property store, " +
+					"not merely through a CLR field");
 	}
 
 	/// <summary>

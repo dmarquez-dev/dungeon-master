@@ -157,9 +157,9 @@ public class ThemeHygieneTests
 	public void NoBareFontSizesOutsideTheThemeDictionaries()
 	{
 		XamlPropertyOffenders(
-				ScannedXamlDocuments(),
-				FontSizeProperty,
-				IsBareFontSize)
+			ScannedXamlDocuments(),
+			FontSizeProperty,
+			IsBareFontSize)
 			.Concat(CSharpOffenders(CSharpBareFontSizePattern))
 			.Should()
 			.BeEmpty();
@@ -173,9 +173,9 @@ public class ThemeHygieneTests
 	public void NoBareFontFamiliesOutsideTheThemeDictionaries()
 	{
 		XamlPropertyOffenders(
-				ScannedXamlDocuments(),
-				FontFamilyProperty,
-				IsBareFontFamily)
+			ScannedXamlDocuments(),
+			FontFamilyProperty,
+			IsBareFontFamily)
 			.Concat(CSharpOffenders(CSharpBareFontFamilyPattern))
 			.Should()
 			.BeEmpty();
@@ -196,15 +196,15 @@ public class ThemeHygieneTests
 
 		// Act
 		var fontSizes = XamlPropertyOffenders(
-				[document],
-				FontSizeProperty,
-				IsBareFontSize)
+			[document],
+			FontSizeProperty,
+			IsBareFontSize)
 			.ToList();
 
 		var fontFamilies = XamlPropertyOffenders(
-				[document],
-				FontFamilyProperty,
-				IsBareFontFamily)
+			[document],
+			FontFamilyProperty,
+			IsBareFontFamily)
 			.ToList();
 
 		// Assert
@@ -228,9 +228,9 @@ public class ThemeHygieneTests
 
 		// Act
 		var offenders = XamlPropertyOffenders(
-				[document],
-				FontSizeProperty,
-				IsBareFontSize)
+			[document],
+			FontSizeProperty,
+			IsBareFontSize)
 			.ToList();
 
 		// Assert
@@ -252,15 +252,15 @@ public class ThemeHygieneTests
 
 		// Act
 		var fontSizes = XamlPropertyOffenders(
-				[document],
-				FontSizeProperty,
-				IsBareFontSize)
+			[document],
+			FontSizeProperty,
+			IsBareFontSize)
 			.ToList();
 
 		var fontFamilies = XamlPropertyOffenders(
-				[document],
-				FontFamilyProperty,
-				IsBareFontFamily)
+			[document],
+			FontFamilyProperty,
+			IsBareFontFamily)
 			.ToList();
 
 		// Assert
@@ -285,15 +285,15 @@ public class ThemeHygieneTests
 
 		// Act
 		var fontSizes = XamlPropertyOffenders(
-				[document],
-				FontSizeProperty,
-				IsBareFontSize)
+			[document],
+			FontSizeProperty,
+			IsBareFontSize)
 			.ToList();
 
 		var fontFamilies = XamlPropertyOffenders(
-				[document],
-				FontFamilyProperty,
-				IsBareFontFamily)
+			[document],
+			FontFamilyProperty,
+			IsBareFontFamily)
 			.ToList();
 
 		// Assert
@@ -437,14 +437,14 @@ public class ThemeHygieneTests
 				.Descendants()
 				.Any(element =>
 					PropertyOffences(
-							element,
-							FontSizeProperty,
-							IsBareFontSize)
+						element,
+						FontSizeProperty,
+						IsBareFontSize)
 						.Any()
 					|| PropertyOffences(
-							element,
-							FontFamilyProperty,
-							IsBareFontFamily)
+						element,
+						FontFamilyProperty,
+						IsBareFontFamily)
 						.Any());
 	}
 
@@ -578,8 +578,8 @@ public class ThemeHygieneTests
 		foreach (var attribute in element.Attributes())
 		{
 			if (IsProperty(
-					attribute.Name.LocalName,
-					property)
+				attribute.Name.LocalName,
+				property)
 				&& isBare(attribute.Value))
 			{
 				yield return (

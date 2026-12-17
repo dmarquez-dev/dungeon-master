@@ -1,0 +1,6 @@
+src/DungeonMaster.App.Tests/Graphics/FakeAssetSource.cs
+src/DungeonMaster.App.Tests/Graphics/FloorMapDrawableAllocationTests.cs
+src/DungeonMaster.App.Tests/Graphics/FloorMapDrawableAreaAlphaTests.cs
+src/DungeonMaster.App.Tests/Graphics/FloorMapDrawableDisposalTests.cs
+src/DungeonMaster.App.Tests/Graphics/FloorMapDrawableExecutionTests.cs
+src/DungeonMaster.App.Tests/Graphics/FloorMapDrawableGeometryTests.cs

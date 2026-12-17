@@ -75,7 +75,9 @@ public sealed class DateTimeNowIsAbsentTests
 		// Assert
 		findings
 			.Should()
-			.Equal(new Finding(nameof(MustFailFixture), MustFailFixtureLine));
+			.Equal(new Finding(
+				nameof(MustFailFixture),
+				MustFailFixtureLine));
 	}
 
 	/// <summary>
@@ -187,18 +189,18 @@ public sealed class DateTimeNowIsAbsentTests
 		IEnumerable<string> lines,
 		string origin,
 		string token) =>
-		lines
-			.Select((line, index) =>
-				(Line: line, LineNumber: index + 1))
-			.Where(numbered =>
-				numbered.Line.Contains(
-					token,
-					StringComparison.Ordinal))
-			.Select(numbered =>
-				new Finding(
-					origin,
-					numbered.LineNumber))
-			.ToList();
+			lines
+				.Select((line, index) =>
+					(Line: line, LineNumber: index + 1))
+				.Where(numbered =>
+					numbered.Line.Contains(
+						token,
+						StringComparison.Ordinal))
+				.Select(numbered =>
+					new Finding(
+						origin,
+						numbered.LineNumber))
+				.ToList();
 
 	/// <summary>
 	///		Scans every file for the token, each file's path serving as its findings' origin.
@@ -215,13 +217,13 @@ public sealed class DateTimeNowIsAbsentTests
 	private static IReadOnlyList<Finding> ScanFiles(
 		IEnumerable<string> paths,
 		string token) =>
-		paths
-			.SelectMany(path =>
-				FindLinesContaining(
-					File.ReadLines(path),
-					path,
-					token))
-			.ToList();
+			paths
+				.SelectMany(path =>
+					FindLinesContaining(
+						File.ReadLines(path),
+						path,
+						token))
+				.ToList();
 
 	/// <summary>
 	///		Returns every file under the root whose extension is <see cref="SourceExtension"/>, excluding any path with an <c>obj</c> or <c>bin</c> directory segment.

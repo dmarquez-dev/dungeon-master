@@ -20,9 +20,13 @@ public class ZoomLevelGuardTests
 	[Fact]
 	public void Next_WithNaN_ReturnsTheCurrentLevel()
 	{
-		var next = ZoomLevelGuard.Next(CurrentLevel, float.NaN);
+		var next = ZoomLevelGuard.Next(
+			CurrentLevel,
+			float.NaN);
 
-		Assert.Equal(CurrentLevel, next);
+		Assert.Equal(
+			CurrentLevel,
+			next);
 	}
 
 	/// <summary>
@@ -32,9 +36,13 @@ public class ZoomLevelGuardTests
 	[Fact]
 	public void Next_WithPositiveInfinity_ReturnsTheCurrentLevel()
 	{
-		var next = ZoomLevelGuard.Next(CurrentLevel, float.PositiveInfinity);
+		var next = ZoomLevelGuard.Next(
+			CurrentLevel,
+			float.PositiveInfinity);
 
-		Assert.Equal(CurrentLevel, next);
+		Assert.Equal(
+			CurrentLevel,
+			next);
 	}
 
 	/// <summary>
@@ -44,9 +52,13 @@ public class ZoomLevelGuardTests
 	[Fact]
 	public void Next_WithNegativeInfinity_ReturnsTheCurrentLevel()
 	{
-		var next = ZoomLevelGuard.Next(CurrentLevel, float.NegativeInfinity);
+		var next = ZoomLevelGuard.Next(
+			CurrentLevel,
+			float.NegativeInfinity);
 
-		Assert.Equal(CurrentLevel, next);
+		Assert.Equal(
+			CurrentLevel,
+			next);
 	}
 
 	/// <summary>
@@ -55,9 +67,13 @@ public class ZoomLevelGuardTests
 	[Fact]
 	public void Next_WithAFiniteInRangeLevelOutsideTheSnapBand_ReturnsThatLevel()
 	{
-		var next = ZoomLevelGuard.Next(CurrentLevel, 2.0f);
+		var next = ZoomLevelGuard.Next(
+			CurrentLevel,
+			2.0f);
 
-		Assert.Equal(2.0f, next);
+		Assert.Equal(
+			2.0f,
+			next);
 	}
 
 	/// <summary>
@@ -66,9 +82,13 @@ public class ZoomLevelGuardTests
 	[Fact]
 	public void Next_WithAFiniteLevelInsideTheSnapBand_ReturnsOne()
 	{
-		var next = ZoomLevelGuard.Next(CurrentLevel, 1.03f);
+		var next = ZoomLevelGuard.Next(
+			CurrentLevel,
+			1.03f);
 
-		Assert.Equal(1.0f, next);
+		Assert.Equal(
+			1.0f,
+			next);
 	}
 
 	/// <summary>
@@ -77,9 +97,13 @@ public class ZoomLevelGuardTests
 	[Fact]
 	public void Next_WithAFiniteLevelAboveTheMaximum_ReturnsTheMaximum()
 	{
-		var next = ZoomLevelGuard.Next(CurrentLevel, 5.0f);
+		var next = ZoomLevelGuard.Next(
+			CurrentLevel,
+			5.0f);
 
-		Assert.Equal(4.0f, next);
+		Assert.Equal(
+			4.0f,
+			next);
 	}
 
 	/// <summary>
@@ -88,9 +112,13 @@ public class ZoomLevelGuardTests
 	[Fact]
 	public void Next_WithAFiniteLevelBelowTheMinimum_ReturnsTheMinimum()
 	{
-		var next = ZoomLevelGuard.Next(CurrentLevel, 0.1f);
+		var next = ZoomLevelGuard.Next(
+			CurrentLevel,
+			0.1f);
 
-		Assert.Equal(0.25f, next);
+		Assert.Equal(
+			0.25f,
+			next);
 	}
 
 	/// <summary>
@@ -99,9 +127,13 @@ public class ZoomLevelGuardTests
 	[Fact]
 	public void Next_FromANaNCurrentLevelWithARequestForOne_ReturnsOne()
 	{
-		var next = ZoomLevelGuard.Next(float.NaN, 1.0f);
+		var next = ZoomLevelGuard.Next(
+			float.NaN,
+			1.0f);
 
-		Assert.Equal(1.0f, next);
+		Assert.Equal(
+			1.0f,
+			next);
 	}
 
 	/// <summary>
@@ -110,8 +142,12 @@ public class ZoomLevelGuardTests
 	[Fact]
 	public void Next_FromTheMaximumLevelWithARequestForOne_ReturnsOne()
 	{
-		var next = ZoomLevelGuard.Next(ZoomLevelGuard.MaximumZoom, 1.0f);
+		var next = ZoomLevelGuard.Next(
+			ZoomLevelGuard.MaximumZoom,
+			1.0f);
 
-		Assert.Equal(1.0f, next);
+		Assert.Equal(
+			1.0f,
+			next);
 	}
 }

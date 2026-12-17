@@ -62,7 +62,10 @@ public sealed class StartSessionButtonTests(MauiHostFixture host)
 		{
 			var button = DetailPageButton(floorCount: 1);
 
-			Assert.Equal(DisabledOpacity, button.Opacity, OpacityPrecision);
+			Assert.Equal(
+				DisabledOpacity,
+				button.Opacity,
+				OpacityPrecision);
 		});
 	}
 
@@ -104,7 +107,10 @@ public sealed class StartSessionButtonTests(MauiHostFixture host)
 		{
 			var button = ListPageButton(floorCount: 1);
 
-			Assert.Equal(DisabledOpacity, button.Opacity, OpacityPrecision);
+			Assert.Equal(
+				DisabledOpacity,
+				button.Opacity,
+				OpacityPrecision);
 		});
 	}
 

@@ -51,7 +51,9 @@ public sealed class MigrationTargetModelTypeNamesTests : SqliteInMemoryTestBase
 		var because = $"migration {lastMigrationId} designates [{string.Join(", ", targetModelNames)}] and the live model has [{string.Join(", ", liveModelNames)}]";
 		targetModelNames.Should().NotBeEmpty(because);
 		liveModelNames.Should().NotBeEmpty(because);
-		targetModelNames.Should().Equal(liveModelNames, because);
+		targetModelNames.Should().Equal(
+			liveModelNames,
+			because);
 	}
 
 	/// <summary>

@@ -21,23 +21,29 @@ namespace DungeonMaster.Tests.Domain;
 public sealed class CollectionWrapperCachingTests : SqliteInMemoryTestBase
 {
 	private static IReadOnlyList<PathSegment> Outline() =>
-	[
-		new PathSegment(
-			PathSegmentKind.Line,
-			new TilePoint(0, 0),
-			null,
-			null),
-		new PathSegment(
-			PathSegmentKind.Line,
-			new TilePoint(4, 0),
-			null,
-			null),
-		new PathSegment(
-			PathSegmentKind.Line,
-			new TilePoint(4, 4),
-			null,
-			null),
-	];
+		[
+			new PathSegment(
+				PathSegmentKind.Line,
+				new TilePoint(
+					0,
+					0),
+				null,
+				null),
+			new PathSegment(
+				PathSegmentKind.Line,
+				new TilePoint(
+					4,
+					0),
+				null,
+				null),
+			new PathSegment(
+				PathSegmentKind.Line,
+				new TilePoint(
+					4,
+					4),
+				null,
+				null),
+		];
 
 	/// <summary>
 	///		The pre-change shape, asserted so the identity assertions below are known to be discriminating.
@@ -61,7 +67,10 @@ public sealed class CollectionWrapperCachingTests : SqliteInMemoryTestBase
 	public void Floors_ReadTwiceOnTheSameDungeon_ReturnsTheSameWrapperInstance()
 	{
 		// Arrange
-		var dungeon = new DomainDungeon("Sunken Temple", "A flooded ruin.");
+		var dungeon = new DomainDungeon(
+			"Sunken Temple",
+			"A flooded ruin.");
+
 		dungeon.AddFloor(null);
 
 		// Act
@@ -77,9 +86,15 @@ public sealed class CollectionWrapperCachingTests : SqliteInMemoryTestBase
 	public void Areas_ReadTwiceOnTheSameFloor_ReturnsTheSameWrapperInstance()
 	{
 		// Arrange
-		var dungeon = new DomainDungeon("Sunken Temple", null);
+		var dungeon = new DomainDungeon(
+			"Sunken Temple",
+			null);
+
 		var floor = dungeon.AddFloor(null);
-		dungeon.AddArea(floor.Id, "Nave", null);
+		dungeon.AddArea(
+			floor.Id,
+			"Nave",
+			null);
 
 		// Act
 		var first = floor.Areas;
@@ -94,13 +109,18 @@ public sealed class CollectionWrapperCachingTests : SqliteInMemoryTestBase
 	public void Objects_ReadTwiceOnTheSameFloor_ReturnsTheSameWrapperInstance()
 	{
 		// Arrange
-		var dungeon = new DomainDungeon("Sunken Temple", null);
+		var dungeon = new DomainDungeon(
+			"Sunken Temple",
+			null);
+
 		var floor = dungeon.AddFloor(null);
 
 		dungeon.AddPlacedObject(
 			floor.Id,
 			ObjectKind.DoorWood,
-			new CanvasPoint(1.5f, 2.5f),
+			new CanvasPoint(
+				1.5f,
+				2.5f),
 			ObjectRotation.None,
 			1.0f);
 
@@ -118,7 +138,9 @@ public sealed class CollectionWrapperCachingTests : SqliteInMemoryTestBase
 	{
 		// Arrange
 		var session = new MapDrawingSession();
-		session.PlaceVertex(new TilePoint(2, 2));
+		session.PlaceVertex(new TilePoint(
+			2,
+			2));
 
 		// Act
 		var first = session.Vertices;
@@ -137,9 +159,15 @@ public sealed class CollectionWrapperCachingTests : SqliteInMemoryTestBase
 	public void Outline_ReadTwiceOnTheSameInMemoryArea_ReturnsTheSameWrapperInstance()
 	{
 		// Arrange
-		var dungeon = new DomainDungeon("Sunken Temple", null);
+		var dungeon = new DomainDungeon(
+			"Sunken Temple",
+			null);
+
 		var floor = dungeon.AddFloor(null);
-		var area = dungeon.AddArea(floor.Id, "Nave", null)!;
+		var area = dungeon.AddArea(
+			floor.Id,
+			"Nave",
+			null)!;
 
 		dungeon.UpdateAreaOutline(
 			floor.Id,
@@ -164,9 +192,15 @@ public sealed class CollectionWrapperCachingTests : SqliteInMemoryTestBase
 	public async Task Outline_ReadTwiceOnAnEfMaterializedArea_ReturnsTheSameWrapperInstanceOverTheMaterializedList()
 	{
 		// Arrange
-		var dungeon = new DomainDungeon("Sunken Temple", "A flooded ruin.");
+		var dungeon = new DomainDungeon(
+			"Sunken Temple",
+			"A flooded ruin.");
+
 		var seedFloor = dungeon.AddFloor(null);
-		var seedArea = dungeon.AddArea(seedFloor.Id, "Nave", null)!;
+		var seedArea = dungeon.AddArea(
+			seedFloor.Id,
+			"Nave",
+			null)!;
 
 		dungeon.UpdateAreaOutline(
 			seedFloor.Id,
@@ -206,9 +240,15 @@ public sealed class CollectionWrapperCachingTests : SqliteInMemoryTestBase
 	public async Task Outline_ReadAgainAfterReloadOfAChangedOutline_ReturnsTheReloadedOutline()
 	{
 		// Arrange
-		var dungeon = new DomainDungeon("Sunken Temple", "A flooded ruin.");
+		var dungeon = new DomainDungeon(
+			"Sunken Temple",
+			"A flooded ruin.");
+
 		var seedFloor = dungeon.AddFloor(null);
-		var seedArea = dungeon.AddArea(seedFloor.Id, "Nave", null)!;
+		var seedArea = dungeon.AddArea(
+			seedFloor.Id,
+			"Nave",
+			null)!;
 
 		dungeon.UpdateAreaOutline(
 			seedFloor.Id,
@@ -225,22 +265,30 @@ public sealed class CollectionWrapperCachingTests : SqliteInMemoryTestBase
 		[
 			new PathSegment(
 				PathSegmentKind.Line,
-				new TilePoint(0, 0),
+				new TilePoint(
+					0,
+					0),
 				null,
 				null),
 			new PathSegment(
 				PathSegmentKind.Line,
-				new TilePoint(6, 0),
+				new TilePoint(
+					6,
+					0),
 				null,
 				null),
 			new PathSegment(
 				PathSegmentKind.Line,
-				new TilePoint(6, 6),
+				new TilePoint(
+					6,
+					6),
 				null,
 				null),
 			new PathSegment(
 				PathSegmentKind.Line,
-				new TilePoint(0, 6),
+				new TilePoint(
+					0,
+					6),
 				null,
 				null),
 		];
@@ -280,7 +328,10 @@ public sealed class CollectionWrapperCachingTests : SqliteInMemoryTestBase
 	public void Floors_ReadAgainAfterAddFloor_ReturnsTheSameWrapperWithOneMoreFloor()
 	{
 		// Arrange
-		var dungeon = new DomainDungeon("Sunken Temple", null);
+		var dungeon = new DomainDungeon(
+			"Sunken Temple",
+			null);
+
 		var first = dungeon.Floors;
 		var countBefore = first.Count;
 
@@ -297,13 +348,20 @@ public sealed class CollectionWrapperCachingTests : SqliteInMemoryTestBase
 	public void Areas_ReadAgainAfterAddArea_ReturnsTheSameWrapperWithOneMoreArea()
 	{
 		// Arrange
-		var dungeon = new DomainDungeon("Sunken Temple", null);
+		var dungeon = new DomainDungeon(
+			"Sunken Temple",
+			null);
+
 		var floor = dungeon.AddFloor(null);
 		var first = floor.Areas;
 		var countBefore = first.Count;
 
 		// Act
-		dungeon.AddArea(floor.Id, "Nave", null);
+		dungeon.AddArea(
+			floor.Id,
+			"Nave",
+			null);
+
 		var second = floor.Areas;
 
 		// Assert
@@ -315,7 +373,10 @@ public sealed class CollectionWrapperCachingTests : SqliteInMemoryTestBase
 	public void Objects_ReadAgainAfterAddPlacedObject_ReturnsTheSameWrapperWithOneMoreObject()
 	{
 		// Arrange
-		var dungeon = new DomainDungeon("Sunken Temple", null);
+		var dungeon = new DomainDungeon(
+			"Sunken Temple",
+			null);
+
 		var floor = dungeon.AddFloor(null);
 		var first = floor.Objects;
 		var countBefore = first.Count;
@@ -324,7 +385,9 @@ public sealed class CollectionWrapperCachingTests : SqliteInMemoryTestBase
 		dungeon.AddPlacedObject(
 			floor.Id,
 			ObjectKind.DoorWood,
-			new CanvasPoint(1.5f, 2.5f),
+			new CanvasPoint(
+				1.5f,
+				2.5f),
 			ObjectRotation.None,
 			1.0f);
 
@@ -339,9 +402,16 @@ public sealed class CollectionWrapperCachingTests : SqliteInMemoryTestBase
 	public void Outline_ReadAgainAfterUpdateAreaOutlineOnAnInMemoryArea_ReturnsTheSameWrapperWithThreeSegments()
 	{
 		// Arrange
-		var dungeon = new DomainDungeon("Sunken Temple", null);
+		var dungeon = new DomainDungeon(
+			"Sunken Temple",
+			null);
+
 		var floor = dungeon.AddFloor(null);
-		var area = dungeon.AddArea(floor.Id, "Nave", null)!;
+		var area = dungeon.AddArea(
+			floor.Id,
+			"Nave",
+			null)!;
+
 		var first = area.Outline;
 
 		// Act
@@ -366,7 +436,10 @@ public sealed class CollectionWrapperCachingTests : SqliteInMemoryTestBase
 		var countBefore = first.Count;
 
 		// Act
-		session.PlaceVertex(new TilePoint(2, 2));
+		session.PlaceVertex(new TilePoint(
+			2,
+			2));
+
 		var second = session.Vertices;
 
 		// Assert

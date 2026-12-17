@@ -31,8 +31,20 @@ public class GetDungeonsQueryHandlerTests
 		// Arrange
 		var summaries = new List<DungeonSummaryDto>
 		{
-			new(Guid.NewGuid(), "Caverns of Doom", "A dark and dangerous place.", 0, DateTime.UtcNow, DateTime.UtcNow),
-			new(Guid.NewGuid(), "Crystal Labyrinth", null, 2, DateTime.UtcNow, DateTime.UtcNow),
+			new(
+				Guid.NewGuid(),
+				"Caverns of Doom",
+				"A dark and dangerous place.",
+				0,
+				DateTime.UtcNow,
+				DateTime.UtcNow),
+			new(
+				Guid.NewGuid(),
+				"Crystal Labyrinth",
+				null,
+				2,
+				DateTime.UtcNow,
+				DateTime.UtcNow),
 		};
 
 		_readRepository

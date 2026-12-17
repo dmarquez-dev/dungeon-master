@@ -37,8 +37,13 @@ public sealed class CapturedSubscriptionTests
 
 		subscription.Detach();
 
-		Assert.Equal(1, target.SubscribeCount);
-		Assert.Equal(1, target.UnsubscribeCount);
+		Assert.Equal(
+			1,
+			target.SubscribeCount);
+
+		Assert.Equal(
+			1,
+			target.UnsubscribeCount);
 	}
 
 	/// <summary>
@@ -58,7 +63,9 @@ public sealed class CapturedSubscriptionTests
 		subscription.Detach();
 		subscription.Detach();
 
-		Assert.Equal(1, target.UnsubscribeCount);
+		Assert.Equal(
+			1,
+			target.UnsubscribeCount);
 	}
 
 	/// <summary>
@@ -78,8 +85,13 @@ public sealed class CapturedSubscriptionTests
 		subscription.Attach();
 		subscription.Attach();
 
-		Assert.Equal(1, target.SubscribeCount);
-		Assert.Equal(0, target.UnsubscribeCount);
+		Assert.Equal(
+			1,
+			target.SubscribeCount);
+
+		Assert.Equal(
+			0,
+			target.UnsubscribeCount);
 	}
 
 	/// <summary>
@@ -103,10 +115,21 @@ public sealed class CapturedSubscriptionTests
 		resolved = second;
 		subscription.Attach();
 
-		Assert.Equal(1, first.SubscribeCount);
-		Assert.Equal(1, first.UnsubscribeCount);
-		Assert.Equal(1, second.SubscribeCount);
-		Assert.Equal(0, second.UnsubscribeCount);
+		Assert.Equal(
+			1,
+			first.SubscribeCount);
+
+		Assert.Equal(
+			1,
+			first.UnsubscribeCount);
+
+		Assert.Equal(
+			1,
+			second.SubscribeCount);
+
+		Assert.Equal(
+			0,
+			second.UnsubscribeCount);
 	}
 
 	/// <summary>
@@ -125,8 +148,13 @@ public sealed class CapturedSubscriptionTests
 		subscription.Attach();
 		subscription.Detach();
 
-		Assert.Equal(0, target.SubscribeCount);
-		Assert.Equal(0, target.UnsubscribeCount);
+		Assert.Equal(
+			0,
+			target.SubscribeCount);
+
+		Assert.Equal(
+			0,
+			target.UnsubscribeCount);
 	}
 
 	/// <summary>

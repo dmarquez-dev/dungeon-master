@@ -14,7 +14,10 @@ public sealed class FloorPersistenceTests : SqliteInMemoryTestBase
 {
 	private async Task<(Guid DungeonId, Guid FloorId)> SeedAsync()
 	{
-		var dungeon = new Dungeon("Sunken Temple", "A flooded ruin.");
+		var dungeon = new Dungeon(
+			"Sunken Temple",
+			"A flooded ruin.");
+
 		var floor = dungeon.AddFloor("Crypt");
 
 		await using var unitOfWork = await CreateFactory().CreateAsync(CancellationToken.None);
@@ -33,8 +36,16 @@ public sealed class FloorPersistenceTests : SqliteInMemoryTestBase
 		// Act
 		await using (var unitOfWork = await CreateFactory().CreateAsync(CancellationToken.None))
 		{
-			var loaded = await unitOfWork.Dungeons.LoadAsync(dungeonId, CancellationToken.None);
-			loaded!.UpdateFloor(floorId, "Crypt", "The air grows cold.", "Ghasts.");
+			var loaded = await unitOfWork.Dungeons.LoadAsync(
+				dungeonId,
+				CancellationToken.None);
+
+			loaded!.UpdateFloor(
+				floorId,
+				"Crypt",
+				"The air grows cold.",
+				"Ghasts.");
+
 			unitOfWork.Dungeons.Update(loaded);
 			await unitOfWork.CommitAsync(CancellationToken.None);
 		}
@@ -42,7 +53,9 @@ public sealed class FloorPersistenceTests : SqliteInMemoryTestBase
 		// Assert
 		using var verify = CreateContext();
 		var verifyRepo = new DungeonWriteRepository(verify);
-		var reloaded = await verifyRepo.LoadAsync(dungeonId, CancellationToken.None);
+		var reloaded = await verifyRepo.LoadAsync(
+			dungeonId,
+			CancellationToken.None);
 
 		var floor = reloaded!.Floors.Single();
 		floor.Description.Should().Be("The air grows cold.");
@@ -57,8 +70,16 @@ public sealed class FloorPersistenceTests : SqliteInMemoryTestBase
 
 		await using (var unitOfWork = await CreateFactory().CreateAsync(CancellationToken.None))
 		{
-			var loaded = await unitOfWork.Dungeons.LoadAsync(dungeonId, CancellationToken.None);
-			loaded!.UpdateFloor(floorId, "Crypt", "The air grows cold.", "Ghasts.");
+			var loaded = await unitOfWork.Dungeons.LoadAsync(
+				dungeonId,
+				CancellationToken.None);
+
+			loaded!.UpdateFloor(
+				floorId,
+				"Crypt",
+				"The air grows cold.",
+				"Ghasts.");
+
 			unitOfWork.Dungeons.Update(loaded);
 			await unitOfWork.CommitAsync(CancellationToken.None);
 		}
@@ -71,9 +92,17 @@ public sealed class FloorPersistenceTests : SqliteInMemoryTestBase
 		// by manual verification instead.
 		await using (var unitOfWork = await CreateFactory().CreateAsync(CancellationToken.None))
 		{
-			var loaded = await unitOfWork.Dungeons.LoadAsync(dungeonId, CancellationToken.None);
+			var loaded = await unitOfWork.Dungeons.LoadAsync(
+				dungeonId,
+				CancellationToken.None);
+
 			var existing = loaded!.Floors.Single();
-			loaded.UpdateFloor(floorId, "Ossuary", existing.Description, existing.Notes);
+			loaded.UpdateFloor(
+				floorId,
+				"Ossuary",
+				existing.Description,
+				existing.Notes);
+
 			unitOfWork.Dungeons.Update(loaded);
 			await unitOfWork.CommitAsync(CancellationToken.None);
 		}
@@ -81,7 +110,9 @@ public sealed class FloorPersistenceTests : SqliteInMemoryTestBase
 		// Assert
 		using var verify = CreateContext();
 		var verifyRepo = new DungeonWriteRepository(verify);
-		var reloaded = await verifyRepo.LoadAsync(dungeonId, CancellationToken.None);
+		var reloaded = await verifyRepo.LoadAsync(
+			dungeonId,
+			CancellationToken.None);
 
 		var floor = reloaded!.Floors.Single();
 		floor.Name.Should().Be("Ossuary");

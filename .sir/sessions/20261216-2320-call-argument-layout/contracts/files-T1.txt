@@ -1,0 +1,5 @@
+src/DungeonMaster.App.Core/Map/TileCoordinateHelper.cs
+src/DungeonMaster.App/Controls/DmCard/DmCard.xaml.cs
+src/DungeonMaster.App/Controls/NotebookView/NotebookView.xaml.cs
+src/DungeonMaster.App/Graphics/FloorMapDrawable.cs
+src/DungeonMaster.App/Platforms/Windows/App.xaml.cs

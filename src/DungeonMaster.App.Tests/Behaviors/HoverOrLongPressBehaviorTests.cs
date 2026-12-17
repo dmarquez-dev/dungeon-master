@@ -32,7 +32,9 @@ public sealed class HoverOrLongPressBehaviorTeardownTests(MauiHostFixture host)
 
 			view.Behaviors.Add(behavior);
 
-			Assert.Equal(2, view.GestureRecognizers.Count);
+			Assert.Equal(
+				2,
+				view.GestureRecognizers.Count);
 
 			view.Behaviors.Remove(behavior);
 
@@ -41,7 +43,9 @@ public sealed class HoverOrLongPressBehaviorTeardownTests(MauiHostFixture host)
 			// prefers over Assert.Equal(0, ...Count), would not say which.
 			var remaining = view.GestureRecognizers.Count;
 
-			Assert.Equal(0, remaining);
+			Assert.Equal(
+				0,
+				remaining);
 		});
 	}
 
@@ -61,7 +65,9 @@ public sealed class HoverOrLongPressBehaviorTeardownTests(MauiHostFixture host)
 			view.Behaviors.Remove(behavior);
 			view.Behaviors.Add(behavior);
 
-			Assert.Equal(2, view.GestureRecognizers.Count);
+			Assert.Equal(
+				2,
+				view.GestureRecognizers.Count);
 
 			view.Behaviors.Remove(behavior);
 		});
@@ -126,9 +132,14 @@ public sealed class HoverOrLongPressBehaviorLongPressTests(MauiHostFixture host)
 		host.Invoke(() =>
 		{
 			var timer = new FakeLongPressTimer();
-			var view = AttachTo(timer, out var pan, out _);
+			var view = AttachTo(
+				timer,
+				out var pan,
+				out _);
 
-			pan.SendPanStarted(view, GestureId);
+			pan.SendPanStarted(
+				view,
+				GestureId);
 
 			Assert.True(timer.IsRunning);
 		});
@@ -143,7 +154,11 @@ public sealed class HoverOrLongPressBehaviorLongPressTests(MauiHostFixture host)
 		host.Invoke(() =>
 		{
 			var timer = new FakeLongPressTimer();
-			var view = AttachTo(timer, out var pan, out var behavior);
+			var view = AttachTo(
+				timer,
+				out var pan,
+				out var behavior);
+
 			var raised = 0;
 			var handlerThreadId = 0;
 
@@ -153,14 +168,21 @@ public sealed class HoverOrLongPressBehaviorLongPressTests(MauiHostFixture host)
 				handlerThreadId = Environment.CurrentManagedThreadId;
 			};
 
-			pan.SendPanStarted(view, GestureId);
+			pan.SendPanStarted(
+				view,
+				GestureId);
 
 			var startingThreadId = Environment.CurrentManagedThreadId;
 
 			timer.Tick();
 
-			Assert.Equal(1, raised);
-			Assert.Equal(startingThreadId, handlerThreadId);
+			Assert.Equal(
+				1,
+				raised);
+
+			Assert.Equal(
+				startingThreadId,
+				handlerThreadId);
 		});
 	}
 
@@ -174,16 +196,29 @@ public sealed class HoverOrLongPressBehaviorLongPressTests(MauiHostFixture host)
 		host.Invoke(() =>
 		{
 			var timer = new FakeLongPressTimer();
-			var view = AttachTo(timer, out var pan, out var behavior);
+			var view = AttachTo(
+				timer,
+				out var pan,
+				out var behavior);
+
 			var raised = 0;
 
 			behavior.LongPressed += (_, _) => raised++;
 
-			pan.SendPanStarted(view, GestureId);
-			pan.SendPanCompleted(view, GestureId);
+			pan.SendPanStarted(
+				view,
+				GestureId);
+
+			pan.SendPanCompleted(
+				view,
+				GestureId);
+
 			timer.Tick();
 
-			Assert.Equal(0, raised);
+			Assert.Equal(
+				0,
+				raised);
+
 			Assert.False(timer.IsRunning);
 		});
 	}
@@ -198,13 +233,22 @@ public sealed class HoverOrLongPressBehaviorLongPressTests(MauiHostFixture host)
 		host.Invoke(() =>
 		{
 			var timer = new FakeLongPressTimer();
-			var view = AttachTo(timer, out var pan, out var behavior);
+			var view = AttachTo(
+				timer,
+				out var pan,
+				out var behavior);
+
 			var raised = 0;
 
 			behavior.LongPressed += (_, _) => raised++;
 
-			pan.SendPanStarted(view, GestureId);
-			pan.SendPanCompleted(view, GestureId);
+			pan.SendPanStarted(
+				view,
+				GestureId);
+
+			pan.SendPanCompleted(
+				view,
+				GestureId);
 
 			// An undeliverable-stop stand-in: the delay is armed again directly on the timer, so the
 			// tick below is delivered even though the gesture has ended. Only the released-press
@@ -212,7 +256,9 @@ public sealed class HoverOrLongPressBehaviorLongPressTests(MauiHostFixture host)
 			timer.Start(TimeSpan.FromMilliseconds(450));
 			timer.Tick();
 
-			Assert.Equal(0, raised);
+			Assert.Equal(
+				0,
+				raised);
 		});
 	}
 
@@ -225,18 +271,29 @@ public sealed class HoverOrLongPressBehaviorLongPressTests(MauiHostFixture host)
 		host.Invoke(() =>
 		{
 			var timer = new FakeLongPressTimer();
-			var view = AttachTo(timer, out var pan, out var behavior);
+			var view = AttachTo(
+				timer,
+				out var pan,
+				out var behavior);
+
 			var raised = 0;
 
 			behavior.LongPressed += (_, _) => raised++;
 
-			pan.SendPanStarted(view, GestureId);
-			pan.SendPanCanceled(view, GestureId);
+			pan.SendPanStarted(
+				view,
+				GestureId);
+
+			pan.SendPanCanceled(
+				view,
+				GestureId);
 
 			timer.Start(TimeSpan.FromMilliseconds(450));
 			timer.Tick();
 
-			Assert.Equal(0, raised);
+			Assert.Equal(
+				0,
+				raised);
 		});
 	}
 

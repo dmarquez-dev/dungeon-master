@@ -243,7 +243,10 @@ public class GeometryScaleTests
 	/// </remarks>
 	private static readonly (string Relative, string Value)[] RadiusGeometryExceptions =
 	[
-		(Relative("Views", "DungeonListPage", "DungeonListPage.xaml"), "26"),
+		(Relative(
+			"Views",
+			"DungeonListPage",
+			"DungeonListPage.xaml"), "26"),
 
 		// Controls.Base.xaml keeps DmBorderBase's StrokeShape as a literal on purpose. An
 		// element-form <RoundRectangle> inside a Setter is ONE shared geometry instance across
@@ -252,7 +255,10 @@ public class GeometryScaleTests
 		// it here. Its value is checked against DmRadiusDefault by
 		// BindablePropertyDefaultsMatchTokensTests instead, which is a stronger guarantee than
 		// this ratchet gives.
-		(Relative("Resources", "Theme", "Controls.Base.xaml"), "3"),
+		(Relative(
+			"Resources",
+			"Theme",
+			"Controls.Base.xaml"), "3"),
 	];
 
 	/// <summary>
@@ -261,12 +267,18 @@ public class GeometryScaleTests
 	/// </summary>
 	private static readonly (string Relative, string Value, string Reason)[] PaddingScaleExceptions =
 	[
-		(Relative("Resources", "Theme", "Implicit.xaml"),
+		(Relative(
+			"Resources",
+			"Theme",
+			"Implicit.xaml"),
 			"14,10",
 			"the implicit Button inset, reasoned at Implicit.xaml above the setter; it is the "
 			+ "measured button box rather than a step on the DmPadding* ramp"),
 
-		(Relative("Resources", "Theme", "Controls.Base.xaml"),
+		(Relative(
+			"Resources",
+			"Theme",
+			"Controls.Base.xaml"),
 			"14,10",
 			"DmButtonBase carries the same measured button box as the implicit Button style, "
 			+ "reasoned above the setter; the two must stay identical"),
@@ -285,15 +297,42 @@ public class GeometryScaleTests
 	private static readonly HashSet<string> MarginPendingMigration =
 		new(StringComparer.OrdinalIgnoreCase)
 		{
-			Relative("Controls", "AreaSidebarItem", "AreaSidebarItem.xaml"),
-			Relative("Controls", "DmCard", "DmCard.xaml"),
-			Relative("Controls", "DmFlagBanner", "DmFlagBanner.xaml"),
-			Relative("Controls", "FloorSidebarItem", "FloorSidebarItem.xaml"),
-			Relative("Views", "DungeonDetailPage", "ControlsPaletteView.xaml"),
-			Relative("Views", "DungeonDetailPage", "DungeonDetailPage.xaml"),
-			Relative("Views", "DungeonDetailPage", "DungeonDetailPage.xaml.cs"),
-			Relative("Views", "DungeonDetailPage", "ObjectPaletteView.xaml.cs"),
-			Relative("Views", "DungeonListPage", "DungeonListPage.xaml"),
+			Relative(
+				"Controls",
+				"AreaSidebarItem",
+				"AreaSidebarItem.xaml"),
+			Relative(
+				"Controls",
+				"DmCard",
+				"DmCard.xaml"),
+			Relative(
+				"Controls",
+				"DmFlagBanner",
+				"DmFlagBanner.xaml"),
+			Relative(
+				"Controls",
+				"FloorSidebarItem",
+				"FloorSidebarItem.xaml"),
+			Relative(
+				"Views",
+				"DungeonDetailPage",
+				"ControlsPaletteView.xaml"),
+			Relative(
+				"Views",
+				"DungeonDetailPage",
+				"DungeonDetailPage.xaml"),
+			Relative(
+				"Views",
+				"DungeonDetailPage",
+				"DungeonDetailPage.xaml.cs"),
+			Relative(
+				"Views",
+				"DungeonDetailPage",
+				"ObjectPaletteView.xaml.cs"),
+			Relative(
+				"Views",
+				"DungeonListPage",
+				"DungeonListPage.xaml"),
 		};
 
 	/// <summary>
@@ -317,7 +356,10 @@ public class GeometryScaleTests
 	private static readonly HashSet<string> StrokePendingMigration =
 		new(StringComparer.OrdinalIgnoreCase)
 		{
-			Relative("Views", "DungeonDetailPage", "DungeonDetailPage.xaml"),
+			Relative(
+				"Views",
+				"DungeonDetailPage",
+				"DungeonDetailPage.xaml"),
 		};
 
 	/// <summary>
@@ -339,17 +381,35 @@ public class GeometryScaleTests
 	private static readonly HashSet<string> MinimumSizePendingMigration =
 		new(StringComparer.OrdinalIgnoreCase)
 		{
-			Relative("Controls", "DmPopup", "DmPopup.xaml"),
-			Relative("Controls", "NotebookView", "NotebookView.xaml"),
-			Relative("Views", "DungeonDetailPage", "DungeonDetailPage.xaml"),
-			Relative("Views", "DungeonDetailPage", "ObjectPaletteView.xaml"),
+			Relative(
+				"Controls",
+				"DmPopup",
+				"DmPopup.xaml"),
+			Relative(
+				"Controls",
+				"NotebookView",
+				"NotebookView.xaml"),
+			Relative(
+				"Views",
+				"DungeonDetailPage",
+				"DungeonDetailPage.xaml"),
+			Relative(
+				"Views",
+				"DungeonDetailPage",
+				"ObjectPaletteView.xaml"),
 		};
 
 	private static readonly IReadOnlySet<string> TokenDeclarationFiles =
 		new HashSet<string>(StringComparer.OrdinalIgnoreCase)
 		{
-			Relative("Resources", "Theme", "Tokens.xaml"),
-			Relative("Resources", "Theme", "Typography.xaml"),
+			Relative(
+				"Resources",
+				"Theme",
+				"Tokens.xaml"),
+			Relative(
+				"Resources",
+				"Theme",
+				"Typography.xaml"),
 		};
 
 	/// <summary>
@@ -522,8 +582,8 @@ public class GeometryScaleTests
 			candidate.Name == ratchetName);
 
 		var offenders = ScanXaml(
-				ratchet.XamlProbe,
-				ratchet.PendingMigration)
+			ratchet.XamlProbe,
+			ratchet.PendingMigration)
 			.Concat(
 				ScanCSharp(
 					ratchet.CSharpPatterns,
@@ -555,8 +615,8 @@ public class GeometryScaleTests
 	public void NoBarePaddingValues()
 	{
 		var offenders = ScanXaml(
-				PaddingXamlProbe,
-				PaddingPendingMigration)
+			PaddingXamlProbe,
+			PaddingPendingMigration)
 			.Concat(
 				ScanCSharp(
 					PaddingCSharpPatterns,
@@ -598,8 +658,8 @@ public class GeometryScaleTests
 	public void NoBareRadiusValues()
 	{
 		var offenders = ScanXaml(
-				RadiusXamlProbe,
-				RadiusPendingMigration)
+			RadiusXamlProbe,
+			RadiusPendingMigration)
 			.Concat(
 				ScanCSharp(
 					RadiusCSharpPatterns,
@@ -633,10 +693,10 @@ public class GeometryScaleTests
 	public void EveryGeometryAllowListEntryStillOffends()
 	{
 		var stale = Stale(
-				"Spacing",
-				SpacingPendingMigration,
-				SpacingXamlProbe,
-				SpacingCSharpPatterns)
+			"Spacing",
+			SpacingPendingMigration,
+			SpacingXamlProbe,
+			SpacingCSharpPatterns)
 			.Concat(
 				Stale(
 					"Padding",
@@ -749,8 +809,12 @@ public class GeometryScaleTests
 			var offends = relative.EndsWith(
 				".cs",
 				StringComparison.OrdinalIgnoreCase)
-				? StillOffendsInCSharp(path, cSharpPatterns)
-				: StillOffendsInMarkup(relative, probe);
+				? StillOffendsInCSharp(
+					path,
+					cSharpPatterns)
+				: StillOffendsInMarkup(
+					relative,
+					probe);
 
 			if (!offends)
 			{
@@ -780,9 +844,9 @@ public class GeometryScaleTests
 
 		return document is not null
 			&& MarkupMatches(
-					document,
-					probe,
-					relative)
+				document,
+				probe,
+				relative)
 				.Any(found =>
 					found.Value != ZeroMeansNone);
 	}
@@ -1063,8 +1127,8 @@ public class GeometryScaleTests
 			}
 
 			if (comment.Value.Contains(
-					"padding",
-					StringComparison.OrdinalIgnoreCase)
+				"padding",
+				StringComparison.OrdinalIgnoreCase)
 				|| comment.Value.Contains(
 					value,
 					StringComparison.Ordinal))

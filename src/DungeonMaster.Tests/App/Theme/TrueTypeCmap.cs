@@ -246,8 +246,8 @@ internal static class TrueTypeCmap
 			}
 
 			if (ReadUInt16(
-					font,
-					glyphPosition)
+				font,
+				glyphPosition)
 				!= 0)
 			{
 				covered.Add(first + entry);
@@ -322,9 +322,9 @@ internal static class TrueTypeCmap
 				4);
 
 			if (string.Equals(
-					name,
-					tag,
-					StringComparison.Ordinal))
+				name,
+				tag,
+				StringComparison.Ordinal))
 			{
 				return (int)ReadUInt32(
 					font,
@@ -338,17 +338,17 @@ internal static class TrueTypeCmap
 	private static ushort ReadUInt16(
 		byte[] font,
 		int offset) =>
-		offset + 2 > font.Length
-			? (ushort)0
-			: (ushort)((font[offset] << 8) | font[offset + 1]);
+			offset + 2 > font.Length
+				? (ushort)0
+				: (ushort)((font[offset] << 8) | font[offset + 1]);
 
 	private static uint ReadUInt32(
 		byte[] font,
 		int offset) =>
-		offset + 4 > font.Length
-			? 0u
-			: ((uint)font[offset] << 24)
-			| ((uint)font[offset + 1] << 16)
-			| ((uint)font[offset + 2] << 8)
-			| font[offset + 3];
+			offset + 4 > font.Length
+				? 0u
+				: ((uint)font[offset] << 24)
+				| ((uint)font[offset + 1] << 16)
+				| ((uint)font[offset + 2] << 8)
+				| font[offset + 3];
 }

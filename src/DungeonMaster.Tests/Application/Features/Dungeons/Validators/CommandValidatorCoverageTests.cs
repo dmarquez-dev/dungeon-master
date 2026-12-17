@@ -151,7 +151,9 @@ public class CommandValidatorCoverageTests
 			Guid.NewGuid(),
 			Guid.NewGuid(),
 			ObjectKind.DoorWood,
-			new CanvasPoint(0f, 0f),
+			new CanvasPoint(
+				0f,
+				0f),
 			ObjectRotation.None,
 			ObjectScale.Max + 1f);
 
@@ -183,7 +185,9 @@ public class CommandValidatorCoverageTests
 			Guid.NewGuid(),
 			Guid.NewGuid(),
 			Guid.NewGuid(),
-			new CanvasPoint(0f, 0f),
+			new CanvasPoint(
+				0f,
+				0f),
 			ObjectRotation.None,
 			ObjectScale.Min - 1f);
 

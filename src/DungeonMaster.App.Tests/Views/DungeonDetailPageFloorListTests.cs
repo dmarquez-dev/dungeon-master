@@ -44,11 +44,15 @@ public sealed class DungeonDetailPageFloorListTests(MauiHostFixture host)
 
 			var rows = Rows(page);
 
-			Assert.Equal(3, rows.Count);
+			Assert.Equal(
+				3,
+				rows.Count);
 
 			for (var index = 0; index < rows.Count; index++)
 			{
-				Assert.Same(viewModel.FloorList.Items[index], rows[index].Floor);
+				Assert.Same(
+					viewModel.FloorList.Items[index],
+					rows[index].Floor);
 			}
 		});
 	}
@@ -65,11 +69,15 @@ public sealed class DungeonDetailPageFloorListTests(MauiHostFixture host)
 
 			var rows = Rows(page);
 
-			Assert.Equal(3, rows.Count);
+			Assert.Equal(
+				3,
+				rows.Count);
 
 			foreach (var row in rows)
 			{
-				Assert.Equal(SemanticHeadingLevel.Level3, SemanticProperties.GetHeadingLevel(row));
+				Assert.Equal(
+					SemanticHeadingLevel.Level3,
+					SemanticProperties.GetHeadingLevel(row));
 			}
 		});
 	}
@@ -94,10 +102,21 @@ public sealed class DungeonDetailPageFloorListTests(MauiHostFixture host)
 
 			var after = Rows(page);
 
-			Assert.Equal(3, after.Count);
-			Assert.Same(before[0], after[0]);
-			Assert.Same(before[2], after[2]);
-			Assert.Same(replacement, after[1].Floor);
+			Assert.Equal(
+				3,
+				after.Count);
+
+			Assert.Same(
+				before[0],
+				after[0]);
+
+			Assert.Same(
+				before[2],
+				after[2]);
+
+			Assert.Same(
+				replacement,
+				after[1].Floor);
 		});
 	}
 
@@ -118,11 +137,15 @@ public sealed class DungeonDetailPageFloorListTests(MauiHostFixture host)
 
 			var after = Rows(page);
 
-			Assert.Equal(3, after.Count);
+			Assert.Equal(
+				3,
+				after.Count);
 
 			for (var index = 0; index < after.Count; index++)
 			{
-				Assert.NotSame(before[index], after[index]);
+				Assert.NotSame(
+					before[index],
+					after[index]);
 			}
 		});
 	}
@@ -188,7 +211,10 @@ public sealed class DungeonDetailPageFloorListTests(MauiHostFixture host)
 
 			var row = Rows(page)[1];
 
-			Assert.Same(replacement, row.Floor);
+			Assert.Same(
+				replacement,
+				row.Floor);
+
 			Assert.True(row.IsExpanded);
 		});
 	}
@@ -205,14 +231,19 @@ public sealed class DungeonDetailPageFloorListTests(MauiHostFixture host)
 
 			var floor = viewModel.FloorList.Items[1];
 
-			Assert.Equal(2, floor.Areas.Count);
+			Assert.Equal(
+				2,
+				floor.Areas.Count);
 
 			viewModel.Editor.SelectedFloorId = floor.Id;
 			viewModel.Editor.FocusedAreaId = floor.Areas[0].Id;
 
 			var areaRows = AreaRows(Rows(page)[1]);
 
-			Assert.Equal(2, areaRows.Count);
+			Assert.Equal(
+				2,
+				areaRows.Count);
+
 			Assert.True(areaRows[0].IsSelected);
 			Assert.False(areaRows[1].IsSelected);
 		});
@@ -234,13 +265,21 @@ public sealed class DungeonDetailPageFloorListTests(MauiHostFixture host)
 
 			Assert.False(row.IsExpanded);
 
-			InvokeHandler(row, "OnExpandToggleClicked", EventArgs.Empty);
+			InvokeHandler(
+				row,
+				"OnExpandToggleClicked",
+				EventArgs.Empty);
 
-			Assert.Equal(viewModel.FloorList.Items[2].Id, viewModel.Editor.SelectedFloorId);
+			Assert.Equal(
+				viewModel.FloorList.Items[2].Id,
+				viewModel.Editor.SelectedFloorId);
+
 			Assert.True(row.IsExpanded);
 		});
 
-		Assert.Equal(exceptionsBefore, host.HandledExceptions.Count);
+		Assert.Equal(
+			exceptionsBefore,
+			host.HandledExceptions.Count);
 	}
 
 	/// <summary>
@@ -257,17 +296,25 @@ public sealed class DungeonDetailPageFloorListTests(MauiHostFixture host)
 
 			var row = Rows(page)[0];
 
-			InvokeHandler(row, "OnExpandToggleClicked", EventArgs.Empty);
+			InvokeHandler(
+				row,
+				"OnExpandToggleClicked",
+				EventArgs.Empty);
 
 			Assert.True(row.IsExpanded);
 
-			InvokeHandler(row, "OnExpandToggleClicked", EventArgs.Empty);
+			InvokeHandler(
+				row,
+				"OnExpandToggleClicked",
+				EventArgs.Empty);
 
 			Assert.Null(viewModel.Editor.SelectedFloorId);
 			Assert.False(row.IsExpanded);
 		});
 
-		Assert.Equal(exceptionsBefore, host.HandledExceptions.Count);
+		Assert.Equal(
+			exceptionsBefore,
+			host.HandledExceptions.Count);
 	}
 
 	/// <summary>
@@ -282,7 +329,9 @@ public sealed class DungeonDetailPageFloorListTests(MauiHostFixture host)
 
 			var rows = Rows(page);
 
-			Assert.Equal(3, rows.Count);
+			Assert.Equal(
+				3,
+				rows.Count);
 
 			foreach (var row in rows)
 			{
@@ -303,7 +352,9 @@ public sealed class DungeonDetailPageFloorListTests(MauiHostFixture host)
 
 		viewModel.FloorList.Populate(Detail());
 
-		Assert.Equal(3, viewModel.FloorList.Items.Count);
+		Assert.Equal(
+			3,
+			viewModel.FloorList.Items.Count);
 
 		return (page, viewModel);
 	}
@@ -328,8 +379,12 @@ public sealed class DungeonDetailPageFloorListTests(MauiHostFixture host)
 
 	private static void InvokeHandler(FloorSidebarItem item, string name, object args) =>
 		typeof(FloorSidebarItem)
-			.GetMethod(name, BindingFlags.Instance | BindingFlags.NonPublic)!
-			.Invoke(item, [null, args]);
+			.GetMethod(
+				name,
+				BindingFlags.Instance | BindingFlags.NonPublic)!
+			.Invoke(
+				item,
+				[null, args]);
 
 	// Three floors; the second carries two areas so the area-selection binding has a near miss.
 	private static DungeonDetailDto Detail() =>
@@ -342,9 +397,15 @@ public sealed class DungeonDetailPageFloorListTests(MauiHostFixture host)
 			FixedInstant,
 			FixedInstant,
 			[
-				Floor(1, []),
-				Floor(2, [Area("Crypt"), Area("Ossuary")]),
-				Floor(3, []),
+				Floor(
+					1,
+					[]),
+				Floor(
+					2,
+					[Area("Crypt"), Area("Ossuary")]),
+				Floor(
+					3,
+					[]),
 			]);
 
 	private static FloorDto Floor(int number, IReadOnlyList<AreaDto> areas) =>

@@ -13,16 +13,35 @@ public class DungeonDetailPresentationMapperTests
 		string? description = null,
 		string? notes = null,
 		IReadOnlyList<PathSegment>? outline = null) =>
-		new(Guid.NewGuid(), name, description, notes, outline ?? []);
+			new(
+				Guid.NewGuid(),
+				name,
+				description,
+				notes,
+				outline ?? []);
 
 	private static PlacedObjectDto PlacedObjectDtoWith(float scale = 1f) =>
-		new(Guid.NewGuid(), ObjectKind.DoorWood, new CanvasPoint(3f, 4f), ObjectRotation.Clockwise90, scale);
+		new(
+			Guid.NewGuid(),
+			ObjectKind.DoorWood,
+			new CanvasPoint(
+				3f,
+				4f),
+			ObjectRotation.Clockwise90,
+			scale);
 
 	private static FloorDto FloorDtoWith(
 		string? name = "Floor",
 		IReadOnlyList<AreaDto>? areas = null,
 		IReadOnlyList<PlacedObjectDto>? objects = null) =>
-		new(Guid.NewGuid(), 2, name, null, null, areas ?? [], objects ?? []);
+			new(
+				Guid.NewGuid(),
+				2,
+				name,
+				null,
+				null,
+				areas ?? [],
+				objects ?? []);
 
 	// ---- ToItem(AreaDto) ---------------------------------------------------
 
@@ -32,9 +51,20 @@ public class DungeonDetailPresentationMapperTests
 		// Arrange
 		var outline = new PathSegment[]
 		{
-			new(PathSegmentKind.Line, new TilePoint(1, 1), null, null),
+			new(
+				PathSegmentKind.Line,
+				new TilePoint(
+					1,
+					1),
+				null,
+				null),
 		};
-		var dto = AreaDtoWith("Vault", "a description", "some notes", outline);
+
+		var dto = AreaDtoWith(
+			"Vault",
+			"a description",
+			"some notes",
+			outline);
 
 		// Act
 		var item = DungeonDetailPresentationMapper.ToItem(dto);
@@ -62,7 +92,9 @@ public class DungeonDetailPresentationMapperTests
 	public void ToItemArea_WhitespaceNameAndEmptyOutline_MapThroughUnchangedWithoutThrowing()
 	{
 		// Arrange
-		var dto = AreaDtoWith("   ", outline: []);
+		var dto = AreaDtoWith(
+			"   ",
+			outline: []);
 
 		// Act
 		var item = DungeonDetailPresentationMapper.ToItem(dto);
@@ -86,7 +118,10 @@ public class DungeonDetailPresentationMapperTests
 		// Assert
 		item.Id.Should().Be(dto.Id);
 		item.Kind.Should().Be(ObjectKind.DoorWood);
-		item.Position.Should().Be(new CanvasPoint(3f, 4f));
+		item.Position.Should().Be(new CanvasPoint(
+			3f,
+			4f));
+
 		item.Rotation.Should().Be(ObjectRotation.Clockwise90);
 		item.Scale.Should().Be(2.5f);
 	}
@@ -118,7 +153,14 @@ public class DungeonDetailPresentationMapperTests
 	public void ToItemFloor_CopiesEveryScalarFieldOntoTheFloorItem()
 	{
 		// Arrange
-		var dto = new FloorDto(Guid.NewGuid(), 7, "Cellar", "a description", "some notes", [], []);
+		var dto = new FloorDto(
+			Guid.NewGuid(),
+			7,
+			"Cellar",
+			"a description",
+			"some notes",
+			[],
+			[]);
 
 		// Act
 		var item = DungeonDetailPresentationMapper.ToItem(dto);
@@ -154,8 +196,15 @@ public class DungeonDetailPresentationMapperTests
 		var item = DungeonDetailPresentationMapper.ToItem(FloorDtoWith(areas: [first, second, third]));
 
 		// Assert
-		item.Areas.Select(area => area.Name).Should().ContainInOrder("first", "second", "third");
-		item.Areas.Select(area => area.Id).Should().ContainInOrder(first.Id, second.Id, third.Id);
+		item.Areas.Select(area => area.Name).Should().ContainInOrder(
+			"first",
+			"second",
+			"third");
+
+		item.Areas.Select(area => area.Id).Should().ContainInOrder(
+			first.Id,
+			second.Id,
+			third.Id);
 	}
 
 	[Fact]
@@ -170,7 +219,10 @@ public class DungeonDetailPresentationMapperTests
 		var item = DungeonDetailPresentationMapper.ToItem(FloorDtoWith(objects: [first, second, third]));
 
 		// Assert
-		item.Objects.Select(placed => placed.Id).Should().ContainInOrder(first.Id, second.Id, third.Id);
+		item.Objects.Select(placed => placed.Id).Should().ContainInOrder(
+			first.Id,
+			second.Id,
+			third.Id);
 	}
 
 	[Fact]
@@ -262,8 +314,15 @@ public class DungeonDetailPresentationMapperTests
 		var items = DungeonDetailPresentationMapper.ToItems([first, second, third]);
 
 		// Assert
-		items.Select(floor => floor.Name).Should().ContainInOrder("first", "second", "third");
-		items.Select(floor => floor.Id).Should().ContainInOrder(first.Id, second.Id, third.Id);
+		items.Select(floor => floor.Name).Should().ContainInOrder(
+			"first",
+			"second",
+			"third");
+
+		items.Select(floor => floor.Id).Should().ContainInOrder(
+			first.Id,
+			second.Id,
+			third.Id);
 	}
 
 	[Fact]
@@ -274,14 +333,21 @@ public class DungeonDetailPresentationMapperTests
 		var areaB = AreaDtoWith("b");
 		var objectA = PlacedObjectDtoWith();
 		var objectB = PlacedObjectDtoWith();
-		var floor = FloorDtoWith(areas: [areaA, areaB], objects: [objectA, objectB]);
+		var floor = FloorDtoWith(
+			areas: [areaA, areaB],
+			objects: [objectA, objectB]);
 
 		// Act
 		var items = DungeonDetailPresentationMapper.ToItems([floor]);
 
 		// Assert
-		items[0].Areas.Select(area => area.Id).Should().ContainInOrder(areaA.Id, areaB.Id);
-		items[0].Objects.Select(placed => placed.Id).Should().ContainInOrder(objectA.Id, objectB.Id);
+		items[0].Areas.Select(area => area.Id).Should().ContainInOrder(
+			areaA.Id,
+			areaB.Id);
+
+		items[0].Objects.Select(placed => placed.Id).Should().ContainInOrder(
+			objectA.Id,
+			objectB.Id);
 	}
 
 	[Fact]
@@ -290,7 +356,12 @@ public class DungeonDetailPresentationMapperTests
 		// Arrange
 		var floors = new[]
 		{
-			FloorDtoWith(areas: [AreaDtoWith("a", "d", "n")], objects: [PlacedObjectDtoWith()]),
+			FloorDtoWith(
+				areas: [AreaDtoWith(
+					"a",
+					"d",
+					"n")],
+				objects: [PlacedObjectDtoWith()]),
 			FloorDtoWith("second"),
 		};
 
@@ -320,7 +391,10 @@ public class DungeonDetailPresentationMapperTests
 		// Arrange
 		var floors = new[]
 		{
-			FloorDtoWith(areas: [AreaDtoWith("named", "a description", null)]),
+			FloorDtoWith(areas: [AreaDtoWith(
+				"named",
+				"a description",
+				null)]),
 		};
 
 		// Act

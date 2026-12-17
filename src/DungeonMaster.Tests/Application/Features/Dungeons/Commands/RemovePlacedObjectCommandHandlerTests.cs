@@ -32,7 +32,9 @@ public sealed class RemovePlacedObjectCommandHandlerTests : DungeonNotFoundHandl
 		dungeon.AddPlacedObject(
 			floor.Id,
 			ObjectKind.Barrel,
-			new CanvasPoint(80f, 80f),
+			new CanvasPoint(
+				80f,
+				80f),
 			ObjectRotation.None,
 			ObjectScale.Default);
 
@@ -87,7 +89,9 @@ public sealed class RemovePlacedObjectCommandHandlerTests : DungeonNotFoundHandl
 	public async Task HandleAsync_WithUnknownFloorId_ReturnsNotFoundAndDoesNotSave()
 	{
 		// Arrange
-		var dungeon = new Dungeon("D", null);
+		var dungeon = new Dungeon(
+			"D",
+			null);
 
 		WriteRepository
 			.LoadAsync(

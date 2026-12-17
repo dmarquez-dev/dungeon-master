@@ -18,7 +18,9 @@ public sealed class UnitOfWorkTests : SqliteInMemoryTestBase
 	public async Task CreateAsync_CalledTwice_ProducesTwoIndependentChangeTrackers()
 	{
 		// Arrange
-		var dungeon = new Dungeon("Shared Vault", "Loaded twice.");
+		var dungeon = new Dungeon(
+			"Shared Vault",
+			"Loaded twice.");
 
 		using (var seedCtx = CreateContext())
 		{
@@ -34,12 +36,16 @@ public sealed class UnitOfWorkTests : SqliteInMemoryTestBase
 
 		await using (var unitOfWork = await factory.CreateAsync(CancellationToken.None))
 		{
-			first = (await unitOfWork.Dungeons.LoadAsync(dungeon.Id, CancellationToken.None))!;
+			first = (await unitOfWork.Dungeons.LoadAsync(
+				dungeon.Id,
+				CancellationToken.None))!;
 		}
 
 		await using (var unitOfWork = await factory.CreateAsync(CancellationToken.None))
 		{
-			second = (await unitOfWork.Dungeons.LoadAsync(dungeon.Id, CancellationToken.None))!;
+			second = (await unitOfWork.Dungeons.LoadAsync(
+				dungeon.Id,
+				CancellationToken.None))!;
 		}
 
 		// Assert
@@ -70,7 +76,9 @@ public sealed class UnitOfWorkTests : SqliteInMemoryTestBase
 
 		await using (var unitOfWork = new UnitOfWork(dbContext))
 		{
-			var loaded = await unitOfWork.Dungeons.LoadAsync(dungeon.Id, CancellationToken.None);
+			var loaded = await unitOfWork.Dungeons.LoadAsync(
+				dungeon.Id,
+				CancellationToken.None);
 
 			observedState = dbContext.Entry(loaded!).State;
 		}
@@ -98,8 +106,15 @@ public sealed class UnitOfWorkTests : SqliteInMemoryTestBase
 		// Act
 		await using (var unitOfWork = await CreateFactory().CreateAsync(CancellationToken.None))
 		{
-			var loaded = await unitOfWork.Dungeons.LoadAsync(dungeon.Id, CancellationToken.None);
-			loaded!.Update("Never Written", null, null);
+			var loaded = await unitOfWork.Dungeons.LoadAsync(
+				dungeon.Id,
+				CancellationToken.None);
+
+			loaded!.Update(
+				"Never Written",
+				null,
+				null);
+
 			unitOfWork.Dungeons.Update(loaded);
 		}
 
@@ -115,7 +130,9 @@ public sealed class UnitOfWorkTests : SqliteInMemoryTestBase
 	public async Task CommitAsync_WithAnAlreadyCancelledToken_ThrowsOperationCanceledExceptionAndWritesNothing()
 	{
 		// Arrange
-		var dungeon = new Dungeon("Cancelled Commit", null);
+		var dungeon = new Dungeon(
+			"Cancelled Commit",
+			null);
 
 		using var cts = new CancellationTokenSource();
 		await cts.CancelAsync();

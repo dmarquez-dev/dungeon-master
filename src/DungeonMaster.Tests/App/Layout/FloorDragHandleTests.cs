@@ -66,13 +66,17 @@ public class FloorDragHandleTests
 	public void TheDragHandleStillHostsTheReorderGestureAndNothingElseDoes()
 	{
 		var document = ControlDocument();
-		var handle = WithAutomationId(document, HandleAutomationId);
+		var handle = WithAutomationId(
+			document,
+			HandleAutomationId);
 
 		handle
 			.Name
 			.Should()
 			.Be(
-				XName.Get("Label", MauiNamespace),
+				XName.Get(
+					"Label",
+					MauiNamespace),
 				"contract C1 amendment A1 section 1A freezes this element as a MAUI Label: "
 				+ "observation O1 found that a WinUI Button consumes the press, so the "
 				+ "DragGestureRecognizer never starts a drag from one and the pointer reorder is "
@@ -135,35 +139,47 @@ public class FloorDragHandleTests
 	[Fact]
 	public void TheHandleIsWidenedByPaddingRatherThanByTheGlyph()
 	{
-		var handle = WithAutomationId(ControlDocument(), HandleAutomationId);
+		var handle = WithAutomationId(
+			ControlDocument(),
+			HandleAutomationId);
 
-		Attribute(handle, "Padding")
+		Attribute(
+			handle,
+			"Padding")
 			.Should()
 			.NotBeNullOrWhiteSpace(
 				"the grab area comes from padding the glyph; at 7x24 the handle was too small to "
 				+ "hit reliably even with the scrollbar moved clear of it");
 
-		Attribute(handle, "BackgroundColor")
+		Attribute(
+			handle,
+			"BackgroundColor")
 			.Should()
 			.Be(
 				"Transparent",
 				"WinUI does not hit-test a null Background, so without an explicit transparent "
 				+ "one the padding is inert and only the glyph takes the press");
 
-		Attribute(handle, "FontSize")
+		Attribute(
+			handle,
+			"FontSize")
 			.Should()
 			.Be(
 				"{StaticResource DmIconSizeLarge}",
 				"growing the glyph is the other route to a bigger target and it is the route "
 				+ "that grows the header row, which contract C3 section 2 forbids");
 
-		Attribute(handle, "HeightRequest")
+		Attribute(
+			handle,
+			"HeightRequest")
 			.Should()
 			.BeNull(
 				"the handle's height is the header row's, set by its three sibling Buttons; a "
 				+ "height of its own is the one way this element can raise the row");
 
-		Attribute(handle, "MinimumHeightRequest")
+		Attribute(
+			handle,
+			"MinimumHeightRequest")
 			.Should()
 			.BeNull(
 				"a minimum height raises the row exactly as a height does, and is easier to miss");
@@ -193,9 +209,13 @@ public class FloorDragHandleTests
 	[Fact]
 	public void TheHandleAnnouncesTheKeyboardReorderRouteInItsHint()
 	{
-		var handle = WithAutomationId(ControlDocument(), HandleAutomationId);
+		var handle = WithAutomationId(
+			ControlDocument(),
+			HandleAutomationId);
 
-		Attribute(handle, "SemanticProperties.Hint")
+		Attribute(
+			handle,
+			"SemanticProperties.Hint")
 			.Should()
 			.Be(
 				"Drag this handle onto another floor card to change the floor order. With a "
@@ -216,9 +236,14 @@ public class FloorDragHandleTests
 	[Fact]
 	public void TheFloorListReservesTheScrollbarGutterOnTheRightEdgeOnly()
 	{
-		var container = Named(PageDocument(), ListContainerName, PageRelativePath);
+		var container = Named(
+			PageDocument(),
+			ListContainerName,
+			PageRelativePath);
 
-		var padding = Attribute(container, "Padding");
+		var padding = Attribute(
+			container,
+			"Padding");
 
 		padding
 			.Should()
@@ -239,7 +264,9 @@ public class FloorDragHandleTests
 				"a one- or two-component padding insets more edges than the gutter, which is a "
 				+ "vertical change contract C3 section 5 forbids");
 
-		double.Parse(components[2], System.Globalization.CultureInfo.InvariantCulture)
+		double.Parse(
+			components[2],
+			System.Globalization.CultureInfo.InvariantCulture)
 			.Should()
 			.BeGreaterThanOrEqualTo(
 				14,
@@ -266,9 +293,14 @@ public class FloorDragHandleTests
 	[Fact]
 	public void TheFloorNameCannotWrapTheHeaderRowOntoASecondLine()
 	{
-		var label = Named(ControlDocument(), NameLabelName, ControlRelativePath);
+		var label = Named(
+			ControlDocument(),
+			NameLabelName,
+			ControlRelativePath);
 
-		Attribute(label, "LineBreakMode")
+		Attribute(
+			label,
+			"LineBreakMode")
 			.Should()
 			.Be(
 				"TailTruncation",
@@ -276,7 +308,9 @@ public class FloorDragHandleTests
 				+ "header row — the exact change contract C3 section 2 forbids and on which "
 				+ "escalation E5's reversal was conditioned");
 
-		Attribute(label, "MaxLines")
+		Attribute(
+			label,
+			"MaxLines")
 			.Should()
 			.Be(
 				"1",
@@ -301,7 +335,10 @@ public class FloorDragHandleTests
 
 		ControlDocument()
 			.Descendants()
-			.Count(element => (string?)element.Attribute(XName.Get("Name", XamlNamespace)) == NameLabelName)
+			.Count(element =>
+				(string?)element.Attribute(XName.Get(
+					"Name",
+					XamlNamespace)) == NameLabelName)
 			.Should()
 			.Be(
 				1,
@@ -310,7 +347,10 @@ public class FloorDragHandleTests
 
 		PageDocument()
 			.Descendants()
-			.Count(element => (string?)element.Attribute(XName.Get("Name", XamlNamespace)) == ListContainerName)
+			.Count(element =>
+				(string?)element.Attribute(XName.Get(
+					"Name",
+					XamlNamespace)) == ListContainerName)
 			.Should()
 			.Be(
 				1,
@@ -349,7 +389,9 @@ public class FloorDragHandleTests
 		var element = document
 			.Descendants()
 			.SingleOrDefault(candidate =>
-				(string?)candidate.Attribute(XName.Get("Name", XamlNamespace)) == name);
+				(string?)candidate.Attribute(XName.Get(
+					"Name",
+					XamlNamespace)) == name);
 
 		element
 			.Should()

@@ -1,0 +1,12 @@
+src/DungeonMaster.Tests/App/AsyncDiscipline/AsyncDisciplineScanner.cs
+src/DungeonMaster.Tests/App/AsyncDiscipline/AsyncVoidIsSignatureForcedTests.cs
+src/DungeonMaster.Tests/App/AsyncDiscipline/AsyncVoidUnitsAreGuardedTests.cs
+src/DungeonMaster.Tests/App/AsyncDiscipline/DiscardedTasksAreAbsentTests.cs
+src/DungeonMaster.Tests/App/AsyncDiscipline/MapCanvasHandlerChangedIsGuardedTests.cs
+src/DungeonMaster.Tests/App/AsyncDiscipline/SyncOverAsyncIsAbsentTests.cs
+src/DungeonMaster.Tests/App/Layout/FloorDragHandleDropTargetTests.cs
+src/DungeonMaster.Tests/App/Layout/FloorDragHandleTests.cs
+src/DungeonMaster.Tests/App/ViewModels/FailureIsSurfacedTests.cs
+src/DungeonMaster.Tests/App/ViewModels/NavigationLoadIsObservedTests.cs
+src/DungeonMaster.Tests/App/ViewModels/ResultSentinelIsAbsentTests.cs
+src/DungeonMaster.Tests/App/Views/PlaceVertexOutcomeIsEnsuredTests.cs

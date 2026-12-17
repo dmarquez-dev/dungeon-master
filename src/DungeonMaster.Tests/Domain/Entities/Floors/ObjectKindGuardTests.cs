@@ -51,7 +51,9 @@ public class ObjectKindGuardTests
 		var act = () => new PlacedObject(
 			Guid.NewGuid(),
 			(ObjectKind)999,
-			new CanvasPoint(0f, 0f),
+			new CanvasPoint(
+				0f,
+				0f),
 			ObjectRotation.None,
 			ObjectScale.Default);
 
@@ -70,7 +72,9 @@ public class ObjectKindGuardTests
 		var act = () => new PlacedObject(
 			Guid.NewGuid(),
 			ObjectKind.None,
-			new CanvasPoint(0f, 0f),
+			new CanvasPoint(
+				0f,
+				0f),
 			ObjectRotation.None,
 			ObjectScale.Max * 2f);
 
@@ -87,7 +91,9 @@ public class ObjectKindGuardTests
 	{
 		// Arrange
 		var floorId = Guid.NewGuid();
-		var position = new CanvasPoint(120f, 200f);
+		var position = new CanvasPoint(
+			120f,
+			200f);
 
 		// Act
 		var placedObject = new PlacedObject(

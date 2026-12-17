@@ -33,19 +33,41 @@ public sealed class RenameObjectRotationClockwiseMembersMigrationTests : SqliteI
 		// Arrange
 		MigrateTo(PreviousMigration);
 		var floorId = InsertFloor();
-		var none = InsertPlacedObject(floorId, "None");
-		var cw90 = InsertPlacedObject(floorId, "CW90");
-		var cw180 = InsertPlacedObject(floorId, "CW180");
-		var cw270 = InsertPlacedObject(floorId, "CW270");
+		var none = InsertPlacedObject(
+			floorId,
+			"None");
+
+		var cw90 = InsertPlacedObject(
+			floorId,
+			"CW90");
+
+		var cw180 = InsertPlacedObject(
+			floorId,
+			"CW180");
+
+		var cw270 = InsertPlacedObject(
+			floorId,
+			"CW270");
 
 		// Act
 		MigrateToLatest();
 
 		// Assert
-		ReadRotation(none).Should().Be("None", "the None row is outside the rewrite");
-		ReadRotation(cw90).Should().Be("Clockwise90", "the CW90 row is rewritten to Clockwise90");
-		ReadRotation(cw180).Should().Be("Clockwise180", "the CW180 row is rewritten to Clockwise180");
-		ReadRotation(cw270).Should().Be("Clockwise270", "the CW270 row is rewritten to Clockwise270");
+		ReadRotation(none).Should().Be(
+			"None",
+			"the None row is outside the rewrite");
+
+		ReadRotation(cw90).Should().Be(
+			"Clockwise90",
+			"the CW90 row is rewritten to Clockwise90");
+
+		ReadRotation(cw180).Should().Be(
+			"Clockwise180",
+			"the CW180 row is rewritten to Clockwise180");
+
+		ReadRotation(cw270).Should().Be(
+			"Clockwise270",
+			"the CW270 row is rewritten to Clockwise270");
 	}
 
 	/// <summary>
@@ -57,10 +79,21 @@ public sealed class RenameObjectRotationClockwiseMembersMigrationTests : SqliteI
 		// Arrange
 		MigrateTo(PreviousMigration);
 		var floorId = InsertFloor();
-		var none = InsertPlacedObject(floorId, "None");
-		var cw90 = InsertPlacedObject(floorId, "CW90");
-		var cw180 = InsertPlacedObject(floorId, "CW180");
-		var cw270 = InsertPlacedObject(floorId, "CW270");
+		var none = InsertPlacedObject(
+			floorId,
+			"None");
+
+		var cw90 = InsertPlacedObject(
+			floorId,
+			"CW90");
+
+		var cw180 = InsertPlacedObject(
+			floorId,
+			"CW180");
+
+		var cw270 = InsertPlacedObject(
+			floorId,
+			"CW270");
 
 		// Act
 		MigrateToLatest();
@@ -89,19 +122,41 @@ public sealed class RenameObjectRotationClockwiseMembersMigrationTests : SqliteI
 	{
 		// Arrange
 		var floorId = InsertFloor();
-		var none = InsertPlacedObject(floorId, nameof(ObjectRotation.None));
-		var clockwise90 = InsertPlacedObject(floorId, nameof(ObjectRotation.Clockwise90));
-		var clockwise180 = InsertPlacedObject(floorId, nameof(ObjectRotation.Clockwise180));
-		var clockwise270 = InsertPlacedObject(floorId, nameof(ObjectRotation.Clockwise270));
+		var none = InsertPlacedObject(
+			floorId,
+			nameof(ObjectRotation.None));
+
+		var clockwise90 = InsertPlacedObject(
+			floorId,
+			nameof(ObjectRotation.Clockwise90));
+
+		var clockwise180 = InsertPlacedObject(
+			floorId,
+			nameof(ObjectRotation.Clockwise180));
+
+		var clockwise270 = InsertPlacedObject(
+			floorId,
+			nameof(ObjectRotation.Clockwise270));
 
 		// Act
 		MigrateTo(PreviousMigration);
 
 		// Assert
-		ReadRotation(none).Should().Be("None", "the None row is outside the rewrite");
-		ReadRotation(clockwise90).Should().Be("CW90", "the Clockwise90 row is restored to CW90");
-		ReadRotation(clockwise180).Should().Be("CW180", "the Clockwise180 row is restored to CW180");
-		ReadRotation(clockwise270).Should().Be("CW270", "the Clockwise270 row is restored to CW270");
+		ReadRotation(none).Should().Be(
+			"None",
+			"the None row is outside the rewrite");
+
+		ReadRotation(clockwise90).Should().Be(
+			"CW90",
+			"the Clockwise90 row is restored to CW90");
+
+		ReadRotation(clockwise180).Should().Be(
+			"CW180",
+			"the Clockwise180 row is restored to CW180");
+
+		ReadRotation(clockwise270).Should().Be(
+			"CW270",
+			"the Clockwise270 row is restored to CW270");
 	}
 
 	/// <summary>
@@ -113,7 +168,9 @@ public sealed class RenameObjectRotationClockwiseMembersMigrationTests : SqliteI
 		// Arrange
 		MigrateTo(PreviousMigration);
 		var floorId = InsertFloor();
-		var clockwise90 = InsertPlacedObject(floorId, "Clockwise90");
+		var clockwise90 = InsertPlacedObject(
+			floorId,
+			"Clockwise90");
 
 		// Act
 		MigrateToLatest();
@@ -130,7 +187,9 @@ public sealed class RenameObjectRotationClockwiseMembersMigrationTests : SqliteI
 	{
 		// Arrange
 		var floorId = InsertFloor();
-		var cw90 = InsertPlacedObject(floorId, "CW90");
+		var cw90 = InsertPlacedObject(
+			floorId,
+			"CW90");
 
 		// Act
 		MigrateTo(PreviousMigration);

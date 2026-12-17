@@ -1,0 +1,4 @@
+src/DungeonMaster.App.Tests/Graphics/FloorMapDrawableNonFiniteTests.cs
+src/DungeonMaster.App.Tests/Graphics/FloorMapDrawableStateTests.cs
+src/DungeonMaster.App.Tests/Graphics/MapTestScene.cs
+src/DungeonMaster.App.Tests/Graphics/ShippedPackKindsTests.cs

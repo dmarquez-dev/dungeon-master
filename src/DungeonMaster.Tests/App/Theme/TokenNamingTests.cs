@@ -282,9 +282,9 @@ public class TokenNamingTests
 			}
 
 			if (Words(entry.Key).Any(word =>
-					CategoryWords.Contains(
-						word,
-						StringComparer.Ordinal)))
+				CategoryWords.Contains(
+					word,
+					StringComparer.Ordinal)))
 			{
 				complaints.Add(
 					$"{entry.Key} now states its category and no longer needs its exception; "
@@ -459,9 +459,9 @@ public class TokenNamingTests
 		// report all four DmPopupButton* washes as reversed structural tokens. It did, on this
 		// fact's first run.
 		if (LongestMatch(
-				words,
-				0,
-				SurfaceFamilies) is { } leadingFamily
+			words,
+			0,
+			SurfaceFamilies) is { } leadingFamily
 			&& (role is null
 				|| Words(role).Count < Words(leadingFamily).Count))
 		{
@@ -530,8 +530,8 @@ public class TokenNamingTests
 		for (var position = index; position < words.Count; position++)
 		{
 			if (!Qualifiers.Contains(
-					words[position],
-					StringComparer.Ordinal))
+				words[position],
+				StringComparer.Ordinal))
 			{
 				return $"contains the undeclared word '{words[position]}'; add it to Qualifiers "
 					+ "if it is a category, a state, a weight or the name of a part";
@@ -575,9 +575,9 @@ public class TokenNamingTests
 		for (var offset = 0; offset < candidateWords.Count; offset++)
 		{
 			if (!string.Equals(
-					words[index + offset],
-					candidateWords[offset],
-					StringComparison.Ordinal))
+				words[index + offset],
+				candidateWords[offset],
+				StringComparison.Ordinal))
 			{
 				return false;
 			}
@@ -599,8 +599,8 @@ public class TokenNamingTests
 			: name;
 
 		if (trimmed.EndsWith(
-				"Brush",
-				StringComparison.Ordinal)
+			"Brush",
+			StringComparison.Ordinal)
 			&& trimmed.Length > "Brush".Length)
 		{
 			trimmed = trimmed[..^"Brush".Length];

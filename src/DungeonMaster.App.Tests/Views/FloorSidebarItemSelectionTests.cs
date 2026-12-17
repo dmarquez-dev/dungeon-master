@@ -30,9 +30,15 @@ public sealed class FloorSidebarItemSelectionTests(MauiHostFixture host)
 
 			item.SelectRequested += (_, _) => raised++;
 
-			InvokeHandler(item, "OnExpandToggleClicked", EventArgs.Empty);
+			InvokeHandler(
+				item,
+				"OnExpandToggleClicked",
+				EventArgs.Empty);
 
-			Assert.Equal(1, raised);
+			Assert.Equal(
+				1,
+				raised);
+
 			Assert.False(item.IsExpanded);
 		});
 	}
@@ -50,9 +56,15 @@ public sealed class FloorSidebarItemSelectionTests(MauiHostFixture host)
 
 			item.SelectRequested += (_, _) => raised++;
 
-			InvokeHandler(item, "OnCardTapped", new TappedEventArgs(null));
+			InvokeHandler(
+				item,
+				"OnCardTapped",
+				new TappedEventArgs(null));
 
-			Assert.Equal(1, raised);
+			Assert.Equal(
+				1,
+				raised);
+
 			Assert.False(item.IsExpanded);
 		});
 	}
@@ -70,9 +82,15 @@ public sealed class FloorSidebarItemSelectionTests(MauiHostFixture host)
 
 			item.SetBinding(
 				FloorSidebarItem.IsExpandedProperty,
-				new Binding(nameof(ExpandedSource.Expanded), BindingMode.OneWay, source: source));
+				new Binding(
+					nameof(ExpandedSource.Expanded),
+					BindingMode.OneWay,
+					source: source));
 
-			InvokeHandler(item, "OnExpandToggleClicked", EventArgs.Empty);
+			InvokeHandler(
+				item,
+				"OnExpandToggleClicked",
+				EventArgs.Empty);
 
 			source.Expanded = true;
 
@@ -85,12 +103,23 @@ public sealed class FloorSidebarItemSelectionTests(MauiHostFixture host)
 	}
 
 	private static FloorItem Floor() =>
-		new(Guid.NewGuid(), 1, "Floor 1", null, null, [], []);
+		new(
+			Guid.NewGuid(),
+			1,
+			"Floor 1",
+			null,
+			null,
+			[],
+			[]);
 
 	private static void InvokeHandler(FloorSidebarItem item, string name, object args) =>
 		typeof(FloorSidebarItem)
-			.GetMethod(name, BindingFlags.Instance | BindingFlags.NonPublic)!
-			.Invoke(item, [null, args]);
+			.GetMethod(
+				name,
+				BindingFlags.Instance | BindingFlags.NonPublic)!
+			.Invoke(
+				item,
+				[null, args]);
 
 	private sealed class ExpandedSource : INotifyPropertyChanged
 	{
@@ -114,6 +143,8 @@ public sealed class FloorSidebarItemSelectionTests(MauiHostFixture host)
 		}
 
 		private void OnPropertyChanged([CallerMemberName] string? name = null) =>
-			PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+			PropertyChanged?.Invoke(
+				this,
+				new PropertyChangedEventArgs(name));
 	}
 }

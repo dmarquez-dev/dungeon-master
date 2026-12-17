@@ -26,15 +26,30 @@ public class GetFloorDetailQueryHandlerTests
 		// Arrange
 		var dungeonId = Guid.NewGuid();
 		var floorId = Guid.NewGuid();
-		var dto = new FloorDto(floorId, 2, "Undercroft", null, null, [], []);
+		var dto = new FloorDto(
+			floorId,
+			2,
+			"Undercroft",
+			null,
+			null,
+			[],
+			[]);
+
 		_readRepository
-			.GetFloorDetailAsync(dungeonId, floorId, Arg.Any<CancellationToken>())
+			.GetFloorDetailAsync(
+				dungeonId,
+				floorId,
+				Arg.Any<CancellationToken>())
 			.Returns(dto);
 
-		var query = new GetFloorDetailQuery(dungeonId, floorId);
+		var query = new GetFloorDetailQuery(
+			dungeonId,
+			floorId);
 
 		// Act
-		var result = await _handler.HandleAsync(query, CancellationToken.None);
+		var result = await _handler.HandleAsync(
+			query,
+			CancellationToken.None);
 
 		// Assert
 		result.Should().BeSameAs(dto);
@@ -48,13 +63,20 @@ public class GetFloorDetailQueryHandlerTests
 	{
 		// Arrange
 		_readRepository
-			.GetFloorDetailAsync(Arg.Any<Guid>(), Arg.Any<Guid>(), Arg.Any<CancellationToken>())
+			.GetFloorDetailAsync(
+				Arg.Any<Guid>(),
+				Arg.Any<Guid>(),
+				Arg.Any<CancellationToken>())
 			.Returns((FloorDto?)null);
 
-		var query = new GetFloorDetailQuery(Guid.NewGuid(), Guid.NewGuid());
+		var query = new GetFloorDetailQuery(
+			Guid.NewGuid(),
+			Guid.NewGuid());
 
 		// Act
-		var result = await _handler.HandleAsync(query, CancellationToken.None);
+		var result = await _handler.HandleAsync(
+			query,
+			CancellationToken.None);
 
 		// Assert
 		result.Should().BeNull();
@@ -82,7 +104,9 @@ public class GetFloorDetailQueryHandlerTests
 
 		// Act
 		await _handler.HandleAsync(
-			new GetFloorDetailQuery(dungeonId, floorId),
+			new GetFloorDetailQuery(
+				dungeonId,
+				floorId),
 			token);
 
 		// Assert

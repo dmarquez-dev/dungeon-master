@@ -443,12 +443,12 @@ internal static class ThemeSource
 					var isHex = match.Groups["hex"].Value.Length != 0;
 
 					if (!int.TryParse(
-							match.Groups["code"].Value,
-							isHex
-								? NumberStyles.HexNumber
-								: NumberStyles.Integer,
-							CultureInfo.InvariantCulture,
-							out var codePoint))
+						match.Groups["code"].Value,
+						isHex
+							? NumberStyles.HexNumber
+							: NumberStyles.Integer,
+						CultureInfo.InvariantCulture,
+						out var codePoint))
 					{
 						throw new ArgumentOutOfRangeException(
 							nameof(attributeValue),
@@ -609,8 +609,8 @@ internal static class ThemeSource
 	public static bool IsCurrentKey(string key)
 	{
 		return key.StartsWith(
-				"Dm",
-				StringComparison.Ordinal)
+			"Dm",
+			StringComparison.Ordinal)
 			&& IsKeyBody(key);
 	}
 
@@ -629,8 +629,12 @@ internal static class ThemeSource
 	/// </param>
 	public static bool IsLegacyTolerantKey(string key)
 	{
-		return (key.StartsWith("Dm", StringComparison.Ordinal)
-				|| key.StartsWith("DM", StringComparison.Ordinal))
+		return (key.StartsWith(
+			"Dm",
+			StringComparison.Ordinal)
+				|| key.StartsWith(
+					"DM",
+					StringComparison.Ordinal))
 			&& IsKeyBody(key);
 	}
 
@@ -643,9 +647,9 @@ internal static class ThemeSource
 		string qualifiedElementName)
 	{
 		var element = Document(
-				Path.Combine(
-					ThemeDirectory,
-					fileName))
+			Path.Combine(
+				ThemeDirectory,
+				fileName))
 			.Document
 			.Descendants()
 			.FirstOrDefault(candidate =>

@@ -17,7 +17,10 @@ public class TileCoordinateHelperTests
 	public void SnapToGrid_ReturnsNearestTilePoint(float x, float y, int expectedCol, int expectedRow)
 	{
 		// Act
-		var result = TileCoordinateHelper.SnapToGrid(x, y, TileSize);
+		var result = TileCoordinateHelper.SnapToGrid(
+			x,
+			y,
+			TileSize);
 
 		// Assert
 		result.Col.Should().Be(expectedCol);
@@ -30,44 +33,76 @@ public class TileCoordinateHelperTests
 	public void SnapToGrid_NaNX_PinsCurrentBehaviourCallersMustGuardAgainst()
 	{
 		// Act
-		var result = TileCoordinateHelper.SnapToGrid(float.NaN, 40f, TileSize);
+		var result = TileCoordinateHelper.SnapToGrid(
+			float.NaN,
+			40f,
+			TileSize);
 
 		// Assert
-		result.Col.Should().Be(0, "this pins current behaviour for a NaN x, which callers must guard against");
-		result.Row.Should().Be(2, "this pins current behaviour for a NaN x, which callers must guard against");
+		result.Col.Should().Be(
+			0,
+			"this pins current behaviour for a NaN x, which callers must guard against");
+
+		result.Row.Should().Be(
+			2,
+			"this pins current behaviour for a NaN x, which callers must guard against");
 	}
 
 	[Fact]
 	public void SnapToGrid_NaNY_PinsCurrentBehaviourCallersMustGuardAgainst()
 	{
 		// Act
-		var result = TileCoordinateHelper.SnapToGrid(40f, float.NaN, TileSize);
+		var result = TileCoordinateHelper.SnapToGrid(
+			40f,
+			float.NaN,
+			TileSize);
 
 		// Assert
-		result.Col.Should().Be(2, "this pins current behaviour for a NaN y, which callers must guard against");
-		result.Row.Should().Be(0, "this pins current behaviour for a NaN y, which callers must guard against");
+		result.Col.Should().Be(
+			2,
+			"this pins current behaviour for a NaN y, which callers must guard against");
+
+		result.Row.Should().Be(
+			0,
+			"this pins current behaviour for a NaN y, which callers must guard against");
 	}
 
 	[Fact]
 	public void SnapToGrid_PositiveInfinity_PinsCurrentBehaviourCallersMustGuardAgainst()
 	{
 		// Act
-		var result = TileCoordinateHelper.SnapToGrid(float.PositiveInfinity, float.PositiveInfinity, TileSize);
+		var result = TileCoordinateHelper.SnapToGrid(
+			float.PositiveInfinity,
+			float.PositiveInfinity,
+			TileSize);
 
 		// Assert
-		result.Col.Should().Be(int.MaxValue, "this pins current behaviour for positive infinity, which callers must guard against");
-		result.Row.Should().Be(int.MaxValue, "this pins current behaviour for positive infinity, which callers must guard against");
+		result.Col.Should().Be(
+			int.MaxValue,
+			"this pins current behaviour for positive infinity, which callers must guard against");
+
+		result.Row.Should().Be(
+			int.MaxValue,
+			"this pins current behaviour for positive infinity, which callers must guard against");
 	}
 
 	[Fact]
 	public void SnapToGrid_NegativeInfinity_PinsCurrentBehaviourCallersMustGuardAgainst()
 	{
 		// Act
-		var result = TileCoordinateHelper.SnapToGrid(float.NegativeInfinity, float.NegativeInfinity, TileSize);
+		var result = TileCoordinateHelper.SnapToGrid(
+			float.NegativeInfinity,
+			float.NegativeInfinity,
+			TileSize);
 
 		// Assert
-		result.Col.Should().Be(int.MinValue, "this pins current behaviour for negative infinity, which callers must guard against");
-		result.Row.Should().Be(int.MinValue, "this pins current behaviour for negative infinity, which callers must guard against");
+		result.Col.Should().Be(
+			int.MinValue,
+			"this pins current behaviour for negative infinity, which callers must guard against");
+
+		result.Row.Should().Be(
+			int.MinValue,
+			"this pins current behaviour for negative infinity, which callers must guard against");
 	}
 
 	[Theory]
@@ -77,7 +112,11 @@ public class TileCoordinateHelperTests
 	public void ToPixel_ReturnsTopLeftOfTile(int col, int row, float expectedX, float expectedY)
 	{
 		// Act
-		var (x, y) = TileCoordinateHelper.ToPixel(new TilePoint(col, row), TileSize);
+		var (x, y) = TileCoordinateHelper.ToPixel(
+			new TilePoint(
+				col,
+				row),
+			TileSize);
 
 		// Assert
 		x.Should().Be(expectedX);

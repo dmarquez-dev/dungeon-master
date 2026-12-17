@@ -147,9 +147,9 @@ public sealed class CreateDungeonPopupAutomationIdParityTests
 		var popupId = (string?)matches[0].Attribute("AutomationId");
 
 		string.Equals(
-				harnessId,
-				popupId,
-				StringComparison.Ordinal)
+			harnessId,
+			popupId,
+			StringComparison.Ordinal)
 			.Should()
 			.BeTrue(
 				$"'{harnessPath}' declares {constantName} as '{harnessId}', and the {elementName} whose "

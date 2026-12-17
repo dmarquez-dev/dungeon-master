@@ -13,18 +13,48 @@ public class AreaOutlineTests
 		// Arrange
 		var dungeon = new Dungeon("Test");
 		var floor = dungeon.AddFloor(null);
-		var area = dungeon.AddArea(floor.Id, "Room", null)!;
+		var area = dungeon.AddArea(
+			floor.Id,
+			"Room",
+			null)!;
 
 		var outline = new List<PathSegment>
 		{
-			new(PathSegmentKind.Line, new TilePoint(4, 3), null, null),
-			new(PathSegmentKind.Line, new TilePoint(4, 6), null, null),
-			new(PathSegmentKind.Line, new TilePoint(2, 6), null, null),
-			new(PathSegmentKind.Line, new TilePoint(2, 3), null, null),
+			new(
+				PathSegmentKind.Line,
+				new TilePoint(
+					4,
+					3),
+				null,
+				null),
+			new(
+				PathSegmentKind.Line,
+				new TilePoint(
+					4,
+					6),
+				null,
+				null),
+			new(
+				PathSegmentKind.Line,
+				new TilePoint(
+					2,
+					6),
+				null,
+				null),
+			new(
+				PathSegmentKind.Line,
+				new TilePoint(
+					2,
+					3),
+				null,
+				null),
 		};
 
 		// Act
-		dungeon.UpdateAreaOutline(floor.Id, area.Id, outline);
+		dungeon.UpdateAreaOutline(
+			floor.Id,
+			area.Id,
+			outline);
 
 		// Assert
 		var updated = dungeon.Floors
@@ -73,10 +103,16 @@ public class AreaOutlineTests
 		// Arrange
 		var dungeon = new Dungeon("Test");
 		var floor = dungeon.AddFloor(null);
-		var area = dungeon.AddArea(floor.Id, "Chapel", null)!;
+		var area = dungeon.AddArea(
+			floor.Id,
+			"Chapel",
+			null)!;
+
 		var addedObject = floor.AddObject(
 			ObjectKind.Chair,
-			new CanvasPoint(100f, 100f),
+			new CanvasPoint(
+				100f,
+				100f),
 			ObjectRotation.None,
 			ObjectScale.Default);
 
@@ -85,13 +121,34 @@ public class AreaOutlineTests
 			floor.Id,
 			area.Id,
 			[
-				new PathSegment(PathSegmentKind.Line, new TilePoint(5, 0), null, null),
-				new PathSegment(PathSegmentKind.Line, new TilePoint(5, 5), null, null),
-				new PathSegment(PathSegmentKind.Line, new TilePoint(0, 0), null, null),
+				new PathSegment(
+					PathSegmentKind.Line,
+					new TilePoint(
+						5,
+						0),
+					null,
+					null),
+				new PathSegment(
+					PathSegmentKind.Line,
+					new TilePoint(
+						5,
+						5),
+					null,
+					null),
+				new PathSegment(
+					PathSegmentKind.Line,
+					new TilePoint(
+						0,
+						0),
+					null,
+					null),
 			]);
 
 		// Assert
-		addedObject.Position.Should().Be(new CanvasPoint(100f, 100f));
+		addedObject.Position.Should().Be(new CanvasPoint(
+			100f,
+			100f));
+
 		area.Outline.Should().HaveCount(3);
 	}
 
@@ -101,7 +158,10 @@ public class AreaOutlineTests
 		// Arrange
 		var dungeon = new Dungeon("Test");
 		var floor = dungeon.AddFloor(null);
-		var area = dungeon.AddArea(floor.Id, "Room", null)!;
+		var area = dungeon.AddArea(
+			floor.Id,
+			"Room",
+			null)!;
 
 		// Act
 		var act = () => dungeon.UpdateAreaOutline(
@@ -120,7 +180,10 @@ public class AreaOutlineTests
 		// Arrange
 		var dungeon = new Dungeon("Test");
 		var floor = dungeon.AddFloor(null);
-		var area = dungeon.AddArea(floor.Id, "Room", null)!;
+		var area = dungeon.AddArea(
+			floor.Id,
+			"Room",
+			null)!;
 
 		// Act
 		var act = () => dungeon.UpdateAreaOutline(
@@ -139,24 +202,60 @@ public class AreaOutlineTests
 		// Arrange
 		var dungeon = new Dungeon("Test");
 		var floor = dungeon.AddFloor(null);
-		var area = dungeon.AddArea(floor.Id, "Room", null)!;
+		var area = dungeon.AddArea(
+			floor.Id,
+			"Room",
+			null)!;
 
 		var original = new List<PathSegment>
 		{
-			new(PathSegmentKind.Line, new TilePoint(0, 0), null, null),
-			new(PathSegmentKind.Line, new TilePoint(3, 0), null, null),
-			new(PathSegmentKind.Line, new TilePoint(3, 3), null, null),
+			new(
+				PathSegmentKind.Line,
+				new TilePoint(
+					0,
+					0),
+				null,
+				null),
+			new(
+				PathSegmentKind.Line,
+				new TilePoint(
+					3,
+					0),
+				null,
+				null),
+			new(
+				PathSegmentKind.Line,
+				new TilePoint(
+					3,
+					3),
+				null,
+				null),
 		};
 
-		dungeon.UpdateAreaOutline(floor.Id, area.Id, original);
+		dungeon.UpdateAreaOutline(
+			floor.Id,
+			area.Id,
+			original);
 
 		// Act
 		var act = () => dungeon.UpdateAreaOutline(
 			floor.Id,
 			area.Id,
 			[
-				new PathSegment(PathSegmentKind.Line, new TilePoint(7, 7), null, null),
-				new PathSegment(PathSegmentKind.Line, new TilePoint(8, 8), null, null),
+				new PathSegment(
+					PathSegmentKind.Line,
+					new TilePoint(
+						7,
+						7),
+					null,
+					null),
+				new PathSegment(
+					PathSegmentKind.Line,
+					new TilePoint(
+						8,
+						8),
+					null,
+					null),
 			]);
 
 		// Assert
@@ -172,17 +271,42 @@ public class AreaOutlineTests
 		// Arrange
 		var dungeon = new Dungeon("Test");
 		var floor = dungeon.AddFloor(null);
-		var area = dungeon.AddArea(floor.Id, "Room", null)!;
+		var area = dungeon.AddArea(
+			floor.Id,
+			"Room",
+			null)!;
 
 		var outline = new List<PathSegment>
 		{
-			new(PathSegmentKind.Line, new TilePoint(1, 1), null, null),
-			new(PathSegmentKind.Line, new TilePoint(5, 1), null, null),
-			new(PathSegmentKind.Line, new TilePoint(5, 5), null, null),
+			new(
+				PathSegmentKind.Line,
+				new TilePoint(
+					1,
+					1),
+				null,
+				null),
+			new(
+				PathSegmentKind.Line,
+				new TilePoint(
+					5,
+					1),
+				null,
+				null),
+			new(
+				PathSegmentKind.Line,
+				new TilePoint(
+					5,
+					5),
+				null,
+				null),
 		};
 
 		// Act
-		var act = () => dungeon.UpdateAreaOutline(floor.Id, area.Id, outline);
+		var act = () =>
+			dungeon.UpdateAreaOutline(
+				floor.Id,
+				area.Id,
+				outline);
 
 		// Assert
 		act.Should().NotThrow();

@@ -19,7 +19,13 @@ public sealed class UpdateAreaCommandValidatorTests
 
 	/// <inheritdoc/>
 	protected override UpdateAreaCommand CreateCommandWithName(string? name) =>
-		new(Guid.NewGuid(), Guid.NewGuid(), Guid.NewGuid(), name!, null, null);
+		new(
+			Guid.NewGuid(),
+			Guid.NewGuid(),
+			Guid.NewGuid(),
+			name!,
+			null,
+			null);
 
 	[Fact]
 	public void Validate_WithDescriptionExceedingMaxLength_ReturnsSingleDescriptionViolation()
@@ -30,7 +36,9 @@ public sealed class UpdateAreaCommandValidatorTests
 			Guid.NewGuid(),
 			Guid.NewGuid(),
 			"Throne Room",
-			new string('A', 2001),
+			new string(
+				'A',
+				2001),
 			null);
 
 		// Act
@@ -51,7 +59,9 @@ public sealed class UpdateAreaCommandValidatorTests
 			Guid.NewGuid(),
 			Guid.NewGuid(),
 			"Throne Room",
-			new string('A', 2000),
+			new string(
+				'A',
+				2000),
 			null);
 
 		// Act
@@ -90,7 +100,9 @@ public sealed class UpdateAreaCommandValidatorTests
 			Guid.NewGuid(),
 			"Throne Room",
 			null,
-			new string('A', 2001));
+			new string(
+				'A',
+				2001));
 
 		// Act
 		var result = Validator.Validate(command);
@@ -111,7 +123,9 @@ public sealed class UpdateAreaCommandValidatorTests
 			Guid.NewGuid(),
 			"Throne Room",
 			null,
-			new string('A', 2000));
+			new string(
+				'A',
+				2000));
 
 		// Act
 		var result = Validator.Validate(command);

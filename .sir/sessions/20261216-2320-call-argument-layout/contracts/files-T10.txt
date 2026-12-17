@@ -1,0 +1,5 @@
+src/DungeonMaster.Tests/AppCore/Map/AreaOutlineGeometryTests.cs
+src/DungeonMaster.Tests/AppCore/Map/DrawSessionResultZeroValueTests.cs
+src/DungeonMaster.Tests/AppCore/Map/MapDrawingSessionTests.cs
+src/DungeonMaster.Tests/AppCore/Map/TileCoordinateHelperTests.cs
+src/DungeonMaster.Tests/AppCore/Map/TileDistanceTests.cs

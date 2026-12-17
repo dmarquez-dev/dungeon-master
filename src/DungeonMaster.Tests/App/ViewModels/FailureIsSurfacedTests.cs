@@ -68,7 +68,9 @@ public class FailureIsSurfacedTests
 				.Select((line, index) =>
 					(Line: line, Number: index + 1))
 				.Where(entry =>
-					entry.Line.Contains(DispatchToken, StringComparison.Ordinal))
+					entry.Line.Contains(
+						DispatchToken,
+						StringComparison.Ordinal))
 				.Select(entry =>
 					entry.Number)
 				.ToList();
@@ -102,14 +104,18 @@ public class FailureIsSurfacedTests
 				"all {0} dispatches across the dungeon-detail view models must capture their result, but {1} discard it at {2}",
 				dispatchTotal,
 				discarded.Count,
-				string.Join(", ", discarded));
+				string.Join(
+					", ",
+					discarded));
 
 		unbranched
 			.Should()
 			.BeEmpty(
 				"every captured result must be followed by an IsFailure branch, but {0} is not, at {1}",
 				unbranched.Count,
-				string.Join(", ", unbranched));
+				string.Join(
+					", ",
+					unbranched));
 
 		dispatchTotal
 			.Should()
@@ -137,7 +143,9 @@ public class FailureIsSurfacedTests
 				source.Text,
 				DispatchToken);
 
-			if (dispatches == 0 || source.Text.Contains(ErrorMessageDeclaration, StringComparison.Ordinal))
+			if (dispatches == 0 || source.Text.Contains(
+				ErrorMessageDeclaration,
+				StringComparison.Ordinal))
 			{
 				continue;
 			}
@@ -181,7 +189,9 @@ public class FailureIsSurfacedTests
 					.Value
 					.Trim();
 
-				if (assigned == "null" || assigned.StartsWith("ResultMessage.ForFailure(", StringComparison.Ordinal))
+				if (assigned == "null" || assigned.StartsWith(
+					"ResultMessage.ForFailure(",
+					StringComparison.Ordinal))
 				{
 					continue;
 				}
@@ -228,7 +238,9 @@ public class FailureIsSurfacedTests
 		string token)
 	{
 		var count = 0;
-		var index = text.IndexOf(token, StringComparison.Ordinal);
+		var index = text.IndexOf(
+			token,
+			StringComparison.Ordinal);
 
 		while (index >= 0)
 		{
@@ -251,7 +263,9 @@ public class FailureIsSurfacedTests
 		return RepoPaths
 			.ReadAppSources("*ViewModel.cs")
 			.Where(source =>
-				source.Path.Contains($"{separator}ViewModels{separator}", StringComparison.Ordinal))
+				source.Path.Contains(
+					$"{separator}ViewModels{separator}",
+					StringComparison.Ordinal))
 			.Select(source =>
 				(Name: Path.GetFileName(source.Path), source.Text))
 			.ToList();
@@ -274,12 +288,16 @@ public class FailureIsSurfacedTests
 
 			// One tab followed by a closing brace ends a member: the class body sits one tab
 			// deep, so nothing nested inside a method can close at that indent.
-			if (line == "\t}" || line.Contains(DispatchToken, StringComparison.Ordinal))
+			if (line == "\t}" || line.Contains(
+				DispatchToken,
+				StringComparison.Ordinal))
 			{
 				return false;
 			}
 
-			if (line.Contains(branch, StringComparison.Ordinal))
+			if (line.Contains(
+				branch,
+				StringComparison.Ordinal))
 			{
 				return true;
 			}

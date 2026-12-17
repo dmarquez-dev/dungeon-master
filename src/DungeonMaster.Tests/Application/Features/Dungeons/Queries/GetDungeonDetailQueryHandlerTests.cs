@@ -21,18 +21,47 @@ public class GetDungeonDetailQueryHandlerTests
 	{
 		// Arrange
 		var id = Guid.NewGuid();
-		var firstFloor = new FloorDto(Guid.NewGuid(), 1, "Upper Hall", null, null, [], []);
-		var secondFloor = new FloorDto(Guid.NewGuid(), 2, "Lower Crypt", null, null, [], []);
+		var firstFloor = new FloorDto(
+			Guid.NewGuid(),
+			1,
+			"Upper Hall",
+			null,
+			null,
+			[],
+			[]);
+
+		var secondFloor = new FloorDto(
+			Guid.NewGuid(),
+			2,
+			"Lower Crypt",
+			null,
+			null,
+			[],
+			[]);
+
 		var floors = new List<FloorDto> { firstFloor, secondFloor };
-		var dto = new DungeonDetailDto(id, "The Vault", null, null, 2, DateTime.UtcNow, DateTime.UtcNow, floors);
+		var dto = new DungeonDetailDto(
+			id,
+			"The Vault",
+			null,
+			null,
+			2,
+			DateTime.UtcNow,
+			DateTime.UtcNow,
+			floors);
+
 		_readRepository
-			.GetDetailAsync(id, Arg.Any<CancellationToken>())
+			.GetDetailAsync(
+				id,
+				Arg.Any<CancellationToken>())
 			.Returns(dto);
 
 		var query = new GetDungeonDetailQuery(id);
 
 		// Act
-		var result = await _handler.HandleAsync(query, CancellationToken.None);
+		var result = await _handler.HandleAsync(
+			query,
+			CancellationToken.None);
 
 		// Assert
 		result.Should().NotBeNull();
@@ -49,13 +78,17 @@ public class GetDungeonDetailQueryHandlerTests
 	{
 		// Arrange
 		_readRepository
-			.GetDetailAsync(Arg.Any<Guid>(), Arg.Any<CancellationToken>())
+			.GetDetailAsync(
+				Arg.Any<Guid>(),
+				Arg.Any<CancellationToken>())
 			.Returns((DungeonDetailDto?)null);
 
 		var query = new GetDungeonDetailQuery(Guid.NewGuid());
 
 		// Act
-		var result = await _handler.HandleAsync(query, CancellationToken.None);
+		var result = await _handler.HandleAsync(
+			query,
+			CancellationToken.None);
 
 		// Assert
 		result.Should().BeNull();

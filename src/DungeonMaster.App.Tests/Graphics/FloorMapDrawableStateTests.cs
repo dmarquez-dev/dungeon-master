@@ -46,7 +46,11 @@ public class FloorMapDrawableStateTests
 		Assert.Equal(
 			1,
 			CountRedrawRequests(harness =>
-				harness.Drawable.SetPendingMoveOffset(MapTestScene.AreaId(0), new TilePoint(1, 1))));
+				harness.Drawable.SetPendingMoveOffset(
+					MapTestScene.AreaId(0),
+					new TilePoint(
+						1,
+						1))));
 
 	/// <summary>
 	///		Dropping the pending move offsets asks for a redraw, because every area they named snaps back to the position the floor reports.
@@ -66,7 +70,9 @@ public class FloorMapDrawableStateTests
 		Assert.Equal(
 			1,
 			CountRedrawRequests(harness =>
-				harness.Drawable.AddGhostArea(MapTestScene.Square(0, 0))));
+				harness.Drawable.AddGhostArea(MapTestScene.Square(
+					0,
+					0))));
 
 	/// <summary>
 	///		Dropping the ghost areas asks for a redraw, because outlines that were painted no longer are.
@@ -86,7 +92,15 @@ public class FloorMapDrawableStateTests
 		Assert.Equal(
 			1,
 			CountRedrawRequests(harness =>
-				harness.Drawable.SetInProgressVertices([new TilePoint(0, 0), new TilePoint(1, 1)])));
+				harness.Drawable.SetInProgressVertices(
+					[
+						new TilePoint(
+							0,
+							0),
+						new TilePoint(
+							1,
+							1)
+					])));
 
 	/// <summary>
 	///		Dropping the in-progress vertices asks for a redraw, because the preview polyline goes away.
@@ -107,14 +121,47 @@ public class FloorMapDrawableStateTests
 		var drawable = MapTestScene.Drawable();
 		drawable.TileSize = 40f;
 		drawable.Floor = MapTestScene.FloorWith();
-		drawable.SetInProgressVertices([new TilePoint(0, 0), new TilePoint(1, 0), new TilePoint(2, 0)]);
-		drawable.SetInProgressVertices([new TilePoint(5, 5), new TilePoint(6, 5)]);
+		drawable.SetInProgressVertices(
+			[
+				new TilePoint(
+					0,
+					0),
+				new TilePoint(
+					1,
+					0),
+				new TilePoint(
+					2,
+					0)
+			]);
+
+		drawable.SetInProgressVertices(
+			[
+				new TilePoint(
+					5,
+					5),
+				new TilePoint(
+					6,
+					5)
+			]);
 
 		var canvas = new RecordingCanvas();
-		drawable.Draw(canvas, new RectF(0f, 0f, 400f, 300f));
+		drawable.Draw(
+			canvas,
+			new RectF(
+				0f,
+				0f,
+				400f,
+				300f));
 
 		Assert.Equal(
-			[new PointF(200f, 200f), new PointF(240f, 200f)],
+			[
+				new PointF(
+					200f,
+					200f),
+				new PointF(
+					240f,
+					200f)
+			],
 			Assert.Single(canvas.DrawnPaths));
 	}
 
@@ -126,11 +173,26 @@ public class FloorMapDrawableStateTests
 	{
 		var drawable = MapTestScene.Drawable();
 		drawable.Floor = MapTestScene.FloorWith();
-		drawable.SetInProgressVertices([new TilePoint(0, 0), new TilePoint(1, 0)]);
+		drawable.SetInProgressVertices(
+			[
+				new TilePoint(
+					0,
+					0),
+				new TilePoint(
+					1,
+					0)
+			]);
+
 		drawable.ClearInProgressVertices();
 
 		var canvas = new RecordingCanvas();
-		drawable.Draw(canvas, new RectF(0f, 0f, 400f, 300f));
+		drawable.Draw(
+			canvas,
+			new RectF(
+				0f,
+				0f,
+				400f,
+				300f));
 
 		Assert.Empty(canvas.DrawnPaths);
 	}
@@ -143,11 +205,20 @@ public class FloorMapDrawableStateTests
 	{
 		var drawable = MapTestScene.Drawable();
 		drawable.Floor = MapTestScene.FloorWith();
-		drawable.AddGhostArea(MapTestScene.Square(0, 0));
+		drawable.AddGhostArea(MapTestScene.Square(
+			0,
+			0));
+
 		drawable.ClearGhostAreas();
 
 		var canvas = new RecordingCanvas();
-		drawable.Draw(canvas, new RectF(0f, 0f, 400f, 300f));
+		drawable.Draw(
+			canvas,
+			new RectF(
+				0f,
+				0f,
+				400f,
+				300f));
 
 		Assert.Empty(canvas.DrawnPaths);
 	}
@@ -160,14 +231,32 @@ public class FloorMapDrawableStateTests
 	{
 		var drawable = MapTestScene.Drawable();
 		drawable.TileSize = 40f;
-		drawable.Floor = MapTestScene.FloorWith(MapTestScene.Square(1, 1));
-		drawable.SetPendingMoveOffset(MapTestScene.AreaId(0), new TilePoint(10, 10));
+		drawable.Floor = MapTestScene.FloorWith(MapTestScene.Square(
+			1,
+			1));
+
+		drawable.SetPendingMoveOffset(
+			MapTestScene.AreaId(0),
+			new TilePoint(
+				10,
+				10));
+
 		drawable.ClearPendingMoveOffsets();
 
 		var canvas = new RecordingCanvas();
-		drawable.Draw(canvas, new RectF(0f, 0f, 400f, 300f));
+		drawable.Draw(
+			canvas,
+			new RectF(
+				0f,
+				0f,
+				400f,
+				300f));
 
-		Assert.Equal(new PointF(40f, 40f), Assert.Single(canvas.DrawnPaths)[0]);
+		Assert.Equal(
+			new PointF(
+				40f,
+				40f),
+			Assert.Single(canvas.DrawnPaths)[0]);
 	}
 
 	/// <summary>

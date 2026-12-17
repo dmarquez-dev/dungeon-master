@@ -179,8 +179,8 @@ public class IconFontCoverageTests : IClassFixture<IconFontFixture>
 	private static IEnumerable<int> Codepoints(string text)
 	{
 		if (text.Contains(
-				'{',
-				StringComparison.Ordinal))
+			'{',
+			StringComparison.Ordinal))
 		{
 			yield break;
 		}

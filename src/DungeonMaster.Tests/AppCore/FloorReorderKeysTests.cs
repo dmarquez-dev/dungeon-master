@@ -29,7 +29,10 @@ public class FloorReorderKeysTests
 	public void Decide_WithFewerThanTwoFloors_DoesNotReorder()
 	{
 		// Act
-		var decision = FloorReorderKeys.Decide(focusedFloorNumber: 1, floorCount: 1, moveUp: false);
+		var decision = FloorReorderKeys.Decide(
+			focusedFloorNumber: 1,
+			floorCount: 1,
+			moveUp: false);
 
 		// Assert
 		decision.ShouldReorder.Should().BeFalse();
@@ -40,7 +43,10 @@ public class FloorReorderKeysTests
 	public void Decide_WithAFocusedFloorNumberBelowOne_DoesNotReorder()
 	{
 		// Act
-		var decision = FloorReorderKeys.Decide(focusedFloorNumber: 0, floorCount: 5, moveUp: false);
+		var decision = FloorReorderKeys.Decide(
+			focusedFloorNumber: 0,
+			floorCount: 5,
+			moveUp: false);
 
 		// Assert
 		decision.ShouldReorder.Should().BeFalse();
@@ -51,7 +57,10 @@ public class FloorReorderKeysTests
 	public void Decide_WithAFocusedFloorNumberAboveTheFloorCount_DoesNotReorder()
 	{
 		// Act
-		var decision = FloorReorderKeys.Decide(focusedFloorNumber: 6, floorCount: 5, moveUp: true);
+		var decision = FloorReorderKeys.Decide(
+			focusedFloorNumber: 6,
+			floorCount: 5,
+			moveUp: true);
 
 		// Assert
 		decision.ShouldReorder.Should().BeFalse();
@@ -66,7 +75,10 @@ public class FloorReorderKeysTests
 	public void Decide_WithTheTopFloorFocusedAndMovingUp_DoesNotReorder()
 	{
 		// Act
-		var decision = FloorReorderKeys.Decide(focusedFloorNumber: 1, floorCount: 5, moveUp: true);
+		var decision = FloorReorderKeys.Decide(
+			focusedFloorNumber: 1,
+			floorCount: 5,
+			moveUp: true);
 
 		// Assert
 		decision.ShouldReorder.Should().BeFalse();
@@ -77,7 +89,10 @@ public class FloorReorderKeysTests
 	public void Decide_WithTheBottomFloorFocusedAndMovingDown_DoesNotReorder()
 	{
 		// Act
-		var decision = FloorReorderKeys.Decide(focusedFloorNumber: 5, floorCount: 5, moveUp: false);
+		var decision = FloorReorderKeys.Decide(
+			focusedFloorNumber: 5,
+			floorCount: 5,
+			moveUp: false);
 
 		// Assert
 		decision.ShouldReorder.Should().BeFalse();
@@ -93,7 +108,10 @@ public class FloorReorderKeysTests
 	public void Decide_WithAFloorBelowTheTopFocusedAndMovingUp_ReordersToTheNumberOneLower()
 	{
 		// Act
-		var decision = FloorReorderKeys.Decide(focusedFloorNumber: 3, floorCount: 5, moveUp: true);
+		var decision = FloorReorderKeys.Decide(
+			focusedFloorNumber: 3,
+			floorCount: 5,
+			moveUp: true);
 
 		// Assert
 		decision.ShouldReorder.Should().BeTrue();
@@ -107,7 +125,10 @@ public class FloorReorderKeysTests
 	public void Decide_WithAFloorAboveTheBottomFocusedAndMovingDown_ReordersToTheNumberOneHigher()
 	{
 		// Act
-		var decision = FloorReorderKeys.Decide(focusedFloorNumber: 3, floorCount: 5, moveUp: false);
+		var decision = FloorReorderKeys.Decide(
+			focusedFloorNumber: 3,
+			floorCount: 5,
+			moveUp: false);
 
 		// Assert
 		decision.ShouldReorder.Should().BeTrue();

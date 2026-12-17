@@ -28,16 +28,30 @@ public class PathSegmentJsonRoundTripTests
 			""";
 
 		// Act
-		var outline = JsonSerializer.Deserialize<List<PathSegment>>(raw, JsonOptions);
+		var outline = JsonSerializer.Deserialize<List<PathSegment>>(
+			raw,
+			JsonOptions);
 
 		// Assert
 		outline.Should().Equal(
-			new PathSegment(PathSegmentKind.Line, new TilePoint(2, 3), null, null),
+			new PathSegment(
+				PathSegmentKind.Line,
+				new TilePoint(
+					2,
+					3),
+				null,
+				null),
 			new PathSegment(
 				PathSegmentKind.CubicBezier,
-				new TilePoint(4, 4),
-				new TilePoint(6, 1),
-				new TilePoint(6, 3)));
+				new TilePoint(
+					4,
+					4),
+				new TilePoint(
+					6,
+					1),
+				new TilePoint(
+					6,
+					3)));
 	}
 
 	[Fact]
@@ -51,7 +65,10 @@ public class PathSegmentJsonRoundTripTests
 			""";
 
 		// Act
-		var act = () => JsonSerializer.Deserialize<List<PathSegment>>(raw, JsonOptions);
+		var act = () =>
+			JsonSerializer.Deserialize<List<PathSegment>>(
+				raw,
+				JsonOptions);
 
 		// Assert
 		act.Should().ThrowExactly<ArgumentException>()

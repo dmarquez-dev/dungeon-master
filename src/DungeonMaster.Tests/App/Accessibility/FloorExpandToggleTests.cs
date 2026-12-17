@@ -54,12 +54,16 @@ public class FloorExpandToggleTests
 			.Name
 			.Should()
 			.Be(
-				XName.Get("Button", MauiNamespace),
+				XName.Get(
+					"Button",
+					MauiNamespace),
 				"a MAUI Button is the focusable control here: a Label takes no keyboard focus on "
 				+ "WinUI, and expanding is the only route to a floor's areas, so a Label here makes "
 				+ "the whole area list keyboard-unreachable (MASTER-164)");
 
-		Attribute(toggle, "AutomationId")
+		Attribute(
+			toggle,
+			"AutomationId")
 			.Should()
 			.Be(
 				"FloorExpandToggle",
@@ -67,7 +71,9 @@ public class FloorExpandToggleTests
 				+ "AutomationId, and it is written against that id rather than against whatever "
 				+ "it finds");
 
-		Attribute(toggle, "Clicked")
+		Attribute(
+			toggle,
+			"Clicked")
 			.Should()
 			.NotBeNullOrWhiteSpace(
 				"a focusable Button with no handler is reachable by Tab and does nothing when "
@@ -82,33 +88,43 @@ public class FloorExpandToggleTests
 	{
 		var toggle = Toggle();
 
-		Attribute(toggle, "FontSize")
+		Attribute(
+			toggle,
+			"FontSize")
 			.Should()
 			.Be(
 				"{StaticResource DmIconSizeSmall}",
 				"the visible chevron must be the same size it was as a Label; growing the glyph "
 				+ "is the one way to reach the hit area that also grows the header row");
 
-		Attribute(toggle, "BackgroundColor")
+		Attribute(
+			toggle,
+			"BackgroundColor")
 			.Should()
 			.Be(
 				"Transparent",
 				"nothing of the button may be drawn — only the chevron it contains");
 
-		Attribute(toggle, "BorderWidth")
+		Attribute(
+			toggle,
+			"BorderWidth")
 			.Should()
 			.Be(
 				"0",
 				"a border would draw a box around the chevron and add to its measured size");
 
-		Attribute(toggle, "Margin")
+		Attribute(
+			toggle,
+			"Margin")
 			.Should()
 			.Be(
 				"0",
 				"a margin adds space OUTSIDE the target, which grows the row without growing "
 				+ "what can be clicked");
 
-		Attribute(toggle, "Padding")
+		Attribute(
+			toggle,
+			"Padding")
 			.Should()
 			.NotBeNullOrWhiteSpace(
 				"with the minimum width zeroed, the padding is all that widens the target beyond "
@@ -127,14 +143,18 @@ public class FloorExpandToggleTests
 	{
 		var toggle = Toggle();
 
-		Attribute(toggle, "MinimumWidthRequest")
+		Attribute(
+			toggle,
+			"MinimumWidthRequest")
 			.Should()
 			.Be(
 				"0",
 				"the implicit Button style's 44 minimum width, not the padding, sets this button's "
 				+ "width, so without the override the space around the chevron returns");
 
-		Attribute(toggle, "MinimumHeightRequest")
+		Attribute(
+			toggle,
+			"MinimumHeightRequest")
 			.Should()
 			.BeNull(
 				"the implicit Button style's 44 minimum height is what holds the header row's "
@@ -154,7 +174,9 @@ public class FloorExpandToggleTests
 	{
 		var document = ControlDocument();
 
-		var card = WithAutomationId(document, CardName);
+		var card = WithAutomationId(
+			document,
+			CardName);
 
 		// DIRECT children, not Descendants(). Written as a Descendants() scan first, this read
 		// green with the card's own tap deleted, because the drag handle nested inside the card
@@ -175,9 +197,13 @@ public class FloorExpandToggleTests
 				"the chevron's sub-minimum visual is defensible only because the card tap is "
 				+ "redundant with it; removing the card tap removes the justification");
 
-		var border = Named(document, BorderName);
+		var border = Named(
+			document,
+			BorderName);
 
-		Attribute(border, "SemanticProperties.Description")
+		Attribute(
+			border,
+			"SemanticProperties.Description")
 			.Should()
 			.BeNull(
 				"a description on a control with children hides those children from iOS and Mac "
@@ -199,7 +225,10 @@ public class FloorExpandToggleTests
 			.AllSatisfy(name =>
 				document
 					.Descendants()
-					.Count(element => (string?)element.Attribute(XName.Get("Name", XamlNamespace)) == name)
+					.Count(element =>
+						(string?)element.Attribute(XName.Get(
+							"Name",
+							XamlNamespace)) == name)
 					.Should()
 					.Be(
 						1,
@@ -250,7 +279,9 @@ public class FloorExpandToggleTests
 		var element = document
 			.Descendants()
 			.SingleOrDefault(candidate =>
-				(string?)candidate.Attribute(XName.Get("Name", XamlNamespace)) == name);
+				(string?)candidate.Attribute(XName.Get(
+					"Name",
+					XamlNamespace)) == name);
 
 		element
 			.Should()

@@ -50,5 +50,5 @@ public static class TileCoordinateHelper
 	public static (float x, float y) ToPixel(
 		TilePoint tile,
 		float tileSize) =>
-		(tile.Col * tileSize, tile.Row * tileSize);
+			(tile.Col * tileSize, tile.Row * tileSize);
 }

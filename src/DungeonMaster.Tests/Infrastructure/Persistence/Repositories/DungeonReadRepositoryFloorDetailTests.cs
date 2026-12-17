@@ -27,11 +27,17 @@ public sealed class DungeonReadRepositoryFloorDetailTests : SqliteInMemoryTestBa
 		var (dungeon, targetFloor) = await SeedDungeonWithTwoFloorsAsync();
 		var repo = new DungeonReadRepository(CreateDbContextFactory());
 
-		var detail = await repo.GetDetailAsync(dungeon.Id, CancellationToken.None);
+		var detail = await repo.GetDetailAsync(
+			dungeon.Id,
+			CancellationToken.None);
+
 		var expected = detail!.Floors.Single(floor => floor.Id == targetFloor.Id);
 
 		// Act
-		var result = await repo.GetFloorDetailAsync(dungeon.Id, targetFloor.Id, CancellationToken.None);
+		var result = await repo.GetFloorDetailAsync(
+			dungeon.Id,
+			targetFloor.Id,
+			CancellationToken.None);
 
 		// Assert
 		result.Should().NotBeNull();
@@ -50,7 +56,10 @@ public sealed class DungeonReadRepositoryFloorDetailTests : SqliteInMemoryTestBa
 		var repo = new DungeonReadRepository(CreateDbContextFactory());
 
 		// Act
-		var result = await repo.GetFloorDetailAsync(dungeon.Id, targetFloor.Id, CancellationToken.None);
+		var result = await repo.GetFloorDetailAsync(
+			dungeon.Id,
+			targetFloor.Id,
+			CancellationToken.None);
 
 		// Assert
 		result.Should().NotBeNull();
@@ -76,7 +85,10 @@ public sealed class DungeonReadRepositoryFloorDetailTests : SqliteInMemoryTestBa
 		var repo = new DungeonReadRepository(CreateDbContextFactory());
 
 		// Act
-		var result = await repo.GetFloorDetailAsync(Guid.NewGuid(), targetFloor.Id, CancellationToken.None);
+		var result = await repo.GetFloorDetailAsync(
+			Guid.NewGuid(),
+			targetFloor.Id,
+			CancellationToken.None);
 
 		// Assert
 		result.Should().BeNull();
@@ -93,7 +105,10 @@ public sealed class DungeonReadRepositoryFloorDetailTests : SqliteInMemoryTestBa
 		var repo = new DungeonReadRepository(CreateDbContextFactory());
 
 		// Act
-		var result = await repo.GetFloorDetailAsync(dungeon.Id, Guid.NewGuid(), CancellationToken.None);
+		var result = await repo.GetFloorDetailAsync(
+			dungeon.Id,
+			Guid.NewGuid(),
+			CancellationToken.None);
 
 		// Assert
 		result.Should().BeNull();
@@ -107,24 +122,40 @@ public sealed class DungeonReadRepositoryFloorDetailTests : SqliteInMemoryTestBa
 	public async Task GetFloorDetailAsync_ForAFloorOfADifferentDungeon_ReturnsNull()
 	{
 		// Arrange
-		var dungeonA = new Dungeon("Castle", null);
+		var dungeonA = new Dungeon(
+			"Castle",
+			null);
+
 		dungeonA.AddFloor("Great Hall");
-		var dungeonB = new Dungeon("Labyrinth", null);
+		var dungeonB = new Dungeon(
+			"Labyrinth",
+			null);
+
 		var floorOfB = dungeonB.AddFloor("Maze");
 
 		using (var ctx = CreateContext())
 		{
-			await ctx.Dungeons.AddRangeAsync(dungeonA, dungeonB);
+			await ctx.Dungeons.AddRangeAsync(
+				dungeonA,
+				dungeonB);
+
 			await ctx.SaveChangesAsync();
 		}
 
 		var repo = new DungeonReadRepository(CreateDbContextFactory());
 
-		var throughOwner = await repo.GetFloorDetailAsync(dungeonB.Id, floorOfB.Id, CancellationToken.None);
+		var throughOwner = await repo.GetFloorDetailAsync(
+			dungeonB.Id,
+			floorOfB.Id,
+			CancellationToken.None);
+
 		throughOwner.Should().NotBeNull();
 
 		// Act
-		var result = await repo.GetFloorDetailAsync(dungeonA.Id, floorOfB.Id, CancellationToken.None);
+		var result = await repo.GetFloorDetailAsync(
+			dungeonA.Id,
+			floorOfB.Id,
+			CancellationToken.None);
 
 		// Assert
 		result.Should().BeNull();
@@ -145,7 +176,10 @@ public sealed class DungeonReadRepositoryFloorDetailTests : SqliteInMemoryTestBa
 
 		// Act
 		var act = async () =>
-			await repo.GetFloorDetailAsync(dungeon.Id, targetFloor.Id, cts.Token);
+			await repo.GetFloorDetailAsync(
+				dungeon.Id,
+				targetFloor.Id,
+				cts.Token);
 
 		// Assert
 		await act.Should().ThrowAsync<OperationCanceledException>();
@@ -159,25 +193,49 @@ public sealed class DungeonReadRepositoryFloorDetailTests : SqliteInMemoryTestBa
 	/// </returns>
 	private async Task<(Dungeon Dungeon, Floor TargetFloor)> SeedDungeonWithTwoFloorsAsync()
 	{
-		var dungeon = new Dungeon("Sunken Temple", "A flooded ruin.");
+		var dungeon = new Dungeon(
+			"Sunken Temple",
+			"A flooded ruin.");
 
 		var otherFloor = dungeon.AddFloor("Antechamber");
-		dungeon.UpdateFloor(otherFloor.Id, "Antechamber", "Other description.", "Other notes.");
-		dungeon.AddArea(otherFloor.Id, "Vestibule", "Entry hall.");
+		dungeon.UpdateFloor(
+			otherFloor.Id,
+			"Antechamber",
+			"Other description.",
+			"Other notes.");
+
+		dungeon.AddArea(
+			otherFloor.Id,
+			"Vestibule",
+			"Entry hall.");
+
 		dungeon.AddPlacedObject(
 			otherFloor.Id,
 			ObjectKind.DoorWood,
-			new CanvasPoint(1.5f, 2.5f),
+			new CanvasPoint(
+				1.5f,
+				2.5f),
 			ObjectRotation.None,
 			1.0f);
 
 		var targetFloor = dungeon.AddFloor(TargetFloorName);
-		dungeon.UpdateFloor(targetFloor.Id, TargetFloorName, TargetFloorDescription, TargetFloorNotes);
-		dungeon.AddArea(targetFloor.Id, TargetAreaName, "Bones stacked to the ceiling.");
+		dungeon.UpdateFloor(
+			targetFloor.Id,
+			TargetFloorName,
+			TargetFloorDescription,
+			TargetFloorNotes);
+
+		dungeon.AddArea(
+			targetFloor.Id,
+			TargetAreaName,
+			"Bones stacked to the ceiling.");
+
 		dungeon.AddPlacedObject(
 			targetFloor.Id,
 			TargetObjectKind,
-			new CanvasPoint(12.5f, 7.25f),
+			new CanvasPoint(
+				12.5f,
+				7.25f),
 			ObjectRotation.Clockwise90,
 			1.5f);
 

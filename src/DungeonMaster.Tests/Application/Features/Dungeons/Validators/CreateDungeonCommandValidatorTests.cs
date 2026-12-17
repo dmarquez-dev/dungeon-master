@@ -19,13 +19,19 @@ public sealed class CreateDungeonCommandValidatorTests
 
 	/// <inheritdoc/>
 	protected override CreateDungeonCommand CreateCommandWithName(string? name) =>
-		new(name!, null);
+		new(
+			name!,
+			null);
 
 	[Fact]
 	public void Validate_WithDescriptionOf2001Characters_FailsWithSingleDescriptionError()
 	{
 		// Arrange
-		var command = new CreateDungeonCommand("Valid Name", new string('A', 2001));
+		var command = new CreateDungeonCommand(
+			"Valid Name",
+			new string(
+				'A',
+				2001));
 
 		// Act
 		var result = Validator.Validate(command);
@@ -40,7 +46,11 @@ public sealed class CreateDungeonCommandValidatorTests
 	public void Validate_WithDescriptionOfExactly2000Characters_Passes()
 	{
 		// Arrange
-		var command = new CreateDungeonCommand("Valid Name", new string('A', 2000));
+		var command = new CreateDungeonCommand(
+			"Valid Name",
+			new string(
+				'A',
+				2000));
 
 		// Act
 		var result = Validator.Validate(command);
@@ -53,7 +63,9 @@ public sealed class CreateDungeonCommandValidatorTests
 	public void Validate_WithNullDescription_Passes()
 	{
 		// Arrange
-		var command = new CreateDungeonCommand("Valid Name", null);
+		var command = new CreateDungeonCommand(
+			"Valid Name",
+			null);
 
 		// Act
 		var result = Validator.Validate(command);

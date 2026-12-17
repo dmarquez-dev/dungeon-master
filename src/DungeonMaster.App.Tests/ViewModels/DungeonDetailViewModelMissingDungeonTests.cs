@@ -43,7 +43,9 @@ public sealed class DungeonDetailViewModelMissingDungeonTests
 	public DungeonDetailViewModelMissingDungeonTests()
 	{
 		_dispatcher
-			.SendAsync(Arg.Any<ICommand>(), Arg.Any<CancellationToken>())
+			.SendAsync(
+				Arg.Any<ICommand>(),
+				Arg.Any<CancellationToken>())
 			.Returns(Task.FromResult(Result.Success()));
 
 		_viewModel = new DungeonDetailViewModel(

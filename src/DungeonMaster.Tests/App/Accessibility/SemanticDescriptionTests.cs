@@ -151,8 +151,8 @@ public class SemanticDescriptionTests
 			}
 
 			if (!IconOnlyControls(
-					document.Document,
-					document.RelativePath)
+				document.Document,
+				document.RelativePath)
 				.Any(IsOffender))
 			{
 				stale.Add($"{relative} -> no longer offends; remove it from the allow-list");
@@ -277,8 +277,8 @@ public class SemanticDescriptionTests
 			@"</ContentView>");
 
 		var offenders = IconOnlyControls(
-				document,
-				"Synthetic.xaml")
+			document,
+			"Synthetic.xaml")
 			.Where(IsOffender)
 			.Select(DescribeOffence)
 			.ToList();
@@ -311,8 +311,8 @@ public class SemanticDescriptionTests
 		var mauiControlLines = new[] { 3, 4 };
 
 		IconOnlyControls(
-				document,
-				"Synthetic.xaml")
+			document,
+			"Synthetic.xaml")
 			.Select(control =>
 				control.LineNumber)
 			.Should()
@@ -393,9 +393,9 @@ public class SemanticDescriptionTests
 			var elementName = ThemeSource.QualifiedElementName(element.Name);
 
 			if (!ControlElements.Any(name =>
-					ThemeSource.IsMauiElement(
-						element,
-						name)))
+				ThemeSource.IsMauiElement(
+					element,
+					name)))
 			{
 				continue;
 			}

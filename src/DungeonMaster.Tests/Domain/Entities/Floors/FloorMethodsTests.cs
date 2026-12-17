@@ -14,7 +14,16 @@ public class FloorMethodsTests
 		var first = dungeon.AddFloor("Entry");
 		var second = dungeon.AddFloor("Cellar");
 
-		BackdateLastModified(second, new DateTime(2000, 1, 1, 0, 0, 0, DateTimeKind.Utc));
+		BackdateLastModified(
+			second,
+			new DateTime(
+				2000,
+				1,
+				1,
+				0,
+				0,
+				0,
+				DateTimeKind.Utc));
 
 		var before = second.LastModified;
 
@@ -31,5 +40,7 @@ public class FloorMethodsTests
 	private static void BackdateLastModified(Entity entity, DateTime lastModified) =>
 		typeof(Entity)
 			.GetProperty(nameof(Entity.LastModified))!
-			.SetValue(entity, lastModified);
+			.SetValue(
+				entity,
+				lastModified);
 }

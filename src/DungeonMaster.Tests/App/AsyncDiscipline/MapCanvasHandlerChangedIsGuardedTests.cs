@@ -31,7 +31,9 @@ public class MapCanvasHandlerChangedIsGuardedTests
 
 		// Act
 		var statementsAboveTry = Enumerable
-			.Range(method.OpenBrace + 1, method.TryLine - method.OpenBrace - 1)
+			.Range(
+				method.OpenBrace + 1,
+				method.TryLine - method.OpenBrace - 1)
 			.Where(index =>
 				!string.IsNullOrWhiteSpace(method.Lines[index])
 				&& !AsyncDisciplineScanner.IsCommentLine(method.Lines[index]))
@@ -44,7 +46,9 @@ public class MapCanvasHandlerChangedIsGuardedTests
 			.Should()
 			.BeEmpty(
 				"OnMapCanvasHandlerChanged is async void, so every statement it runs belongs inside its try, but these lines stand above it: {0}",
-				string.Join(" | ", statementsAboveTry));
+				string.Join(
+					" | ",
+					statementsAboveTry));
 	}
 
 	/// <summary>
@@ -59,10 +63,14 @@ public class MapCanvasHandlerChangedIsGuardedTests
 
 		// Act
 		var preloadLines = Enumerable
-			.Range(method.TryLine + 1, method.BodyEnd - method.TryLine - 1)
+			.Range(
+				method.TryLine + 1,
+				method.BodyEnd - method.TryLine - 1)
 			.Where(index =>
 				!AsyncDisciplineScanner.IsCommentLine(method.Lines[index])
-				&& method.Lines[index].Contains("PreloadObjectImagesAsync", StringComparison.Ordinal))
+				&& method.Lines[index].Contains(
+					"PreloadObjectImagesAsync",
+					StringComparison.Ordinal))
 			.ToList();
 
 		// Assert
@@ -88,31 +96,46 @@ public class MapCanvasHandlerChangedIsGuardedTests
 		File
 			.Exists(path)
 			.Should()
-			.BeTrue("the page source must exist at {0}", path);
+			.BeTrue(
+				"the page source must exist at {0}",
+				path);
 
 		var lines = File.ReadAllLines(path);
 
 		var declarations = Enumerable
-			.Range(0, lines.Length)
+			.Range(
+				0,
+				lines.Length)
 			.Where(index =>
-				lines[index].Trim().StartsWith(DeclarationPrefix, StringComparison.Ordinal))
+				lines[index].Trim().StartsWith(
+					DeclarationPrefix,
+					StringComparison.Ordinal))
 			.ToList();
 
 		declarations
 			.Should()
-			.ContainSingle("exactly one declaration starting '{0}' must exist in {1}", DeclarationPrefix, path);
+			.ContainSingle(
+				"exactly one declaration starting '{0}' must exist in {1}",
+				DeclarationPrefix,
+				path);
 
 		var openBrace = declarations[0] + 1;
 
 		lines[openBrace]
 			.Trim()
 			.Should()
-			.Be("{", "the line after the declaration must open the method body");
+			.Be(
+				"{",
+				"the line after the declaration must open the method body");
 
-		var braceIndent = lines[openBrace][..lines[openBrace].IndexOf('{', StringComparison.Ordinal)];
+		var braceIndent = lines[openBrace][..lines[openBrace].IndexOf(
+			'{',
+			StringComparison.Ordinal)];
 
 		var bodyEnd = Enumerable
-			.Range(openBrace + 1, lines.Length - openBrace - 1)
+			.Range(
+				openBrace + 1,
+				lines.Length - openBrace - 1)
 			.FirstOrDefault(
 				index =>
 					lines[index] == braceIndent + "}",
@@ -120,10 +143,15 @@ public class MapCanvasHandlerChangedIsGuardedTests
 
 		bodyEnd
 			.Should()
-			.BeGreaterThan(openBrace, "the method body opened at line {0} must close", openBrace + 1);
+			.BeGreaterThan(
+				openBrace,
+				"the method body opened at line {0} must close",
+				openBrace + 1);
 
 		var tryLine = Enumerable
-			.Range(openBrace + 1, bodyEnd - openBrace - 1)
+			.Range(
+				openBrace + 1,
+				bodyEnd - openBrace - 1)
 			.FirstOrDefault(
 				index =>
 					lines[index].Trim() == "try",
@@ -131,7 +159,9 @@ public class MapCanvasHandlerChangedIsGuardedTests
 
 		tryLine
 			.Should()
-			.BeGreaterThan(openBrace, "OnMapCanvasHandlerChanged must contain a line whose trimmed text is exactly 'try'");
+			.BeGreaterThan(
+				openBrace,
+				"OnMapCanvasHandlerChanged must contain a line whose trimmed text is exactly 'try'");
 
 		return (lines, openBrace, tryLine, bodyEnd);
 	}

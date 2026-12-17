@@ -105,8 +105,15 @@ internal static class UiTestEnvironment
 			var start = AppContext.BaseDirectory;
 			for (var directory = new DirectoryInfo(start); directory is not null; directory = directory.Parent)
 			{
-				var git = Path.Combine(directory.FullName, ".git");
-				var app = Path.Combine(directory.FullName, "src", "DungeonMaster.App");
+				var git = Path.Combine(
+					directory.FullName,
+					".git");
+
+				var app = Path.Combine(
+					directory.FullName,
+					"src",
+					"DungeonMaster.App");
+
 				if ((Directory.Exists(git) || File.Exists(git)) && Directory.Exists(app))
 				{
 					return directory.FullName;

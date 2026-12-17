@@ -32,7 +32,9 @@ public sealed class UpdatePlacedObjectCommandHandlerTests : DungeonNotFoundHandl
 		dungeon.AddPlacedObject(
 			floor.Id,
 			ObjectKind.Throne,
-			new CanvasPoint(0f, 0f),
+			new CanvasPoint(
+				0f,
+				0f),
 			ObjectRotation.None,
 			ObjectScale.Default);
 
@@ -47,7 +49,9 @@ public sealed class UpdatePlacedObjectCommandHandlerTests : DungeonNotFoundHandl
 			dungeon.Id,
 			floor.Id,
 			placedObject.Id,
-			new CanvasPoint(200f, 200f),
+			new CanvasPoint(
+				200f,
+				200f),
 			ObjectRotation.Clockwise90);
 
 		// Act
@@ -57,9 +61,14 @@ public sealed class UpdatePlacedObjectCommandHandlerTests : DungeonNotFoundHandl
 
 		// Assert
 		result.IsSuccess.Should().BeTrue();
-		placedObject.Position.Should().Be(new CanvasPoint(200f, 200f));
+		placedObject.Position.Should().Be(new CanvasPoint(
+			200f,
+			200f));
+
 		placedObject.Rotation.Should().Be(ObjectRotation.Clockwise90);
-		placedObject.Scale.Should().BeApproximately(ObjectScale.Default, 0.001f);
+		placedObject.Scale.Should().BeApproximately(
+			ObjectScale.Default,
+			0.001f);
 
 		WriteRepository
 			.Received(1)
@@ -79,7 +88,9 @@ public sealed class UpdatePlacedObjectCommandHandlerTests : DungeonNotFoundHandl
 				Guid.NewGuid(),
 				Guid.NewGuid(),
 				Guid.NewGuid(),
-				new CanvasPoint(40f, 40f),
+				new CanvasPoint(
+					40f,
+					40f),
 				ObjectRotation.None),
 			CancellationToken.None);
 
@@ -93,7 +104,9 @@ public sealed class UpdatePlacedObjectCommandHandlerTests : DungeonNotFoundHandl
 	public async Task HandleAsync_WithUnknownFloorId_ReturnsNotFoundAndDoesNotSave()
 	{
 		// Arrange
-		var dungeon = new Dungeon("D", null);
+		var dungeon = new Dungeon(
+			"D",
+			null);
 
 		WriteRepository
 			.LoadAsync(
@@ -105,7 +118,9 @@ public sealed class UpdatePlacedObjectCommandHandlerTests : DungeonNotFoundHandl
 			dungeon.Id,
 			Guid.NewGuid(),
 			Guid.NewGuid(),
-			new CanvasPoint(0f, 0f),
+			new CanvasPoint(
+				0f,
+				0f),
 			ObjectRotation.None);
 
 		// Act
@@ -138,7 +153,9 @@ public sealed class UpdatePlacedObjectCommandHandlerTests : DungeonNotFoundHandl
 		dungeon.AddPlacedObject(
 			floor.Id,
 			ObjectKind.Chair,
-			new CanvasPoint(10f, 10f),
+			new CanvasPoint(
+				10f,
+				10f),
 			ObjectRotation.None,
 			ObjectScale.Default);
 
@@ -154,7 +171,9 @@ public sealed class UpdatePlacedObjectCommandHandlerTests : DungeonNotFoundHandl
 			dungeon.Id,
 			floor.Id,
 			Guid.NewGuid(),
-			new CanvasPoint(999f, 999f),
+			new CanvasPoint(
+				999f,
+				999f),
 			ObjectRotation.Clockwise180);
 
 		// Act
@@ -188,7 +207,9 @@ public sealed class UpdatePlacedObjectCommandHandlerTests : DungeonNotFoundHandl
 		dungeon.AddPlacedObject(
 			floor.Id,
 			ObjectKind.Chair,
-			new CanvasPoint(10f, 10f),
+			new CanvasPoint(
+				10f,
+				10f),
 			ObjectRotation.None,
 			ObjectScale.Default);
 
@@ -213,7 +234,9 @@ public sealed class UpdatePlacedObjectCommandHandlerTests : DungeonNotFoundHandl
 			CancellationToken.None);
 
 		// Assert
-		placedObject.Scale.Should().BeApproximately(1.5f, 0.001f);
+		placedObject.Scale.Should().BeApproximately(
+			1.5f,
+			0.001f);
 	}
 	/// <summary>
 	///		Dispatches this leaf's command with the supplied token, for the base-level tests that assert which token crossed each port.
@@ -230,7 +253,9 @@ public sealed class UpdatePlacedObjectCommandHandlerTests : DungeonNotFoundHandl
 				Guid.NewGuid(),
 				Guid.NewGuid(),
 				Guid.NewGuid(),
-				new CanvasPoint(40f, 40f),
+				new CanvasPoint(
+					40f,
+					40f),
 				ObjectRotation.None),
 			cancellationToken);
 }

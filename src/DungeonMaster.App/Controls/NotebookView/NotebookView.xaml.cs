@@ -303,13 +303,15 @@ public partial class NotebookView : ContentView
 			return;
 		}
 
-		SaveRequested?.Invoke(this, new NotebookSaveArgs(
-			_target.Id,
-			_target.FloorId,
-			_target.Kind,
-			NameEditor.Text ?? string.Empty,
-			string.IsNullOrWhiteSpace(DescriptionPane.Text) ? null : DescriptionPane.Text,
-			string.IsNullOrWhiteSpace(NotesPane.Text) ? null : NotesPane.Text));
+		SaveRequested?.Invoke(
+			this,
+			new NotebookSaveArgs(
+				_target.Id,
+				_target.FloorId,
+				_target.Kind,
+				NameEditor.Text ?? string.Empty,
+				string.IsNullOrWhiteSpace(DescriptionPane.Text) ? null : DescriptionPane.Text,
+				string.IsNullOrWhiteSpace(NotesPane.Text) ? null : NotesPane.Text));
 
 		// Known limitation: SaveRequested is fire-and-forget with no success channel, so this
 		// stamps SAVED whether or not the host's write actually landed. The host guards the

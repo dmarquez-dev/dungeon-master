@@ -27,8 +27,13 @@ public sealed class FakeLongPressTimer : ILongPressTimer
 	/// <inheritdoc/>
 	public void Start(TimeSpan delay)
 	{
-		ObjectDisposedException.ThrowIf(IsDisposed, this);
-		ArgumentOutOfRangeException.ThrowIfLessThan(delay, TimeSpan.Zero);
+		ObjectDisposedException.ThrowIf(
+			IsDisposed,
+			this);
+
+		ArgumentOutOfRangeException.ThrowIfLessThan(
+			delay,
+			TimeSpan.Zero);
 
 		// A restart replaces the pending delay rather than queueing beside it, so however many
 		// times Start is called only one Tick can elapse.
@@ -53,7 +58,9 @@ public sealed class FakeLongPressTimer : ILongPressTimer
 		// the timer again, and so a handler that throws does not leave a delay pending.
 		IsRunning = false;
 
-		Elapsed?.Invoke(this, EventArgs.Empty);
+		Elapsed?.Invoke(
+			this,
+			EventArgs.Empty);
 	}
 
 	/// <inheritdoc/>

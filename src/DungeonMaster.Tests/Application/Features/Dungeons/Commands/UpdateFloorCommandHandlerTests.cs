@@ -21,13 +21,22 @@ public sealed class UpdateFloorCommandHandlerTests : DungeonNotFoundHandlerTestB
 		var dungeon = new Dungeon("Test Dungeon");
 		var floor = dungeon.AddFloor("Old Name");
 		WriteRepository
-			.LoadAsync(dungeon.Id, Arg.Any<CancellationToken>())
+			.LoadAsync(
+				dungeon.Id,
+				Arg.Any<CancellationToken>())
 			.Returns(dungeon);
 
-		var command = new UpdateFloorCommand(dungeon.Id, floor.Id, "New Name", null, "Some notes");
+		var command = new UpdateFloorCommand(
+			dungeon.Id,
+			floor.Id,
+			"New Name",
+			null,
+			"Some notes");
 
 		// Act
-		var result = await Handler.HandleAsync(command, CancellationToken.None);
+		var result = await Handler.HandleAsync(
+			command,
+			CancellationToken.None);
 
 		// Assert
 		result.IsSuccess.Should().BeTrue();
@@ -44,7 +53,12 @@ public sealed class UpdateFloorCommandHandlerTests : DungeonNotFoundHandlerTestB
 	protected override async Task<(bool IsSuccess, ErrorCategory? ErrorCategory)> InvokeWithMissingDungeonAsync()
 	{
 		var result = await Handler.HandleAsync(
-			new UpdateFloorCommand(Guid.NewGuid(), Guid.NewGuid(), "Name", null, null),
+			new UpdateFloorCommand(
+				Guid.NewGuid(),
+				Guid.NewGuid(),
+				"Name",
+				null,
+				null),
 			CancellationToken.None);
 
 		return (result.IsSuccess, result.ErrorCategory);
@@ -57,7 +71,9 @@ public sealed class UpdateFloorCommandHandlerTests : DungeonNotFoundHandlerTestB
 		var dungeon = new Dungeon("Test Dungeon");
 		var floor = dungeon.AddFloor("Crypt");
 		WriteRepository
-			.LoadAsync(dungeon.Id, Arg.Any<CancellationToken>())
+			.LoadAsync(
+				dungeon.Id,
+				Arg.Any<CancellationToken>())
 			.Returns(dungeon);
 
 		var command = new UpdateFloorCommand(
@@ -68,7 +84,9 @@ public sealed class UpdateFloorCommandHandlerTests : DungeonNotFoundHandlerTestB
 			"Ghasts on the stairs.");
 
 		// Act
-		var result = await Handler.HandleAsync(command, CancellationToken.None);
+		var result = await Handler.HandleAsync(
+			command,
+			CancellationToken.None);
 
 		// Assert
 		result.IsSuccess.Should().BeTrue();
@@ -127,6 +145,11 @@ public sealed class UpdateFloorCommandHandlerTests : DungeonNotFoundHandlerTestB
 	/// </returns>
 	protected override Task InvokeWithTokenAsync(CancellationToken cancellationToken) =>
 		Handler.HandleAsync(
-			new UpdateFloorCommand(Guid.NewGuid(), Guid.NewGuid(), "Name", null, null),
+			new UpdateFloorCommand(
+				Guid.NewGuid(),
+				Guid.NewGuid(),
+				"Name",
+				null,
+				null),
 			cancellationToken);
 }

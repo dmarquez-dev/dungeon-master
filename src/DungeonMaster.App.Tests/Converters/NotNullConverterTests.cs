@@ -25,7 +25,9 @@ public class NotNullConverterTests
 			null,
 			CultureInfo.InvariantCulture);
 
-		Assert.Equal(false, result);
+		Assert.Equal(
+			false,
+			result);
 	}
 
 	/// <summary>
@@ -40,7 +42,9 @@ public class NotNullConverterTests
 			null,
 			CultureInfo.InvariantCulture);
 
-		Assert.Equal(true, result);
+		Assert.Equal(
+			true,
+			result);
 	}
 
 	/// <summary>
@@ -55,7 +59,9 @@ public class NotNullConverterTests
 			null,
 			CultureInfo.InvariantCulture);
 
-		Assert.Equal(false, result);
+		Assert.Equal(
+			false,
+			result);
 	}
 
 	/// <summary>

@@ -21,23 +21,53 @@ public sealed class UpdateAreaOutlineCommandHandlerTests : DungeonNotFoundHandle
 		// Arrange
 		var dungeon = new Dungeon("Test Dungeon");
 		var floor = dungeon.AddFloor("Ground");
-		dungeon.AddArea(floor.Id, "Room", null);
+		dungeon.AddArea(
+			floor.Id,
+			"Room",
+			null);
+
 		WriteRepository
-			.LoadAsync(dungeon.Id, Arg.Any<CancellationToken>())
+			.LoadAsync(
+				dungeon.Id,
+				Arg.Any<CancellationToken>())
 			.Returns(dungeon);
 
 		var area = floor.Areas[0];
 		var outline = new List<PathSegment>
 		{
-			new(PathSegmentKind.Line, new TilePoint(4, 3), null, null),
-			new(PathSegmentKind.Line, new TilePoint(4, 6), null, null),
-			new(PathSegmentKind.Line, new TilePoint(2, 3), null, null),
+			new(
+				PathSegmentKind.Line,
+				new TilePoint(
+					4,
+					3),
+				null,
+				null),
+			new(
+				PathSegmentKind.Line,
+				new TilePoint(
+					4,
+					6),
+				null,
+				null),
+			new(
+				PathSegmentKind.Line,
+				new TilePoint(
+					2,
+					3),
+				null,
+				null),
 		};
 
-		var command = new UpdateAreaOutlineCommand(dungeon.Id, floor.Id, area.Id, outline);
+		var command = new UpdateAreaOutlineCommand(
+			dungeon.Id,
+			floor.Id,
+			area.Id,
+			outline);
 
 		// Act
-		var result = await Handler.HandleAsync(command, CancellationToken.None);
+		var result = await Handler.HandleAsync(
+			command,
+			CancellationToken.None);
 
 		// Assert
 		result.IsSuccess.Should().BeTrue();

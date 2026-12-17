@@ -43,7 +43,9 @@ public sealed class SqliteInMemoryTestBaseTests : SqliteInMemoryTestBase
 	public async Task CreateContext_ReturnsAContextOverTheMigratedSchema()
 	{
 		// Arrange
-		var dungeon = new Dungeon("Sunken Temple", "A flooded ruin.");
+		var dungeon = new Dungeon(
+			"Sunken Temple",
+			"A flooded ruin.");
 
 		// Act
 		using (var write = CreateContext())
@@ -64,7 +66,9 @@ public sealed class SqliteInMemoryTestBaseTests : SqliteInMemoryTestBase
 	public async Task CreateFactory_AndCreateDbContextFactory_ReachTheSameDatabaseAsCreateContext()
 	{
 		// Arrange
-		var dungeon = new Dungeon("Sunken Temple", "A flooded ruin.");
+		var dungeon = new Dungeon(
+			"Sunken Temple",
+			"A flooded ruin.");
 
 		// Act
 		await using (var unitOfWork = await CreateFactory().CreateAsync(CancellationToken.None))

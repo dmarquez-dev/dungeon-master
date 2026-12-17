@@ -60,7 +60,9 @@ public class AsyncVoidIsSignatureForcedTests
 		var lines = AsyncDisciplineScanner.ToLines(SourceWithAnUnforcedAsyncVoid);
 
 		// Act
-		var violations = AsyncDisciplineScanner.ScanG3(lines, "fixture");
+		var violations = AsyncDisciplineScanner.ScanG3(
+			lines,
+			"fixture");
 
 		// Assert
 		violations
@@ -82,7 +84,9 @@ public class AsyncVoidIsSignatureForcedTests
 		var lines = AsyncDisciplineScanner.ToLines(SourceWithOnlyForcedAsyncVoid);
 
 		// Act
-		var violations = AsyncDisciplineScanner.ScanG3(lines, "fixture");
+		var violations = AsyncDisciplineScanner.ScanG3(
+			lines,
+			"fixture");
 
 		// Assert
 		violations
@@ -100,7 +104,9 @@ public class AsyncVoidIsSignatureForcedTests
 		var lines = AsyncDisciplineScanner.ToLines(SourceWhoseOnlyAsyncVoidIsCommentedOut);
 
 		// Act
-		var violations = AsyncDisciplineScanner.ScanG3(lines, "fixture");
+		var violations = AsyncDisciplineScanner.ScanG3(
+			lines,
+			"fixture");
 
 		// Assert
 		violations
@@ -128,6 +134,8 @@ public class AsyncVoidIsSignatureForcedTests
 			.Should()
 			.BeEmpty(
 				"G3 allows async void only where the signature forces it, but these declarations state neither an override nor an On-handler name: {0}",
-				string.Join(" | ", violations.Select(violation => violation.Describe())));
+				string.Join(
+					" | ",
+					violations.Select(violation => violation.Describe())));
 	}
 }

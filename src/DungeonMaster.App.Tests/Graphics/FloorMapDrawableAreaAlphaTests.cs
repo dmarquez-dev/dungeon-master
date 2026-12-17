@@ -15,14 +15,27 @@ public class FloorMapDrawableAreaAlphaTests
 	{
 		var drawable = MapTestScene.Drawable();
 		drawable.Floor = MapTestScene.FloorWith(
-			MapTestScene.Square(0, 0),
-			MapTestScene.Square(10, 0),
-			MapTestScene.Square(20, 0));
+			MapTestScene.Square(
+				0,
+				0),
+			MapTestScene.Square(
+				10,
+				0),
+			MapTestScene.Square(
+				20,
+				0));
+
 		drawable.HoveredAreaId = hovered;
 		drawable.ActiveAreaId = active;
 
 		var canvas = new RecordingCanvas();
-		drawable.Draw(canvas, new RectF(0f, 0f, 400f, 300f));
+		drawable.Draw(
+			canvas,
+			new RectF(
+				0f,
+				0f,
+				400f,
+				300f));
 
 		return canvas;
 	}
@@ -33,7 +46,9 @@ public class FloorMapDrawableAreaAlphaTests
 	[Fact]
 	public void NoHoverAndNoFocus_DrawsEveryAreaAtFullOpacity()
 	{
-		var canvas = DrawThreeAreas(hovered: null, active: null);
+		var canvas = DrawThreeAreas(
+			hovered: null,
+			active: null);
 
 		Assert.Equal(
 			[MapTestScene.FullOpacityStroke, MapTestScene.FullOpacityStroke, MapTestScene.FullOpacityStroke],
@@ -46,7 +61,9 @@ public class FloorMapDrawableAreaAlphaTests
 	[Fact]
 	public void HoverWithoutFocus_DrawsOnlyTheHoveredAreaAtFullOpacity()
 	{
-		var canvas = DrawThreeAreas(hovered: MapTestScene.AreaId(1), active: null);
+		var canvas = DrawThreeAreas(
+			hovered: MapTestScene.AreaId(1),
+			active: null);
 
 		Assert.Equal(
 			[MapTestScene.DimmedStroke, MapTestScene.FullOpacityStroke, MapTestScene.DimmedStroke],
@@ -59,7 +76,9 @@ public class FloorMapDrawableAreaAlphaTests
 	[Fact]
 	public void FocusWithoutHover_DrawsOnlyTheFocusedAreaAtFullOpacity()
 	{
-		var canvas = DrawThreeAreas(hovered: null, active: MapTestScene.AreaId(2));
+		var canvas = DrawThreeAreas(
+			hovered: null,
+			active: MapTestScene.AreaId(2));
 
 		Assert.Equal(
 			[MapTestScene.DimmedStroke, MapTestScene.DimmedStroke, MapTestScene.FullOpacityStroke],
@@ -73,7 +92,9 @@ public class FloorMapDrawableAreaAlphaTests
 	[Fact]
 	public void HoverOverridesFocus_DrawsOnlyTheHoveredAreaAtFullOpacity()
 	{
-		var canvas = DrawThreeAreas(hovered: MapTestScene.AreaId(0), active: MapTestScene.AreaId(2));
+		var canvas = DrawThreeAreas(
+			hovered: MapTestScene.AreaId(0),
+			active: MapTestScene.AreaId(2));
 
 		Assert.Equal(
 			[MapTestScene.FullOpacityStroke, MapTestScene.DimmedStroke, MapTestScene.DimmedStroke],
@@ -87,12 +108,23 @@ public class FloorMapDrawableAreaAlphaTests
 	public void GhostArea_AlwaysDrawsAtFullOpacityAfterTheFloorAreas()
 	{
 		var drawable = MapTestScene.Drawable();
-		drawable.Floor = MapTestScene.FloorWith(MapTestScene.Square(0, 0));
+		drawable.Floor = MapTestScene.FloorWith(MapTestScene.Square(
+			0,
+			0));
+
 		drawable.ActiveAreaId = MapTestScene.AreaId(99);
-		drawable.AddGhostArea(MapTestScene.Square(30, 30));
+		drawable.AddGhostArea(MapTestScene.Square(
+			30,
+			30));
 
 		var canvas = new RecordingCanvas();
-		drawable.Draw(canvas, new RectF(0f, 0f, 400f, 300f));
+		drawable.Draw(
+			canvas,
+			new RectF(
+				0f,
+				0f,
+				400f,
+				300f));
 
 		Assert.Equal(
 			[MapTestScene.DimmedStroke, MapTestScene.FullOpacityStroke],

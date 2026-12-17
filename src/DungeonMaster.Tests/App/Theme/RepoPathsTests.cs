@@ -123,8 +123,12 @@ public sealed class RepoPathsTests : IDisposable
 		// would depend on what happens to sit above %TEMP% on this machine.
 		var act = () => RepoPaths.FindRootFrom(
 			start,
-			Within(tree, RepoPaths.GitEntryExists),
-			Within(tree, RepoPaths.AppProjectExists));
+			Within(
+				tree,
+				RepoPaths.GitEntryExists),
+			Within(
+				tree,
+				RepoPaths.AppProjectExists));
 
 		var message = act
 			.Should()
@@ -224,21 +228,21 @@ public sealed class RepoPathsTests : IDisposable
 	private static Func<string, bool> Within(
 		DirectoryInfo tree,
 		Func<string, bool> predicate) =>
-		path =>
-			path.StartsWith(
-				tree.FullName,
-				StringComparison.Ordinal)
-			&& predicate(path);
+			path =>
+				path.StartsWith(
+					tree.FullName,
+					StringComparison.Ordinal)
+				&& predicate(path);
 
 	private static string CreateDirectory(
 		string parent,
 		string name) =>
-		Directory
-			.CreateDirectory(
-				Path.Combine(
-					parent,
-					name))
-			.FullName;
+			Directory
+				.CreateDirectory(
+					Path.Combine(
+						parent,
+						name))
+				.FullName;
 
 	private static void CreateAppProject(string root) =>
 		Directory.CreateDirectory(

@@ -1,0 +1,53 @@
+{
+  "id": "20261216-2320-call-argument-layout",
+  "name": "call-argument-layout",
+  "scope": "standard",
+  "status": "WRAPPED",
+  "integration": "pr",
+  "branchType": "style",
+  "started": "2026-12-16T23:20:07Z",
+  "ended": "2026-12-17T17:51:02Z",
+  "brief": "Finish the dotnet-format call layout across src without changing a token. In the four test projects, put each argument of every one-line call or object construction with two or more arguments on its own line, one tab deeper, with the section 5 blank line after a statement that then spans lines and the section 7 move of a => body holding such a call. Repair the partly wrapped and misindented calls: the 5 partly wrapped and 2 misindented production calls left by 20261216-1848-production-call-arguments, and 20 partly wrapped calls and 69 misindented calls or arrow bodies in the test projects. 147 files change: 1460 calls wrapped, 75 calls repaired, 20 arrow bodies reindented, 4165 lines added. Kept on one line: K2 and K3 from the earlier session, the 94 attribute argument lists (K4, Gate 2 D1), and 25 calls or call-shaped text inside literals (K5). Seventeen tasks edit disjoint file sets in parallel without building; T18 builds the solution and App.UiTests fresh, runs every suite, and checks tokens, bytes and three layout censuses over all 409 files against frozen expected files.",
+  "parent": null,
+  "children": [],
+  "runs": [
+    {
+      "phase": "discuss",
+      "cc": "f4b9a431-1aa7-4bbe-9caf-8e71d90406d5",
+      "sir": "1.0.62",
+      "started": "2026-12-16T23:20:07Z",
+      "ended": "2026-12-16T23:35:16Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "spec",
+      "cc": "a6572062-3974-423e-8081-e4b22b58e8a8",
+      "sir": "1.0.62",
+      "started": "2026-12-16T23:40:10Z",
+      "ended": "2026-12-17T00:55:48Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "implement",
+      "cc": "e21ec754-a8a3-469b-8902-4494c03e4723",
+      "sir": "1.0.62",
+      "started": "2026-12-17T00:57:50Z",
+      "ended": "2026-12-17T03:08:31Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "review",
+      "cc": "7fb338c2-5d78-4c64-89da-d75571b30bce",
+      "sir": "1.0.62",
+      "started": "2026-12-17T17:34:49Z",
+      "ended": "2026-12-17T17:51:02Z",
+      "outcome": "complete"
+    }
+  ],
+  "metrics": {
+    "userInteractions": 3,
+    "escalationsRaised": 0,
+    "reviewRounds": 0
+  },
+  "pushed": true
+}

@@ -389,7 +389,9 @@ public class MauiPropertyTypeTests
 	/// </summary>
 	private static IReadOnlyList<(string Owner, Type Declared)> DeclarationsOf(string name)
 	{
-		if (name.Contains('.', StringComparison.Ordinal))
+		if (name.Contains(
+			'.',
+			StringComparison.Ordinal))
 		{
 			var owner = name.Split('.')[0];
 			var property = name.Split('.')[1];

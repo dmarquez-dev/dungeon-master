@@ -15,7 +15,10 @@ public class CanvasPointTests
 	public void Constructor_WithNaNX_ThrowsArgumentOutOfRangeExceptionNamingX()
 	{
 		// Act
-		var act = () => new CanvasPoint(float.NaN, 0f);
+		var act = () =>
+			new CanvasPoint(
+				float.NaN,
+				0f);
 
 		// Assert
 		act.Should().ThrowExactly<ArgumentOutOfRangeException>()
@@ -26,7 +29,10 @@ public class CanvasPointTests
 	public void Constructor_WithNaNY_ThrowsArgumentOutOfRangeExceptionNamingY()
 	{
 		// Act
-		var act = () => new CanvasPoint(0f, float.NaN);
+		var act = () =>
+			new CanvasPoint(
+				0f,
+				float.NaN);
 
 		// Assert
 		act.Should().ThrowExactly<ArgumentOutOfRangeException>()
@@ -39,7 +45,10 @@ public class CanvasPointTests
 	public void Constructor_WithAnInfiniteX_ThrowsArgumentOutOfRangeExceptionNamingX(float x)
 	{
 		// Act
-		var act = () => new CanvasPoint(x, 0f);
+		var act = () =>
+			new CanvasPoint(
+				x,
+				0f);
 
 		// Assert
 		act.Should().ThrowExactly<ArgumentOutOfRangeException>()
@@ -52,7 +61,10 @@ public class CanvasPointTests
 	public void Constructor_WithAnInfiniteY_ThrowsArgumentOutOfRangeExceptionNamingY(float y)
 	{
 		// Act
-		var act = () => new CanvasPoint(0f, y);
+		var act = () =>
+			new CanvasPoint(
+				0f,
+				y);
 
 		// Assert
 		act.Should().ThrowExactly<ArgumentOutOfRangeException>()
@@ -67,7 +79,10 @@ public class CanvasPointTests
 	public void Constructor_WithAnInfiniteX_CarriesTheRejectedValueAsActualValue()
 	{
 		// Act
-		var act = () => new CanvasPoint(float.PositiveInfinity, 0f);
+		var act = () =>
+			new CanvasPoint(
+				float.PositiveInfinity,
+				0f);
 
 		// Assert
 		act.Should().ThrowExactly<ArgumentOutOfRangeException>()
@@ -78,7 +93,10 @@ public class CanvasPointTests
 	public void Constructor_WithNaNY_CarriesTheRejectedValueAsActualValue()
 	{
 		// Act
-		var act = () => new CanvasPoint(0f, float.NaN);
+		var act = () =>
+			new CanvasPoint(
+				0f,
+				float.NaN);
 
 		// Assert
 		act.Should().ThrowExactly<ArgumentOutOfRangeException>()
@@ -92,7 +110,9 @@ public class CanvasPointTests
 	public void With_SettingXNonFinite_ThrowsArgumentOutOfRangeExceptionNamingX(float x)
 	{
 		// Arrange
-		var existing = new CanvasPoint(12.5f, 7.25f);
+		var existing = new CanvasPoint(
+			12.5f,
+			7.25f);
 
 		// Act
 		var act = () => existing with { X = x };
@@ -109,7 +129,9 @@ public class CanvasPointTests
 	public void With_SettingYNonFinite_ThrowsArgumentOutOfRangeExceptionNamingY(float y)
 	{
 		// Arrange
-		var existing = new CanvasPoint(12.5f, 7.25f);
+		var existing = new CanvasPoint(
+			12.5f,
+			7.25f);
 
 		// Act
 		var act = () => existing with { Y = y };
@@ -131,7 +153,9 @@ public class CanvasPointTests
 	public void Constructor_WithFiniteCoordinates_CarriesTheGivenValues(float x, float y)
 	{
 		// Act
-		var point = new CanvasPoint(x, y);
+		var point = new CanvasPoint(
+			x,
+			y);
 
 		// Assert
 		point.X.Should().Be(x);
@@ -142,7 +166,9 @@ public class CanvasPointTests
 	public void With_SettingAFiniteCoordinate_CarriesTheGivenValues()
 	{
 		// Arrange
-		var existing = new CanvasPoint(12.5f, 7.25f);
+		var existing = new CanvasPoint(
+			12.5f,
+			7.25f);
 
 		// Act
 		var moved = existing with { X = float.MaxValue };

@@ -14,7 +14,9 @@ public sealed class DungeonWriteRepositoryTests : SqliteInMemoryTestBase
 	public async Task Add_PersistsDungeon()
 	{
 		// Arrange
-		var dungeon = new Dungeon("Sunken Temple", "A flooded ruin.");
+		var dungeon = new Dungeon(
+			"Sunken Temple",
+			"A flooded ruin.");
 
 		// Act
 		await using (var unitOfWork = await CreateFactory().CreateAsync(CancellationToken.None))
@@ -44,7 +46,10 @@ public sealed class DungeonWriteRepositoryTests : SqliteInMemoryTestBase
 		// Act
 		await using (var unitOfWork = await CreateFactory().CreateAsync(CancellationToken.None))
 		{
-			await unitOfWork.Dungeons.RemoveAsync(dungeon.Id, CancellationToken.None);
+			await unitOfWork.Dungeons.RemoveAsync(
+				dungeon.Id,
+				CancellationToken.None);
+
 			await unitOfWork.CommitAsync(CancellationToken.None);
 		}
 
@@ -60,7 +65,10 @@ public sealed class DungeonWriteRepositoryTests : SqliteInMemoryTestBase
 		// Arrange
 		var dungeon = new Dungeon("Castle Ravenloft");
 		var floor = dungeon.AddFloor("Main Hall");
-		dungeon.AddArea(floor.Id, "Throne Room", "The seat of power.");
+		dungeon.AddArea(
+			floor.Id,
+			"Throne Room",
+			"The seat of power.");
 
 		using (var ctx = CreateContext())
 		{
@@ -72,7 +80,9 @@ public sealed class DungeonWriteRepositoryTests : SqliteInMemoryTestBase
 		var repo = new DungeonWriteRepository(readCtx);
 
 		// Act
-		var loaded = await repo.LoadAsync(dungeon.Id, CancellationToken.None);
+		var loaded = await repo.LoadAsync(
+			dungeon.Id,
+			CancellationToken.None);
 
 		// Assert
 		loaded.Should().NotBeNull();
@@ -95,8 +105,15 @@ public sealed class DungeonWriteRepositoryTests : SqliteInMemoryTestBase
 		// Act
 		await using (var unitOfWork = await CreateFactory().CreateAsync(CancellationToken.None))
 		{
-			var loaded = await unitOfWork.Dungeons.LoadAsync(dungeon.Id, CancellationToken.None);
-			loaded!.Update("New Name", null, "Some notes");
+			var loaded = await unitOfWork.Dungeons.LoadAsync(
+				dungeon.Id,
+				CancellationToken.None);
+
+			loaded!.Update(
+				"New Name",
+				null,
+				"Some notes");
+
 			unitOfWork.Dungeons.Update(loaded);
 			await unitOfWork.CommitAsync(CancellationToken.None);
 		}
@@ -125,7 +142,10 @@ public sealed class DungeonWriteRepositoryTests : SqliteInMemoryTestBase
 
 		await using (var unitOfWork = await CreateFactory().CreateAsync(CancellationToken.None))
 		{
-			removed = await unitOfWork.Dungeons.RemoveAsync(dungeon.Id, CancellationToken.None);
+			removed = await unitOfWork.Dungeons.RemoveAsync(
+				dungeon.Id,
+				CancellationToken.None);
+
 			await unitOfWork.CommitAsync(CancellationToken.None);
 		}
 
@@ -154,7 +174,10 @@ public sealed class DungeonWriteRepositoryTests : SqliteInMemoryTestBase
 
 		await using (var unitOfWork = await CreateFactory().CreateAsync(CancellationToken.None))
 		{
-			removed = await unitOfWork.Dungeons.RemoveAsync(Guid.NewGuid(), CancellationToken.None);
+			removed = await unitOfWork.Dungeons.RemoveAsync(
+				Guid.NewGuid(),
+				CancellationToken.None);
+
 			await unitOfWork.CommitAsync(CancellationToken.None);
 		}
 
@@ -184,8 +207,14 @@ public sealed class DungeonWriteRepositoryTests : SqliteInMemoryTestBase
 		using (var loadCtx = CreateContext())
 		{
 			var loadRepo = new DungeonWriteRepository(loadCtx);
-			detached = (await loadRepo.LoadAsync(dungeon.Id, CancellationToken.None))!;
-			detached.Update("Detached Updated", null, "Detached notes");
+			detached = (await loadRepo.LoadAsync(
+				dungeon.Id,
+				CancellationToken.None))!;
+
+			detached.Update(
+				"Detached Updated",
+				null,
+				"Detached notes");
 		}
 
 		// Act
@@ -213,11 +242,16 @@ public sealed class DungeonWriteRepositoryTests : SqliteInMemoryTestBase
 	public async Task LoadAsync_RoundTripsFloorObjectPositionsUnchanged()
 	{
 		// Arrange
-		var dungeon = new Dungeon("Sunken Temple", "A flooded ruin.");
+		var dungeon = new Dungeon(
+			"Sunken Temple",
+			"A flooded ruin.");
+
 		var floor = dungeon.AddFloor(null);
 		var addedObject = floor.AddObject(
 			ObjectKind.Chair,
-			new CanvasPoint(123.5f, 456.25f),
+			new CanvasPoint(
+				123.5f,
+				456.25f),
 			ObjectRotation.Clockwise90,
 			1.5f);
 
@@ -231,12 +265,17 @@ public sealed class DungeonWriteRepositoryTests : SqliteInMemoryTestBase
 		var verifyRepo = new DungeonWriteRepository(verify);
 
 		// Act
-		var loaded = await verifyRepo.LoadAsync(dungeon.Id, CancellationToken.None);
+		var loaded = await verifyRepo.LoadAsync(
+			dungeon.Id,
+			CancellationToken.None);
 
 		// Assert
 		var loadedObj = loaded!.Floors.Single().Objects.Single();
 		loadedObj.Id.Should().Be(addedObject.Id);
-		loadedObj.Position.Should().Be(new CanvasPoint(123.5f, 456.25f));
+		loadedObj.Position.Should().Be(new CanvasPoint(
+			123.5f,
+			456.25f));
+
 		loadedObj.Rotation.Should().Be(ObjectRotation.Clockwise90);
 		loadedObj.Scale.Should().Be(1.5f);
 		loadedObj.FloorId.Should().Be(floor.Id);
@@ -248,7 +287,9 @@ public sealed class DungeonWriteRepositoryTests : SqliteInMemoryTestBase
 	public async Task LoadAsync_WithAnAlreadyCancelledToken_ThrowsOperationCanceledException()
 	{
 		// Arrange
-		var dungeon = new Dungeon("Cancelled Load", null);
+		var dungeon = new Dungeon(
+			"Cancelled Load",
+			null);
 
 		using (var seedCtx = CreateContext())
 		{
@@ -263,7 +304,9 @@ public sealed class DungeonWriteRepositoryTests : SqliteInMemoryTestBase
 
 		// Act
 		var act = async () =>
-			await unitOfWork.Dungeons.LoadAsync(dungeon.Id, cts.Token);
+			await unitOfWork.Dungeons.LoadAsync(
+				dungeon.Id,
+				cts.Token);
 
 		// Assert
 		await act.Should().ThrowAsync<OperationCanceledException>();

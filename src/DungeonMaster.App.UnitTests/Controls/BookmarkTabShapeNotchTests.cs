@@ -64,7 +64,12 @@ public class BookmarkTabShapeNotchTests
 	[InlineData(19.0)]
 	public void ApexStaysStrictlyBelowTheTopEdge_AtHeightsUnderTwiceTheNotchDepth(double height)
 	{
-		var bounds = new Rect(0, 0, 40, height);
+		var bounds = new Rect(
+			0,
+			0,
+			40,
+			height);
+
 		height.Should().BeLessThan(
 			2 * DefaultNotchDepth,
 			"this fact is about the clamped branch, so the case must sit inside it");
@@ -92,7 +97,12 @@ public class BookmarkTabShapeNotchTests
 	[InlineData(60.0)]
 	public void NotchIsExactlyTheNotchDepth_AtHeightsOfAtLeastTwiceTheNotchDepth(double height)
 	{
-		var bounds = new Rect(0, 0, 40, height);
+		var bounds = new Rect(
+			0,
+			0,
+			40,
+			height);
+
 		height.Should().BeGreaterThanOrEqualTo(
 			2 * DefaultNotchDepth,
 			"this fact is about the unclamped branch, so the case must sit inside it");

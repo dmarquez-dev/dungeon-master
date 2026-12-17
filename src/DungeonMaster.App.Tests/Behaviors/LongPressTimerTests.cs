@@ -37,7 +37,9 @@ public sealed class LongPressTimerTests
 		timer.Tick();
 		timer.Tick();
 
-		Assert.Equal(1, raised);
+		Assert.Equal(
+			1,
+			raised);
 	}
 
 	/// <summary>
@@ -56,7 +58,10 @@ public sealed class LongPressTimerTests
 		timer.Stop();
 		timer.Tick();
 
-		Assert.Equal(0, raised);
+		Assert.Equal(
+			0,
+			raised);
+
 		Assert.False(timer.IsRunning);
 	}
 
@@ -76,7 +81,9 @@ public sealed class LongPressTimerTests
 		timer.Tick();
 		timer.Tick();
 
-		Assert.Equal(1, raised);
+		Assert.Equal(
+			1,
+			raised);
 	}
 
 	/// <summary>
@@ -114,7 +121,9 @@ public sealed class LongPressTimerTests
 
 		timer.Tick();
 
-		Assert.Equal(0, raised);
+		Assert.Equal(
+			0,
+			raised);
 	}
 
 	/// <summary>
@@ -128,7 +137,9 @@ public sealed class LongPressTimerTests
 		var failure = Assert.Throws<ArgumentOutOfRangeException>(
 			() => timer.Start(TimeSpan.FromMilliseconds(-1)));
 
-		Assert.Equal("delay", failure.ParamName);
+		Assert.Equal(
+			"delay",
+			failure.ParamName);
 	}
 
 	/// <summary>
@@ -145,7 +156,9 @@ public sealed class LongPressTimerTests
 
 		var failure = Assert.Throws<InvalidOperationException>(timer.Tick);
 
-		Assert.Equal("handler failed", failure.Message);
+		Assert.Equal(
+			"handler failed",
+			failure.Message);
 	}
 }
 
@@ -184,7 +197,9 @@ public sealed class DispatcherLongPressTimerTests(MauiHostFixture host)
 		var failure = Assert.Throws<ArgumentNullException>(
 			() => new DispatcherLongPressTimer(null!));
 
-		Assert.Equal("dispatcher", failure.ParamName);
+		Assert.Equal(
+			"dispatcher",
+			failure.ParamName);
 	}
 
 	/// <summary>
@@ -218,7 +233,9 @@ public sealed class DispatcherLongPressTimerTests(MauiHostFixture host)
 
 			var (startThread, elapsedThread) = await observed.Task.WaitAsync(ElapsedTimeout);
 
-			Assert.Equal(startThread, elapsedThread);
+			Assert.Equal(
+				startThread,
+				elapsedThread);
 		}
 		finally
 		{
