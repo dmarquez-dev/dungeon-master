@@ -1,5 +1,5 @@
+using AwesomeAssertions;
 using DungeonMaster.Domain.Entities.Floors;
-using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;

@@ -1,5 +1,5 @@
+using AwesomeAssertions;
 using DungeonMaster.Domain.ValueObjects;
-using FluentAssertions;
 using System.Text.Json;
 
 namespace DungeonMaster.Tests.Infrastructure.Persistence.Configurations;

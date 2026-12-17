@@ -1,7 +1,7 @@
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
 
-using FluentAssertions;
+using AwesomeAssertions;
 
 namespace DungeonMaster.App.UnitTests;
 

@@ -1,7 +1,7 @@
+using AwesomeAssertions;
 using DungeonMaster.Application.Common.Handlers;
 using DungeonMaster.Application.Common.Results;
 using DungeonMaster.Domain.Entities;
-using FluentAssertions;
 
 namespace DungeonMaster.Tests.Application.Common.Handlers;
 

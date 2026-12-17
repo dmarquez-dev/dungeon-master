@@ -1,9 +1,9 @@
+using AwesomeAssertions;
 using DungeonMaster.Application.Common.Interfaces;
 using DungeonMaster.Application.Common.Results;
 using DungeonMaster.Application.Features.Dungeons.Commands.UpdateArea;
 using DungeonMaster.Domain.Entities.Dungeons;
 using DungeonMaster.Tests.Application.Common.Handlers;
-using FluentAssertions;
 using NSubstitute;
 
 namespace DungeonMaster.Tests.Application.Features.Dungeons.Commands;

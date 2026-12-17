@@ -1,7 +1,7 @@
+using AwesomeAssertions;
 using DungeonMaster.App.Assets.ObjectAssets;
 using DungeonMaster.Domain.Entities.Floors;
 
-using FluentAssertions;
 
 namespace DungeonMaster.App.UnitTests.Assets.ObjectAssets;
 

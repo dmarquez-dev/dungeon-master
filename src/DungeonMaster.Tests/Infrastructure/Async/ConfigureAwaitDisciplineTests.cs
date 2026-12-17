@@ -1,5 +1,5 @@
 using System.Runtime.CompilerServices;
-using FluentAssertions;
+using AwesomeAssertions;
 
 namespace DungeonMaster.Tests.Infrastructure.Async;
 

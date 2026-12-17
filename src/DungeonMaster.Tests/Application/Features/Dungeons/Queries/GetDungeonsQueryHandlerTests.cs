@@ -1,6 +1,6 @@
+using AwesomeAssertions;
 using DungeonMaster.Application.Common.Interfaces;
 using DungeonMaster.Application.Features.Dungeons.Queries.GetDungeons;
-using FluentAssertions;
 using NSubstitute;
 
 namespace DungeonMaster.Tests.Application.Features.Dungeons.Queries;

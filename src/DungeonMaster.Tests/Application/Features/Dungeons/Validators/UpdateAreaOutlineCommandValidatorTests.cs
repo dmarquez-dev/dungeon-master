@@ -1,6 +1,6 @@
+using AwesomeAssertions;
 using DungeonMaster.Application.Features.Dungeons.Commands.UpdateAreaOutline;
 using DungeonMaster.Domain.ValueObjects;
-using FluentAssertions;
 
 namespace DungeonMaster.Tests.Application.Features.Dungeons.Validators;
 

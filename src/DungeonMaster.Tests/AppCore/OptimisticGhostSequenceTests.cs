@@ -1,5 +1,5 @@
+using AwesomeAssertions;
 using DungeonMaster.App.Core.Timing;
-using FluentAssertions;
 
 namespace DungeonMaster.Tests.AppCore;
 

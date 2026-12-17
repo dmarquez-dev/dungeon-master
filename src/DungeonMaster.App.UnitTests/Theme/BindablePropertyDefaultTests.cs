@@ -1,9 +1,9 @@
 using System.Reflection;
 
+using AwesomeAssertions;
 using DungeonMaster.App.Controls;
 using DungeonMaster.App.UnitTests.Fixtures;
 
-using FluentAssertions;
 
 using Microsoft.Maui.Controls;
 

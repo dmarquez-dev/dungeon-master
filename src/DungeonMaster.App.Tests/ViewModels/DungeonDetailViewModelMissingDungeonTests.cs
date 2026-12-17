@@ -1,10 +1,10 @@
+using AwesomeAssertions;
 using DungeonMaster.App.Services.Navigation;
 using DungeonMaster.App.ViewModels;
 using DungeonMaster.Application.Common.Dispatch;
 using DungeonMaster.Application.Common.Results;
 using DungeonMaster.Application.Features.Dungeons.Queries.GetDungeonDetail;
 
-using FluentAssertions;
 
 using NSubstitute;
 

@@ -1,6 +1,6 @@
+using AwesomeAssertions;
 using DungeonMaster.App.Core.Map;
 using DungeonMaster.Domain.ValueObjects;
-using FluentAssertions;
 
 namespace DungeonMaster.Tests.AppCore.Map;
 

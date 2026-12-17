@@ -1,5 +1,5 @@
+using AwesomeAssertions;
 using DungeonMaster.Domain.ValueObjects;
-using FluentAssertions;
 
 namespace DungeonMaster.Tests.Domain.ValueObjects;
 

@@ -1,7 +1,7 @@
+using AwesomeAssertions;
 using DungeonMaster.App.Core.Editor;
 using DungeonMaster.Domain.Entities.Floors;
 using DungeonMaster.Domain.ValueObjects;
-using FluentAssertions;
 
 namespace DungeonMaster.Tests.AppCore.Editor;
 

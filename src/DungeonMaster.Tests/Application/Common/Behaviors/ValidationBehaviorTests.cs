@@ -1,7 +1,7 @@
+using AwesomeAssertions;
 using DungeonMaster.Application.Common.Behaviors;
 using DungeonMaster.Application.Common.Dispatch;
 using DungeonMaster.Application.Common.Results;
-using FluentAssertions;
 using FluentValidation;
 using FluentValidation.Results;
 using NSubstitute;

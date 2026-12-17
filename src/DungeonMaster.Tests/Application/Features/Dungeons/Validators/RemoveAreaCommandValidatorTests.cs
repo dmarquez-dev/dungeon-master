@@ -1,5 +1,5 @@
+using AwesomeAssertions;
 using DungeonMaster.Application.Features.Dungeons.Commands.RemoveArea;
-using FluentAssertions;
 
 namespace DungeonMaster.Tests.Application.Features.Dungeons.Validators;
 

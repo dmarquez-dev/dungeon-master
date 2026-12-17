@@ -1,8 +1,8 @@
 using System.Reflection;
 
+using AwesomeAssertions;
 using DungeonMaster.App.UnitTests.Fixtures;
 
-using FluentAssertions;
 
 using Microsoft.Maui.Controls;
 using Microsoft.Maui.Graphics;

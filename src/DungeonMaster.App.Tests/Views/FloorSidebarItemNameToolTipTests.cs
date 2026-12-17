@@ -1,7 +1,7 @@
+using AwesomeAssertions;
 using DungeonMaster.App.Controls;
 using DungeonMaster.App.Core.Presentation;
 using DungeonMaster.App.Tests.Hosting;
-using FluentAssertions;
 
 namespace DungeonMaster.App.Tests.Views;
 

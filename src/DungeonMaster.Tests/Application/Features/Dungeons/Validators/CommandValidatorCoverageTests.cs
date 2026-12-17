@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Reflection;
+using AwesomeAssertions;
 using DungeonMaster.Application;
 using DungeonMaster.Application.Common.Dispatch;
 using DungeonMaster.Application.Common.Interfaces;
@@ -11,7 +12,6 @@ using DungeonMaster.Application.Features.Dungeons.Commands.UpdatePlacedObject;
 using DungeonMaster.Domain.Entities.Floors;
 using DungeonMaster.Domain.ValueObjects;
 using DungeonMaster.Tests.Application.Common.Handlers;
-using FluentAssertions;
 using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
 using NSubstitute;

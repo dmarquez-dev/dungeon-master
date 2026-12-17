@@ -1,5 +1,5 @@
+using AwesomeAssertions;
 using DungeonMaster.Application.Features.Dungeons.Commands.AddArea;
-using FluentAssertions;
 using FluentValidation;
 
 namespace DungeonMaster.Tests.Application.Features.Dungeons.Validators;

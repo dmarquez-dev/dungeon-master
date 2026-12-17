@@ -1,9 +1,9 @@
+using AwesomeAssertions;
 using DungeonMaster.App.Core.Map;
 using DungeonMaster.Domain.Entities.Areas;
 using DungeonMaster.Domain.Entities.Floors;
 using DungeonMaster.Domain.ValueObjects;
 using DungeonMaster.Tests.Infrastructure.Persistence;
-using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
 using DomainDungeon = DungeonMaster.Domain.Entities.Dungeons.Dungeon;
 

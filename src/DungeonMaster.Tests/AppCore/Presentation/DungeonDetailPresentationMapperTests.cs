@@ -1,8 +1,8 @@
+using AwesomeAssertions;
 using DungeonMaster.App.Core.Presentation;
 using DungeonMaster.Application.Features.Dungeons.Queries.GetDungeonDetail;
 using DungeonMaster.Domain.Entities.Floors;
 using DungeonMaster.Domain.ValueObjects;
-using FluentAssertions;
 
 namespace DungeonMaster.Tests.AppCore.Presentation;
 

@@ -1,5 +1,5 @@
+using AwesomeAssertions;
 using DungeonMaster.Application.Common.Results;
-using FluentAssertions;
 
 namespace DungeonMaster.Tests.Application.Common.Results;
 
