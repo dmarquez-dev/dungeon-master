@@ -16,7 +16,10 @@ public class FloorReorderDropTests
 	public void Decide_WithANullPayload_DoesNotReorder()
 	{
 		// Act
-		var decision = FloorReorderDrop.Decide(null, Target, targetFloorNumber: 7);
+		var decision = FloorReorderDrop.Decide(
+			null,
+			Target,
+			targetFloorNumber: 7);
 
 		// Assert
 		decision.ShouldReorder.Should().BeFalse();
@@ -29,7 +32,10 @@ public class FloorReorderDropTests
 		var payload = new Dictionary<string, object> { ["SomethingElse"] = Dragged.ToString() };
 
 		// Act
-		var decision = FloorReorderDrop.Decide(payload, Target, targetFloorNumber: 7);
+		var decision = FloorReorderDrop.Decide(
+			payload,
+			Target,
+			targetFloorNumber: 7);
 
 		// Assert
 		decision.ShouldReorder.Should().BeFalse();
@@ -42,7 +48,10 @@ public class FloorReorderDropTests
 		var payload = new Dictionary<string, object> { [FloorReorderDrop.FloorIdKey] = Dragged };
 
 		// Act
-		var decision = FloorReorderDrop.Decide(payload, Target, targetFloorNumber: 7);
+		var decision = FloorReorderDrop.Decide(
+			payload,
+			Target,
+			targetFloorNumber: 7);
 
 		// Assert
 		decision.ShouldReorder.Should().BeFalse();
@@ -55,7 +64,10 @@ public class FloorReorderDropTests
 		var payload = new Dictionary<string, object> { [FloorReorderDrop.FloorIdKey] = "not-a-guid" };
 
 		// Act
-		var decision = FloorReorderDrop.Decide(payload, Target, targetFloorNumber: 7);
+		var decision = FloorReorderDrop.Decide(
+			payload,
+			Target,
+			targetFloorNumber: 7);
 
 		// Assert
 		decision.ShouldReorder.Should().BeFalse();
@@ -68,7 +80,10 @@ public class FloorReorderDropTests
 		var payload = new Dictionary<string, object> { [FloorReorderDrop.FloorIdKey] = Target.ToString() };
 
 		// Act
-		var decision = FloorReorderDrop.Decide(payload, Target, targetFloorNumber: 7);
+		var decision = FloorReorderDrop.Decide(
+			payload,
+			Target,
+			targetFloorNumber: 7);
 
 		// Assert
 		decision.ShouldReorder.Should().BeFalse();
@@ -81,7 +96,10 @@ public class FloorReorderDropTests
 		var payload = new Dictionary<string, object> { [FloorReorderDrop.FloorIdKey] = Dragged.ToString() };
 
 		// Act
-		var decision = FloorReorderDrop.Decide(payload, targetFloorId: null, targetFloorNumber: 7);
+		var decision = FloorReorderDrop.Decide(
+			payload,
+			targetFloorId: null,
+			targetFloorNumber: 7);
 
 		// Assert
 		decision.ShouldReorder.Should().BeFalse();
@@ -99,7 +117,10 @@ public class FloorReorderDropTests
 		var payload = new Dictionary<string, object> { [FloorReorderDrop.FloorIdKey] = Dragged.ToString() };
 
 		// Act
-		var decision = FloorReorderDrop.Decide(payload, Target, targetFloorNumber: 7);
+		var decision = FloorReorderDrop.Decide(
+			payload,
+			Target,
+			targetFloorNumber: 7);
 
 		// Assert
 		decision.ShouldReorder.Should().BeTrue();
@@ -111,7 +132,9 @@ public class FloorReorderDropTests
 	public void TryReadDraggedFloorId_WithANullPayload_ReturnsFalseWithAnEmptyId()
 	{
 		// Act
-		var read = FloorReorderDrop.TryReadDraggedFloorId(null, out var draggedFloorId);
+		var read = FloorReorderDrop.TryReadDraggedFloorId(
+			null,
+			out var draggedFloorId);
 
 		// Assert
 		read.Should().BeFalse();
@@ -125,7 +148,9 @@ public class FloorReorderDropTests
 		var payload = new Dictionary<string, object> { ["SomethingElse"] = Dragged.ToString() };
 
 		// Act
-		var read = FloorReorderDrop.TryReadDraggedFloorId(payload, out var draggedFloorId);
+		var read = FloorReorderDrop.TryReadDraggedFloorId(
+			payload,
+			out var draggedFloorId);
 
 		// Assert
 		read.Should().BeFalse();
@@ -142,7 +167,9 @@ public class FloorReorderDropTests
 		var payload = new Dictionary<string, object> { [FloorReorderDrop.FloorIdKey] = Dragged };
 
 		// Act
-		var read = FloorReorderDrop.TryReadDraggedFloorId(payload, out var draggedFloorId);
+		var read = FloorReorderDrop.TryReadDraggedFloorId(
+			payload,
+			out var draggedFloorId);
 
 		// Assert
 		read.Should().BeFalse();
@@ -156,7 +183,9 @@ public class FloorReorderDropTests
 		var payload = new Dictionary<string, object> { [FloorReorderDrop.FloorIdKey] = "not-a-guid" };
 
 		// Act
-		var read = FloorReorderDrop.TryReadDraggedFloorId(payload, out var draggedFloorId);
+		var read = FloorReorderDrop.TryReadDraggedFloorId(
+			payload,
+			out var draggedFloorId);
 
 		// Assert
 		read.Should().BeFalse();
@@ -170,7 +199,9 @@ public class FloorReorderDropTests
 		var payload = new Dictionary<string, object> { [FloorReorderDrop.FloorIdKey] = Dragged.ToString("D") };
 
 		// Act
-		var read = FloorReorderDrop.TryReadDraggedFloorId(payload, out var draggedFloorId);
+		var read = FloorReorderDrop.TryReadDraggedFloorId(
+			payload,
+			out var draggedFloorId);
 
 		// Assert
 		read.Should().BeTrue();

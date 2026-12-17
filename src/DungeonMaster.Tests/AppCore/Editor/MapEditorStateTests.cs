@@ -14,7 +14,9 @@ public class MapEditorStateTests
 		var state = new MapEditorState();
 
 		// Act
-		var change = state.SetActiveTool(MapTool.Draw, drawingSessionIsActive: true);
+		var change = state.SetActiveTool(
+			MapTool.Draw,
+			drawingSessionIsActive: true);
 
 		// Assert
 		state.DrawState.Should().Be(DrawState.Drawing);
@@ -28,7 +30,9 @@ public class MapEditorStateTests
 		var state = new MapEditorState();
 
 		// Act
-		var change = state.SetActiveTool(MapTool.Draw, drawingSessionIsActive: false);
+		var change = state.SetActiveTool(
+			MapTool.Draw,
+			drawingSessionIsActive: false);
 
 		// Assert
 		state.DrawState.Should().Be(DrawState.DrawingReady);
@@ -40,10 +44,14 @@ public class MapEditorStateTests
 	{
 		// Arrange
 		var state = new MapEditorState();
-		state.SetActiveTool(MapTool.Draw, drawingSessionIsActive: true);
+		state.SetActiveTool(
+			MapTool.Draw,
+			drawingSessionIsActive: true);
 
 		// Act
-		var change = state.SetActiveTool(MapTool.Draw, drawingSessionIsActive: true);
+		var change = state.SetActiveTool(
+			MapTool.Draw,
+			drawingSessionIsActive: true);
 
 		// Assert
 		change.AbortInProgressDraw.Should().BeFalse();
@@ -60,10 +68,14 @@ public class MapEditorStateTests
 	{
 		// Arrange
 		var state = new MapEditorState();
-		state.SetActiveTool(MapTool.Draw, drawingSessionIsActive: true);
+		state.SetActiveTool(
+			MapTool.Draw,
+			drawingSessionIsActive: true);
 
 		// Act
-		var change = state.SetActiveTool(tool, drawingSessionIsActive: true);
+		var change = state.SetActiveTool(
+			tool,
+			drawingSessionIsActive: true);
 
 		// Assert
 		change.AbortInProgressDraw.Should().BeTrue();
@@ -80,10 +92,14 @@ public class MapEditorStateTests
 	{
 		// Arrange
 		var state = new MapEditorState();
-		state.SetActiveTool(MapTool.Draw, drawingSessionIsActive: false);
+		state.SetActiveTool(
+			MapTool.Draw,
+			drawingSessionIsActive: false);
 
 		// Act
-		var change = state.SetActiveTool(tool, drawingSessionIsActive: false);
+		var change = state.SetActiveTool(
+			tool,
+			drawingSessionIsActive: false);
 
 		// Assert
 		change.AbortInProgressDraw.Should().BeFalse();
@@ -112,7 +128,9 @@ public class MapEditorStateTests
 		var state = new MapEditorState();
 
 		// Act
-		var change = state.SetActiveTool(tool, drawingSessionIsActive: false);
+		var change = state.SetActiveTool(
+			tool,
+			drawingSessionIsActive: false);
 
 		// Assert
 		change.AbortInProgressDraw.Should().BeFalse();
@@ -134,7 +152,9 @@ public class MapEditorStateTests
 		var state = new MapEditorState();
 
 		// Act
-		var change = state.SetActiveTool(tool, drawingSessionIsActive: false);
+		var change = state.SetActiveTool(
+			tool,
+			drawingSessionIsActive: false);
 
 		// Assert
 		change.ClearHoveredArea.Should().Be(expected);
@@ -153,7 +173,9 @@ public class MapEditorStateTests
 		var state = new MapEditorState();
 
 		// Act
-		var change = state.SetActiveTool(tool, drawingSessionIsActive: false);
+		var change = state.SetActiveTool(
+			tool,
+			drawingSessionIsActive: false);
 
 		// Assert
 		change.LeavingPlaceTool.Should().Be(expected);
@@ -173,7 +195,9 @@ public class MapEditorStateTests
 		FillObjectInteraction(state);
 
 		// Act
-		state.SetActiveTool(tool, drawingSessionIsActive: false);
+		state.SetActiveTool(
+			tool,
+			drawingSessionIsActive: false);
 
 		// Assert
 		AssertObjectInteractionIsClear(state);
@@ -184,11 +208,16 @@ public class MapEditorStateTests
 	{
 		// Arrange
 		var state = new MapEditorState();
-		state.SetActiveTool(MapTool.Select, drawingSessionIsActive: false);
+		state.SetActiveTool(
+			MapTool.Select,
+			drawingSessionIsActive: false);
+
 		FillObjectInteraction(state);
 
 		// Act
-		state.SetActiveTool(MapTool.Select, drawingSessionIsActive: false);
+		state.SetActiveTool(
+			MapTool.Select,
+			drawingSessionIsActive: false);
 
 		// Assert
 		AssertObjectInteractionIsClear(state);
@@ -201,7 +230,9 @@ public class MapEditorStateTests
 		var state = new MapEditorState();
 
 		// Act
-		var confirmed = state.ConfirmObjectDragIfPastThreshold(new CanvasPoint(1000f, 1000f));
+		var confirmed = state.ConfirmObjectDragIfPastThreshold(new CanvasPoint(
+			1000f,
+			1000f));
 
 		// Assert
 		confirmed.Should().BeFalse();
@@ -213,11 +244,17 @@ public class MapEditorStateTests
 	{
 		// Arrange
 		var state = new MapEditorState();
-		state.BeginObjectPress(Guid.NewGuid(), new CanvasPoint(0f, 0f));
+		state.BeginObjectPress(
+			Guid.NewGuid(),
+			new CanvasPoint(
+				0f,
+				0f));
 
 		// Act
 		var confirmed = state.ConfirmObjectDragIfPastThreshold(
-			new CanvasPoint(MapEditorState.ObjectDragThreshold, 0f));
+			new CanvasPoint(
+				MapEditorState.ObjectDragThreshold,
+				0f));
 
 		// Assert
 		confirmed.Should().BeFalse();
@@ -229,11 +266,17 @@ public class MapEditorStateTests
 	{
 		// Arrange
 		var state = new MapEditorState();
-		state.BeginObjectPress(Guid.NewGuid(), new CanvasPoint(0f, 0f));
+		state.BeginObjectPress(
+			Guid.NewGuid(),
+			new CanvasPoint(
+				0f,
+				0f));
 
 		// Act
 		var confirmed = state.ConfirmObjectDragIfPastThreshold(
-			new CanvasPoint(MapEditorState.ObjectDragThreshold + 0.01f, 0f));
+			new CanvasPoint(
+				MapEditorState.ObjectDragThreshold + 0.01f,
+				0f));
 
 		// Assert
 		confirmed.Should().BeTrue();
@@ -245,10 +288,16 @@ public class MapEditorStateTests
 	{
 		// Arrange
 		var state = new MapEditorState();
-		state.BeginObjectPress(Guid.NewGuid(), new CanvasPoint(100f, 100f));
+		state.BeginObjectPress(
+			Guid.NewGuid(),
+			new CanvasPoint(
+				100f,
+				100f));
 
 		// Act
-		var confirmed = state.ConfirmObjectDragIfPastThreshold(new CanvasPoint(101f, 101f));
+		var confirmed = state.ConfirmObjectDragIfPastThreshold(new CanvasPoint(
+			101f,
+			101f));
 
 		// Assert
 		confirmed.Should().BeFalse();
@@ -260,12 +309,21 @@ public class MapEditorStateTests
 	{
 		// Arrange
 		var state = new MapEditorState();
-		state.BeginObjectPress(Guid.NewGuid(), new CanvasPoint(0f, 0f));
+		state.BeginObjectPress(
+			Guid.NewGuid(),
+			new CanvasPoint(
+				0f,
+				0f));
+
 		state.ConfirmObjectDragIfPastThreshold(
-			new CanvasPoint(MapEditorState.ObjectDragThreshold + 0.01f, 0f));
+			new CanvasPoint(
+				MapEditorState.ObjectDragThreshold + 0.01f,
+				0f));
 
 		// Act
-		var confirmed = state.ConfirmObjectDragIfPastThreshold(new CanvasPoint(0f, 0f));
+		var confirmed = state.ConfirmObjectDragIfPastThreshold(new CanvasPoint(
+			0f,
+			0f));
 
 		// Assert
 		confirmed.Should().BeTrue();
@@ -286,11 +344,18 @@ public class MapEditorStateTests
 		var objectId = Guid.NewGuid();
 
 		// Act
-		state.BeginObjectPress(objectId, new CanvasPoint(12f, 34f));
+		state.BeginObjectPress(
+			objectId,
+			new CanvasPoint(
+				12f,
+				34f));
 
 		// Assert
 		state.PendingObjectClickId.Should().Be(objectId);
-		state.ObjectDragAnchorScreen.Should().Be(new CanvasPoint(12f, 34f));
+		state.ObjectDragAnchorScreen.Should().Be(new CanvasPoint(
+			12f,
+			34f));
+
 		state.IsObjectDragConfirmed.Should().BeFalse();
 	}
 
@@ -312,7 +377,9 @@ public class MapEditorStateTests
 	{
 		// Arrange
 		var state = new MapEditorState();
-		state.SetActiveTool(MapTool.Draw, drawingSessionIsActive: true);
+		state.SetActiveTool(
+			MapTool.Draw,
+			drawingSessionIsActive: true);
 
 		// Act
 		state.ResetDrawState(aFloorIsSelected: false);
@@ -326,7 +393,11 @@ public class MapEditorStateTests
 	{
 		// Arrange
 		var state = new MapEditorState();
-		state.BeginMoveDrag(Guid.NewGuid(), new TilePoint(2, 3));
+		state.BeginMoveDrag(
+			Guid.NewGuid(),
+			new TilePoint(
+				2,
+				3));
 
 		// Act
 		state.ResetDrawState(aFloorIsSelected: true);
@@ -345,7 +416,12 @@ public class MapEditorStateTests
 		var pressedId = Guid.NewGuid();
 		state.SelectedObjectId = Guid.NewGuid();
 		state.HoveredObjectId = Guid.NewGuid();
-		state.BeginObjectPress(pressedId, new CanvasPoint(1f, 2f));
+		state.BeginObjectPress(
+			pressedId,
+			new CanvasPoint(
+				1f,
+				2f));
+
 		var selectedId = state.SelectedObjectId;
 		var hoveredId = state.HoveredObjectId;
 
@@ -356,7 +432,9 @@ public class MapEditorStateTests
 		state.SelectedObjectId.Should().Be(selectedId);
 		state.HoveredObjectId.Should().Be(hoveredId);
 		state.PendingObjectClickId.Should().Be(pressedId);
-		state.ObjectDragAnchorScreen.Should().Be(new CanvasPoint(1f, 2f));
+		state.ObjectDragAnchorScreen.Should().Be(new CanvasPoint(
+			1f,
+			2f));
 	}
 
 	[Fact]
@@ -367,12 +445,18 @@ public class MapEditorStateTests
 		var areaId = Guid.NewGuid();
 
 		// Act
-		state.BeginMoveDrag(areaId, new TilePoint(4, 7));
+		state.BeginMoveDrag(
+			areaId,
+			new TilePoint(
+				4,
+				7));
 
 		// Assert
 		state.IsMoveDragging.Should().BeTrue();
 		state.DraggingAreaId.Should().Be(areaId);
-		state.MoveGrabTile.Should().Be(new TilePoint(4, 7));
+		state.MoveGrabTile.Should().Be(new TilePoint(
+			4,
+			7));
 	}
 
 	[Fact]
@@ -380,7 +464,11 @@ public class MapEditorStateTests
 	{
 		// Arrange
 		var state = new MapEditorState();
-		state.BeginMoveDrag(Guid.NewGuid(), new TilePoint(4, 7));
+		state.BeginMoveDrag(
+			Guid.NewGuid(),
+			new TilePoint(
+				4,
+				7));
 
 		// Act
 		state.EndMoveDrag();
@@ -437,7 +525,9 @@ public class MapEditorStateTests
 		var focusedAreaId = Guid.NewGuid();
 		state.SelectedFloorId = floorId;
 		state.FocusedAreaId = focusedAreaId;
-		state.SetActiveTool(MapTool.Draw, drawingSessionIsActive: true);
+		state.SetActiveTool(
+			MapTool.Draw,
+			drawingSessionIsActive: true);
 
 		// Act
 		state.ClearObjectInteraction();
@@ -578,8 +668,14 @@ public class MapEditorStateTests
 		var raised = RecordPropertyChanged(state);
 
 		// Act
-		state.SetActiveTool(MapTool.Draw, drawingSessionIsActive: true);
-		state.SetActiveTool(MapTool.Pan, drawingSessionIsActive: true);
+		state.SetActiveTool(
+			MapTool.Draw,
+			drawingSessionIsActive: true);
+
+		state.SetActiveTool(
+			MapTool.Pan,
+			drawingSessionIsActive: true);
+
 		state.ResetDrawState(aFloorIsSelected: true);
 		state.ResetDrawState(aFloorIsSelected: false);
 
@@ -596,10 +692,21 @@ public class MapEditorStateTests
 		var raised = RecordPropertyChanged(state);
 
 		// Act
-		state.PanAnchorScreen = new CanvasPoint(1f, 2f);
+		state.PanAnchorScreen = new CanvasPoint(
+			1f,
+			2f);
+
 		state.GhostRotation = ObjectRotation.Clockwise90;
-		state.LastTouchPoint = new CanvasPoint(3f, 4f);
-		state.BeginMoveDrag(Guid.NewGuid(), new TilePoint(1, 1));
+		state.LastTouchPoint = new CanvasPoint(
+			3f,
+			4f);
+
+		state.BeginMoveDrag(
+			Guid.NewGuid(),
+			new TilePoint(
+				1,
+				1));
+
 		state.EndMoveDrag();
 		FillObjectInteraction(state);
 		state.ClearObjectInteraction();
@@ -621,12 +728,27 @@ public class MapEditorStateTests
 	{
 		state.SelectedObjectId = Guid.NewGuid();
 		state.HoveredObjectId = Guid.NewGuid();
-		state.ObjectDragTargetCanvas = new CanvasPoint(7f, 8f);
-		state.PopupBounds = new CanvasRect(1f, 2f, 3f, 4f);
+		state.ObjectDragTargetCanvas = new CanvasPoint(
+			7f,
+			8f);
+
+		state.PopupBounds = new CanvasRect(
+			1f,
+			2f,
+			3f,
+			4f);
+
 		state.ObjectLongPressHandled = true;
-		state.BeginObjectPress(Guid.NewGuid(), new CanvasPoint(0f, 0f));
+		state.BeginObjectPress(
+			Guid.NewGuid(),
+			new CanvasPoint(
+				0f,
+				0f));
+
 		state.ConfirmObjectDragIfPastThreshold(
-			new CanvasPoint(MapEditorState.ObjectDragThreshold + 1f, 0f));
+			new CanvasPoint(
+				MapEditorState.ObjectDragThreshold + 1f,
+				0f));
 	}
 
 	private static void AssertObjectInteractionIsClear(MapEditorState state)

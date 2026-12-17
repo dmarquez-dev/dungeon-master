@@ -96,7 +96,9 @@ public class FloorDropIndicatorTests
 		// Act
 		var landing = FloorDropIndicator.Locate(
 			bands,
-			InsideBand(bands, 2),
+			InsideBand(
+				bands,
+				2),
 			draggedIndex);
 
 		// Assert
@@ -112,11 +114,19 @@ public class FloorDropIndicatorTests
 		// Arrange
 		var bands = new List<FloorListBand>
 		{
-			new(FloorListBandKind.FloorCard, 0, 0),
-			new(FloorListBandKind.FloorCard, 58, 0),
+			new(
+				FloorListBandKind.FloorCard,
+				0,
+				0),
+			new(
+				FloorListBandKind.FloorCard,
+				58,
+				0),
 		};
 
-		FloorReorderNearest.Resolve(bands, 10).Owner.Should().Be(FloorDropOwner.None);
+		FloorReorderNearest.Resolve(
+			bands,
+			10).Owner.Should().Be(FloorDropOwner.None);
 
 		// Act
 		var landing = FloorDropIndicator.Locate(
@@ -139,7 +149,9 @@ public class FloorDropIndicatorTests
 		// Arrange
 		var bands = Bands(4);
 
-		FloorReorderNearest.Resolve(bands, y).BandIndex.Should().Be(1);
+		FloorReorderNearest.Resolve(
+			bands,
+			y).BandIndex.Should().Be(1);
 
 		// Act
 		var landing = FloorDropIndicator.Locate(
@@ -165,12 +177,18 @@ public class FloorDropIndicatorTests
 			bands[2].Top,
 			bands[2].Height);
 
-		FloorReorderNearest.Resolve(bands, InsideBand(bands, 2)).BandIndex.Should().Be(2);
+		FloorReorderNearest.Resolve(
+			bands,
+			InsideBand(
+				bands,
+				2)).BandIndex.Should().Be(2);
 
 		// Act
 		var landing = FloorDropIndicator.Locate(
 			bands,
-			InsideBand(bands, 2),
+			InsideBand(
+				bands,
+				2),
 			0);
 
 		// Assert
@@ -186,7 +204,9 @@ public class FloorDropIndicatorTests
 		// Act
 		var landing = FloorDropIndicator.Locate(
 			bands,
-			InsideBand(bands, 2),
+			InsideBand(
+				bands,
+				2),
 			0);
 
 		// Assert
@@ -204,7 +224,9 @@ public class FloorDropIndicatorTests
 		// Act
 		var landing = FloorDropIndicator.Locate(
 			bands,
-			InsideBand(bands, 1),
+			InsideBand(
+				bands,
+				1),
 			3);
 
 		// Assert
@@ -220,12 +242,16 @@ public class FloorDropIndicatorTests
 	public void Locate_WhenLandingInGapZero_PutsTheLineAtTheFirstBandsTop()
 	{
 		// Arrange
-		var bands = Bands(4, firstTop: 12);
+		var bands = Bands(
+			4,
+			firstTop: 12);
 
 		// Act
 		var landing = FloorDropIndicator.Locate(
 			bands,
-			InsideBand(bands, 0),
+			InsideBand(
+				bands,
+				0),
 			2);
 
 		// Assert
@@ -240,12 +266,16 @@ public class FloorDropIndicatorTests
 	public void Locate_WhenLandingInTheGapBelowTheLastBand_PutsTheLineAtTheLastBandsBottom()
 	{
 		// Arrange
-		var bands = Bands(4, firstTop: 12);
+		var bands = Bands(
+			4,
+			firstTop: 12);
 
 		// Act
 		var landing = FloorDropIndicator.Locate(
 			bands,
-			InsideBand(bands, 3),
+			InsideBand(
+				bands,
+				3),
 			0);
 
 		// Assert
@@ -260,12 +290,16 @@ public class FloorDropIndicatorTests
 	public void Locate_WhenLandingInAnInteriorGap_PutsTheLineInTheMiddleOfTheSeam()
 	{
 		// Arrange
-		var bands = Bands(4, firstTop: 12);
+		var bands = Bands(
+			4,
+			firstTop: 12);
 
 		// Act
 		var landing = FloorDropIndicator.Locate(
 			bands,
-			InsideBand(bands, 1),
+			InsideBand(
+				bands,
+				1),
 			0);
 
 		// Assert
@@ -355,7 +389,9 @@ public class FloorDropIndicatorTests
 
 				var landing = FloorDropIndicator.Locate(
 					bands,
-					InsideBand(bands, targetIndex),
+					InsideBand(
+						bands,
+						targetIndex),
 					draggedIndex);
 
 				// Act
