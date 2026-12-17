@@ -33,11 +33,25 @@ public class DrawSessionResultZeroValueTests
 		var session = new MapDrawingSession();
 
 		// Act
-		var added = session.PlaceVertex(new TilePoint(0, 0));
-		var ignored = session.PlaceVertex(new TilePoint(0, 0));
-		session.PlaceVertex(new TilePoint(5, 0));
-		session.PlaceVertex(new TilePoint(5, 5));
-		var closed = session.PlaceVertex(new TilePoint(0, 0));
+		var added = session.PlaceVertex(new TilePoint(
+			0,
+			0));
+
+		var ignored = session.PlaceVertex(new TilePoint(
+			0,
+			0));
+
+		session.PlaceVertex(new TilePoint(
+			5,
+			0));
+
+		session.PlaceVertex(new TilePoint(
+			5,
+			5));
+
+		var closed = session.PlaceVertex(new TilePoint(
+			0,
+			0));
 
 		// Assert
 		added.Should().NotBe(DrawSessionResult.None);

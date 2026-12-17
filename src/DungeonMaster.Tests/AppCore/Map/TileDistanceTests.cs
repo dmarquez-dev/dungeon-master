@@ -12,7 +12,14 @@ public class TileDistanceTests
 	public void InFeet_WhenPointsAreEqual_ReturnsZero()
 	{
 		// Act
-		var feet = TileDistance.InFeet(new TilePoint(2, 3), new TilePoint(2, 3), FeetPerTile);
+		var feet = TileDistance.InFeet(
+			new TilePoint(
+				2,
+				3),
+			new TilePoint(
+				2,
+				3),
+			FeetPerTile);
 
 		// Assert
 		feet.Should().Be(0);
@@ -25,7 +32,14 @@ public class TileDistanceTests
 	public void InFeet_ForOrthogonalDistance_ReturnsTileCountTimesFeetPerTile(int col, int row, int expectedFeet)
 	{
 		// Act
-		var feet = TileDistance.InFeet(new TilePoint(0, 0), new TilePoint(col, row), FeetPerTile);
+		var feet = TileDistance.InFeet(
+			new TilePoint(
+				0,
+				0),
+			new TilePoint(
+				col,
+				row),
+			FeetPerTile);
 
 		// Assert
 		feet.Should().Be(expectedFeet);
@@ -36,7 +50,14 @@ public class TileDistanceTests
 	{
 		// Act
 		// One tile diagonally is sqrt(2) tiles, which is 7.0710678 feet at 5 feet per tile.
-		var feet = TileDistance.InFeet(new TilePoint(0, 0), new TilePoint(1, 1), FeetPerTile);
+		var feet = TileDistance.InFeet(
+			new TilePoint(
+				0,
+				0),
+			new TilePoint(
+				1,
+				1),
+			FeetPerTile);
 
 		// Assert
 		feet.Should().Be(7);
@@ -49,7 +70,14 @@ public class TileDistanceTests
 	public void InFeet_WhenResultIsExactlyAMidpoint_RoundsToTheNearestEvenFoot(float feetPerTile, int expectedFeet)
 	{
 		// Act
-		var feet = TileDistance.InFeet(new TilePoint(0, 0), new TilePoint(1, 0), feetPerTile);
+		var feet = TileDistance.InFeet(
+			new TilePoint(
+				0,
+				0),
+			new TilePoint(
+				1,
+				0),
+			feetPerTile);
 
 		// Assert
 		feet.Should().Be(expectedFeet);

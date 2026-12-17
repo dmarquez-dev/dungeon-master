@@ -13,7 +13,9 @@ public class MapDrawingSessionTests
 		var session = new MapDrawingSession();
 
 		// Act
-		var result = session.PlaceVertex(new TilePoint(0, 0));
+		var result = session.PlaceVertex(new TilePoint(
+			0,
+			0));
 
 		// Assert
 		result.Should().Be(DrawSessionResult.Added);
@@ -26,7 +28,9 @@ public class MapDrawingSessionTests
 		var session = new MapDrawingSession();
 
 		// Act
-		session.PlaceVertex(new TilePoint(0, 0));
+		session.PlaceVertex(new TilePoint(
+			0,
+			0));
 
 		// Assert
 		session.Vertices.Should().HaveCount(1);
@@ -39,7 +43,9 @@ public class MapDrawingSessionTests
 		var session = new MapDrawingSession();
 
 		// Act
-		session.PlaceVertex(new TilePoint(0, 0));
+		session.PlaceVertex(new TilePoint(
+			0,
+			0));
 
 		// Assert
 		session.IsActive.Should().BeTrue();
@@ -50,10 +56,14 @@ public class MapDrawingSessionTests
 	{
 		// Arrange
 		var session = new MapDrawingSession();
-		session.PlaceVertex(new TilePoint(1, 1));
+		session.PlaceVertex(new TilePoint(
+			1,
+			1));
 
 		// Act
-		var result = session.PlaceVertex(new TilePoint(1, 1));
+		var result = session.PlaceVertex(new TilePoint(
+			1,
+			1));
 
 		// Assert
 		result.Should().Be(DrawSessionResult.Ignored);
@@ -65,10 +75,14 @@ public class MapDrawingSessionTests
 	{
 		// Arrange
 		var session = new MapDrawingSession();
-		session.PlaceVertex(new TilePoint(0, 0));
+		session.PlaceVertex(new TilePoint(
+			0,
+			0));
 
 		// Act
-		var result = session.PlaceVertex(new TilePoint(0, 1));
+		var result = session.PlaceVertex(new TilePoint(
+			0,
+			1));
 
 		// Assert
 		result.Should().Be(DrawSessionResult.Added);
@@ -80,12 +94,22 @@ public class MapDrawingSessionTests
 	{
 		// Arrange
 		var session = new MapDrawingSession();
-		session.PlaceVertex(new TilePoint(0, 0));
-		session.PlaceVertex(new TilePoint(5, 0));
-		session.PlaceVertex(new TilePoint(5, 5));
+		session.PlaceVertex(new TilePoint(
+			0,
+			0));
+
+		session.PlaceVertex(new TilePoint(
+			5,
+			0));
+
+		session.PlaceVertex(new TilePoint(
+			5,
+			5));
 
 		// Act
-		var result = session.PlaceVertex(new TilePoint(0, 0));
+		var result = session.PlaceVertex(new TilePoint(
+			0,
+			0));
 
 		// Assert
 		result.Should().Be(DrawSessionResult.Closed);
@@ -98,12 +122,22 @@ public class MapDrawingSessionTests
 		// Regression: a 1-tile-wide hallway places its 4th corner 1 tile from the origin.
 		// That corner must not prematurely close the polygon.
 		var session = new MapDrawingSession();
-		session.PlaceVertex(new TilePoint(0, 0));
-		session.PlaceVertex(new TilePoint(3, 0));
-		session.PlaceVertex(new TilePoint(3, 1));
+		session.PlaceVertex(new TilePoint(
+			0,
+			0));
+
+		session.PlaceVertex(new TilePoint(
+			3,
+			0));
+
+		session.PlaceVertex(new TilePoint(
+			3,
+			1));
 
 		// Act
-		var result = session.PlaceVertex(new TilePoint(0, 1));
+		var result = session.PlaceVertex(new TilePoint(
+			0,
+			1));
 
 		// Assert
 		result.Should().Be(DrawSessionResult.Added);
@@ -114,8 +148,13 @@ public class MapDrawingSessionTests
 	{
 		// Arrange
 		var session = new MapDrawingSession();
-		session.PlaceVertex(new TilePoint(0, 0));
-		session.PlaceVertex(new TilePoint(3, 0));
+		session.PlaceVertex(new TilePoint(
+			0,
+			0));
+
+		session.PlaceVertex(new TilePoint(
+			3,
+			0));
 
 		// Act
 		var undone = session.UndoLastVertex();
@@ -123,7 +162,9 @@ public class MapDrawingSessionTests
 		// Assert
 		undone.Should().BeTrue();
 		session.Vertices.Should().HaveCount(1);
-		session.Vertices[^1].Should().Be(new TilePoint(0, 0));
+		session.Vertices[^1].Should().Be(new TilePoint(
+			0,
+			0));
 	}
 
 	[Fact]
@@ -144,8 +185,13 @@ public class MapDrawingSessionTests
 	{
 		// Arrange
 		var session = new MapDrawingSession();
-		session.PlaceVertex(new TilePoint(0, 0));
-		session.PlaceVertex(new TilePoint(3, 0));
+		session.PlaceVertex(new TilePoint(
+			0,
+			0));
+
+		session.PlaceVertex(new TilePoint(
+			3,
+			0));
 
 		// Act
 		session.Reset();
@@ -160,18 +206,46 @@ public class MapDrawingSessionTests
 	{
 		// Arrange
 		var session = new MapDrawingSession();
-		session.PlaceVertex(new TilePoint(0, 0));
-		session.PlaceVertex(new TilePoint(4, 0));
-		session.PlaceVertex(new TilePoint(4, 3));
+		session.PlaceVertex(new TilePoint(
+			0,
+			0));
+
+		session.PlaceVertex(new TilePoint(
+			4,
+			0));
+
+		session.PlaceVertex(new TilePoint(
+			4,
+			3));
 
 		// Act
 		var outline = session.BuildOutline();
 
 		// Assert
 		outline.Should().HaveCount(3);
-		outline[0].Should().Be(new PathSegment(PathSegmentKind.Line, new TilePoint(4, 0), null, null));
-		outline[1].Should().Be(new PathSegment(PathSegmentKind.Line, new TilePoint(4, 3), null, null));
-		outline[2].Should().Be(new PathSegment(PathSegmentKind.Line, new TilePoint(0, 0), null, null));
+		outline[0].Should().Be(new PathSegment(
+			PathSegmentKind.Line,
+			new TilePoint(
+				4,
+				0),
+			null,
+			null));
+
+		outline[1].Should().Be(new PathSegment(
+			PathSegmentKind.Line,
+			new TilePoint(
+				4,
+				3),
+			null,
+			null));
+
+		outline[2].Should().Be(new PathSegment(
+			PathSegmentKind.Line,
+			new TilePoint(
+				0,
+				0),
+			null,
+			null));
 	}
 
 	[Fact]
@@ -179,8 +253,13 @@ public class MapDrawingSessionTests
 	{
 		// Arrange
 		var session = new MapDrawingSession();
-		session.PlaceVertex(new TilePoint(0, 0));
-		session.PlaceVertex(new TilePoint(4, 0));
+		session.PlaceVertex(new TilePoint(
+			0,
+			0));
+
+		session.PlaceVertex(new TilePoint(
+			4,
+			0));
 
 		// Act
 		var outline = session.BuildOutline();
