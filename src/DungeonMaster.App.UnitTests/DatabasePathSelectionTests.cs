@@ -20,13 +20,19 @@ public sealed class DatabasePathSelectionTests
 	/// <summary>
 	///		The default path <see cref="Folder"/> selects when no switch is present.
 	/// </summary>
-	private static readonly string DefaultPath = Path.Combine(Folder, "DungeonMaster", "dungeon-master.db");
+	private static readonly string DefaultPath = Path.Combine(
+		Folder,
+		"DungeonMaster",
+		"dungeon-master.db");
 
 	/// <summary>
 	///		A fully qualified database path containing a space.
 	/// </summary>
 	private static readonly string SwitchPath =
-		Path.Combine(Path.GetTempPath(), "DungeonMaster switch test", "dungeon-master.db");
+		Path.Combine(
+			Path.GetTempPath(),
+			"DungeonMaster switch test",
+			"dungeon-master.db");
 
 	/// <summary>
 	///		The prefix forms of the switch, each a single argument that starts with the switch name without equalling it.
@@ -40,7 +46,11 @@ public sealed class DatabasePathSelectionTests
 	[Fact]
 	public void NullCommandLineArgsThrowsArgumentNullExceptionNamingCommandLineArgs()
 	{
-		var act = () => DatabasePathSelection.Select(null, null!, Folder);
+		var act = () =>
+			DatabasePathSelection.Select(
+				null,
+				null!,
+				Folder);
 
 		act.Should().Throw<ArgumentNullException>().Which.ParamName.Should().Be("commandLineArgs");
 	}
@@ -48,7 +58,11 @@ public sealed class DatabasePathSelectionTests
 	[Fact]
 	public void NullFolderThrowsArgumentNullExceptionNamingLocalApplicationDataFolder()
 	{
-		var act = () => DatabasePathSelection.Select(null, [Program], null!);
+		var act = () =>
+			DatabasePathSelection.Select(
+				null,
+				[Program],
+				null!);
 
 		act.Should().Throw<ArgumentNullException>().Which.ParamName.Should().Be("localApplicationDataFolder");
 	}
@@ -85,9 +99,15 @@ public sealed class DatabasePathSelectionTests
 	[InlineData("   ")]
 	public void NoOverrideAndNoSwitchReturnsTheDefaultPathUnderTheFolder(string? inProcessOverride)
 	{
-		var selected = DatabasePathSelection.Select(inProcessOverride, [Program, "--unrelated"], Folder);
+		var selected = DatabasePathSelection.Select(
+			inProcessOverride,
+			[Program, "--unrelated"],
+			Folder);
 
-		selected.Should().Be(Path.Combine(Folder, "DungeonMaster", "dungeon-master.db"));
+		selected.Should().Be(Path.Combine(
+			Folder,
+			"DungeonMaster",
+			"dungeon-master.db"));
 	}
 
 	[Fact]
@@ -195,7 +215,11 @@ public sealed class DatabasePathSelectionTests
 	public void AnArgumentStartingWithTheSwitchWithoutEquallingItThrowsArgumentExceptionNamingThatArgument(
 		string prefixForm)
 	{
-		var act = () => DatabasePathSelection.Select(null, [Program, prefixForm], Folder);
+		var act = () =>
+			DatabasePathSelection.Select(
+				null,
+				[Program, prefixForm],
+				Folder);
 
 		var exception = act.Should().Throw<ArgumentException>().Which;
 		exception.ParamName.Should().Be("commandLineArgs");

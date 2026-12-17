@@ -24,7 +24,10 @@ public sealed class AppSessionSwitchParityTests
 	///		The harness source file, relative to the repository root.
 	/// </summary>
 	private static readonly string AppSessionRelativePath =
-		Path.Combine("src", "DungeonMaster.App.UiTests", "AppSession.cs");
+		Path.Combine(
+			"src",
+			"DungeonMaster.App.UiTests",
+			"AppSession.cs");
 
 	/// <summary>
 	///		Asserts that the string literal assigned to the harness's <c>DatabasePathSwitch</c> const equals <see cref="DatabasePathSelection.SwitchName"/>, compared ordinally.
@@ -55,9 +58,9 @@ public sealed class AppSessionSwitchParityTests
 		var harnessSwitch = declarations[0].Groups["value"].Value;
 
 		string.Equals(
-				harnessSwitch,
-				DatabasePathSelection.SwitchName,
-				StringComparison.Ordinal)
+			harnessSwitch,
+			DatabasePathSelection.SwitchName,
+			StringComparison.Ordinal)
 			.Should()
 			.BeTrue(
 				$"'{appSessionPath}' declares DatabasePathSwitch as '{harnessSwitch}', and the app parses "

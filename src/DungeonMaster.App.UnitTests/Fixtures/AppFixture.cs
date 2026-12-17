@@ -61,7 +61,9 @@ public sealed class AppFixture : IDisposable
 	{
 		ArgumentNullException.ThrowIfNull(key);
 
-		return Application.Resources.TryGetValue(key, out var value)
+		return Application.Resources.TryGetValue(
+			key,
+			out var value)
 			? value
 			: null;
 	}
