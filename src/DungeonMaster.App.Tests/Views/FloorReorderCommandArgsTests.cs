@@ -36,12 +36,23 @@ namespace DungeonMaster.App.Tests.Views;
 public sealed class FloorReorderCommandArgsTests(MauiHostFixture host)
 {
 	private static FloorItem Floor(Guid id, int number) =>
-		new(id, number, $"Floor {number}", null, null, [], []);
+		new(
+			id,
+			number,
+			$"Floor {number}",
+			null,
+			null,
+			[],
+			[]);
 
 	private static void InvokeHandler(FloorSidebarItem item, string name, object args) =>
 		typeof(FloorSidebarItem)
-			.GetMethod(name, BindingFlags.Instance | BindingFlags.NonPublic)!
-			.Invoke(item, [null, args]);
+			.GetMethod(
+				name,
+				BindingFlags.Instance | BindingFlags.NonPublic)!
+			.Invoke(
+				item,
+				[null, args]);
 
 	/// <summary>
 	///		A drop of floor 3 onto floor 7 reaches <c>ReorderFloorCommand</c> carrying the DRAGGED floor's id and the TARGET FLOOR'S 1-BASED NUMBER, together with the dungeon id the editing context owns.
@@ -53,26 +64,50 @@ public sealed class FloorReorderCommandArgsTests(MauiHostFixture host)
 		var draggedId = Guid.NewGuid();
 
 		// Eleven floors, numbered 1..11. The target is number 7 and therefore sits at index 6.
-		var floors = Enumerable.Range(1, 11).Select(n => Floor(Guid.NewGuid(), n)).ToList();
+		var floors = Enumerable.Range(
+			1,
+			11).Select(n =>
+				Floor(
+					Guid.NewGuid(),
+					n)).ToList();
+
 		const int TargetIndex = 6;
 		var targetFloor = floors[TargetIndex];
 
-		Assert.Equal(7, targetFloor.Number);
-		Assert.NotEqual(TargetIndex, targetFloor.Number);
+		Assert.Equal(
+			7,
+			targetFloor.Number);
+
+		Assert.NotEqual(
+			TargetIndex,
+			targetFloor.Number);
 
 		// The real control decides, exactly as it does on a real drop.
 		(Guid DraggedFloorId, int TargetNumber)? raised = null;
 
 		host.Invoke(() =>
 		{
-			var source = new FloorSidebarItem { Floor = Floor(draggedId, 3) };
+			var source = new FloorSidebarItem
+			{
+				Floor = Floor(
+					draggedId,
+					3)
+			};
+
 			var target = new FloorSidebarItem { Floor = targetFloor };
 
 			target.ReorderRequested += (_, args) => raised = args;
 
 			var starting = new DragStartingEventArgs();
-			InvokeHandler(source, "OnDragStarting", starting);
-			InvokeHandler(target, "OnDrop", new DropEventArgs(starting.Data.View));
+			InvokeHandler(
+				source,
+				"OnDragStarting",
+				starting);
+
+			InvokeHandler(
+				target,
+				"OnDrop",
+				new DropEventArgs(starting.Data.View));
 		});
 
 		Assert.NotNull(raised);
@@ -81,7 +116,9 @@ public sealed class FloorReorderCommandArgsTests(MauiHostFixture host)
 
 		var dispatcher = Substitute.For<AppDispatcher>();
 		dispatcher
-			.SendAsync(Arg.Any<ICommand>(), Arg.Any<CancellationToken>())
+			.SendAsync(
+				Arg.Any<ICommand>(),
+				Arg.Any<CancellationToken>())
 			.Returns(call =>
 			{
 				sent = call.Arg<ICommand>() as ReorderFloorCommand;
@@ -94,16 +131,28 @@ public sealed class FloorReorderCommandArgsTests(MauiHostFixture host)
 		context.NoDungeonIsLoaded().Returns(false);
 		context.ReloadAsync().Returns(Task.CompletedTask);
 
-		var viewModel = new FloorListViewModel(dispatcher, context);
+		var viewModel = new FloorListViewModel(
+			dispatcher,
+			context);
 
 		// The page's own hop, verbatim: the raised tuple becomes ReorderFloorArgs and goes to the
 		// command. This is the line DungeonDetailPage builds at its ReorderRequested handler.
 		await viewModel.ReorderFloorCommand.ExecuteAsync(
-			new ReorderFloorArgs(raised!.Value.DraggedFloorId, raised.Value.TargetNumber));
+			new ReorderFloorArgs(
+				raised!.Value.DraggedFloorId,
+				raised.Value.TargetNumber));
 
 		Assert.NotNull(sent);
-		Assert.Equal(dungeonId, sent!.DungeonId);
-		Assert.Equal(draggedId, sent.FloorId);
-		Assert.Equal(7, sent.NewNumber);
+		Assert.Equal(
+			dungeonId,
+			sent!.DungeonId);
+
+		Assert.Equal(
+			draggedId,
+			sent.FloorId);
+
+		Assert.Equal(
+			7,
+			sent.NewNumber);
 	}
 }

@@ -24,8 +24,13 @@ public class DrawSessionResultGuardTests
 		var exception = Assert.Throws<ArgumentOutOfRangeException>(
 			() => DrawSessionResult.None.EnsurePlacementOutcome());
 
-		Assert.Equal(DrawSessionResult.None, exception.ActualValue);
-		Assert.Contains("No placement attempt was made.", exception.Message);
+		Assert.Equal(
+			DrawSessionResult.None,
+			exception.ActualValue);
+
+		Assert.Contains(
+			"No placement attempt was made.",
+			exception.Message);
 	}
 
 	/// <summary>
@@ -37,8 +42,13 @@ public class DrawSessionResultGuardTests
 		var exception = Assert.Throws<ArgumentOutOfRangeException>(
 			() => ((DrawSessionResult)999).EnsurePlacementOutcome());
 
-		Assert.Equal((DrawSessionResult)999, exception.ActualValue);
-		Assert.Contains("Unrecognised draw session result.", exception.Message);
+		Assert.Equal(
+			(DrawSessionResult)999,
+			exception.ActualValue);
+
+		Assert.Contains(
+			"Unrecognised draw session result.",
+			exception.Message);
 	}
 
 	/// <summary>
@@ -53,6 +63,8 @@ public class DrawSessionResultGuardTests
 	{
 		var returned = result.EnsurePlacementOutcome();
 
-		Assert.Equal(result, returned);
+		Assert.Equal(
+			result,
+			returned);
 	}
 }

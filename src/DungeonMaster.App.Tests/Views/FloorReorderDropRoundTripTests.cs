@@ -27,12 +27,23 @@ namespace DungeonMaster.App.Tests.Views;
 public sealed class FloorReorderDropRoundTripTests(MauiHostFixture host)
 {
 	private static FloorItem Floor(Guid id, int number) =>
-		new(id, number, $"Floor {number}", null, null, [], []);
+		new(
+			id,
+			number,
+			$"Floor {number}",
+			null,
+			null,
+			[],
+			[]);
 
 	private static void InvokeHandler(FloorSidebarItem item, string name, object args) =>
 		typeof(FloorSidebarItem)
-			.GetMethod(name, BindingFlags.Instance | BindingFlags.NonPublic)!
-			.Invoke(item, [null, args]);
+			.GetMethod(
+				name,
+				BindingFlags.Instance | BindingFlags.NonPublic)!
+			.Invoke(
+				item,
+				[null, args]);
 
 	/// <summary>
 	///		The success row of contract C1 section 1.
@@ -44,20 +55,42 @@ public sealed class FloorReorderDropRoundTripTests(MauiHostFixture host)
 		host.Invoke(() =>
 		{
 			var draggedId = Guid.NewGuid();
-			var source = new FloorSidebarItem { Floor = Floor(draggedId, 3) };
-			var target = new FloorSidebarItem { Floor = Floor(Guid.NewGuid(), 7) };
+			var source = new FloorSidebarItem
+			{
+				Floor = Floor(
+					draggedId,
+					3)
+			};
+
+			var target = new FloorSidebarItem
+			{
+				Floor = Floor(
+					Guid.NewGuid(),
+					7)
+			};
 
 			(Guid DraggedFloorId, int TargetNumber)? captured = null;
 			target.ReorderRequested += (_, args) => captured = args;
 
 			var starting = new DragStartingEventArgs();
-			InvokeHandler(source, "OnDragStarting", starting);
+			InvokeHandler(
+				source,
+				"OnDragStarting",
+				starting);
 
-			InvokeHandler(target, "OnDrop", new DropEventArgs(starting.Data.View));
+			InvokeHandler(
+				target,
+				"OnDrop",
+				new DropEventArgs(starting.Data.View));
 
 			Assert.NotNull(captured);
-			Assert.Equal(draggedId, captured!.Value.DraggedFloorId);
-			Assert.Equal(7, captured.Value.TargetNumber);
+			Assert.Equal(
+				draggedId,
+				captured!.Value.DraggedFloorId);
+
+			Assert.Equal(
+				7,
+				captured.Value.TargetNumber);
 		});
 	}
 
@@ -70,15 +103,26 @@ public sealed class FloorReorderDropRoundTripTests(MauiHostFixture host)
 		host.Invoke(() =>
 		{
 			var floorId = Guid.NewGuid();
-			var item = new FloorSidebarItem { Floor = Floor(floorId, 3) };
+			var item = new FloorSidebarItem
+			{
+				Floor = Floor(
+					floorId,
+					3)
+			};
 
 			var raised = false;
 			item.ReorderRequested += (_, _) => raised = true;
 
 			var starting = new DragStartingEventArgs();
-			InvokeHandler(item, "OnDragStarting", starting);
+			InvokeHandler(
+				item,
+				"OnDragStarting",
+				starting);
 
-			InvokeHandler(item, "OnDrop", new DropEventArgs(starting.Data.View));
+			InvokeHandler(
+				item,
+				"OnDrop",
+				new DropEventArgs(starting.Data.View));
 
 			Assert.False(raised);
 		});
@@ -93,12 +137,20 @@ public sealed class FloorReorderDropRoundTripTests(MauiHostFixture host)
 	{
 		host.Invoke(() =>
 		{
-			var item = new FloorSidebarItem { Floor = Floor(Guid.NewGuid(), 7) };
+			var item = new FloorSidebarItem
+			{
+				Floor = Floor(
+					Guid.NewGuid(),
+					7)
+			};
 
 			var raised = false;
 			item.ReorderRequested += (_, _) => raised = true;
 
-			InvokeHandler(item, "OnDrop", new DropEventArgs(new DataPackage().View));
+			InvokeHandler(
+				item,
+				"OnDrop",
+				new DropEventArgs(new DataPackage().View));
 
 			Assert.False(raised);
 		});

@@ -45,11 +45,22 @@ public sealed class FloorDragIndicatorPageTests(MauiHostFixture host)
 			var page = PopulatedPage();
 			var rows = Rows(page);
 
-			InvokeRowHandler(rows[1], "OnDragStarting", new DragStartingEventArgs());
+			InvokeRowHandler(
+				rows[1],
+				"OnDragStarting",
+				new DragStartingEventArgs());
 
-			Assert.Equal(1, rows[0].Opacity);
-			Assert.Equal(DimmedOpacity, rows[1].Opacity);
-			Assert.Equal(1, rows[2].Opacity);
+			Assert.Equal(
+				1,
+				rows[0].Opacity);
+
+			Assert.Equal(
+				DimmedOpacity,
+				rows[1].Opacity);
+
+			Assert.Equal(
+				1,
+				rows[2].Opacity);
 		});
 	}
 
@@ -66,16 +77,27 @@ public sealed class FloorDragIndicatorPageTests(MauiHostFixture host)
 			var rows = Rows(page);
 
 			var starting = new DragStartingEventArgs();
-			InvokeRowHandler(rows[1], "OnDragStarting", starting);
-			InvokeRowHandler(rows[2], "OnDragOver", new DragEventArgs(starting.Data));
+			InvokeRowHandler(
+				rows[1],
+				"OnDragStarting",
+				starting);
+
+			InvokeRowHandler(
+				rows[2],
+				"OnDragOver",
+				new DragEventArgs(starting.Data));
 
 			var after = Children(page);
 
-			Assert.Equal(before.Count, after.Count);
+			Assert.Equal(
+				before.Count,
+				after.Count);
 
 			for (var index = 0; index < before.Count; index++)
 			{
-				Assert.Same(before[index], after[index]);
+				Assert.Same(
+					before[index],
+					after[index]);
 			}
 		});
 	}
@@ -93,21 +115,39 @@ public sealed class FloorDragIndicatorPageTests(MauiHostFixture host)
 			var rows = Rows(page);
 
 			var starting = new DragStartingEventArgs();
-			InvokeRowHandler(rows[1], "OnDragStarting", starting);
-			InvokeRowHandler(rows[1], "OnDragOver", new DragEventArgs(starting.Data));
-			InvokeRowHandler(rows[1], "OnDrop", new DropEventArgs(starting.Data.View));
+			InvokeRowHandler(
+				rows[1],
+				"OnDragStarting",
+				starting);
+
+			InvokeRowHandler(
+				rows[1],
+				"OnDragOver",
+				new DragEventArgs(starting.Data));
+
+			InvokeRowHandler(
+				rows[1],
+				"OnDrop",
+				new DropEventArgs(starting.Data.View));
 
 			Assert.All(
 				rows,
-				row => Assert.Equal(1, row.Opacity));
+				row =>
+					Assert.Equal(
+						1,
+						row.Opacity));
 
 			var after = Children(page);
 
-			Assert.Equal(before.Count, after.Count);
+			Assert.Equal(
+				before.Count,
+				after.Count);
 
 			for (var index = 0; index < before.Count; index++)
 			{
-				Assert.Same(before[index], after[index]);
+				Assert.Same(
+					before[index],
+					after[index]);
 			}
 		});
 	}
@@ -125,15 +165,28 @@ public sealed class FloorDragIndicatorPageTests(MauiHostFixture host)
 			var line = IndicatorLine(page);
 
 			var starting = new DragStartingEventArgs();
-			InvokeRowHandler(rows[1], "OnDragStarting", starting);
+			InvokeRowHandler(
+				rows[1],
+				"OnDragStarting",
+				starting);
+
 			line.Opacity = 1;
 
-			InvokePageHandler(page, "OnFloorListDrop", new DropEventArgs(starting.Data.View));
+			InvokePageHandler(
+				page,
+				"OnFloorListDrop",
+				new DropEventArgs(starting.Data.View));
 
-			Assert.Equal(0, line.Opacity);
+			Assert.Equal(
+				0,
+				line.Opacity);
+
 			Assert.All(
 				rows,
-				row => Assert.Equal(1, row.Opacity));
+				row =>
+					Assert.Equal(
+						1,
+						row.Opacity));
 		});
 	}
 
@@ -152,11 +205,22 @@ public sealed class FloorDragIndicatorPageTests(MauiHostFixture host)
 			line.Opacity = 1;
 			rows[0].Opacity = DimmedOpacity;
 
-			InvokeRowHandler(rows[1], "OnDragStarting", new DragStartingEventArgs());
+			InvokeRowHandler(
+				rows[1],
+				"OnDragStarting",
+				new DragStartingEventArgs());
 
-			Assert.Equal(0, line.Opacity);
-			Assert.Equal(1, rows[0].Opacity);
-			Assert.Equal(DimmedOpacity, rows[1].Opacity);
+			Assert.Equal(
+				0,
+				line.Opacity);
+
+			Assert.Equal(
+				1,
+				rows[0].Opacity);
+
+			Assert.Equal(
+				DimmedOpacity,
+				rows[1].Opacity);
 		});
 	}
 
@@ -172,16 +236,29 @@ public sealed class FloorDragIndicatorPageTests(MauiHostFixture host)
 			var rows = Rows(page);
 			var line = IndicatorLine(page);
 
-			InvokeRowHandler(rows[1], "OnDragStarting", new DragStartingEventArgs());
+			InvokeRowHandler(
+				rows[1],
+				"OnDragStarting",
+				new DragStartingEventArgs());
+
 			line.Opacity = 1;
 
 			// An empty package carries no FloorId key, which FloorReorderDrop.Decide declines.
-			InvokeRowHandler(rows[2], "OnDrop", new DropEventArgs(new DataPackage().View));
+			InvokeRowHandler(
+				rows[2],
+				"OnDrop",
+				new DropEventArgs(new DataPackage().View));
 
-			Assert.Equal(0, line.Opacity);
+			Assert.Equal(
+				0,
+				line.Opacity);
+
 			Assert.All(
 				rows,
-				row => Assert.Equal(1, row.Opacity));
+				row =>
+					Assert.Equal(
+						1,
+						row.Opacity));
 		});
 	}
 
@@ -193,7 +270,9 @@ public sealed class FloorDragIndicatorPageTests(MauiHostFixture host)
 
 		viewModel.FloorList.Populate(Detail());
 
-		Assert.Equal(3, viewModel.FloorList.Items.Count);
+		Assert.Equal(
+			3,
+			viewModel.FloorList.Items.Count);
 
 		return page;
 	}
@@ -214,7 +293,9 @@ public sealed class FloorDragIndicatorPageTests(MauiHostFixture host)
 	{
 		var rows = Container(page).Children.Select(child => Assert.IsType<FloorSidebarItem>(child)).ToList();
 
-		Assert.Equal(3, rows.Count);
+		Assert.Equal(
+			3,
+			rows.Count);
 
 		return rows;
 	}
@@ -230,13 +311,21 @@ public sealed class FloorDragIndicatorPageTests(MauiHostFixture host)
 
 	private static void InvokeRowHandler(FloorSidebarItem item, string name, object args) =>
 		typeof(FloorSidebarItem)
-			.GetMethod(name, BindingFlags.Instance | BindingFlags.NonPublic)!
-			.Invoke(item, [null, args]);
+			.GetMethod(
+				name,
+				BindingFlags.Instance | BindingFlags.NonPublic)!
+			.Invoke(
+				item,
+				[null, args]);
 
 	private static void InvokePageHandler(DungeonDetailPage page, string name, object args) =>
 		typeof(DungeonDetailPage)
-			.GetMethod(name, BindingFlags.Instance | BindingFlags.NonPublic)!
-			.Invoke(page, [null, args]);
+			.GetMethod(
+				name,
+				BindingFlags.Instance | BindingFlags.NonPublic)!
+			.Invoke(
+				page,
+				[null, args]);
 
 	private static DungeonDetailDto Detail() =>
 		new(
