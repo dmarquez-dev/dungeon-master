@@ -48,7 +48,9 @@ internal sealed class AppSession : IDisposable
 	/// <summary>
 	///		The directory every session's database directory is created under: a folder named for this project inside the system temp directory.
 	/// </summary>
-	internal static readonly string SessionDatabaseRoot = Path.Combine(Path.GetTempPath(), "DungeonMaster.App.UiTests");
+	internal static readonly string SessionDatabaseRoot = Path.Combine(
+		Path.GetTempPath(),
+		"DungeonMaster.App.UiTests");
 
 	/// <summary>
 	///		The SQLite side files that sit beside a database, by the suffix appended to its path.
@@ -93,7 +95,10 @@ internal sealed class AppSession : IDisposable
 	///		Creates nothing on disk.
 	/// </summary>
 	internal static string CreateDatabasePath() =>
-		Path.Combine(SessionDatabaseRoot, Guid.NewGuid().ToString("N"), "dungeon-master.db");
+		Path.Combine(
+			SessionDatabaseRoot,
+			Guid.NewGuid().ToString("N"),
+			"dungeon-master.db");
 
 	/// <summary>
 	///		The app's launch arguments that select <paramref name="databasePath"/>: the switch, one space, then the path in double quotes.
@@ -108,7 +113,9 @@ internal sealed class AppSession : IDisposable
 	internal static string DatabaseArguments(string databasePath)
 	{
 		if (string.IsNullOrWhiteSpace(databasePath)
-			|| databasePath.Contains('"', StringComparison.Ordinal)
+			|| databasePath.Contains(
+				'"',
+				StringComparison.Ordinal)
 			|| databasePath.EndsWith('\\'))
 		{
 			throw new ArgumentException(
@@ -143,7 +150,9 @@ internal sealed class AppSession : IDisposable
 	{
 		if (string.IsNullOrWhiteSpace(databasePath))
 		{
-			throw new ArgumentException("A session database path must not be blank.", nameof(databasePath));
+			throw new ArgumentException(
+				"A session database path must not be blank.",
+				nameof(databasePath));
 		}
 
 		var fullPath = Path.GetFullPath(databasePath);
@@ -164,7 +173,9 @@ internal sealed class AppSession : IDisposable
 		{
 			try
 			{
-				Directory.Delete(directory, recursive: false);
+				Directory.Delete(
+					directory,
+					recursive: false);
 			}
 			catch (IOException)
 			{
@@ -190,7 +201,10 @@ internal sealed class AppSession : IDisposable
 		var parent = directory is null ? null : Path.GetDirectoryName(directory);
 
 		return parent is not null
-			&& string.Equals(Path.TrimEndingDirectorySeparator(Path.GetFullPath(parent)), SessionRootFullPath(), StringComparison.OrdinalIgnoreCase);
+			&& string.Equals(
+				Path.TrimEndingDirectorySeparator(Path.GetFullPath(parent)),
+				SessionRootFullPath(),
+				StringComparison.OrdinalIgnoreCase);
 	}
 
 	/// <summary>
@@ -259,7 +273,9 @@ internal sealed class AppSession : IDisposable
 	{
 		if (string.IsNullOrWhiteSpace(databasePath))
 		{
-			throw new ArgumentException("A session database path must not be blank.", nameof(databasePath));
+			throw new ArgumentException(
+				"A session database path must not be blank.",
+				nameof(databasePath));
 		}
 
 		if (!IsInSessionDirectory(databasePath))
@@ -277,11 +293,19 @@ internal sealed class AppSession : IDisposable
 			AutomationName = "Windows",
 			App = UiTestEnvironment.AppExecutablePath,
 		};
-		options.AddAdditionalAppiumOption("appium:appArguments", arguments);
+		options.AddAdditionalAppiumOption(
+			"appium:appArguments",
+			arguments);
 
-		var driver = new WindowsDriver(UiTestEnvironment.ServerUri, options, TimeSpan.FromMinutes(3));
+		var driver = new WindowsDriver(
+			UiTestEnvironment.ServerUri,
+			options,
+			TimeSpan.FromMinutes(3));
+
 		driver.Manage().Timeouts().ImplicitWait = ElementTimeout;
-		return new AppSession(driver, databasePath);
+		return new AppSession(
+			driver,
+			databasePath);
 	}
 
 	/// <summary>
@@ -380,7 +404,8 @@ internal sealed class AppSession : IDisposable
 			while (deadline.Elapsed < ConditionTimeout);
 
 			throw new InvalidOperationException(
-				$"The driver would not return a page source within {ConditionTimeout}.", last);
+				$"The driver would not return a page source within {ConditionTimeout}.",
+				last);
 		}
 	}
 

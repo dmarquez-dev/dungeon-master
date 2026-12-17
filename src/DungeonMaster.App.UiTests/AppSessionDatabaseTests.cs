@@ -29,14 +29,22 @@ public sealed class AppSessionDatabaseTests
 	{
 		string.Empty,
 		"   ",
-		Path.Combine(Path.GetTempPath(), "has\"quote", DatabaseFileName),
-		Path.Combine(Path.GetTempPath(), "ends-in-a-separator") + Path.DirectorySeparatorChar,
+		Path.Combine(
+			Path.GetTempPath(),
+			"has\"quote",
+			DatabaseFileName),
+		Path.Combine(
+			Path.GetTempPath(),
+			"ends-in-a-separator") + Path.DirectorySeparatorChar,
 	};
 
 	[Fact]
 	public void DatabaseArgumentsForAFullyQualifiedPathContainingASpaceIsTheSwitchThenThePathInQuotes()
 	{
-		var path = Path.Combine(Path.GetTempPath(), "DungeonMaster quoting test", DatabaseFileName);
+		var path = Path.Combine(
+			Path.GetTempPath(),
+			"DungeonMaster quoting test",
+			DatabaseFileName);
 
 		var arguments = AppSession.DatabaseArguments(path);
 
@@ -65,9 +73,14 @@ public sealed class AppSessionDatabaseTests
 
 		var firstDirectory = Path.GetDirectoryName(first);
 		Path.GetDirectoryName(firstDirectory).Should().Be(
-			Path.Combine(Path.GetTempPath(), "DungeonMaster.App.UiTests"),
+			Path.Combine(
+				Path.GetTempPath(),
+				"DungeonMaster.App.UiTests"),
 			because: "every session directory sits directly under the session database root");
-		AppSession.SessionDatabaseRoot.Should().Be(Path.Combine(Path.GetTempPath(), "DungeonMaster.App.UiTests"));
+
+		AppSession.SessionDatabaseRoot.Should().Be(Path.Combine(
+			Path.GetTempPath(),
+			"DungeonMaster.App.UiTests"));
 
 		Path.GetDirectoryName(second).Should().NotBe(
 			firstDirectory,
@@ -89,7 +102,9 @@ public sealed class AppSessionDatabaseTests
 		];
 		foreach (var file in files)
 		{
-			File.WriteAllText(file, "x");
+			File.WriteAllText(
+				file,
+				"x");
 		}
 
 		var deleted = AppSession.DeleteSessionDatabase(session.DatabasePath);
@@ -108,9 +123,17 @@ public sealed class AppSessionDatabaseTests
 	{
 		using var session = new SessionDirectory();
 		session.Create();
-		File.WriteAllText(session.DatabasePath, "x");
-		var unnamed = Path.Combine(session.DirectoryPath, "unnamed.txt");
-		File.WriteAllText(unnamed, "x");
+		File.WriteAllText(
+			session.DatabasePath,
+			"x");
+
+		var unnamed = Path.Combine(
+			session.DirectoryPath,
+			"unnamed.txt");
+
+		File.WriteAllText(
+			unnamed,
+			"x");
 
 		var deleted = AppSession.DeleteSessionDatabase(session.DatabasePath);
 
@@ -133,12 +156,20 @@ public sealed class AppSessionDatabaseTests
 	[Fact]
 	public void DeleteSessionDatabaseForAPathOutsideTheSessionRootThrowsArgumentExceptionAndDeletesNothing()
 	{
-		var directory = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"));
-		var path = Path.Combine(directory, DatabaseFileName);
+		var directory = Path.Combine(
+			Path.GetTempPath(),
+			Guid.NewGuid().ToString("N"));
+
+		var path = Path.Combine(
+			directory,
+			DatabaseFileName);
+
 		Directory.CreateDirectory(directory);
 		try
 		{
-			File.WriteAllText(path, "x");
+			File.WriteAllText(
+				path,
+				"x");
 
 			var act = () => AppSession.DeleteSessionDatabase(path);
 
@@ -151,7 +182,9 @@ public sealed class AppSessionDatabaseTests
 			// cleanup must not replace that failure with its own.
 			if (Directory.Exists(directory))
 			{
-				Directory.Delete(directory, recursive: true);
+				Directory.Delete(
+					directory,
+					recursive: true);
 			}
 		}
 	}
@@ -169,10 +202,15 @@ public sealed class AppSessionDatabaseTests
 	[Fact]
 	public void CapabilitiesHoldTheThreeLaunchEntriesAndTheDatabaseArguments()
 	{
-		var app = Path.Combine(Path.GetTempPath(), "DungeonMaster.App.exe");
+		var app = Path.Combine(
+			Path.GetTempPath(),
+			"DungeonMaster.App.exe");
+
 		var database = AppSession.CreateDatabasePath();
 
-		var capabilities = AppSession.Capabilities(app, database);
+		var capabilities = AppSession.Capabilities(
+			app,
+			database);
 
 		capabilities.Should().BeEquivalentTo(new Dictionary<string, object>(StringComparer.Ordinal)
 		{
@@ -204,7 +242,11 @@ public sealed class AppSessionDatabaseTests
 	[Fact]
 	public void OpenForAPathInsideTheSessionRootContainingADoubleQuoteThrowsArgumentExceptionNamingDatabasePath()
 	{
-		var path = Path.Combine(AppSession.SessionDatabaseRoot, "has\"quote", DatabaseFileName);
+		var path = Path.Combine(
+			AppSession.SessionDatabaseRoot,
+			"has\"quote",
+			DatabaseFileName);
+
 		Path.GetDirectoryName(Path.GetDirectoryName(path)).Should().Be(
 			AppSession.SessionDatabaseRoot,
 			because: "the case must pass the root rule, so that the refusal under test is the quoting rule's");
@@ -221,8 +263,14 @@ public sealed class AppSessionDatabaseTests
 	[Fact]
 	public void OpenForAPathOutsideTheSessionRootThrowsArgumentExceptionNamingDatabasePathAndCreatesNothing()
 	{
-		var directory = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"));
-		var path = Path.Combine(directory, DatabaseFileName);
+		var directory = Path.Combine(
+			Path.GetTempPath(),
+			Guid.NewGuid().ToString("N"));
+
+		var path = Path.Combine(
+			directory,
+			DatabaseFileName);
+
 		AppSession.DatabaseArguments(path).Should().NotBeNullOrEmpty(
 			because: "the case must pass the quoting rule, so that the refusal under test is the root rule's");
 		try
@@ -238,7 +286,9 @@ public sealed class AppSessionDatabaseTests
 			// replace that failure with its own.
 			if (Directory.Exists(directory))
 			{
-				Directory.Delete(directory, recursive: true);
+				Directory.Delete(
+					directory,
+					recursive: true);
 			}
 		}
 	}
@@ -270,7 +320,9 @@ public sealed class AppSessionDatabaseTests
 		{
 			if (Directory.Exists(DirectoryPath))
 			{
-				Directory.Delete(DirectoryPath, recursive: true);
+				Directory.Delete(
+					DirectoryPath,
+					recursive: true);
 			}
 
 			if (!_rootExisted

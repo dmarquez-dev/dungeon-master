@@ -225,7 +225,9 @@ public sealed class FloorSidebarAutomationTests
 
 		var scale = ReadDisplayScale(session);
 
-		scale.Factor.Should().BeInRange(1.0, 5.0,
+		scale.Factor.Should().BeInRange(
+			1.0,
+			5.0,
 			because: "the scale is the app window's DPI over 96, and a factor outside 1.0 to 5.0 is not a display scale of 100% to 500%");
 	}
 
@@ -270,9 +272,12 @@ public sealed class FloorSidebarAutomationTests
 
 		var width = scale.ToDiu(size.Width);
 		var height = scale.ToDiu(size.Height);
-		width.Should().BeGreaterThanOrEqualTo(MinimumToggleEdge,
+		width.Should().BeGreaterThanOrEqualTo(
+			MinimumToggleEdge,
 			because: "an untouched header button of the same row must measure through this channel, or the channel is what failed");
-		height.Should().BeGreaterThanOrEqualTo(MinimumToggleEdge,
+
+		height.Should().BeGreaterThanOrEqualTo(
+			MinimumToggleEdge,
 			because: "an untouched header button of the same row must measure through this channel, or the channel is what failed");
 	}
 
@@ -292,9 +297,12 @@ public sealed class FloorSidebarAutomationTests
 		_output.WriteLine(Line(
 			$"viewport ClassName={className} width={viewport.Size.Width}; {FloorCardId}[0] width={card.Size.Width}"));
 
-		className.Should().Be(ScrollViewportClassName,
+		className.Should().Be(
+			ScrollViewportClassName,
 			because: "the clearance is measured against the sidebar's scroll viewport, so the node reached must be that viewport");
-		viewport.Size.Width.Should().BeGreaterThan(card.Size.Width,
+
+		viewport.Size.Width.Should().BeGreaterThan(
+			card.Size.Width,
 			because: "a viewport no wider than the card it contains would mean the lookup reached the card itself");
 	}
 
@@ -343,13 +351,17 @@ public sealed class FloorSidebarAutomationTests
 			walk.Add(focused);
 			_output.WriteLine(Line($"Tab {press} -> {focused}"));
 
-			if (string.Equals(focused, FloorExpandToggleId, StringComparison.Ordinal))
+			if (string.Equals(
+				focused,
+				FloorExpandToggleId,
+				StringComparison.Ordinal))
 			{
 				break;
 			}
 		}
 
-		walk.Should().Contain(FloorExpandToggleId,
+		walk.Should().Contain(
+			FloorExpandToggleId,
 			because: $"a keyboard user must be able to reach the floor expand chevron; the walk was [{string.Join(", ", walk)}]");
 	}
 
@@ -374,14 +386,18 @@ public sealed class FloorSidebarAutomationTests
 		_output.WriteLine(Line(
 			$"{FloorExpandToggleId}[0] width = {Units(size.Width, scale)}, height = {Units(size.Height, scale)}"));
 
-		size.Width.Should().BeGreaterThan(0,
+		size.Width.Should().BeGreaterThan(
+			0,
 			because: "the chevron must still render as a clickable element, though its width was narrowed below 23 at the user's choice");
 
 		var width = scale.ToDiu(size.Width);
 		var height = scale.ToDiu(size.Height);
-		width.Should().BeLessThanOrEqualTo(MaximumToggleWidth,
+		width.Should().BeLessThanOrEqualTo(
+			MaximumToggleWidth,
 			because: "with the implicit style's minimum width overridden the toggle measured 16.8 DIU wide (21 pixels at 1.25 scale), against a predicted 14-DIU glyph plus 4 DIU of padding, while the un-overridden minimum width is 44 DIU (55 pixels at 1.25 scale)");
-		height.Should().BeGreaterThanOrEqualTo(MinimumToggleEdge,
+
+		height.Should().BeGreaterThanOrEqualTo(
+			MinimumToggleEdge,
 			because: "the implicit Button style's 44 minimum height, which the toggle leaves in place, is what holds the chevron's hit height and the header row's");
 	}
 
@@ -418,7 +434,8 @@ public sealed class FloorSidebarAutomationTests
 		_output.WriteLine(Line($"clearance = {Units(clearancePixels, scale)} (threshold {MinimumHandleClearance} DIU)"));
 
 		var clearance = scale.ToDiu(clearancePixels);
-		clearance.Should().BeGreaterThanOrEqualTo(MinimumHandleClearance,
+		clearance.Should().BeGreaterThanOrEqualTo(
+			MinimumHandleClearance,
 			because: "the WinUI overlay scrollbar is drawn over the content, so MASTER-163 returns the moment the reserved gutter does not");
 	}
 
@@ -436,7 +453,8 @@ public sealed class FloorSidebarAutomationTests
 
 		var before = session.CountElements(AddAreaButtonId);
 		_output.WriteLine(Line($"{AddAreaButtonId} count while collapsed = {before}"));
-		before.Should().Be(0,
+		before.Should().Be(
+			0,
 			because: "AddAreaButton is IsVisible-gated on IsExpanded, and every floor starts collapsed");
 
 		var toggle = session.FindAllElements(FloorExpandToggleId)[0];

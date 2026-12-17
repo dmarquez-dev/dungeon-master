@@ -46,15 +46,25 @@ internal static partial class UiaFocus
 		foreach (var element in ElementTag().Matches(pageSource).AsEnumerable())
 		{
 			var tag = element.Value;
-			if (!tag.Contains("HasKeyboardFocus=\"True\"", StringComparison.Ordinal))
+			if (!tag.Contains(
+				"HasKeyboardFocus=\"True\"",
+				StringComparison.Ordinal))
 			{
 				continue;
 			}
 
-			var id = Attribute(tag, AutomationIdAttribute());
+			var id = Attribute(
+				tag,
+				AutomationIdAttribute());
+
 			focused = id.Length > 0
 				? id
-				: string.Concat(UnnamedFocus, ":", Attribute(tag, ClassNameAttribute()));
+				: string.Concat(
+					UnnamedFocus,
+					":",
+					Attribute(
+						tag,
+						ClassNameAttribute()));
 		}
 
 		return focused;

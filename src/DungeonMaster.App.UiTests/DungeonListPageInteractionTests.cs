@@ -70,9 +70,12 @@ public sealed class DungeonListPageInteractionTests
 		session.WaitForElement(CreateDungeonButtonId);
 
 		var count = session.CountElements(PopupTitleId);
-		_output.WriteLine(string.Create(CultureInfo.InvariantCulture, $"{PopupTitleId} count before click = {count}"));
+		_output.WriteLine(string.Create(
+			CultureInfo.InvariantCulture,
+			$"{PopupTitleId} count before click = {count}"));
 
-		count.Should().Be(0,
+		count.Should().Be(
+			0,
 			because: "the create-dungeon popup has not been opened, so its title label is not in the tree");
 	}
 
@@ -88,18 +91,26 @@ public sealed class DungeonListPageInteractionTests
 			$"located {CreateDungeonButtonId} by AccessibilityId: displayed={fab.Displayed}"));
 
 		var before = session.CountElements(PopupTitleId);
-		_output.WriteLine(string.Create(CultureInfo.InvariantCulture, $"{PopupTitleId} count before click = {before}"));
-		before.Should().Be(0, because: "the popup must not already be open, or the click proves nothing");
+		_output.WriteLine(string.Create(
+			CultureInfo.InvariantCulture,
+			$"{PopupTitleId} count before click = {before}"));
+
+		before.Should().Be(
+			0,
+			because: "the popup must not already be open, or the click proves nothing");
 
 		fab.Click();
-		_output.WriteLine(string.Create(CultureInfo.InvariantCulture, $"clicked {CreateDungeonButtonId}"));
+		_output.WriteLine(string.Create(
+			CultureInfo.InvariantCulture,
+			$"clicked {CreateDungeonButtonId}"));
 
 		var title = session.WaitForElement(PopupTitleId);
 		_output.WriteLine(string.Create(
 			CultureInfo.InvariantCulture,
 			$"{PopupTitleId} after click: text='{title.Text}'"));
 
-		title.Text.Should().Be(CreateDungeonPopupTitle,
+		title.Text.Should().Be(
+			CreateDungeonPopupTitle,
 			because: "clicking the create button opens CreateDungeonPopup, whose DmPopup chrome carries this title");
 	}
 }
