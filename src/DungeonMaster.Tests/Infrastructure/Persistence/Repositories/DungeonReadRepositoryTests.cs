@@ -38,8 +38,11 @@ public sealed class DungeonReadRepositoryTests : SqliteInMemoryTestBase
 
 		// Assert
 		summaries.Should().HaveCount(2);
-		summaries.First(summary => summary.Name == "Caverns").FloorCount.Should().Be(2);
-		summaries.First(summary => summary.Name == "Labyrinth").FloorCount.Should().Be(0);
+		summaries.First(summary =>
+			summary.Name == "Caverns").FloorCount.Should().Be(2);
+
+		summaries.First(summary =>
+			summary.Name == "Labyrinth").FloorCount.Should().Be(0);
 	}
 
 	[Fact]

@@ -31,7 +31,8 @@ public sealed class DungeonReadRepositoryFloorDetailTests : SqliteInMemoryTestBa
 			dungeon.Id,
 			CancellationToken.None);
 
-		var expected = detail!.Floors.Single(floor => floor.Id == targetFloor.Id);
+		var expected = detail!.Floors.Single(floor =>
+			floor.Id == targetFloor.Id);
 
 		// Act
 		var result = await repo.GetFloorDetailAsync(

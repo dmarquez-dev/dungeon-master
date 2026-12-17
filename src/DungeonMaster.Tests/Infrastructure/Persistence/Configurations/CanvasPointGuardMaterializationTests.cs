@@ -60,9 +60,10 @@ public sealed class CanvasPointGuardMaterializationTests : SqliteInMemoryTestBas
 		var storedPositionX = await ReadStoredPositionXAsync(writer);
 
 		using var verify = new AppDbContext(Options);
-		var load = async () => await new DungeonWriteRepository(verify).LoadAsync(
-			dungeon.Id,
-			CancellationToken.None);
+		var load = async () =>
+			await new DungeonWriteRepository(verify).LoadAsync(
+				dungeon.Id,
+				CancellationToken.None);
 
 		// Assert. The bypass is itself asserted, not assumed. Were the write to land as a NULL, a 0 or nothing at all,
 		// the load below would throw for some entirely different reason — or not throw — and the test would be

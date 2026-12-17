@@ -30,7 +30,8 @@ public class ObjectKindGuardTests
 
 		// Assert
 		values.Should().HaveCount(38);
-		values.Where(kind => (int)kind == 0).Should().ContainSingle()
+		values.Where(kind =>
+			(int)kind == 0).Should().ContainSingle()
 			.Which.Should().Be(ObjectKind.None);
 	}
 
@@ -48,14 +49,15 @@ public class ObjectKindGuardTests
 	public void FiveParameterConstructor_WithUndefinedKind_Throws()
 	{
 		// Act
-		var act = () => new PlacedObject(
-			Guid.NewGuid(),
-			(ObjectKind)999,
-			new CanvasPoint(
-				0f,
-				0f),
-			ObjectRotation.None,
-			ObjectScale.Default);
+		var act = () =>
+			new PlacedObject(
+				Guid.NewGuid(),
+				(ObjectKind)999,
+				new CanvasPoint(
+					0f,
+					0f),
+				ObjectRotation.None,
+				ObjectScale.Default);
 
 		// Assert
 		act.Should().ThrowExactly<ArgumentOutOfRangeException>()
@@ -69,14 +71,15 @@ public class ObjectKindGuardTests
 	public void FiveParameterConstructor_WithNoneKindAndScaleAboveMax_RejectsTheKindFirst()
 	{
 		// Act
-		var act = () => new PlacedObject(
-			Guid.NewGuid(),
-			ObjectKind.None,
-			new CanvasPoint(
-				0f,
-				0f),
-			ObjectRotation.None,
-			ObjectScale.Max * 2f);
+		var act = () =>
+			new PlacedObject(
+				Guid.NewGuid(),
+				ObjectKind.None,
+				new CanvasPoint(
+					0f,
+					0f),
+				ObjectRotation.None,
+				ObjectScale.Max * 2f);
 
 		// Assert
 		act.Should().ThrowExactly<ArgumentOutOfRangeException>()

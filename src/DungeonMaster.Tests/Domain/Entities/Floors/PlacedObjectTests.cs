@@ -93,14 +93,15 @@ public class PlacedObjectTests
 	public void Constructor_InvalidScale_Throws(float invalidScale)
 	{
 		// Act
-		var act = () => new PlacedObject(
-			Guid.NewGuid(),
-			ObjectKind.Chair,
-			new CanvasPoint(
-				0f,
-				0f),
-			ObjectRotation.None,
-			invalidScale);
+		var act = () =>
+			new PlacedObject(
+				Guid.NewGuid(),
+				ObjectKind.Chair,
+				new CanvasPoint(
+					0f,
+					0f),
+				ObjectRotation.None,
+				invalidScale);
 
 		// Assert
 		var ex = act.Should().Throw<ArgumentOutOfRangeException>().Which;
@@ -113,14 +114,15 @@ public class PlacedObjectTests
 	public void Constructor_InvalidScale_ReportsRejectedValue()
 	{
 		// Act
-		var act = () => new PlacedObject(
-			Guid.NewGuid(),
-			ObjectKind.Chair,
-			new CanvasPoint(
-				0f,
-				0f),
-			ObjectRotation.None,
-			5.0f);
+		var act = () =>
+			new PlacedObject(
+				Guid.NewGuid(),
+				ObjectKind.Chair,
+				new CanvasPoint(
+					0f,
+					0f),
+				ObjectRotation.None,
+				5.0f);
 
 		// Assert
 		var ex = act.Should().Throw<ArgumentOutOfRangeException>().Which;
@@ -149,12 +151,13 @@ public class PlacedObjectTests
 			ObjectScale.Default);
 
 		// Act
-		var act = () => placedObject.Update(
-			new CanvasPoint(
-				10f,
-				10f),
-			ObjectRotation.None,
-			invalidScale);
+		var act = () =>
+			placedObject.Update(
+				new CanvasPoint(
+					10f,
+					10f),
+				ObjectRotation.None,
+				invalidScale);
 
 		// Assert
 		var ex = act.Should().Throw<ArgumentOutOfRangeException>().Which;
@@ -177,12 +180,13 @@ public class PlacedObjectTests
 			ObjectScale.Default);
 
 		// Act
-		var act = () => placedObject.Update(
-			new CanvasPoint(
-				10f,
-				10f),
-			ObjectRotation.None,
-			0.1f);
+		var act = () =>
+			placedObject.Update(
+				new CanvasPoint(
+					10f,
+					10f),
+				ObjectRotation.None,
+				0.1f);
 
 		// Assert
 		var ex = act.Should().Throw<ArgumentOutOfRangeException>().Which;

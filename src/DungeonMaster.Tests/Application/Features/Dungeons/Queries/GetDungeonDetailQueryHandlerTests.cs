@@ -69,8 +69,10 @@ public class GetDungeonDetailQueryHandlerTests
 		result!.Id.Should().Be(id);
 		result.Name.Should().Be("The Vault");
 		result.Floors.Should().SatisfyRespectively(
-			floor => floor.Should().BeSameAs(firstFloor),
-			floor => floor.Should().BeSameAs(secondFloor));
+			floor =>
+				floor.Should().BeSameAs(firstFloor),
+			floor =>
+				floor.Should().BeSameAs(secondFloor));
 	}
 
 	[Fact]

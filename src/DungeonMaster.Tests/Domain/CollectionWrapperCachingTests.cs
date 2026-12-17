@@ -296,7 +296,8 @@ public sealed class CollectionWrapperCachingTests : SqliteInMemoryTestBase
 		await using var context = CreateContext();
 
 		var area = await context.Set<Area>().SingleAsync(
-			candidate => candidate.Id == seedArea.Id,
+			candidate =>
+				candidate.Id == seedArea.Id,
 			CancellationToken.None);
 
 		var beforeReload = area.Outline;

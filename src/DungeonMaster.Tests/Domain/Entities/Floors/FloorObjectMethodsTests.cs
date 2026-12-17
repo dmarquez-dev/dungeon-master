@@ -35,7 +35,8 @@ public class FloorObjectMethodsTests
 		addedObject.Position.Should().Be(pos);
 		addedObject.Rotation.Should().Be(ObjectRotation.None);
 		addedObject.FloorId.Should().Be(floor.Id);
-		floor.Objects.Should().ContainSingle(placedObject => placedObject.Id == addedObject.Id);
+		floor.Objects.Should().ContainSingle(placedObject =>
+			placedObject.Id == addedObject.Id);
 	}
 
 	[Fact]
@@ -55,7 +56,8 @@ public class FloorObjectMethodsTests
 
 		// Assert
 		floor.Areas.Should().BeEmpty();
-		floor.Objects.Should().ContainSingle(placedObject => placedObject.Id == addedObject.Id);
+		floor.Objects.Should().ContainSingle(placedObject =>
+			placedObject.Id == addedObject.Id);
 	}
 
 	[Fact]
@@ -168,6 +170,7 @@ public class FloorObjectMethodsTests
 
 		// Assert
 		floor.Areas.Should().BeEmpty();
-		floor.Objects.Should().ContainSingle(placedObject => placedObject.Id == addedObject.Id);
+		floor.Objects.Should().ContainSingle(placedObject =>
+			placedObject.Id == addedObject.Id);
 	}
 }

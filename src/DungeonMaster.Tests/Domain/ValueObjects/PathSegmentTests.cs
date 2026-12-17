@@ -45,15 +45,16 @@ public class PathSegmentTests
 	public void CubicBezier_WithNullCtrl1_ThrowsArgumentExceptionNamingCtrl1()
 	{
 		// Act
-		var act = () => new PathSegment(
-			PathSegmentKind.CubicBezier,
-			new TilePoint(
-				4,
-				4),
-			null,
-			new TilePoint(
-				6,
-				3));
+		var act = () =>
+			new PathSegment(
+				PathSegmentKind.CubicBezier,
+				new TilePoint(
+					4,
+					4),
+				null,
+				new TilePoint(
+					6,
+					3));
 
 		// Assert
 		act.Should().ThrowExactly<ArgumentException>()
@@ -64,15 +65,16 @@ public class PathSegmentTests
 	public void CubicBezier_WithNullCtrl2_ThrowsArgumentExceptionNamingCtrl2()
 	{
 		// Act
-		var act = () => new PathSegment(
-			PathSegmentKind.CubicBezier,
-			new TilePoint(
-				4,
-				4),
-			new TilePoint(
-				6,
-				1),
-			null);
+		var act = () =>
+			new PathSegment(
+				PathSegmentKind.CubicBezier,
+				new TilePoint(
+					4,
+					4),
+				new TilePoint(
+					6,
+					1),
+				null);
 
 		// Assert
 		act.Should().ThrowExactly<ArgumentException>()
@@ -83,13 +85,14 @@ public class PathSegmentTests
 	public void CubicBezier_WithBothControlPointsNull_ThrowsArgumentExceptionNamingCtrl1()
 	{
 		// Act
-		var act = () => new PathSegment(
-			PathSegmentKind.CubicBezier,
-			new TilePoint(
-				4,
-				4),
-			null,
-			null);
+		var act = () =>
+			new PathSegment(
+				PathSegmentKind.CubicBezier,
+				new TilePoint(
+					4,
+					4),
+				null,
+				null);
 
 		// Assert
 		act.Should().ThrowExactly<ArgumentException>()
@@ -122,15 +125,16 @@ public class PathSegmentTests
 	public void Line_CarryingCtrl1_ThrowsArgumentExceptionNamingCtrl1()
 	{
 		// Act
-		var act = () => new PathSegment(
-			PathSegmentKind.Line,
-			new TilePoint(
-				2,
-				3),
-			new TilePoint(
-				1,
-				1),
-			null);
+		var act = () =>
+			new PathSegment(
+				PathSegmentKind.Line,
+				new TilePoint(
+					2,
+					3),
+				new TilePoint(
+					1,
+					1),
+				null);
 
 		// Assert
 		act.Should().ThrowExactly<ArgumentException>()
@@ -141,15 +145,16 @@ public class PathSegmentTests
 	public void Line_CarryingCtrl2_ThrowsArgumentExceptionNamingCtrl2()
 	{
 		// Act
-		var act = () => new PathSegment(
-			PathSegmentKind.Line,
-			new TilePoint(
-				2,
-				3),
-			null,
-			new TilePoint(
-				1,
-				1));
+		var act = () =>
+			new PathSegment(
+				PathSegmentKind.Line,
+				new TilePoint(
+					2,
+					3),
+				null,
+				new TilePoint(
+					1,
+					1));
 
 		// Assert
 		act.Should().ThrowExactly<ArgumentException>()
