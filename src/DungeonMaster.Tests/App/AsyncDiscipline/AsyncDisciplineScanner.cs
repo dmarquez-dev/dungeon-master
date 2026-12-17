@@ -19,7 +19,10 @@ public static partial class AsyncDisciplineScanner
 	/// </summary>
 	public static IReadOnlyList<string> ToLines(string source) =>
 		source
-			.Replace("\r\n", "\n", StringComparison.Ordinal)
+			.Replace(
+				"\r\n",
+				"\n",
+				StringComparison.Ordinal)
 			.Split('\n');
 
 	/// <summary>
@@ -29,7 +32,9 @@ public static partial class AsyncDisciplineScanner
 	public static bool IsCommentLine(string line) =>
 		line
 			.TrimStart()
-			.StartsWith("//", StringComparison.Ordinal);
+			.StartsWith(
+				"//",
+				StringComparison.Ordinal);
 
 	/// <summary>
 	///		G1 — every async void unit opens a <c>try</c> before its first <c>await</c>.
@@ -55,13 +60,17 @@ public static partial class AsyncDisciplineScanner
 				if (firstTry < 0
 					&& lines[index]
 						.Trim()
-						.StartsWith("try", StringComparison.Ordinal))
+						.StartsWith(
+							"try",
+							StringComparison.Ordinal))
 				{
 					firstTry = index;
 				}
 
 				if (firstAwait < 0
-					&& lines[index].Contains("await ", StringComparison.Ordinal))
+					&& lines[index].Contains(
+						"await ",
+						StringComparison.Ordinal))
 				{
 					firstAwait = index;
 				}
@@ -100,10 +109,14 @@ public static partial class AsyncDisciplineScanner
 			.Where(entry =>
 				entry.Text
 					.Trim()
-					.StartsWith("_ =", StringComparison.Ordinal)
+					.StartsWith(
+						"_ =",
+						StringComparison.Ordinal)
 				&& !entry.Text
 					.Trim()
-					.StartsWith("_ =>", StringComparison.Ordinal))
+					.StartsWith(
+						"_ =>",
+						StringComparison.Ordinal))
 			.Select(entry =>
 				new Violation(
 					origin,
@@ -126,7 +139,9 @@ public static partial class AsyncDisciplineScanner
 				continue;
 			}
 
-			if (entry.Text.Contains(" override ", StringComparison.Ordinal))
+			if (entry.Text.Contains(
+				" override ",
+				StringComparison.Ordinal))
 			{
 				continue;
 			}
@@ -158,8 +173,12 @@ public static partial class AsyncDisciplineScanner
 	public static IReadOnlyList<Violation> ScanG4(IReadOnlyList<string> lines, string origin) =>
 		NonCommentLines(lines)
 			.Where(entry =>
-				entry.Text.Contains("GetAwaiter().GetResult()", StringComparison.Ordinal)
-				|| entry.Text.Contains(".Wait()", StringComparison.Ordinal))
+				entry.Text.Contains(
+					"GetAwaiter().GetResult()",
+					StringComparison.Ordinal)
+				|| entry.Text.Contains(
+					".Wait()",
+					StringComparison.Ordinal))
 			.Select(entry =>
 				new Violation(
 					origin,
@@ -173,12 +192,12 @@ public static partial class AsyncDisciplineScanner
 	public static IReadOnlyList<Violation> ScanFiles(
 		IReadOnlyList<string> paths,
 		Func<IReadOnlyList<string>, string, IReadOnlyList<Violation>> rule) =>
-		paths
-			.SelectMany(path =>
-				rule(
-					File.ReadAllLines(path),
-					path))
-			.ToList();
+			paths
+				.SelectMany(path =>
+					rule(
+						File.ReadAllLines(path),
+						path))
+				.ToList();
 
 	/// <summary>
 	///		Locates every async void unit and the extent of its body.
@@ -216,7 +235,9 @@ public static partial class AsyncDisciplineScanner
 			units.Add(
 				new AsyncVoidUnit(
 					index,
-					FindBodyEnd(lines, index),
+					FindBodyEnd(
+						lines,
+						index),
 					kind.Value));
 		}
 

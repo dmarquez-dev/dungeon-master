@@ -79,7 +79,9 @@ public class ResultSentinelIsAbsentTests
 			.BeEmpty(
 				"a rejected dispatch is detected by IsFailure, never by comparing the result's Value against Guid.Empty or default, but {0} such comparison(s) remain at {1}",
 				findings.Count,
-				string.Join(", ", findings));
+				string.Join(
+					", ",
+					findings));
 	}
 
 	/// <summary>
@@ -90,8 +92,8 @@ public class ResultSentinelIsAbsentTests
 	public void TheDetectorFlagsTheRemovedSentinelForm()
 	{
 		SentinelFindings(
-				"constructed.cs",
-				$"\t\t{RemovedSentinelForm}")
+			"constructed.cs",
+			$"\t\t{RemovedSentinelForm}")
 			.Should()
 			.ContainSingle(
 				"'{0}' is the comparison this fact exists to keep out",
@@ -106,8 +108,8 @@ public class ResultSentinelIsAbsentTests
 	public void TheDetectorDoesNotFlagABareResultValueRead()
 	{
 		SentinelFindings(
-				"constructed.cs",
-				$"\t\t\t\t{BareResultValueRead}")
+			"constructed.cs",
+			$"\t\t\t\t{BareResultValueRead}")
 			.Should()
 			.BeEmpty(
 				"'{0}' reads the value without comparing it, which is the legitimate use",
@@ -121,8 +123,8 @@ public class ResultSentinelIsAbsentTests
 	public void TheDetectorDoesNotFlagAGuidEmptyComparisonOnANonResultValue()
 	{
 		SentinelFindings(
-				"constructed.cs",
-				$"\t\t{NonResultGuidEmptyComparison}")
+			"constructed.cs",
+			$"\t\t{NonResultGuidEmptyComparison}")
 			.Should()
 			.BeEmpty(
 				"'{0}' compares a plain field, not a result value; a scan for Guid.Empty alone would flag it",
@@ -136,8 +138,8 @@ public class ResultSentinelIsAbsentTests
 	public void TheDetectorDoesNotFlagValueAsASubstringOfAnUnrelatedIdentifier()
 	{
 		SentinelFindings(
-				"constructed.cs",
-				ValueAsSubstringOfAnIdentifier)
+			"constructed.cs",
+			ValueAsSubstringOfAnIdentifier)
 			.Should()
 			.BeEmpty(
 				"'{0}' contains no member access named Value at all",

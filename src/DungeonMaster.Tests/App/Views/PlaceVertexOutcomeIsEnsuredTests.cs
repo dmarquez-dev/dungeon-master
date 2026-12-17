@@ -72,7 +72,9 @@ public class PlaceVertexOutcomeIsEnsuredTests
 				CallToken,
 				GuardToken,
 				unensured.Count,
-				string.Join(", ", unensured));
+				string.Join(
+					", ",
+					unensured));
 	}
 
 	/// <summary>
@@ -82,8 +84,8 @@ public class PlaceVertexOutcomeIsEnsuredTests
 	public void TheDetectorReportsACallWhoseResultIsNotEnsured()
 	{
 		UnensuredFindings(
-				"fixture.cs",
-				$"\t\t\t{UnguardedCall}")
+			"fixture.cs",
+			$"\t\t\t{UnguardedCall}")
 			.Should()
 			.ContainSingle()
 			.Which
@@ -98,8 +100,8 @@ public class PlaceVertexOutcomeIsEnsuredTests
 	public void TheDetectorReportsANestedArgumentCallFollowedBySomethingOtherThanTheGuard()
 	{
 		UnensuredFindings(
-				"fixture.cs",
-				$"\t\t\t{NestedUnguardedCall}")
+			"fixture.cs",
+			$"\t\t\t{NestedUnguardedCall}")
 			.Should()
 			.ContainSingle()
 			.Which
@@ -115,8 +117,8 @@ public class PlaceVertexOutcomeIsEnsuredTests
 	public void TheDetectorDoesNotReportANestedArgumentCallFollowedByTheGuard()
 	{
 		UnensuredFindings(
-				"fixture.cs",
-				$"\t\t\t{NestedGuardedCall}")
+			"fixture.cs",
+			$"\t\t\t{NestedGuardedCall}")
 			.Should()
 			.BeEmpty(
 				"'{0}' is followed by {1} once its balanced closing parenthesis is found",
@@ -131,8 +133,8 @@ public class PlaceVertexOutcomeIsEnsuredTests
 	public void TheDetectorDoesNotReportACallWhoseGuardIsOnTheNextLine()
 	{
 		UnensuredFindings(
-				"fixture.cs",
-				GuardOnTheNextLine)
+			"fixture.cs",
+			GuardOnTheNextLine)
 			.Should()
 			.BeEmpty(
 				"only whitespace separates the call from {0}",
@@ -146,8 +148,8 @@ public class PlaceVertexOutcomeIsEnsuredTests
 	public void TheDetectorDoesNotReportACallMentionedInACommentLine()
 	{
 		UnensuredFindings(
-				"fixture.cs",
-				CommentMentioningTheCall)
+			"fixture.cs",
+			CommentMentioningTheCall)
 			.Should()
 			.BeEmpty(
 				"'{0}' is a comment, not a call site",
@@ -160,14 +162,14 @@ public class PlaceVertexOutcomeIsEnsuredTests
 	internal static IReadOnlyList<string> UnensuredFindings(
 		string fileName,
 		string text) =>
-		PlaceVertexCalls(
+			PlaceVertexCalls(
 				fileName,
 				text)
-			.Where(call =>
-				!call.IsEnsured)
-			.Select(call =>
-				call.Location)
-			.ToList();
+				.Where(call =>
+					!call.IsEnsured)
+				.Select(call =>
+					call.Location)
+				.ToList();
 
 	/// <summary>
 	///		The detector: a predicate over text, reachable without touching the file system so that it can be exercised against constructed input as well as against the real checkout.
@@ -198,19 +200,28 @@ public class PlaceVertexOutcomeIsEnsuredTests
 
 			if (!IsCommentLine(line))
 			{
-				var tokenIndex = line.IndexOf(CallToken, StringComparison.Ordinal);
+				var tokenIndex = line.IndexOf(
+					CallToken,
+					StringComparison.Ordinal);
 
 				while (tokenIndex >= 0)
 				{
 					var openIndex = lineStart + tokenIndex + CallToken.Length - 1;
-					var closeIndex = MatchingCloseParenthesis(text, openIndex);
+					var closeIndex = MatchingCloseParenthesis(
+						text,
+						openIndex);
 
 					calls.Add(
 						(
 							Location: $"{fileName}:{lineIndex + 1}: {line.Trim()}",
-							IsEnsured: closeIndex >= 0 && IsFollowedByGuard(text, closeIndex + 1)));
+							IsEnsured: closeIndex >= 0 && IsFollowedByGuard(
+								text,
+								closeIndex + 1)));
 
-					tokenIndex = line.IndexOf(CallToken, tokenIndex + CallToken.Length, StringComparison.Ordinal);
+					tokenIndex = line.IndexOf(
+						CallToken,
+						tokenIndex + CallToken.Length,
+						StringComparison.Ordinal);
 				}
 			}
 
@@ -227,8 +238,12 @@ public class PlaceVertexOutcomeIsEnsuredTests
 	{
 		var trimmed = line.TrimStart();
 
-		return trimmed.StartsWith("//", StringComparison.Ordinal)
-			|| trimmed.StartsWith("/*", StringComparison.Ordinal)
+		return trimmed.StartsWith(
+			"//",
+			StringComparison.Ordinal)
+			|| trimmed.StartsWith(
+				"/*",
+				StringComparison.Ordinal)
 			|| trimmed.StartsWith('*');
 	}
 
@@ -275,6 +290,8 @@ public class PlaceVertexOutcomeIsEnsuredTests
 			index++;
 		}
 
-		return text.AsSpan(index).StartsWith(GuardToken, StringComparison.Ordinal);
+		return text.AsSpan(index).StartsWith(
+			GuardToken,
+			StringComparison.Ordinal);
 	}
 }

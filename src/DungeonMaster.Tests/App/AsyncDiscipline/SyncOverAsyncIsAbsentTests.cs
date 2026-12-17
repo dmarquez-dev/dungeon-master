@@ -73,7 +73,9 @@ public class SyncOverAsyncIsAbsentTests
 		var lines = AsyncDisciplineScanner.ToLines(SourceBlockingOnATask);
 
 		// Act
-		var violations = AsyncDisciplineScanner.ScanG4(lines, "fixture");
+		var violations = AsyncDisciplineScanner.ScanG4(
+			lines,
+			"fixture");
 
 		// Assert
 		violations
@@ -95,7 +97,9 @@ public class SyncOverAsyncIsAbsentTests
 		var lines = AsyncDisciplineScanner.ToLines(SourceWaitingOnATask);
 
 		// Act
-		var violations = AsyncDisciplineScanner.ScanG4(lines, "fixture");
+		var violations = AsyncDisciplineScanner.ScanG4(
+			lines,
+			"fixture");
 
 		// Assert
 		violations
@@ -117,7 +121,9 @@ public class SyncOverAsyncIsAbsentTests
 		var lines = AsyncDisciplineScanner.ToLines(SourceAwaitingInstead);
 
 		// Act
-		var violations = AsyncDisciplineScanner.ScanG4(lines, "fixture");
+		var violations = AsyncDisciplineScanner.ScanG4(
+			lines,
+			"fixture");
 
 		// Assert
 		violations
@@ -135,7 +141,9 @@ public class SyncOverAsyncIsAbsentTests
 		var lines = AsyncDisciplineScanner.ToLines(SourceWhoseOnlyBlockingCallIsCommentedOut);
 
 		// Act
-		var violations = AsyncDisciplineScanner.ScanG4(lines, "fixture");
+		var violations = AsyncDisciplineScanner.ScanG4(
+			lines,
+			"fixture");
 
 		// Assert
 		violations
@@ -154,7 +162,9 @@ public class SyncOverAsyncIsAbsentTests
 		var lines = AsyncDisciplineScanner.ToLines(SourceReadingAPopupResultProperty);
 
 		// Act
-		var violations = AsyncDisciplineScanner.ScanG4(lines, "fixture");
+		var violations = AsyncDisciplineScanner.ScanG4(
+			lines,
+			"fixture");
 
 		// Assert
 		violations
@@ -182,6 +192,8 @@ public class SyncOverAsyncIsAbsentTests
 			.Should()
 			.BeEmpty(
 				"G4 bans blocking on a task in this layer, but these lines state one: {0}",
-				string.Join(" | ", violations.Select(violation => violation.Describe())));
+				string.Join(
+					" | ",
+					violations.Select(violation => violation.Describe())));
 	}
 }

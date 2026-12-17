@@ -35,7 +35,9 @@ public class FloorDragHandleDropTargetTests
 	/// </summary>
 	private static IReadOnlyList<FloorListBand> ElevenCards() =>
 		Enumerable
-			.Range(0, 11)
+			.Range(
+				0,
+				11)
 			.Select(index => new FloorListBand(
 				FloorListBandKind.FloorCard,
 				index * CardPitch,
@@ -57,7 +59,9 @@ public class FloorDragHandleDropTargetTests
 	[InlineData(580, 10)]
 	public void ADropInsideACardBelongsToThatCardAndNotToTheList(double y, int expectedIndex)
 	{
-		var resolution = FloorReorderNearest.Resolve(ElevenCards(), y);
+		var resolution = FloorReorderNearest.Resolve(
+			ElevenCards(),
+			y);
 
 		resolution
 			.Owner
@@ -86,7 +90,9 @@ public class FloorDragHandleDropTargetTests
 	[InlineData(115, 2)]
 	public void ADropOnTheSeamResolvesToACardRatherThanVanishing(double y, int expectedIndex)
 	{
-		var resolution = FloorReorderNearest.Resolve(ElevenCards(), y);
+		var resolution = FloorReorderNearest.Resolve(
+			ElevenCards(),
+			y);
 
 		resolution
 			.Owner
@@ -117,7 +123,9 @@ public class FloorDragHandleDropTargetTests
 	[InlineData(700, 10)]
 	public void ADropBeyondTheListResolvesToTheNearestCard(double y, int expectedIndex)
 	{
-		var resolution = FloorReorderNearest.Resolve(ElevenCards(), y);
+		var resolution = FloorReorderNearest.Resolve(
+			ElevenCards(),
+			y);
 
 		resolution
 			.Owner
@@ -138,15 +146,25 @@ public class FloorDragHandleDropTargetTests
 	{
 		var bands = new List<FloorListBand>
 		{
-			new(FloorListBandKind.FloorCard, 0, 0),
-			new(FloorListBandKind.FloorCard, 0, CardHeight),
+			new(
+				FloorListBandKind.FloorCard,
+				0,
+				0),
+			new(
+				FloorListBandKind.FloorCard,
+				0,
+				CardHeight),
 		};
 
 		FloorReorderNearest
-			.Resolve(bands, 10)
+			.Resolve(
+				bands,
+				10)
 			.Should()
 			.Be(
-				new FloorDropResolution(FloorDropOwner.ExistingTarget, 1),
+				new FloorDropResolution(
+					FloorDropOwner.ExistingTarget,
+					1),
 				"a band with no height cannot contain a point, and must not shadow the laid-out "
 				+ "band that shares its origin");
 	}
@@ -162,17 +180,23 @@ public class FloorDragHandleDropTargetTests
 	public void NothingToResolveAgainstResolvesToNothing()
 	{
 		FloorReorderNearest
-			.Resolve(null, 10)
+			.Resolve(
+				null,
+				10)
 			.Should()
 			.Be(FloorDropResolution.None);
 
 		FloorReorderNearest
-			.Resolve([], 10)
+			.Resolve(
+				[],
+				10)
 			.Should()
 			.Be(FloorDropResolution.None);
 
 		FloorReorderNearest
-			.Resolve(ElevenCards(), double.NaN)
+			.Resolve(
+				ElevenCards(),
+				double.NaN)
 			.Should()
 			.Be(
 				FloorDropResolution.None,

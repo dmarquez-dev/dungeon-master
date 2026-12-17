@@ -68,7 +68,9 @@ public class DiscardedTasksAreAbsentTests
 		var lines = AsyncDisciplineScanner.ToLines(SourceDiscardingATask);
 
 		// Act
-		var violations = AsyncDisciplineScanner.ScanG2(lines, "fixture");
+		var violations = AsyncDisciplineScanner.ScanG2(
+			lines,
+			"fixture");
 
 		// Assert
 		violations
@@ -90,7 +92,9 @@ public class DiscardedTasksAreAbsentTests
 		var lines = AsyncDisciplineScanner.ToLines(SourceAwaitingTheTask);
 
 		// Act
-		var violations = AsyncDisciplineScanner.ScanG2(lines, "fixture");
+		var violations = AsyncDisciplineScanner.ScanG2(
+			lines,
+			"fixture");
 
 		// Assert
 		violations
@@ -108,7 +112,9 @@ public class DiscardedTasksAreAbsentTests
 		var lines = AsyncDisciplineScanner.ToLines(SourceWhoseOnlyDiscardIsCommentedOut);
 
 		// Act
-		var violations = AsyncDisciplineScanner.ScanG2(lines, "fixture");
+		var violations = AsyncDisciplineScanner.ScanG2(
+			lines,
+			"fixture");
 
 		// Assert
 		violations
@@ -127,7 +133,9 @@ public class DiscardedTasksAreAbsentTests
 		var lines = AsyncDisciplineScanner.ToLines(SourceWithASwitchExpressionDiscardArm);
 
 		// Act
-		var violations = AsyncDisciplineScanner.ScanG2(lines, "fixture");
+		var violations = AsyncDisciplineScanner.ScanG2(
+			lines,
+			"fixture");
 
 		// Assert
 		violations
@@ -155,6 +163,8 @@ public class DiscardedTasksAreAbsentTests
 			.Should()
 			.BeEmpty(
 				"G2 bans the discard token in this layer, but these lines state one: {0}",
-				string.Join(" | ", violations.Select(violation => violation.Describe())));
+				string.Join(
+					" | ",
+					violations.Select(violation => violation.Describe())));
 	}
 }
