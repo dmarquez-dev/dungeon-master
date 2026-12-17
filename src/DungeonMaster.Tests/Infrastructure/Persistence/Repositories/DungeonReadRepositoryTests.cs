@@ -12,14 +12,22 @@ public sealed class DungeonReadRepositoryTests : SqliteInMemoryTestBase
 	public async Task GetSummariesAsync_ReturnsAllDungeonsWithFloorCount()
 	{
 		// Arrange
-		var d1 = new Dungeon("Caverns", "Dark.");
+		var d1 = new Dungeon(
+			"Caverns",
+			"Dark.");
+
 		d1.AddFloor("L1");
 		d1.AddFloor("L2");
-		var d2 = new Dungeon("Labyrinth", null);
+		var d2 = new Dungeon(
+			"Labyrinth",
+			null);
 
 		using (var ctx = CreateContext())
 		{
-			await ctx.Dungeons.AddRangeAsync(d1, d2);
+			await ctx.Dungeons.AddRangeAsync(
+				d1,
+				d2);
+
 			await ctx.SaveChangesAsync();
 		}
 
@@ -38,10 +46,20 @@ public sealed class DungeonReadRepositoryTests : SqliteInMemoryTestBase
 	public async Task GetDetailAsync_ReturnsFullHierarchy()
 	{
 		// Arrange
-		var dungeon = new Dungeon("Castle", "Ancient fortress.");
-		dungeon.Update("Castle", "Ancient fortress.", "DM secret notes.");
+		var dungeon = new Dungeon(
+			"Castle",
+			"Ancient fortress.");
+
+		dungeon.Update(
+			"Castle",
+			"Ancient fortress.",
+			"DM secret notes.");
+
 		var floor = dungeon.AddFloor("Great Hall");
-		dungeon.AddArea(floor.Id, "Throne Room", "The main chamber.");
+		dungeon.AddArea(
+			floor.Id,
+			"Throne Room",
+			"The main chamber.");
 
 		using (var ctx = CreateContext())
 		{
@@ -52,7 +70,9 @@ public sealed class DungeonReadRepositoryTests : SqliteInMemoryTestBase
 		var repo = new DungeonReadRepository(CreateDbContextFactory());
 
 		// Act
-		var detail = await repo.GetDetailAsync(dungeon.Id, CancellationToken.None);
+		var detail = await repo.GetDetailAsync(
+			dungeon.Id,
+			CancellationToken.None);
 
 		// Assert
 		detail.Should().NotBeNull();
@@ -71,7 +91,9 @@ public sealed class DungeonReadRepositoryTests : SqliteInMemoryTestBase
 		var repo = new DungeonReadRepository(CreateDbContextFactory());
 
 		// Act
-		var result = await repo.GetDetailAsync(Guid.NewGuid(), CancellationToken.None);
+		var result = await repo.GetDetailAsync(
+			Guid.NewGuid(),
+			CancellationToken.None);
 
 		// Assert
 		result.Should().BeNull();
@@ -85,7 +107,10 @@ public sealed class DungeonReadRepositoryTests : SqliteInMemoryTestBase
 		// Arrange
 		using (var seedCtx = CreateContext())
 		{
-			await seedCtx.Dungeons.AddAsync(new Dungeon("Cancelled Read", null));
+			await seedCtx.Dungeons.AddAsync(new Dungeon(
+				"Cancelled Read",
+				null));
+
 			await seedCtx.SaveChangesAsync();
 		}
 
@@ -109,7 +134,9 @@ public sealed class DungeonReadRepositoryTests : SqliteInMemoryTestBase
 	public async Task GetDetailAsync_WithAnAlreadyCancelledToken_ThrowsOperationCanceledException()
 	{
 		// Arrange
-		var dungeon = new Dungeon("Cancelled Detail", null);
+		var dungeon = new Dungeon(
+			"Cancelled Detail",
+			null);
 
 		using (var seedCtx = CreateContext())
 		{
@@ -124,7 +151,9 @@ public sealed class DungeonReadRepositoryTests : SqliteInMemoryTestBase
 
 		// Act
 		var act = async () =>
-			await repo.GetDetailAsync(dungeon.Id, cts.Token);
+			await repo.GetDetailAsync(
+				dungeon.Id,
+				cts.Token);
 
 		// Assert
 		await act.Should().ThrowAsync<OperationCanceledException>();
