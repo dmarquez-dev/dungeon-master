@@ -24,7 +24,8 @@ public partial class DmSearchBar : ContentView
 	/// </summary>
 	public string SearchText
 	{
-		get => (string)GetValue(SearchTextProperty);
+		get =>
+			(string)GetValue(SearchTextProperty);
 		set =>
 			SetValue(
 				SearchTextProperty,

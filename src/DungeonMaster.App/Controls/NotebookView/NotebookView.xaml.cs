@@ -134,7 +134,8 @@ public partial class NotebookView : ContentView
 	/// <remarks>
 	///		The host page uses this to close the notebook when its entity disappears after a reload.
 	/// </remarks>
-	public Guid? CurrentId => _target?.Id;
+	public Guid? CurrentId =>
+		_target?.Id;
 
 	/// <summary>
 	///		Initializes a new instance of <see cref="NotebookView"/> and loads the XAML component tree.

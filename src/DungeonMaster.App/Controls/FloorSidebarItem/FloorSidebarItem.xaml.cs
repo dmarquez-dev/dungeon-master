@@ -157,7 +157,8 @@ public partial class FloorSidebarItem : ContentView
 	/// </summary>
 	public FloorItem? Floor
 	{
-		get => (FloorItem?)GetValue(FloorProperty);
+		get =>
+			(FloorItem?)GetValue(FloorProperty);
 		set =>
 			SetValue(
 				FloorProperty,
@@ -178,7 +179,8 @@ public partial class FloorSidebarItem : ContentView
 	///		The gate is the CARD and not the drag handle because the handle is a Label again (contract C1 amendment A1) and a Label takes no keyboard focus on WinUI; MASTER-164 already made every card reachable by Tab through ExpandToggle, which is what the route rests on now.
 	///		</para>
 	/// </remarks>
-	public bool ContainsKeyboardFocus => HasFocusedDescendant(this);
+	public bool ContainsKeyboardFocus =>
+		HasFocusedDescendant(this);
 
 	/// <summary>
 	///		Gets or sets a value indicating whether this floor's area list is shown.
@@ -188,7 +190,8 @@ public partial class FloorSidebarItem : ContentView
 	/// </summary>
 	public bool IsExpanded
 	{
-		get => (bool)GetValue(IsExpandedProperty);
+		get =>
+			(bool)GetValue(IsExpandedProperty);
 		set =>
 			SetValue(
 				IsExpandedProperty,
@@ -201,7 +204,8 @@ public partial class FloorSidebarItem : ContentView
 	/// </summary>
 	public Guid? FocusedAreaId
 	{
-		get => (Guid?)GetValue(FocusedAreaIdProperty);
+		get =>
+			(Guid?)GetValue(FocusedAreaIdProperty);
 		set =>
 			SetValue(
 				FocusedAreaIdProperty,
@@ -216,7 +220,8 @@ public partial class FloorSidebarItem : ContentView
 	/// </summary>
 	public ICommand? AreaSelectCommand
 	{
-		get => (ICommand?)GetValue(AreaSelectCommandProperty);
+		get =>
+			(ICommand?)GetValue(AreaSelectCommandProperty);
 		set =>
 			SetValue(
 				AreaSelectCommandProperty,
@@ -228,7 +233,8 @@ public partial class FloorSidebarItem : ContentView
 	/// </summary>
 	public ICommand? AreaHoverStartedCommand
 	{
-		get => (ICommand?)GetValue(AreaHoverStartedCommandProperty);
+		get =>
+			(ICommand?)GetValue(AreaHoverStartedCommandProperty);
 		set =>
 			SetValue(
 				AreaHoverStartedCommandProperty,
@@ -240,7 +246,8 @@ public partial class FloorSidebarItem : ContentView
 	/// </summary>
 	public ICommand? AreaHoverEndedCommand
 	{
-		get => (ICommand?)GetValue(AreaHoverEndedCommandProperty);
+		get =>
+			(ICommand?)GetValue(AreaHoverEndedCommandProperty);
 		set =>
 			SetValue(
 				AreaHoverEndedCommandProperty,
@@ -252,7 +259,8 @@ public partial class FloorSidebarItem : ContentView
 	/// </summary>
 	public ICommand? AreaDeleteCommand
 	{
-		get => (ICommand?)GetValue(AreaDeleteCommandProperty);
+		get =>
+			(ICommand?)GetValue(AreaDeleteCommandProperty);
 		set =>
 			SetValue(
 				AreaDeleteCommandProperty,
@@ -264,7 +272,8 @@ public partial class FloorSidebarItem : ContentView
 	/// </summary>
 	public ICommand? AreaNotebookCommand
 	{
-		get => (ICommand?)GetValue(AreaNotebookCommandProperty);
+		get =>
+			(ICommand?)GetValue(AreaNotebookCommandProperty);
 		set =>
 			SetValue(
 				AreaNotebookCommandProperty,

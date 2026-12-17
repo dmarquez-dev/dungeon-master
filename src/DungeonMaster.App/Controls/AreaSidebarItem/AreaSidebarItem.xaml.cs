@@ -97,7 +97,8 @@ public partial class AreaSidebarItem : ContentView
 	/// </summary>
 	public AreaItem? Area
 	{
-		get => (AreaItem?)GetValue(AreaProperty);
+		get =>
+			(AreaItem?)GetValue(AreaProperty);
 		set =>
 			SetValue(
 				AreaProperty,
@@ -109,7 +110,8 @@ public partial class AreaSidebarItem : ContentView
 	/// </summary>
 	public bool IsSelected
 	{
-		get => (bool)GetValue(IsSelectedProperty);
+		get =>
+			(bool)GetValue(IsSelectedProperty);
 		set =>
 			SetValue(
 				IsSelectedProperty,
@@ -122,7 +124,8 @@ public partial class AreaSidebarItem : ContentView
 	/// </summary>
 	public ICommand? SelectCommand
 	{
-		get => (ICommand?)GetValue(SelectCommandProperty);
+		get =>
+			(ICommand?)GetValue(SelectCommandProperty);
 		set =>
 			SetValue(
 				SelectCommandProperty,
@@ -134,7 +137,8 @@ public partial class AreaSidebarItem : ContentView
 	/// </summary>
 	public ICommand? HoverStartedCommand
 	{
-		get => (ICommand?)GetValue(HoverStartedCommandProperty);
+		get =>
+			(ICommand?)GetValue(HoverStartedCommandProperty);
 		set =>
 			SetValue(
 				HoverStartedCommandProperty,
@@ -146,7 +150,8 @@ public partial class AreaSidebarItem : ContentView
 	/// </summary>
 	public ICommand? HoverEndedCommand
 	{
-		get => (ICommand?)GetValue(HoverEndedCommandProperty);
+		get =>
+			(ICommand?)GetValue(HoverEndedCommandProperty);
 		set =>
 			SetValue(
 				HoverEndedCommandProperty,
@@ -158,7 +163,8 @@ public partial class AreaSidebarItem : ContentView
 	/// </summary>
 	public ICommand? DeleteCommand
 	{
-		get => (ICommand?)GetValue(DeleteCommandProperty);
+		get =>
+			(ICommand?)GetValue(DeleteCommandProperty);
 		set =>
 			SetValue(
 				DeleteCommandProperty,
@@ -170,7 +176,8 @@ public partial class AreaSidebarItem : ContentView
 	/// </summary>
 	public ICommand? NotebookCommand
 	{
-		get => (ICommand?)GetValue(NotebookCommandProperty);
+		get =>
+			(ICommand?)GetValue(NotebookCommandProperty);
 		set =>
 			SetValue(
 				NotebookCommandProperty,
