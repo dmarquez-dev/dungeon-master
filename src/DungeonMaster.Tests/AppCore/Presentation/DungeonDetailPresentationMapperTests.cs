@@ -81,7 +81,8 @@ public class DungeonDetailPresentationMapperTests
 	public void ToItemArea_NullArea_ThrowsArgumentNullExceptionNamingTheAreaParameter()
 	{
 		// Act
-		var act = () => DungeonDetailPresentationMapper.ToItem((AreaDto)null!);
+		var act = () =>
+			DungeonDetailPresentationMapper.ToItem((AreaDto)null!);
 
 		// Assert
 		act.Should().Throw<ArgumentNullException>()
@@ -130,7 +131,8 @@ public class DungeonDetailPresentationMapperTests
 	public void ToItemPlacedObject_NullPlacedObject_ThrowsArgumentNullExceptionNamingThePlacedObjectParameter()
 	{
 		// Act
-		var act = () => DungeonDetailPresentationMapper.ToItem((PlacedObjectDto)null!);
+		var act = () =>
+			DungeonDetailPresentationMapper.ToItem((PlacedObjectDto)null!);
 
 		// Assert
 		act.Should().Throw<ArgumentNullException>()
@@ -177,7 +179,8 @@ public class DungeonDetailPresentationMapperTests
 	public void ToItemFloor_NullFloor_ThrowsArgumentNullExceptionNamingTheFloorParameter()
 	{
 		// Act
-		var act = () => DungeonDetailPresentationMapper.ToItem((FloorDto)null!);
+		var act = () =>
+			DungeonDetailPresentationMapper.ToItem((FloorDto)null!);
 
 		// Assert
 		act.Should().Throw<ArgumentNullException>()
@@ -196,15 +199,17 @@ public class DungeonDetailPresentationMapperTests
 		var item = DungeonDetailPresentationMapper.ToItem(FloorDtoWith(areas: [first, second, third]));
 
 		// Assert
-		item.Areas.Select(area => area.Name).Should().ContainInOrder(
-			"first",
-			"second",
-			"third");
+		item.Areas.Select(area =>
+			area.Name).Should().ContainInOrder(
+				"first",
+				"second",
+				"third");
 
-		item.Areas.Select(area => area.Id).Should().ContainInOrder(
-			first.Id,
-			second.Id,
-			third.Id);
+		item.Areas.Select(area =>
+			area.Id).Should().ContainInOrder(
+				first.Id,
+				second.Id,
+				third.Id);
 	}
 
 	[Fact]
@@ -219,10 +224,11 @@ public class DungeonDetailPresentationMapperTests
 		var item = DungeonDetailPresentationMapper.ToItem(FloorDtoWith(objects: [first, second, third]));
 
 		// Assert
-		item.Objects.Select(placed => placed.Id).Should().ContainInOrder(
-			first.Id,
-			second.Id,
-			third.Id);
+		item.Objects.Select(placed =>
+			placed.Id).Should().ContainInOrder(
+				first.Id,
+				second.Id,
+				third.Id);
 	}
 
 	[Fact]
@@ -232,7 +238,8 @@ public class DungeonDetailPresentationMapperTests
 		var dto = FloorDtoWith(areas: [AreaDtoWith(), null!, AreaDtoWith()]);
 
 		// Act
-		var act = () => DungeonDetailPresentationMapper.ToItem(dto);
+		var act = () =>
+			DungeonDetailPresentationMapper.ToItem(dto);
 
 		// Assert
 		var thrown = act.Should().Throw<ArgumentException>().Which;
@@ -248,7 +255,8 @@ public class DungeonDetailPresentationMapperTests
 		var dto = FloorDtoWith(objects: [PlacedObjectDtoWith(), PlacedObjectDtoWith(), null!]);
 
 		// Act
-		var act = () => DungeonDetailPresentationMapper.ToItem(dto);
+		var act = () =>
+			DungeonDetailPresentationMapper.ToItem(dto);
 
 		// Assert
 		var thrown = act.Should().Throw<ArgumentException>().Which;
@@ -264,7 +272,8 @@ public class DungeonDetailPresentationMapperTests
 		var dto = FloorDtoWith(areas: [AreaDtoWith("kept"), null!]);
 
 		// Act
-		var act = () => DungeonDetailPresentationMapper.ToItem(dto);
+		var act = () =>
+			DungeonDetailPresentationMapper.ToItem(dto);
 
 		// Assert
 		act.Should().Throw<ArgumentException>();
@@ -276,7 +285,8 @@ public class DungeonDetailPresentationMapperTests
 	public void ToItems_NullFloors_ThrowsArgumentNullExceptionNamingTheFloorsParameter()
 	{
 		// Act
-		var act = () => DungeonDetailPresentationMapper.ToItems(null!);
+		var act = () =>
+			DungeonDetailPresentationMapper.ToItems(null!);
 
 		// Assert
 		act.Should().Throw<ArgumentNullException>()
@@ -287,7 +297,8 @@ public class DungeonDetailPresentationMapperTests
 	public void ToItems_NullFloorElement_ThrowsArgumentExceptionNamingTheCollectionAndTheZeroBasedIndex()
 	{
 		// Act
-		var act = () => DungeonDetailPresentationMapper.ToItems([FloorDtoWith(), null!]);
+		var act = () =>
+			DungeonDetailPresentationMapper.ToItems([FloorDtoWith(), null!]);
 
 		// Assert
 		var thrown = act.Should().Throw<ArgumentException>().Which;
@@ -314,15 +325,17 @@ public class DungeonDetailPresentationMapperTests
 		var items = DungeonDetailPresentationMapper.ToItems([first, second, third]);
 
 		// Assert
-		items.Select(floor => floor.Name).Should().ContainInOrder(
-			"first",
-			"second",
-			"third");
+		items.Select(floor =>
+			floor.Name).Should().ContainInOrder(
+				"first",
+				"second",
+				"third");
 
-		items.Select(floor => floor.Id).Should().ContainInOrder(
-			first.Id,
-			second.Id,
-			third.Id);
+		items.Select(floor =>
+			floor.Id).Should().ContainInOrder(
+				first.Id,
+				second.Id,
+				third.Id);
 	}
 
 	[Fact]
@@ -341,13 +354,15 @@ public class DungeonDetailPresentationMapperTests
 		var items = DungeonDetailPresentationMapper.ToItems([floor]);
 
 		// Assert
-		items[0].Areas.Select(area => area.Id).Should().ContainInOrder(
-			areaA.Id,
-			areaB.Id);
+		items[0].Areas.Select(area =>
+			area.Id).Should().ContainInOrder(
+				areaA.Id,
+				areaB.Id);
 
-		items[0].Objects.Select(placed => placed.Id).Should().ContainInOrder(
-			objectA.Id,
-			objectB.Id);
+		items[0].Objects.Select(placed =>
+			placed.Id).Should().ContainInOrder(
+				objectA.Id,
+				objectB.Id);
 	}
 
 	[Fact]

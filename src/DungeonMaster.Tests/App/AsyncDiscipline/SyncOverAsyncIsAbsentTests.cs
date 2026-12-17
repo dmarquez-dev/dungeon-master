@@ -194,6 +194,7 @@ public class SyncOverAsyncIsAbsentTests
 				"G4 bans blocking on a task in this layer, but these lines state one: {0}",
 				string.Join(
 					" | ",
-					violations.Select(violation => violation.Describe())));
+					violations.Select(violation =>
+						violation.Describe())));
 	}
 }

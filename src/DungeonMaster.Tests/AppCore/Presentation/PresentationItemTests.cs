@@ -61,8 +61,10 @@ public class PresentationItemTests
 	{
 		typeof(AreaItem)
 			.GetConstructors()
-			.SelectMany(constructor => constructor.GetParameters())
-			.Select(parameter => parameter.Name)
+			.SelectMany(constructor =>
+				constructor.GetParameters())
+			.Select(parameter =>
+				parameter.Name)
 			.Should().NotContain("HasNotebookContent");
 	}
 
@@ -119,8 +121,10 @@ public class PresentationItemTests
 	{
 		typeof(FloorItem)
 			.GetConstructors()
-			.SelectMany(constructor => constructor.GetParameters())
-			.Select(parameter => parameter.Name)
+			.SelectMany(constructor =>
+				constructor.GetParameters())
+			.Select(parameter =>
+				parameter.Name)
 			.Should().NotContain("HasNotebookContent");
 	}
 

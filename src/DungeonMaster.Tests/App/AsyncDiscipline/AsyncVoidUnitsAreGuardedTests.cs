@@ -175,6 +175,7 @@ public class AsyncVoidUnitsAreGuardedTests
 				"G1 requires a try above the first await in every async void unit, but these units do not state one: {0}",
 				string.Join(
 					" | ",
-					violations.Select(violation => violation.Describe())));
+					violations.Select(violation =>
+						violation.Describe())));
 	}
 }

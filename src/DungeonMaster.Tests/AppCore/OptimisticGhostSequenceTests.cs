@@ -24,7 +24,8 @@ public class OptimisticGhostSequenceTests
 				await Task.Yield();
 				calls.Add("refresh-completed");
 			},
-			() => calls.Add("placeholder-cleared"));
+			() =>
+				calls.Add("placeholder-cleared"));
 
 		// Assert
 		calls.Should().Equal(
@@ -52,7 +53,8 @@ public class OptimisticGhostSequenceTests
 
 				return Task.CompletedTask;
 			},
-			() => clears++);
+			() =>
+				clears++);
 
 		// Assert
 		refreshes.Should().Be(1);
@@ -66,9 +68,12 @@ public class OptimisticGhostSequenceTests
 		var cleared = false;
 
 		// Act
-		var act = async () => await OptimisticGhostSequence.RefreshThenClearAsync(
-			() => Task.FromException(new InvalidOperationException("reload failed")),
-			() => cleared = true);
+		var act = async () =>
+			await OptimisticGhostSequence.RefreshThenClearAsync(
+				() =>
+					Task.FromException(new InvalidOperationException("reload failed")),
+				() =>
+					cleared = true);
 
 		// Assert
 		await act.Should().ThrowAsync<InvalidOperationException>();
@@ -79,9 +84,11 @@ public class OptimisticGhostSequenceTests
 	public async Task RefreshThenClearAsync_WithANullRefresh_Throws()
 	{
 		// Act
-		var act = async () => await OptimisticGhostSequence.RefreshThenClearAsync(
-			null!,
-			() => { });
+		var act = async () =>
+			await OptimisticGhostSequence.RefreshThenClearAsync(
+				null!,
+				() =>
+				{ });
 
 		// Assert
 		await act.Should().ThrowAsync<ArgumentNullException>();
@@ -91,9 +98,11 @@ public class OptimisticGhostSequenceTests
 	public async Task RefreshThenClearAsync_WithANullClear_Throws()
 	{
 		// Act
-		var act = async () => await OptimisticGhostSequence.RefreshThenClearAsync(
-			() => Task.CompletedTask,
-			null!);
+		var act = async () =>
+			await OptimisticGhostSequence.RefreshThenClearAsync(
+				() =>
+					Task.CompletedTask,
+				null!);
 
 		// Assert
 		await act.Should().ThrowAsync<ArgumentNullException>();

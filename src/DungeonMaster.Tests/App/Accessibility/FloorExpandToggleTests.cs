@@ -185,12 +185,15 @@ public class FloorExpandToggleTests
 		// own GestureRecognizers collection and to the handler it names.
 		card
 			.Elements()
-			.Where(element => element.Name.LocalName.EndsWith(
-				".GestureRecognizers",
-				StringComparison.Ordinal))
+			.Where(element =>
+				element.Name.LocalName.EndsWith(
+					".GestureRecognizers",
+					StringComparison.Ordinal))
 			.Elements()
-			.Where(element => element.Name.LocalName == "TapGestureRecognizer")
-			.Select(element => (string?)element.Attribute("Tapped"))
+			.Where(element =>
+				element.Name.LocalName == "TapGestureRecognizer")
+			.Select(element =>
+				(string?)element.Attribute("Tapped"))
 			.Should()
 			.Contain(
 				"OnCardTapped",
@@ -241,7 +244,8 @@ public class FloorExpandToggleTests
 		// up by x:Name and this fact is what reported it.
 		document
 			.Descendants()
-			.Count(element => (string?)element.Attribute("AutomationId") == CardName)
+			.Count(element =>
+				(string?)element.Attribute("AutomationId") == CardName)
 			.Should()
 			.Be(
 				1,

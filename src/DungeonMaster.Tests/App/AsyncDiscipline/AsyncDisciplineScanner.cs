@@ -276,8 +276,10 @@ public static partial class AsyncDisciplineScanner
 
 	private static IEnumerable<(int Index, string Text)> NonCommentLines(IReadOnlyList<string> lines) =>
 		lines
-			.Select((text, index) => (Index: index, Text: text))
-			.Where(entry => !IsCommentLine(entry.Text));
+			.Select((text, index) =>
+				(Index: index, Text: text))
+			.Where(entry =>
+				!IsCommentLine(entry.Text));
 
 	[GeneratedRegex(@"\basync void\b")]
 	private static partial Regex AsyncVoidDeclaration();

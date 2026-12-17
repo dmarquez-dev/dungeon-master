@@ -614,7 +614,8 @@ public class MapEditorStateTests
 
 		// Assert
 		raised
-			.Select(entry => entry.PropertyName)
+			.Select(entry =>
+				entry.PropertyName)
 			.Should()
 			.Equal(
 				nameof(MapEditorState.SelectedFloorId),
@@ -636,7 +637,8 @@ public class MapEditorStateTests
 
 		// Assert
 		raised
-			.Select(entry => entry.PropertyName)
+			.Select(entry =>
+				entry.PropertyName)
 			.Should()
 			.Equal(
 				nameof(MapEditorState.FocusedAreaId),
@@ -651,7 +653,8 @@ public class MapEditorStateTests
 		var state = new MapEditorState();
 		var floorId = Guid.NewGuid();
 		Guid? readInHandler = null;
-		state.PropertyChanged += (_, _) => readInHandler = state.SelectedFloorId;
+		state.PropertyChanged += (_, _) =>
+			readInHandler = state.SelectedFloorId;
 
 		// Act
 		state.SelectedFloorId = floorId;
@@ -718,7 +721,9 @@ public class MapEditorStateTests
 	private static List<(object? Sender, string? PropertyName)> RecordPropertyChanged(MapEditorState state)
 	{
 		var raised = new List<(object? Sender, string? PropertyName)>();
-		state.PropertyChanged += (sender, args) => raised.Add((sender, args.PropertyName));
+		state.PropertyChanged += (sender, args) =>
+			raised.Add((sender, args.PropertyName));
+
 		return raised;
 	}
 

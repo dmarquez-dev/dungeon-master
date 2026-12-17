@@ -455,7 +455,8 @@ public class AreaOutlineGeometryTests
 	public void Area_NullPolygon_ThrowsArgumentNullException()
 	{
 		// Act
-		var act = () => AreaOutlineGeometry.Area(null!);
+		var act = () =>
+			AreaOutlineGeometry.Area(null!);
 
 		// Assert
 		act.Should().Throw<ArgumentNullException>();
