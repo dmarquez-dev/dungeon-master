@@ -183,11 +183,14 @@ public partial class DungeonDetailPage : ContentPage
 		AttachPopupButtonBehavior(
 			PopupBtnScaleDown,
 			goldHover: true,
-			() => ScaleObjectAsync(down: true));
+			() =>
+				ScaleObjectAsync(down: true));
+
 		AttachPopupButtonBehavior(
 			PopupBtnScaleUp,
 			goldHover: true,
-			() => ScaleObjectAsync(down: false));
+			() =>
+				ScaleObjectAsync(down: false));
 
 		ControlsPalette.RotateRequested += async (_, dir) =>
 		{
@@ -630,9 +633,12 @@ public partial class DungeonDetailPage : ContentPage
 		// handler's disconnect against the page's own, and a re-resolve that comes back null
 		// unsubscribes nothing while the element goes on holding the delegate.
 		_scrollZoomSubscription ??= new DungeonMaster.App.Core.Interop.CapturedSubscription<Microsoft.UI.Xaml.FrameworkElement>(
-			() => MapCanvas.Handler?.PlatformView as Microsoft.UI.Xaml.FrameworkElement,
-			element => element.PointerWheelChanged += OnMapScrollWheel,
-			element => element.PointerWheelChanged -= OnMapScrollWheel);
+			() =>
+				MapCanvas.Handler?.PlatformView as Microsoft.UI.Xaml.FrameworkElement,
+			element =>
+				element.PointerWheelChanged += OnMapScrollWheel,
+			element =>
+				element.PointerWheelChanged -= OnMapScrollWheel);
 
 		_scrollZoomSubscription.Attach();
 #elif MACCATALYST
@@ -790,7 +796,8 @@ public partial class DungeonDetailPage : ContentPage
 					{
 						// Resolved before the await, because the reload it triggers replaces this instance.
 						var lastGoodName = _viewModel.FloorList.Items
-							.FirstOrDefault(floorItem => floorItem.Id == e.Id)?.Name;
+							.FirstOrDefault(floorItem =>
+								floorItem.Id == e.Id)?.Name;
 
 						var floorName = string.IsNullOrWhiteSpace(e.Name) ? lastGoodName : e.Name;
 
@@ -819,8 +826,10 @@ public partial class DungeonDetailPage : ContentPage
 						}
 
 						var lastGoodName = _viewModel.FloorList.Items
-							.FirstOrDefault(floorItem => floorItem.Id == e.FloorId.Value)?.Areas
-							.FirstOrDefault(areaItem => areaItem.Id == e.Id)?.Name;
+							.FirstOrDefault(floorItem =>
+								floorItem.Id == e.FloorId.Value)?.Areas
+							.FirstOrDefault(areaItem =>
+								areaItem.Id == e.Id)?.Name;
 
 						var areaName = string.IsNullOrWhiteSpace(e.Name) ? lastGoodName : e.Name;
 
@@ -852,7 +861,9 @@ public partial class DungeonDetailPage : ContentPage
 			// Each save above replaced the FloorItem it touched — one floor for a floor or area save,
 			// every floor for the dungeon's full reload — so the drawable may still be pointing at the
 			// pre-save instance. Re-resolve it by id rather than reusing the captured item.
-			_drawable.Floor = _viewModel.FloorList.Items.FirstOrDefault(floorItem => floorItem.Id == _editor.SelectedFloorId);
+			_drawable.Floor = _viewModel.FloorList.Items.FirstOrDefault(floorItem =>
+				floorItem.Id == _editor.SelectedFloorId);
+
 			RefreshDungeonNotebookButton();
 			MapCanvas.Invalidate();
 		}
@@ -958,7 +969,8 @@ public partial class DungeonDetailPage : ContentPage
 			// one of its areas — the entity still exists, but its row is no longer shown
 			// selected/expanded, so keeping the notebook pinned to it reads as stale.
 			if (Notebook.CurrentId is Guid notebookId
-				&& (notebookId == floor.Id || floor.Areas.Any(areaItem => areaItem.Id == notebookId)))
+				&& (notebookId == floor.Id || floor.Areas.Any(areaItem =>
+					areaItem.Id == notebookId)))
 			{
 				Notebook.Close();
 			}
@@ -1140,7 +1152,9 @@ public partial class DungeonDetailPage : ContentPage
 	// The floor that holds the area now, or null when none does.
 	private Guid? FloorIdOf(AreaItem area) =>
 		_viewModel.FloorList.Items
-			.FirstOrDefault(floorItem => floorItem.Areas.Any(areaItem => areaItem.Id == area.Id))
+			.FirstOrDefault(floorItem =>
+				floorItem.Areas.Any(areaItem =>
+					areaItem.Id == area.Id))
 			?.Id;
 
 	// Confirms and removes an area from the sidebar. Placed objects belong to the floor,
@@ -1187,8 +1201,11 @@ public partial class DungeonDetailPage : ContentPage
 		}
 
 		// Guard against a stale sidebar row whose area no longer exists in the current data.
-		var currentFloor = _viewModel.FloorList.Items.FirstOrDefault(floorItem => floorItem.Id == floorId);
-		if (currentFloor?.Areas.Any(areaItem => areaItem.Id == area.Id) != true)
+		var currentFloor = _viewModel.FloorList.Items.FirstOrDefault(floorItem =>
+			floorItem.Id == floorId);
+
+		if (currentFloor?.Areas.Any(areaItem =>
+			areaItem.Id == area.Id) != true)
 		{
 			ClearAreaFocus();
 			return;
@@ -1493,7 +1510,8 @@ public partial class DungeonDetailPage : ContentPage
 	{
 		if (_editor.SelectedFloorId is not null)
 		{
-			_drawable.Floor = _viewModel.FloorList.Items.FirstOrDefault(floorItem => floorItem.Id == _editor.SelectedFloorId);
+			_drawable.Floor = _viewModel.FloorList.Items.FirstOrDefault(floorItem =>
+				floorItem.Id == _editor.SelectedFloorId);
 		}
 
 		return Task.CompletedTask;
@@ -2007,7 +2025,8 @@ public partial class DungeonDetailPage : ContentPage
 
 				var areaId = _editor.DraggingAreaId.Value;
 				var floorId = _editor.SelectedFloorId.Value;
-				var area = _drawable.Floor?.Areas.FirstOrDefault(areaItem => areaItem.Id == areaId);
+				var area = _drawable.Floor?.Areas.FirstOrDefault(areaItem =>
+					areaItem.Id == areaId);
 
 				_drawable.DragPreviewAreaId = null;
 				_drawable.DragPreviewDelta = null;
@@ -2229,7 +2248,8 @@ public partial class DungeonDetailPage : ContentPage
 			return;
 		}
 
-		var selectedObject = _drawable.Floor.Objects.FirstOrDefault(placedObj => placedObj.Id == _editor.SelectedObjectId);
+		var selectedObject = _drawable.Floor.Objects.FirstOrDefault(placedObj =>
+			placedObj.Id == _editor.SelectedObjectId);
 
 		if (selectedObject is null)
 		{
@@ -2327,7 +2347,8 @@ public partial class DungeonDetailPage : ContentPage
 			return;
 		}
 
-		var selectedObject = _drawable.Floor.Objects.FirstOrDefault(placedObj => placedObj.Id == _editor.SelectedObjectId);
+		var selectedObject = _drawable.Floor.Objects.FirstOrDefault(placedObj =>
+			placedObj.Id == _editor.SelectedObjectId);
 
 		if (selectedObject is null)
 		{
@@ -2399,7 +2420,8 @@ public partial class DungeonDetailPage : ContentPage
 			return;
 		}
 
-		var placedObject = _drawable.Floor.Objects.FirstOrDefault(placedObj => placedObj.Id == objectId);
+		var placedObject = _drawable.Floor.Objects.FirstOrDefault(placedObj =>
+			placedObj.Id == objectId);
 
 		if (placedObject is null || placedObject.Position == newPosition)
 		{
@@ -2429,7 +2451,8 @@ public partial class DungeonDetailPage : ContentPage
 			return;
 		}
 
-		if (!_drawable.Floor.Objects.Any(placedObj => placedObj.Id == _editor.SelectedObjectId))
+		if (!_drawable.Floor.Objects.Any(placedObj =>
+			placedObj.Id == _editor.SelectedObjectId))
 		{
 			return;
 		}
@@ -2454,12 +2477,15 @@ public partial class DungeonDetailPage : ContentPage
 
 	private void RefreshMap()
 	{
-		var floor = _viewModel.FloorList.Items.FirstOrDefault(floorItem => floorItem.Id == _editor.SelectedFloorId);
+		var floor = _viewModel.FloorList.Items.FirstOrDefault(floorItem =>
+			floorItem.Id == _editor.SelectedFloorId);
+
 		_drawable.Floor = floor;
 
 		// The focused area belongs to a floor we just left — drop the focus so nothing stays dimmed.
 		if (_editor.FocusedAreaId is not null
-			&& floor?.Areas.Any(areaItem => areaItem.Id == _editor.FocusedAreaId) != true)
+			&& floor?.Areas.Any(areaItem =>
+				areaItem.Id == _editor.FocusedAreaId) != true)
 		{
 			ClearAreaFocus();
 		}
@@ -2500,7 +2526,8 @@ public partial class DungeonDetailPage : ContentPage
 			_viewModel.Dungeon?.Id == notebookId
 			|| _viewModel.FloorList.Items.Any(floorItem =>
 				floorItem.Id == notebookId
-				|| floorItem.Areas.Any(areaItem => areaItem.Id == notebookId));
+				|| floorItem.Areas.Any(areaItem =>
+					areaItem.Id == notebookId));
 
 		if (!isLive)
 		{
@@ -2798,7 +2825,9 @@ public partial class DungeonDetailPage : ContentPage
 		}
 
 		var (bands, cards) = MeasureFloorListBands();
-		var draggedIndex = cards.FindIndex(card => card.Floor?.Id == draggedFloorId);
+		var draggedIndex = cards.FindIndex(card =>
+			card.Floor?.Id == draggedFloorId);
+
 		var landing = FloorDropIndicator.Locate(
 			bands,
 			point.Y,
