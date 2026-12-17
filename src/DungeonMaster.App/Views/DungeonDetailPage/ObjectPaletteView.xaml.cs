@@ -287,7 +287,9 @@ public partial class ObjectPaletteView : ContentView
 		const int cols = 4;
 		const int primaryCount = cols * 2 - 1; // 7 — leaves one slot per two rows for the expander
 
-		var available = objects.Where(kind => ObjectAssetCatalogue.Paths.ContainsKey(kind)).ToList();
+		var available = objects.Where(kind =>
+			ObjectAssetCatalogue.Paths.ContainsKey(kind)).ToList();
+
 		if (available.Count == 0)
 		{
 			return null;

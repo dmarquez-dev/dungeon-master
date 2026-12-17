@@ -53,15 +53,21 @@ public static class ObjectPackRegistry
 
 			// Build category → kinds map from paths (category = third component: packId/Objects/category/file).
 			var byCat = paths
-				.GroupBy(kv => kv.Value.Split('/')[2])
+				.GroupBy(kv =>
+					kv.Value.Split('/')[2])
 				.ToDictionary(
-					g => g.Key,
-					g => (IReadOnlyList<ObjectKind>)g.Select(kv => kv.Key).ToList());
+					g =>
+						g.Key,
+					g =>
+						(IReadOnlyList<ObjectKind>)g.Select(kv =>
+							kv.Key).ToList());
 
 			// Respect pack-defined category order; append any unlisted categories alphabetically.
 			var ordered = manifest.CategoryOrder
-				.Where(c => byCat.ContainsKey(c))
-				.Concat(byCat.Keys.Except(manifest.CategoryOrder).OrderBy(c => c))
+				.Where(c =>
+					byCat.ContainsKey(c))
+				.Concat(byCat.Keys.Except(manifest.CategoryOrder).OrderBy(c =>
+					c))
 				.ToList();
 
 			return new PackLoadResult(

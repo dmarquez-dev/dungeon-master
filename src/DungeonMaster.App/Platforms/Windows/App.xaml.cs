@@ -25,7 +25,8 @@ public partial class App : MauiWinUIApplication
 	}
 
 	/// <inheritdoc/>
-	protected override MauiApp CreateMauiApp() => MauiProgram.CreateMauiApp();
+	protected override MauiApp CreateMauiApp() =>
+		MauiProgram.CreateMauiApp();
 
 	/// <summary>
 	///		Overrides the WinUI system brushes that the parchment theme replaces.

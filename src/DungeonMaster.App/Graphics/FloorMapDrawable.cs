@@ -72,7 +72,8 @@ public sealed class FloorMapDrawable : IDrawable, IDisposable
 		: this(
 			paletteSource,
 			FileSystem.OpenAppPackageFileAsync,
-			stream => PlatformImage.FromStream(stream))
+			stream =>
+				PlatformImage.FromStream(stream))
 	{
 	}
 

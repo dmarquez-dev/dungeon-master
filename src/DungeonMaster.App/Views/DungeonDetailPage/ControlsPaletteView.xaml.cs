@@ -59,19 +59,23 @@ public partial class ControlsPaletteView : ContentView
 	/// <param name="scale">
 	///		The scale factor to display.
 	/// </param>
-	public void UpdateScale(float scale) => ScaleReadout.Text = $"{scale:0.##}×";
+	public void UpdateScale(float scale) =>
+		ScaleReadout.Text = $"{scale:0.##}×";
 
 	/// <summary>
 	///		Sets the scale readout back to the unscaled factor of one.
 	/// </summary>
-	public void ResetScale() => ScaleReadout.Text = "1.0×";
+	public void ResetScale() =>
+		ScaleReadout.Text = "1.0×";
 
 	private static void AttachButtonBehavior(Border btn, Action action)
 	{
 		btn.Behaviors.Add(new HandCursorBehavior());
 
 		var tap = new TapGestureRecognizer();
-		tap.Tapped += (_, _) => action();
+		tap.Tapped += (_, _) =>
+			action();
+
 		btn.GestureRecognizers.Add(tap);
 	}
 }
