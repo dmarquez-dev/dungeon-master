@@ -18,12 +18,24 @@ public sealed class UpdateDungeonCommandHandlerTests : DungeonNotFoundHandlerTes
 	public async Task HandleAsync_WithExistingDungeon_UpdatesAndReturnsSuccess()
 	{
 		// Arrange
-		var dungeon = new Dungeon("Old Name", "Old Desc");
-		WriteRepository.LoadAsync(dungeon.Id, Arg.Any<CancellationToken>()).Returns(dungeon);
-		var command = new UpdateDungeonCommand(dungeon.Id, "New Name", "New Desc", "My Notes");
+		var dungeon = new Dungeon(
+			"Old Name",
+			"Old Desc");
+
+		WriteRepository.LoadAsync(
+			dungeon.Id,
+			Arg.Any<CancellationToken>()).Returns(dungeon);
+
+		var command = new UpdateDungeonCommand(
+			dungeon.Id,
+			"New Name",
+			"New Desc",
+			"My Notes");
 
 		// Act
-		var result = await Handler.HandleAsync(command, CancellationToken.None);
+		var result = await Handler.HandleAsync(
+			command,
+			CancellationToken.None);
 
 		// Assert
 		result.IsSuccess.Should().BeTrue();
@@ -41,7 +53,11 @@ public sealed class UpdateDungeonCommandHandlerTests : DungeonNotFoundHandlerTes
 	protected override async Task<(bool IsSuccess, ErrorCategory? ErrorCategory)> InvokeWithMissingDungeonAsync()
 	{
 		var result = await Handler.HandleAsync(
-			new UpdateDungeonCommand(Guid.NewGuid(), "Name", null, null),
+			new UpdateDungeonCommand(
+				Guid.NewGuid(),
+				"Name",
+				null,
+				null),
 			CancellationToken.None);
 
 		return (result.IsSuccess, result.ErrorCategory);
@@ -57,6 +73,10 @@ public sealed class UpdateDungeonCommandHandlerTests : DungeonNotFoundHandlerTes
 	/// </returns>
 	protected override Task InvokeWithTokenAsync(CancellationToken cancellationToken) =>
 		Handler.HandleAsync(
-			new UpdateDungeonCommand(Guid.NewGuid(), "Name", null, null),
+			new UpdateDungeonCommand(
+				Guid.NewGuid(),
+				"Name",
+				null,
+				null),
 			cancellationToken);
 }

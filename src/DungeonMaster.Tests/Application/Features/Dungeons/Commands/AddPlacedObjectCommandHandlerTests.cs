@@ -37,18 +37,24 @@ public sealed class AddPlacedObjectCommandHandlerTests : DungeonNotFoundHandlerT
 		// Arrange
 		var dungeon = MakeDungeon(out var floorId);
 		WriteRepository
-			.LoadAsync(dungeon.Id, Arg.Any<CancellationToken>())
+			.LoadAsync(
+				dungeon.Id,
+				Arg.Any<CancellationToken>())
 			.Returns(dungeon);
 
 		var command = new AddPlacedObjectCommand(
 			dungeon.Id,
 			floorId,
 			ObjectKind.Chair,
-			new CanvasPoint(40f, 40f),
+			new CanvasPoint(
+				40f,
+				40f),
 			ObjectRotation.None);
 
 		// Act
-		var result = await Handler.HandleAsync(command, CancellationToken.None);
+		var result = await Handler.HandleAsync(
+			command,
+			CancellationToken.None);
 
 		// Assert
 		result.IsSuccess.Should().BeTrue();
@@ -69,25 +75,33 @@ public sealed class AddPlacedObjectCommandHandlerTests : DungeonNotFoundHandlerT
 		var dungeon = MakeDungeon(out var floorId);
 		var floor = dungeon.Floors.First();
 		WriteRepository
-			.LoadAsync(dungeon.Id, Arg.Any<CancellationToken>())
+			.LoadAsync(
+				dungeon.Id,
+				Arg.Any<CancellationToken>())
 			.Returns(dungeon);
 
 		var command = new AddPlacedObjectCommand(
 			dungeon.Id,
 			floorId,
 			ObjectKind.Chair,
-			new CanvasPoint(120f, 160f),
+			new CanvasPoint(
+				120f,
+				160f),
 			ObjectRotation.Clockwise90);
 
 		// Act
-		var result = await Handler.HandleAsync(command, CancellationToken.None);
+		var result = await Handler.HandleAsync(
+			command,
+			CancellationToken.None);
 
 		// Assert
 		result.IsSuccess.Should().BeTrue();
 		var addedObj = floor.Objects.Should().ContainSingle().Which;
 		addedObj.Id.Should().Be(result.Value);
 		addedObj.Kind.Should().Be(ObjectKind.Chair);
-		addedObj.Scale.Should().BeApproximately(ObjectScale.Default, 0.001f);
+		addedObj.Scale.Should().BeApproximately(
+			ObjectScale.Default,
+			0.001f);
 	}
 
 	/// <summary>
@@ -103,7 +117,9 @@ public sealed class AddPlacedObjectCommandHandlerTests : DungeonNotFoundHandlerT
 				Guid.NewGuid(),
 				Guid.NewGuid(),
 				ObjectKind.Chair,
-				new CanvasPoint(40f, 40f),
+				new CanvasPoint(
+					40f,
+					40f),
 				ObjectRotation.None),
 			CancellationToken.None);
 
@@ -130,7 +146,9 @@ public sealed class AddPlacedObjectCommandHandlerTests : DungeonNotFoundHandlerT
 			dungeon.Id,
 			floorId,
 			ObjectKind.Chair,
-			new CanvasPoint(40f, 40f),
+			new CanvasPoint(
+				40f,
+				40f),
 			ObjectRotation.None);
 
 		// Act
@@ -162,22 +180,30 @@ public sealed class AddPlacedObjectCommandHandlerTests : DungeonNotFoundHandlerT
 		var dungeon = MakeDungeon(out var floorId);
 		var floor = dungeon.Floors.First();
 		WriteRepository
-			.LoadAsync(dungeon.Id, Arg.Any<CancellationToken>())
+			.LoadAsync(
+				dungeon.Id,
+				Arg.Any<CancellationToken>())
 			.Returns(dungeon);
 
 		var command = new AddPlacedObjectCommand(
 			dungeon.Id,
 			floorId,
 			ObjectKind.Chair,
-			new CanvasPoint(40f, 40f),
+			new CanvasPoint(
+				40f,
+				40f),
 			ObjectRotation.None,
 			Scale: 2.0f);
 
 		// Act
-		await Handler.HandleAsync(command, CancellationToken.None);
+		await Handler.HandleAsync(
+			command,
+			CancellationToken.None);
 
 		// Assert
-		floor.Objects.Should().ContainSingle().Which.Scale.Should().BeApproximately(2.0f, 0.001f);
+		floor.Objects.Should().ContainSingle().Which.Scale.Should().BeApproximately(
+			2.0f,
+			0.001f);
 	}
 	/// <summary>
 	///		Dispatches this leaf's command with the supplied token, for the base-level tests that assert which token crossed each port.
@@ -194,7 +220,9 @@ public sealed class AddPlacedObjectCommandHandlerTests : DungeonNotFoundHandlerT
 				Guid.NewGuid(),
 				Guid.NewGuid(),
 				ObjectKind.Chair,
-				new CanvasPoint(40f, 40f),
+				new CanvasPoint(
+					40f,
+					40f),
 				ObjectRotation.None),
 			cancellationToken);
 }

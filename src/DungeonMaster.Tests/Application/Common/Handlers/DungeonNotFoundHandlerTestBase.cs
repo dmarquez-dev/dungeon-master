@@ -57,7 +57,9 @@ public abstract class DungeonNotFoundHandlerTestBase<THandler> : CommandHandlerT
 	{
 		// Arrange
 		WriteRepository
-			.LoadAsync(Arg.Any<Guid>(), Arg.Any<CancellationToken>())
+			.LoadAsync(
+				Arg.Any<Guid>(),
+				Arg.Any<CancellationToken>())
 			.Returns((Dungeon?)null);
 
 		// Act

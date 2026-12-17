@@ -20,9 +20,16 @@ public sealed class RemoveFloorCommandHandlerTests : DungeonNotFoundHandlerTestB
 		// Arrange
 		var dungeon = new Dungeon("Test Dungeon");
 		var floor = dungeon.AddFloor("Entry");
-		WriteRepository.LoadAsync(dungeon.Id, Arg.Any<CancellationToken>()).Returns(dungeon);
+		WriteRepository.LoadAsync(
+			dungeon.Id,
+			Arg.Any<CancellationToken>()).Returns(dungeon);
+
 		// Act
-		var result = await Handler.HandleAsync(new RemoveFloorCommand(dungeon.Id, floor.Id), CancellationToken.None);
+		var result = await Handler.HandleAsync(
+			new RemoveFloorCommand(
+				dungeon.Id,
+				floor.Id),
+			CancellationToken.None);
 
 		// Assert
 		result.IsSuccess.Should().BeTrue();
@@ -38,7 +45,9 @@ public sealed class RemoveFloorCommandHandlerTests : DungeonNotFoundHandlerTestB
 	protected override async Task<(bool IsSuccess, ErrorCategory? ErrorCategory)> InvokeWithMissingDungeonAsync()
 	{
 		var result = await Handler.HandleAsync(
-			new RemoveFloorCommand(Guid.NewGuid(), Guid.NewGuid()),
+			new RemoveFloorCommand(
+				Guid.NewGuid(),
+				Guid.NewGuid()),
 			CancellationToken.None);
 
 		return (result.IsSuccess, result.ErrorCategory);
@@ -91,6 +100,8 @@ public sealed class RemoveFloorCommandHandlerTests : DungeonNotFoundHandlerTestB
 	/// </returns>
 	protected override Task InvokeWithTokenAsync(CancellationToken cancellationToken) =>
 		Handler.HandleAsync(
-			new RemoveFloorCommand(Guid.NewGuid(), Guid.NewGuid()),
+			new RemoveFloorCommand(
+				Guid.NewGuid(),
+				Guid.NewGuid()),
 			cancellationToken);
 }

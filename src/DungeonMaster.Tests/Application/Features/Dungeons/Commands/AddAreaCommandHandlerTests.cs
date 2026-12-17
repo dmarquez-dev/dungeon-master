@@ -21,13 +21,21 @@ public sealed class AddAreaCommandHandlerTests : DungeonNotFoundHandlerTestBase<
 		var dungeon = new Dungeon("Test Dungeon");
 		var floor = dungeon.AddFloor("Ground");
 		WriteRepository
-			.LoadAsync(dungeon.Id, Arg.Any<CancellationToken>())
+			.LoadAsync(
+				dungeon.Id,
+				Arg.Any<CancellationToken>())
 			.Returns(dungeon);
 
-		var command = new AddAreaCommand(dungeon.Id, floor.Id, "Throne Room", null);
+		var command = new AddAreaCommand(
+			dungeon.Id,
+			floor.Id,
+			"Throne Room",
+			null);
 
 		// Act
-		var result = await Handler.HandleAsync(command, CancellationToken.None);
+		var result = await Handler.HandleAsync(
+			command,
+			CancellationToken.None);
 
 		// Assert
 		result.IsSuccess.Should().BeTrue();
@@ -45,7 +53,11 @@ public sealed class AddAreaCommandHandlerTests : DungeonNotFoundHandlerTestBase<
 	protected override async Task<(bool IsSuccess, ErrorCategory? ErrorCategory)> InvokeWithMissingDungeonAsync()
 	{
 		var result = await Handler.HandleAsync(
-			new AddAreaCommand(Guid.NewGuid(), Guid.NewGuid(), "Any Area", null),
+			new AddAreaCommand(
+				Guid.NewGuid(),
+				Guid.NewGuid(),
+				"Any Area",
+				null),
 			CancellationToken.None);
 
 		return (result.IsSuccess, result.ErrorCategory);
@@ -91,6 +103,10 @@ public sealed class AddAreaCommandHandlerTests : DungeonNotFoundHandlerTestBase<
 	/// </returns>
 	protected override Task InvokeWithTokenAsync(CancellationToken cancellationToken) =>
 		Handler.HandleAsync(
-			new AddAreaCommand(Guid.NewGuid(), Guid.NewGuid(), "Any Area", null),
+			new AddAreaCommand(
+				Guid.NewGuid(),
+				Guid.NewGuid(),
+				"Any Area",
+				null),
 			cancellationToken);
 }
