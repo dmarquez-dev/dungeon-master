@@ -138,7 +138,8 @@ public partial class DmInlineEditor : ContentView
 	/// </summary>
 	public string? Text
 	{
-		get => (string?)GetValue(TextProperty);
+		get =>
+			(string?)GetValue(TextProperty);
 		set =>
 			SetValue(
 				TextProperty,
@@ -150,7 +151,8 @@ public partial class DmInlineEditor : ContentView
 	/// </summary>
 	public string? Placeholder
 	{
-		get => (string?)GetValue(PlaceholderProperty);
+		get =>
+			(string?)GetValue(PlaceholderProperty);
 		set =>
 			SetValue(
 				PlaceholderProperty,
@@ -162,7 +164,8 @@ public partial class DmInlineEditor : ContentView
 	/// </summary>
 	public string FontFamily
 	{
-		get => (string)GetValue(FontFamilyProperty);
+		get =>
+			(string)GetValue(FontFamilyProperty);
 		set =>
 			SetValue(
 				FontFamilyProperty,
@@ -174,7 +177,8 @@ public partial class DmInlineEditor : ContentView
 	/// </summary>
 	public double FontSize
 	{
-		get => (double)GetValue(FontSizeProperty);
+		get =>
+			(double)GetValue(FontSizeProperty);
 		set =>
 			SetValue(
 				FontSizeProperty,
@@ -186,7 +190,8 @@ public partial class DmInlineEditor : ContentView
 	/// </summary>
 	public Color TextColor
 	{
-		get => (Color)GetValue(TextColorProperty);
+		get =>
+			(Color)GetValue(TextColorProperty);
 		set =>
 			SetValue(
 				TextColorProperty,
@@ -198,7 +203,8 @@ public partial class DmInlineEditor : ContentView
 	/// </summary>
 	public Color PlaceholderColor
 	{
-		get => (Color)GetValue(PlaceholderColorProperty);
+		get =>
+			(Color)GetValue(PlaceholderColorProperty);
 		set =>
 			SetValue(
 				PlaceholderColorProperty,
@@ -210,7 +216,8 @@ public partial class DmInlineEditor : ContentView
 	/// </summary>
 	public TextAlignment TextHorizontalAlignment
 	{
-		get => (TextAlignment)GetValue(TextHorizontalAlignmentProperty);
+		get =>
+			(TextAlignment)GetValue(TextHorizontalAlignmentProperty);
 		set =>
 			SetValue(
 				TextHorizontalAlignmentProperty,
@@ -223,7 +230,8 @@ public partial class DmInlineEditor : ContentView
 	/// </summary>
 	public bool AcceptsReturn
 	{
-		get => (bool)GetValue(AcceptsReturnProperty);
+		get =>
+			(bool)GetValue(AcceptsReturnProperty);
 		set =>
 			SetValue(
 				AcceptsReturnProperty,

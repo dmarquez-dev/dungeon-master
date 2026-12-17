@@ -163,7 +163,9 @@ public static class MauiProgram
 		// rather than the container, and each invocation is a fresh resolution of the transient
 		// registration above, so a second click builds a second popup with an empty form.
 		builder.Services.AddTransient<Func<CreateDungeonPopup>>(
-			sp => sp.GetRequiredService<CreateDungeonPopup>);
+			sp =>
+				sp.GetRequiredService<CreateDungeonPopup>);
+
 		builder.Services.AddTransient<DungeonDetailViewModel>();
 		builder.Services.AddTransient<DungeonDetailPage>();
 

@@ -1,0 +1,53 @@
+{
+  "id": "20261217-1802-production-arrow-bodies",
+  "name": "production-arrow-bodies",
+  "scope": "standard",
+  "status": "WRAPPED",
+  "integration": "pr",
+  "branchType": "style",
+  "started": "2026-12-17T18:02:39Z",
+  "brief": "Close backlog row 41: in the five production projects (210 .cs files at 3c7bbb3, outside obj/, bin/ and Migrations/), move every one-line => body onto its own line one tab deeper than the line holding =>, as dotnet-format section 7 requires, changing no token. A token-stream census (ctok.pl arrow) finds 91 sites on 89 lines in 30 files: get accessors, lambdas in arguments and chains, expression-bodied methods and properties, and three leading-=> handler bodies whose => moves up to the line before. Switch-expression arms (78 lines) and one => inside an interpolation hole stay as they are. Four editing tasks (Domain/Application/Infrastructure/App.Core, App Controls, other App files, DungeonDetailPage.xaml.cs) edit disjoint files without building; a fifth verifies the tip with a fresh solution build, every suite, and eight per-file checks: token hash equal to base, byte facts, line structure and indentation hashes, census empty, arms kept. Gate 3 removes row 41 and carries two rows: a section 7 amendment for switch arms, and the four test projects' 249 census lines in 62 files.",
+  "ended": "2026-12-17T19:38:26Z",
+  "pushed": true,
+  "parent": null,
+  "children": [],
+  "runs": [
+    {
+      "phase": "discuss",
+      "cc": "96c0a0d9-c603-4ab1-a095-4fe2560a417a",
+      "sir": "1.0.62",
+      "started": "2026-12-17T18:02:39Z",
+      "ended": "2026-12-17T18:10:23Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "spec",
+      "cc": "74249635-1c07-4782-acb8-f4b7a977696e",
+      "sir": "1.0.62",
+      "started": "2026-12-17T18:11:35Z",
+      "ended": "2026-12-17T18:59:58Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "implement",
+      "cc": "8465fb77-7dd3-4af1-8ad4-a3ed7249d57a",
+      "sir": "1.0.62",
+      "started": "2026-12-17T19:03:12Z",
+      "ended": "2026-12-17T19:20:49Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "review",
+      "cc": "c31cc622-73a4-4ede-94e3-1195fddc2caa",
+      "sir": "1.0.62",
+      "started": "2026-12-17T19:26:54Z",
+      "ended": "2026-12-17T19:38:26Z",
+      "outcome": "complete"
+    }
+  ],
+  "metrics": {
+    "userInteractions": 3,
+    "escalationsRaised": 1,
+    "reviewRounds": 0
+  }
+}

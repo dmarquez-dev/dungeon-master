@@ -36,7 +36,8 @@ public sealed class HoverOrLongPressBehavior : Behavior<View>
 	///		This is the constructor XAML and <c>DmCard</c> use.
 	/// </summary>
 	public HoverOrLongPressBehavior()
-		: this(static bindable => new DispatcherLongPressTimer(bindable.Dispatcher))
+		: this(static bindable =>
+			new DispatcherLongPressTimer(bindable.Dispatcher))
 	{
 	}
 

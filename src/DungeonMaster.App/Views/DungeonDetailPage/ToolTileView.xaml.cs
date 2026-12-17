@@ -64,7 +64,8 @@ public partial class ToolTileView : ContentView
 	/// </summary>
 	public string Glyph
 	{
-		get => (string)GetValue(GlyphProperty);
+		get =>
+			(string)GetValue(GlyphProperty);
 		set =>
 			SetValue(
 				GlyphProperty,
@@ -76,7 +77,8 @@ public partial class ToolTileView : ContentView
 	/// </summary>
 	public string Shortcut
 	{
-		get => (string)GetValue(ShortcutProperty);
+		get =>
+			(string)GetValue(ShortcutProperty);
 		set =>
 			SetValue(
 				ShortcutProperty,
@@ -88,7 +90,8 @@ public partial class ToolTileView : ContentView
 	/// </summary>
 	public bool IsActive
 	{
-		get => (bool)GetValue(IsActiveProperty);
+		get =>
+			(bool)GetValue(IsActiveProperty);
 		set =>
 			SetValue(
 				IsActiveProperty,

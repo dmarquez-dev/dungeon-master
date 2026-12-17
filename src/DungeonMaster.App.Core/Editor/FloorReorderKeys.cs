@@ -18,7 +18,8 @@ public readonly record struct FloorKeyboardReorderDecision(bool ShouldReorder, i
 	/// <summary>
 	///		The decision that means "this keystroke changes nothing".
 	/// </summary>
-	public static FloorKeyboardReorderDecision None => default;
+	public static FloorKeyboardReorderDecision None =>
+		default;
 }
 
 /// <summary>

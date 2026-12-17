@@ -48,7 +48,8 @@ public sealed class MapEditorState : INotifyPropertyChanged
 	/// </remarks>
 	public Guid? SelectedFloorId
 	{
-		get => _selectedFloorId;
+		get =>
+			_selectedFloorId;
 		set
 		{
 			if (_selectedFloorId == value)
@@ -70,7 +71,8 @@ public sealed class MapEditorState : INotifyPropertyChanged
 	/// </remarks>
 	public Guid? FocusedAreaId
 	{
-		get => _focusedAreaId;
+		get =>
+			_focusedAreaId;
 		set
 		{
 			if (_focusedAreaId == value)

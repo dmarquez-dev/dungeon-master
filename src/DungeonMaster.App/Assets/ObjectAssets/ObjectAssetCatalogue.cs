@@ -14,7 +14,8 @@ public static class ObjectAssetCatalogue
 	/// <summary>
 	///		Gets the asset path for each object kind in the currently active object pack.
 	/// </summary>
-	public static IReadOnlyDictionary<ObjectKind, string> Paths => _paths;
+	public static IReadOnlyDictionary<ObjectKind, string> Paths =>
+		_paths;
 
 	internal static void SetPaths(IReadOnlyDictionary<ObjectKind, string> paths) =>
 		_paths = paths;

@@ -1,0 +1,57 @@
+{
+  "session": "20261217-1802-production-arrow-bodies",
+  "updatedAt": "2026-12-17T19:38:26Z",
+  "worktree": "C:/dm-wt/20261217-1802-production-arrow-bodies/",
+  "branch": "style/production-arrow-bodies",
+  "verification": [
+    {
+      "command": "dotnet build C:/dm-wt/20261217-1802-production-arrow-bodies/src/DungeonMaster.sln --no-incremental",
+      "runnable": true,
+      "probe": "Build succeeded. 0 Warning(s) 0 Error(s), exit=0, at 3c7bbb3 (no DungeonMaster.App.exe running beforehand, by tasklist)"
+    },
+    {
+      "command": "dotnet test C:/dm-wt/20261217-1802-production-arrow-bodies/src/DungeonMaster.sln --no-build",
+      "runnable": true,
+      "probe": "Passed! App.UnitTests 238/238, DungeonMaster.Tests 1065/1065, App.Tests 152/152, exit=0"
+    },
+    {
+      "command": "dotnet build C:/dm-wt/20261217-1802-production-arrow-bodies/src/DungeonMaster.App.UiTests/DungeonMaster.App.UiTests.csproj --no-incremental",
+      "runnable": true,
+      "probe": "Build succeeded. 0 Warning(s) 0 Error(s), exit=0 (App.UiTests is not in DungeonMaster.sln: grep -c UiTests over the .sln printed 0); git status --porcelain printed nothing after all three probes"
+    }
+  ],
+  "tasks": [
+    { "id": "T1", "status": "done", "revisionRounds": 0, "startRef": "3c7bbb32aa0282a8c6b47cb49370630f8acc7baa", "commit": "3df11fa047705edc2e5f8fc4f02923f2a2b8e74c", "model": "opus" },
+    { "id": "T2", "status": "done", "revisionRounds": 0, "startRef": "3c7bbb32aa0282a8c6b47cb49370630f8acc7baa", "commit": "925d3a7938ab7f4ddb17abeef7a2a9b7a34e82e4", "model": "opus" },
+    { "id": "T3", "status": "done", "revisionRounds": 0, "startRef": "3c7bbb32aa0282a8c6b47cb49370630f8acc7baa", "commit": "fc2cfd024784b21e6857c243624ebd61a2c234b1", "model": "opus" },
+    { "id": "T4", "status": "done", "revisionRounds": 0, "startRef": "3c7bbb32aa0282a8c6b47cb49370630f8acc7baa", "commit": "fd92f17662c9f719d3b19d0b4257e97a0c9d3a0b", "model": "opus" },
+    { "id": "T5", "status": "done", "revisionRounds": 0, "startRef": "fd92f17662c9f719d3b19d0b4257e97a0c9d3a0b", "model": "opus" }
+  ],
+  "escalations": [
+    {
+      "id": "E1",
+      "question": "Switch-expression arms (e.g. `ObjectKind.Vase => (0.35f, 0.50f),`, 75 lines in 5 files by the rough discuss-phase classifier): does dotnet-format section 7 reach them?",
+      "reason": "ambiguous",
+      "options": [
+        {
+          "summary": "Keep on one line",
+          "rationale": "Section 7 covers lambdas and expression-bodied members; a switch arm is a table row. Gate 3 carries a row to amend section 7 to say so.",
+          "evidence": { "kind": "repo", "sources": ["../dm-conventions/backend/dotnet-format.md"] }
+        },
+        {
+          "summary": "Move them too",
+          "rationale": "Literal reading of 'everything after =>'; every switch arm's value goes onto its own line, doubling the lookup tables in 5 files.",
+          "evidence": { "kind": "repo", "sources": ["../dm-conventions/backend/dotnet-format.md"] }
+        }
+      ],
+      "resolved": true,
+      "answer": "Keep on one line: switch-expression arms are out of section 7's reach and stay on one line; Gate 3 carries a backlog row to amend dotnet-format section 7 to say so (asked at Gate 1, discussion.md D2)."
+    }
+  ],
+  "amendments": [],
+  "metrics": {
+    "userInteractions": 3,
+    "escalationsRaised": 1,
+    "reviewRounds": 0
+  }
+}

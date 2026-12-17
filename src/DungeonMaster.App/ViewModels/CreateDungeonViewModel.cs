@@ -46,7 +46,8 @@ public partial class CreateDungeonViewModel(
 	[ObservableProperty]
 	public partial bool? Outcome { get; set; }
 
-	private bool CanCreate() => !string.IsNullOrWhiteSpace(Name);
+	private bool CanCreate() =>
+		!string.IsNullOrWhiteSpace(Name);
 
 	/// <summary>
 	///		Sends <see cref="CreateDungeonCommand"/> and states <see cref="Outcome"/> as <see langword="true"/> on success.

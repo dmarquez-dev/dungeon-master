@@ -9,5 +9,6 @@ namespace DungeonMaster.App;
 public class AppDelegate : MauiUIApplicationDelegate
 {
 	/// <inheritdoc/>
-	protected override MauiApp CreateMauiApp() => MauiProgram.CreateMauiApp();
+	protected override MauiApp CreateMauiApp() =>
+		MauiProgram.CreateMauiApp();
 }

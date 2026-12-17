@@ -64,7 +64,8 @@ public partial class DmCard : ContentView
 	/// </summary>
 	public string Title
 	{
-		get => (string)GetValue(TitleProperty);
+		get =>
+			(string)GetValue(TitleProperty);
 		set =>
 			SetValue(
 				TitleProperty,
@@ -76,7 +77,8 @@ public partial class DmCard : ContentView
 	/// </summary>
 	public string? Subtitle
 	{
-		get => (string?)GetValue(SubtitleProperty);
+		get =>
+			(string?)GetValue(SubtitleProperty);
 		set =>
 			SetValue(
 				SubtitleProperty,
@@ -88,7 +90,8 @@ public partial class DmCard : ContentView
 	/// </summary>
 	public View? TrailingContent
 	{
-		get => (View?)GetValue(TrailingContentProperty);
+		get =>
+			(View?)GetValue(TrailingContentProperty);
 		set =>
 			SetValue(
 				TrailingContentProperty,

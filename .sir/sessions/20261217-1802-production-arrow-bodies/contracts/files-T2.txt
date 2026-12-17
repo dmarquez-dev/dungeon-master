@@ -1,0 +1,9 @@
+src/DungeonMaster.App/Controls/AreaSidebarItem/AreaSidebarItem.xaml.cs
+src/DungeonMaster.App/Controls/DmCard/DmCard.xaml.cs
+src/DungeonMaster.App/Controls/DmDivider/DmDivider.xaml.cs
+src/DungeonMaster.App/Controls/DmFlagBanner/DmFlagBanner.xaml.cs
+src/DungeonMaster.App/Controls/DmInlineEditor/DmInlineEditor.xaml.cs
+src/DungeonMaster.App/Controls/DmPopup/DmPopup.xaml.cs
+src/DungeonMaster.App/Controls/DmSearchBar/DmSearchBar.xaml.cs
+src/DungeonMaster.App/Controls/FloorSidebarItem/FloorSidebarItem.xaml.cs
+src/DungeonMaster.App/Controls/NotebookView/NotebookView.xaml.cs

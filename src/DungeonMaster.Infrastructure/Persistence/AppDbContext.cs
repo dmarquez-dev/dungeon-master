@@ -14,7 +14,8 @@ public sealed class AppDbContext(
 	///		Gets the set of all persisted dungeons.
 	///		<see cref="Dungeon"/> is the only aggregate root, so it is the only set exposed: <c>Floor</c>, <c>Area</c> and <c>PlacedObject</c> are reached by navigation from it.
 	/// </summary>
-	public DbSet<Dungeon> Dungeons => Set<Dungeon>();
+	public DbSet<Dungeon> Dungeons =>
+		Set<Dungeon>();
 
 	/// <summary>
 	///		Applies all entity type configurations discovered in the executing assembly.

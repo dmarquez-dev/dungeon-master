@@ -97,7 +97,8 @@ public partial class DmPopup : ContentView
 	/// </summary>
 	public string Title
 	{
-		get => (string)GetValue(TitleProperty);
+		get =>
+			(string)GetValue(TitleProperty);
 		set =>
 			SetValue(
 				TitleProperty,
@@ -109,7 +110,8 @@ public partial class DmPopup : ContentView
 	/// </summary>
 	public View Body
 	{
-		get => (View)GetValue(BodyProperty);
+		get =>
+			(View)GetValue(BodyProperty);
 		set =>
 			SetValue(
 				BodyProperty,
@@ -122,7 +124,8 @@ public partial class DmPopup : ContentView
 	/// </summary>
 	public Thickness BodyPadding
 	{
-		get => (Thickness)GetValue(BodyPaddingProperty);
+		get =>
+			(Thickness)GetValue(BodyPaddingProperty);
 		set =>
 			SetValue(
 				BodyPaddingProperty,
@@ -135,7 +138,8 @@ public partial class DmPopup : ContentView
 	/// </summary>
 	public double ContentSpacing
 	{
-		get => (double)GetValue(ContentSpacingProperty);
+		get =>
+			(double)GetValue(ContentSpacingProperty);
 		set =>
 			SetValue(
 				ContentSpacingProperty,
@@ -148,7 +152,8 @@ public partial class DmPopup : ContentView
 	/// </summary>
 	public double ButtonRowSpacing
 	{
-		get => (double)GetValue(ButtonRowSpacingProperty);
+		get =>
+			(double)GetValue(ButtonRowSpacingProperty);
 		set =>
 			SetValue(
 				ButtonRowSpacingProperty,
