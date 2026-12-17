@@ -153,22 +153,26 @@ public partial class DmCard : ContentView
 	{
 		if (oldContent is not null)
 		{
-			ForEachVisualElement(oldContent, element =>
-			{
-				element.Focused -= OnTrailingDescendantFocused;
-				element.Unfocused -= OnTrailingDescendantUnfocused;
-			});
+			ForEachVisualElement(
+				oldContent,
+				element =>
+				{
+					element.Focused -= OnTrailingDescendantFocused;
+					element.Unfocused -= OnTrailingDescendantUnfocused;
+				});
 		}
 
 		_focusedDescendants = 0;
 
 		if (newContent is not null)
 		{
-			ForEachVisualElement(newContent, element =>
-			{
-				element.Focused += OnTrailingDescendantFocused;
-				element.Unfocused += OnTrailingDescendantUnfocused;
-			});
+			ForEachVisualElement(
+				newContent,
+				element =>
+				{
+					element.Focused += OnTrailingDescendantFocused;
+					element.Unfocused += OnTrailingDescendantUnfocused;
+				});
 		}
 
 		UpdateTrailingReveal();

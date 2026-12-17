@@ -658,7 +658,8 @@ public sealed class FloorMapDrawable : IDrawable, IDisposable
 	///		The point in screen space, which the current pan offset and zoom level map back to canvas space.
 	/// </param>
 	public PointF ScreenToCanvas(PointF screen) =>
-		new((screen.X - PanOffset.X) / ZoomLevel,
+		new(
+			(screen.X - PanOffset.X) / ZoomLevel,
 			(screen.Y - PanOffset.Y) / ZoomLevel);
 
 	/// <summary>
@@ -995,8 +996,14 @@ public sealed class FloorMapDrawable : IDrawable, IDisposable
 				var midY = (lastY + PhantomEnd.Value.Y) / 2f;
 				canvas.FontColor = palette.DistanceLabel;
 				canvas.FontSize = palette.DistanceLabelFontSize;
-				canvas.DrawString(DistanceLabelFor(distFeet), midX + 4f, midY - 14f, 48f, 14f,
-					HorizontalAlignment.Left, VerticalAlignment.Center);
+				canvas.DrawString(
+					DistanceLabelFor(distFeet),
+					midX + 4f,
+					midY - 14f,
+					48f,
+					14f,
+					HorizontalAlignment.Left,
+					VerticalAlignment.Center);
 			}
 		}
 	}

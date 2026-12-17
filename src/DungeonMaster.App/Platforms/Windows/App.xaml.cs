@@ -130,8 +130,8 @@ public partial class App : MauiWinUIApplication
 		params ResourceDictionary[] sources)
 	{
 		if (!resources.ThemeDictionaries.TryGetValue(
-				theme,
-				out var existing)
+			theme,
+			out var existing)
 			|| existing is not ResourceDictionary target)
 		{
 			target = new ResourceDictionary();
