@@ -63,7 +63,9 @@ public class FloorMapDrawableDisposalTests
 				new PlacedObjectItem(
 					Guid.Parse("44444444-4444-4444-4444-444444444444"),
 					ObjectKind.Bed,
-					new CanvasPoint(40f, 40f),
+					new CanvasPoint(
+						40f,
+						40f),
 					ObjectRotation.None,
 					ObjectScale.Default),
 			]);
@@ -77,9 +79,14 @@ public class FloorMapDrawableDisposalTests
 		var assets = new FakeAssetSource();
 
 		var thrown = Assert.Throws<ArgumentNullException>(() =>
-			new FloorMapDrawable(null!, assets.OpenAsync, assets.Decode));
+			new FloorMapDrawable(
+				null!,
+				assets.OpenAsync,
+				assets.Decode));
 
-		Assert.Equal("paletteSource", thrown.ParamName);
+		Assert.Equal(
+			"paletteSource",
+			thrown.ParamName);
 	}
 
 	/// <summary>
@@ -91,9 +98,14 @@ public class FloorMapDrawableDisposalTests
 		var assets = new FakeAssetSource();
 
 		var thrown = Assert.Throws<ArgumentNullException>(() =>
-			new FloorMapDrawable(() => MapTestScene.Palette, null!, assets.Decode));
+			new FloorMapDrawable(
+				() => MapTestScene.Palette,
+				null!,
+				assets.Decode));
 
-		Assert.Equal("streamSource", thrown.ParamName);
+		Assert.Equal(
+			"streamSource",
+			thrown.ParamName);
 	}
 
 	/// <summary>
@@ -105,9 +117,14 @@ public class FloorMapDrawableDisposalTests
 		var assets = new FakeAssetSource();
 
 		var thrown = Assert.Throws<ArgumentNullException>(() =>
-			new FloorMapDrawable(() => MapTestScene.Palette, assets.OpenAsync, null!));
+			new FloorMapDrawable(
+				() => MapTestScene.Palette,
+				assets.OpenAsync,
+				null!));
 
-		Assert.Equal("imageFactory", thrown.ParamName);
+		Assert.Equal(
+			"imageFactory",
+			thrown.ParamName);
 	}
 
 	/// <summary>
@@ -132,14 +149,26 @@ public class FloorMapDrawableDisposalTests
 		await harness.Drawable.PreloadObjectImagesAsync();
 
 		Assert.NotEmpty(harness.Assets.Decoded);
-		Assert.Equal(ObjectCatalogueScope.ShippedPackKinds.Count, harness.Assets.Decoded.Count);
-		Assert.All(harness.Assets.Decoded, image =>
-			Assert.Equal(0, image.DisposeCount));
+		Assert.Equal(
+			ObjectCatalogueScope.ShippedPackKinds.Count,
+			harness.Assets.Decoded.Count);
+
+		Assert.All(
+			harness.Assets.Decoded,
+			image =>
+				Assert.Equal(
+					0,
+					image.DisposeCount));
 
 		harness.Drawable.Dispose();
 
-		Assert.All(harness.Assets.Decoded, image =>
-			Assert.Equal(1, image.DisposeCount));
+		Assert.All(
+			harness.Assets.Decoded,
+			image =>
+				Assert.Equal(
+					1,
+					image.DisposeCount));
+
 		Assert.True(harness.Drawable.IsDisposed);
 	}
 
@@ -157,8 +186,13 @@ public class FloorMapDrawableDisposalTests
 
 		harness.Drawable.Dispose();
 
-		Assert.All(harness.Assets.Decoded, image =>
-			Assert.Equal(1, image.DisposeCount));
+		Assert.All(
+			harness.Assets.Decoded,
+			image =>
+				Assert.Equal(
+					1,
+					image.DisposeCount));
+
 		Assert.True(harness.Drawable.IsDisposed);
 	}
 
@@ -178,8 +212,12 @@ public class FloorMapDrawableDisposalTests
 
 		harness.Drawable.Dispose();
 
-		Assert.All(harness.Assets.Decoded, image =>
-			Assert.Equal(1, image.DisposeCount));
+		Assert.All(
+			harness.Assets.Decoded,
+			image =>
+				Assert.Equal(
+					1,
+					image.DisposeCount));
 	}
 
 	/// <summary>
@@ -195,8 +233,13 @@ public class FloorMapDrawableDisposalTests
 
 		harness.Drawable.ClearObjectImageCache();
 
-		Assert.All(harness.Assets.Decoded, image =>
-			Assert.Equal(1, image.DisposeCount));
+		Assert.All(
+			harness.Assets.Decoded,
+			image =>
+				Assert.Equal(
+					1,
+					image.DisposeCount));
+
 		Assert.False(harness.Drawable.IsDisposed);
 	}
 
@@ -227,7 +270,10 @@ public class FloorMapDrawableDisposalTests
 		Assert.NotEmpty(refilled);
 		Assert.All(
 			refilled,
-			image => Assert.Equal(0, image.DisposeCount));
+			image =>
+				Assert.Equal(
+					0,
+					image.DisposeCount));
 	}
 
 	/// <summary>
@@ -245,11 +291,15 @@ public class FloorMapDrawableDisposalTests
 
 		var stranded = harness.Assets.ImageFor(ObjectKind.Bed);
 		Assert.NotNull(stranded);
-		Assert.Equal(1, stranded.DisposeCount);
+		Assert.Equal(
+			1,
+			stranded.DisposeCount);
 
 		harness.Drawable.Dispose();
 
-		Assert.Equal(1, stranded.DisposeCount);
+		Assert.Equal(
+			1,
+			stranded.DisposeCount);
 	}
 
 	/// <summary>
@@ -264,7 +314,10 @@ public class FloorMapDrawableDisposalTests
 
 		await harness.Drawable.PreloadObjectImagesAsync();
 
-		Assert.Equal(ObjectCatalogueScope.ShippedPackKinds.Count - 1, harness.Assets.Decoded.Count);
+		Assert.Equal(
+			ObjectCatalogueScope.ShippedPackKinds.Count - 1,
+			harness.Assets.Decoded.Count);
+
 		Assert.Null(harness.Assets.ImageFor(ObjectKind.Bed));
 	}
 
@@ -295,8 +348,16 @@ public class FloorMapDrawableDisposalTests
 		harness.Drawable.Dispose();
 
 		var canvas = new RecordingCanvas();
-		harness.Drawable.Draw(canvas, new RectF(0f, 0f, 200f, 200f));
+		harness.Drawable.Draw(
+			canvas,
+			new RectF(
+				0f,
+				0f,
+				200f,
+				200f));
 
-		Assert.Contains("?", canvas.DrawnStrings);
+		Assert.Contains(
+			"?",
+			canvas.DrawnStrings);
 	}
 }

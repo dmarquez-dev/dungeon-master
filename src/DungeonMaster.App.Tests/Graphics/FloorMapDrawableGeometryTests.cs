@@ -23,32 +23,61 @@ public class FloorMapDrawableGeometryTests
 	{
 		var drawable = MapTestScene.Drawable();
 		drawable.TileSize = TileSize;
-		drawable.Floor = MapTestScene.FloorWith(MapTestScene.Square(5, 7));
-		drawable.SetPendingMoveOffset(MapTestScene.AreaId(0), new TilePoint(3, -2));
+		drawable.Floor = MapTestScene.FloorWith(MapTestScene.Square(
+			5,
+			7));
+
+		drawable.SetPendingMoveOffset(
+			MapTestScene.AreaId(0),
+			new TilePoint(
+				3,
+				-2));
 
 		var canvas = new RecordingCanvas();
-		drawable.Draw(canvas, new RectF(0f, 0f, 400f, 300f));
+		drawable.Draw(
+			canvas,
+			new RectF(
+				0f,
+				0f,
+				400f,
+				300f));
 
 		// Closed square (5,7)-(7,9): the path starts at the final segment's end, which is (5,7).
 		var expected = new[]
 		{
-			new TilePoint(5, 7),
-			new TilePoint(7, 7),
-			new TilePoint(7, 9),
-			new TilePoint(5, 9),
-			new TilePoint(5, 7),
+			new TilePoint(
+				5,
+				7),
+			new TilePoint(
+				7,
+				7),
+			new TilePoint(
+				7,
+				9),
+			new TilePoint(
+				5,
+				9),
+			new TilePoint(
+				5,
+				7),
 		}
 			.Select(tile =>
 			{
 				var (x, y) = TileCoordinateHelper.ToPixel(
-					new TilePoint(tile.Col + 3, tile.Row - 2),
+					new TilePoint(
+						tile.Col + 3,
+						tile.Row - 2),
 					TileSize);
 
-				return new PointF(x, y);
+				return new PointF(
+					x,
+					y);
 			})
 			.ToArray();
 
-		Assert.Equal(expected, Assert.Single(canvas.DrawnPaths));
+		Assert.Equal(
+			expected,
+			Assert.Single(canvas.DrawnPaths));
 	}
 
 	/// <summary>
@@ -59,17 +88,41 @@ public class FloorMapDrawableGeometryTests
 	{
 		var drawable = MapTestScene.Drawable();
 		drawable.TileSize = TileSize;
-		drawable.Floor = MapTestScene.FloorWith(MapTestScene.Square(0, 0));
-		drawable.SetPendingMoveOffset(MapTestScene.AreaId(0), new TilePoint(4, 6));
+		drawable.Floor = MapTestScene.FloorWith(MapTestScene.Square(
+			0,
+			0));
+
+		drawable.SetPendingMoveOffset(
+			MapTestScene.AreaId(0),
+			new TilePoint(
+				4,
+				6));
+
 		drawable.DragPreviewAreaId = MapTestScene.AreaId(0);
-		drawable.DragPreviewDelta = new TilePoint(-1, 2);
+		drawable.DragPreviewDelta = new TilePoint(
+			-1,
+			2);
 
 		var canvas = new RecordingCanvas();
-		drawable.Draw(canvas, new RectF(0f, 0f, 400f, 300f));
+		drawable.Draw(
+			canvas,
+			new RectF(
+				0f,
+				0f,
+				400f,
+				300f));
 
-		var (startX, startY) = TileCoordinateHelper.ToPixel(new TilePoint(0 + 3, 0 + 8), TileSize);
+		var (startX, startY) = TileCoordinateHelper.ToPixel(
+			new TilePoint(
+				0 + 3,
+				0 + 8),
+			TileSize);
 
-		Assert.Equal(new PointF(startX, startY), Assert.Single(canvas.DrawnPaths)[0]);
+		Assert.Equal(
+			new PointF(
+				startX,
+				startY),
+			Assert.Single(canvas.DrawnPaths)[0]);
 	}
 
 	/// <summary>
@@ -80,30 +133,55 @@ public class FloorMapDrawableGeometryTests
 	{
 		var drawable = MapTestScene.Drawable();
 		drawable.TileSize = TileSize;
-		drawable.Floor = MapTestScene.FloorWith(MapTestScene.CurvedShape(0, 0));
-		drawable.SetPendingMoveOffset(MapTestScene.AreaId(0), new TilePoint(2, 5));
+		drawable.Floor = MapTestScene.FloorWith(MapTestScene.CurvedShape(
+			0,
+			0));
+
+		drawable.SetPendingMoveOffset(
+			MapTestScene.AreaId(0),
+			new TilePoint(
+				2,
+				5));
 
 		var canvas = new RecordingCanvas();
-		drawable.Draw(canvas, new RectF(0f, 0f, 400f, 300f));
+		drawable.Draw(
+			canvas,
+			new RectF(
+				0f,
+				0f,
+				400f,
+				300f));
 
 		// CurvedShape's last segment is the curve: Ctrl1 (2,4), Ctrl2 (1,4), End (0,0).
 		var expectedTail = new[]
 		{
-			new TilePoint(2 + 2, 4 + 5),
-			new TilePoint(1 + 2, 4 + 5),
-			new TilePoint(0 + 2, 0 + 5),
+			new TilePoint(
+				2 + 2,
+				4 + 5),
+			new TilePoint(
+				1 + 2,
+				4 + 5),
+			new TilePoint(
+				0 + 2,
+				0 + 5),
 		}
 			.Select(tile =>
 			{
-				var (x, y) = TileCoordinateHelper.ToPixel(tile, TileSize);
+				var (x, y) = TileCoordinateHelper.ToPixel(
+					tile,
+					TileSize);
 
-				return new PointF(x, y);
+				return new PointF(
+					x,
+					y);
 			})
 			.ToArray();
 
 		var points = Assert.Single(canvas.DrawnPaths);
 
-		Assert.Equal(expectedTail, points[^3..]);
+		Assert.Equal(
+			expectedTail,
+			points[^3..]);
 	}
 
 	/// <summary>
@@ -114,13 +192,29 @@ public class FloorMapDrawableGeometryTests
 	{
 		var drawable = MapTestScene.Drawable();
 		drawable.TileSize = TileSize;
-		drawable.Floor = MapTestScene.FloorWith(MapTestScene.Square(5, 7));
+		drawable.Floor = MapTestScene.FloorWith(MapTestScene.Square(
+			5,
+			7));
 
 		var canvas = new RecordingCanvas();
-		drawable.Draw(canvas, new RectF(0f, 0f, 400f, 300f));
+		drawable.Draw(
+			canvas,
+			new RectF(
+				0f,
+				0f,
+				400f,
+				300f));
 
-		var (x, y) = TileCoordinateHelper.ToPixel(new TilePoint(5, 7), TileSize);
+		var (x, y) = TileCoordinateHelper.ToPixel(
+			new TilePoint(
+				5,
+				7),
+			TileSize);
 
-		Assert.Equal(new PointF(x, y), Assert.Single(canvas.DrawnPaths)[0]);
+		Assert.Equal(
+			new PointF(
+				x,
+				y),
+			Assert.Single(canvas.DrawnPaths)[0]);
 	}
 }

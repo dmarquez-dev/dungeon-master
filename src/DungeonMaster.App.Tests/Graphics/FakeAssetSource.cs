@@ -40,10 +40,14 @@ internal sealed class FakeAssetSource
 		var kind = KindOf(path);
 
 		if (StreamFailsFor == kind)
-			throw new FileNotFoundException($"no asset for {kind}", path);
+			throw new FileNotFoundException(
+				$"no asset for {kind}",
+				path);
 
 		return Task.FromResult<Stream>(
-			new LabelledStream(path, throwOnDispose: StreamThrowsOnCloseFor == kind));
+			new LabelledStream(
+				path,
+				throwOnDispose: StreamThrowsOnCloseFor == kind));
 	}
 
 	/// <summary>
@@ -113,7 +117,9 @@ internal sealed class ObjectCatalogueScope : IDisposable
 	private readonly IReadOnlyDictionary<ObjectKind, string> _previous = ObjectAssetCatalogue.Paths;
 
 	public ObjectCatalogueScope(IReadOnlyList<ObjectKind> kinds) =>
-		ObjectAssetCatalogue.SetPaths(kinds.ToDictionary(kind => kind, FakeAssetSource.PathFor));
+		ObjectAssetCatalogue.SetPaths(kinds.ToDictionary(
+			kind => kind,
+			FakeAssetSource.PathFor));
 
 	/// <summary>
 	///		The kinds the shipped pack declares, which is what the catalogue holds in the running app.

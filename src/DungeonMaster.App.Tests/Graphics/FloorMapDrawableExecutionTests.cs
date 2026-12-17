@@ -29,13 +29,24 @@ public class FloorMapDrawableExecutionTests
 	{
 		var drawable = new FloorMapDrawable
 		{
-			PanOffset = new PointF(10f, 20f),
+			PanOffset = new PointF(
+				10f,
+				20f),
 			ZoomLevel = 2f,
 		};
 
-		var canvas = drawable.ScreenToCanvas(new PointF(50f, 80f));
+		var canvas = drawable.ScreenToCanvas(new PointF(
+			50f,
+			80f));
 
-		Assert.Equal(20f, canvas.X, 3);
-		Assert.Equal(30f, canvas.Y, 3);
+		Assert.Equal(
+			20f,
+			canvas.X,
+			3);
+
+		Assert.Equal(
+			30f,
+			canvas.Y,
+			3);
 	}
 }
