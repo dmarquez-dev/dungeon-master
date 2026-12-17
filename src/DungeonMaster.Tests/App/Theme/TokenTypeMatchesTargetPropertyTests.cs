@@ -358,7 +358,9 @@ public class TokenTypeMatchesTargetPropertyTests : IClassFixture<TokenBindingFix
 
 		total
 			.Should()
-			.BeGreaterThan(0, "the XAML scan must find token references or every fact here is vacuous");
+			.BeGreaterThan(
+				0,
+				"the XAML scan must find token references or every fact here is vacuous");
 
 		seen
 			.Should()
@@ -532,9 +534,9 @@ public class TokenTypeMatchesTargetPropertyTests : IClassFixture<TokenBindingFix
 		string to)
 	{
 		return string.Equals(
-				from,
-				to,
-				StringComparison.Ordinal)
+			from,
+			to,
+			StringComparison.Ordinal)
 			|| WideningConversions.Contains($"{from}->{to}");
 	}
 

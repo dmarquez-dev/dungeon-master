@@ -44,71 +44,71 @@ public class ThemeDictionaryTests
 	///		Gets the resource keys every theme consumer is entitled to resolve.
 	/// </summary>
 	public static TheoryData<string> RequiredKeys =>
-	[
-		"DmSurfaceTavern", "DmSurfaceTavernRaised", "DmSurfaceTavernRaisedHover",
-		"DmSurfaceTavernRaisedActive", "DmBorderTavern", "DmBorderTavernHover",
-		"DmTextTavern", "DmTextTavernMuted",
-		"DmSurfaceParchment", "DmSurfaceParchmentDeep", "DmBorderParchment",
-		"DmTextParchment", "DmTextParchmentMuted",
-		"DmAccentGold", "DmAccentGoldLight", "DmAccentGoldDark",
-		"DmConfirm", "DmConfirmText", "DmDestructive", "DmDestructiveText",
-		"DmNeutralSurface", "DmNeutralBorder",
-		// DmSave, DmSaveText, DmDiscard and DmDiscardText were here and are gone. They had no
-		// consumer in markup or in code, and this list was the only thing keeping them in
-		// Tokens.xaml — a required-key entry for an unconsumed token is not a guard, it is a
-		// test propping up dead code. Deleted with the tokens.
-		"DmRibbonRead", "DmRibbonReadDim", "DmRibbonText", "DmRibbonSeal",
-		"DmBannerEdge", "DmBannerCenter",
-		"DmDragPlaceholderStroke", "DmDragPlaceholderFill",
-		"DmAreaSelectedBorder", "DmAreaSelectedTint",
-		"DmGoldHoverTint", "DmEditorGlowTint",
-		"DmMapGrid", "DmMapAreaStroke", "DmMapVertex", "DmMapAreaFillActive",
-		"DmMapAreaStrokeActive",
-		"DmMapObjectPlaceholder",
-		// DmAccentGoldBrush was here and is gone: it had no consumer anywhere in the repo and
-		// was deleted with the orphaned styles rather than kept as a spare alias. Every gold
-		// stroke in the app names DmAccentGoldLight and lets MAUI convert it.
-		"DmBorderTavernBrush", "DmBorderTavernHoverBrush",
-		"DmBorderParchmentBrush",
-		"DmRadiusTight", "DmRadiusDefault", "DmRadiusLoose",
-		"DmStrokeHairline", "DmStrokeEmphasis", "DmStrokeMedium",
-		// The spacing scale and the padding roles. This is the only fact standing between a
-		// call site and a resource key that silently does not exist.
-		//
-		// DmSpaceXXL (20) was here and is gone: the applying wave never met a 20, so the token
-		// had no consumer and this entry was the only reason it survived. Six steps now. Note
-		// the difference from the entries around it — a key that IS consumed is guarded here
-		// against a typo; a key that is not is merely pinned, and pinning is not guarding.
-		"DmSpaceXXS", "DmSpaceXS", "DmSpaceSmall", "DmSpaceMedium",
-		"DmSpaceLarge", "DmSpaceXL",
-		"DmPaddingTight", "DmPaddingIconToggle", "DmPaddingCompact", "DmPaddingControl",
-		"DmPaddingCard", "DmPaddingPanel", "DmPaddingPage",
-		// Font families. Bound as FontFamily="..." by Tasks 4-11; a typo in one of
-		// these fails silently at runtime rather than at build, so they are guarded.
-		"DmFontTitle", "DmFontTitleStrong", "DmFontTitleDecorative",
-		"DmFontBody", "DmFontBodyItalic", "DmFontIcon",
+		[
+			"DmSurfaceTavern", "DmSurfaceTavernRaised", "DmSurfaceTavernRaisedHover",
+			"DmSurfaceTavernRaisedActive", "DmBorderTavern", "DmBorderTavernHover",
+			"DmTextTavern", "DmTextTavernMuted",
+			"DmSurfaceParchment", "DmSurfaceParchmentDeep", "DmBorderParchment",
+			"DmTextParchment", "DmTextParchmentMuted",
+			"DmAccentGold", "DmAccentGoldLight", "DmAccentGoldDark",
+			"DmConfirm", "DmConfirmText", "DmDestructive", "DmDestructiveText",
+			"DmNeutralSurface", "DmNeutralBorder",
+			// DmSave, DmSaveText, DmDiscard and DmDiscardText were here and are gone. They had no
+			// consumer in markup or in code, and this list was the only thing keeping them in
+			// Tokens.xaml — a required-key entry for an unconsumed token is not a guard, it is a
+			// test propping up dead code. Deleted with the tokens.
+			"DmRibbonRead", "DmRibbonReadDim", "DmRibbonText", "DmRibbonSeal",
+			"DmBannerEdge", "DmBannerCenter",
+			"DmDragPlaceholderStroke", "DmDragPlaceholderFill",
+			"DmAreaSelectedBorder", "DmAreaSelectedTint",
+			"DmGoldHoverTint", "DmEditorGlowTint",
+			"DmMapGrid", "DmMapAreaStroke", "DmMapVertex", "DmMapAreaFillActive",
+			"DmMapAreaStrokeActive",
+			"DmMapObjectPlaceholder",
+			// DmAccentGoldBrush was here and is gone: it had no consumer anywhere in the repo and
+			// was deleted with the orphaned styles rather than kept as a spare alias. Every gold
+			// stroke in the app names DmAccentGoldLight and lets MAUI convert it.
+			"DmBorderTavernBrush", "DmBorderTavernHoverBrush",
+			"DmBorderParchmentBrush",
+			"DmRadiusTight", "DmRadiusDefault", "DmRadiusLoose",
+			"DmStrokeHairline", "DmStrokeEmphasis", "DmStrokeMedium",
+			// The spacing scale and the padding roles. This is the only fact standing between a
+			// call site and a resource key that silently does not exist.
+			//
+			// DmSpaceXXL (20) was here and is gone: the applying wave never met a 20, so the token
+			// had no consumer and this entry was the only reason it survived. Six steps now. Note
+			// the difference from the entries around it — a key that IS consumed is guarded here
+			// against a typo; a key that is not is merely pinned, and pinning is not guarding.
+			"DmSpaceXXS", "DmSpaceXS", "DmSpaceSmall", "DmSpaceMedium",
+			"DmSpaceLarge", "DmSpaceXL",
+			"DmPaddingTight", "DmPaddingIconToggle", "DmPaddingCompact", "DmPaddingControl",
+			"DmPaddingCard", "DmPaddingPanel", "DmPaddingPage",
+			// Font families. Bound as FontFamily="..." by Tasks 4-11; a typo in one of
+			// these fails silently at runtime rather than at build, so they are guarded.
+			"DmFontTitle", "DmFontTitleStrong", "DmFontTitleDecorative",
+			"DmFontBody", "DmFontBodyItalic", "DmFontIcon",
 
-		"DmFontSizeBanner", "DmFontSizeTitle", "DmFontSizeHeading", "DmFontSizeSubheading",
-		"DmFontSizeAction", "DmFontSizeEyebrow", "DmFontSizeMicro",
-		"DmFontSizeBodyLarge", "DmFontSizeBody", "DmFontSizeBodySmall", "DmFontSizeCaption",
-		"DmFontSizeMeta",
-		"DmIconSizeTiny", "DmIconSizeSmall", "DmIconSizeMedium", "DmIconSizeLarge",
-		"DmIconSizeXL", "DmIconSizeTool",
+			"DmFontSizeBanner", "DmFontSizeTitle", "DmFontSizeHeading", "DmFontSizeSubheading",
+			"DmFontSizeAction", "DmFontSizeEyebrow", "DmFontSizeMicro",
+			"DmFontSizeBodyLarge", "DmFontSizeBody", "DmFontSizeBodySmall", "DmFontSizeCaption",
+			"DmFontSizeMeta",
+			"DmIconSizeTiny", "DmIconSizeSmall", "DmIconSizeMedium", "DmIconSizeLarge",
+			"DmIconSizeXL", "DmIconSizeTool",
 
-		// Step 0 additions: literals recovered from views, code-behind and
-		// Platforms/Windows/App.xaml that carried no name before Task 2. Named from
-		// their usage sites; see task-2-report.md for the full inventory.
-		"DmSurfaceToolPanel", "DmSurfaceToolChip", "DmSurfaceToolChipHover",
-		"DmBorderToolChip", "DmTextToolPanel",
-		"DmSurfacePopup", "DmBorderPopup", "DmSurfaceStepper",
-		"DmTextNotebook",
-		"DmScrollbarThumb", "DmScrollbarThumbDisabled", "DmSurfaceTextSelection",
-		"DmSurfaceComboItemHover", "DmSurfaceComboItemPressed", "DmTextComboItemDisabled",
-		"DmDestructiveOnPopup", "DmPopupButtonHover", "DmPopupButtonPressed",
-		"DmPopupButtonDestructiveHover", "DmPopupButtonDestructivePressed",
-		"DmHairline", "DmHairlineStrong", "DmHairlineSolid", "DmTextPlaceholder",
-		"DmDestructiveHoverSurface", "DmSavedStampText",
-	];
+			// Step 0 additions: literals recovered from views, code-behind and
+			// Platforms/Windows/App.xaml that carried no name before Task 2. Named from
+			// their usage sites; see task-2-report.md for the full inventory.
+			"DmSurfaceToolPanel", "DmSurfaceToolChip", "DmSurfaceToolChipHover",
+			"DmBorderToolChip", "DmTextToolPanel",
+			"DmSurfacePopup", "DmBorderPopup", "DmSurfaceStepper",
+			"DmTextNotebook",
+			"DmScrollbarThumb", "DmScrollbarThumbDisabled", "DmSurfaceTextSelection",
+			"DmSurfaceComboItemHover", "DmSurfaceComboItemPressed", "DmTextComboItemDisabled",
+			"DmDestructiveOnPopup", "DmPopupButtonHover", "DmPopupButtonPressed",
+			"DmPopupButtonDestructiveHover", "DmPopupButtonDestructivePressed",
+			"DmHairline", "DmHairlineStrong", "DmHairlineSolid", "DmTextPlaceholder",
+			"DmDestructiveHoverSurface", "DmSavedStampText",
+		];
 
 	/// <summary>
 	///		Asserts that the App.xaml merge scan finds at least one theme dictionary.

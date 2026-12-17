@@ -150,7 +150,9 @@ public static class RepoPaths
 		{
 			throw new InvalidOperationException(
 				$"The pattern '{searchPattern}' matched file(s) that are empty or hold only whitespace: "
-				+ string.Join(", ", emptyPaths)
+				+ string.Join(
+					", ",
+					emptyPaths)
 				+ ". A scan over an empty file passes vacuously, so it fails here instead.");
 		}
 

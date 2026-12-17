@@ -297,7 +297,9 @@ public sealed class TokenBindingFixture
 
 			// Scaffolding, not a target: property-element syntax carries a dot, and the visual
 			// state containers are not elements a setter can apply to.
-			if (name.Contains('.', StringComparison.Ordinal)
+			if (name.Contains(
+				'.',
+				StringComparison.Ordinal)
 				|| name is "VisualStateGroupList" or "VisualStateGroup" or "VisualState" or "Setter")
 			{
 				continue;

@@ -126,7 +126,9 @@ public class DmThemeKeysResolveTests
 
 		foreach (var call in ResolveCalls())
 		{
-			if (!ExpectedDeclaringElement.TryGetValue(call.Type, out var expectedElement))
+			if (!ExpectedDeclaringElement.TryGetValue(
+				call.Type,
+				out var expectedElement))
 			{
 				mismatches.Add(
 					$"DmTheme resolves '{call.Key}' as {call.Type}, a type this fact has no "
@@ -135,7 +137,9 @@ public class DmThemeKeysResolveTests
 				continue;
 			}
 
-			if (!declarations.TryGetValue(call.Key, out var declaration))
+			if (!declarations.TryGetValue(
+				call.Key,
+				out var declaration))
 			{
 				// A key that is absent altogether is the sibling fact's finding, not this one's.
 				continue;
