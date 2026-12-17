@@ -11,7 +11,9 @@ public class PlacedObjectTests
 	{
 		// Arrange
 		var floorId = Guid.NewGuid();
-		var pos = new CanvasPoint(120f, 200f);
+		var pos = new CanvasPoint(
+			120f,
+			200f);
 
 		// Act
 		var placedObject = new PlacedObject(
@@ -27,7 +29,9 @@ public class PlacedObjectTests
 		placedObject.Kind.Should().Be(ObjectKind.DoorWood);
 		placedObject.Position.Should().Be(pos);
 		placedObject.Rotation.Should().Be(ObjectRotation.Clockwise90);
-		placedObject.Scale.Should().BeApproximately(ObjectScale.Default, 0.001f);
+		placedObject.Scale.Should().BeApproximately(
+			ObjectScale.Default,
+			0.001f);
 	}
 
 	[Fact]
@@ -37,12 +41,16 @@ public class PlacedObjectTests
 		var placedObject = new PlacedObject(
 			Guid.NewGuid(),
 			ObjectKind.Chair,
-			new CanvasPoint(0f, 0f),
+			new CanvasPoint(
+				0f,
+				0f),
 			ObjectRotation.None,
 			scale: 2.0f);
 
 		// Assert
-		placedObject.Scale.Should().BeApproximately(2.0f, 0.001f);
+		placedObject.Scale.Should().BeApproximately(
+			2.0f,
+			0.001f);
 	}
 
 	[Fact]
@@ -52,19 +60,28 @@ public class PlacedObjectTests
 		var placedObject = new PlacedObject(
 			Guid.NewGuid(),
 			ObjectKind.Chair,
-			new CanvasPoint(40f, 40f),
+			new CanvasPoint(
+				40f,
+				40f),
 			ObjectRotation.None,
 			ObjectScale.Default);
 
-		var newPos = new CanvasPoint(160f, 80f);
+		var newPos = new CanvasPoint(
+			160f,
+			80f);
 
 		// Act
-		placedObject.Update(newPos, ObjectRotation.Clockwise180, 1.5f);
+		placedObject.Update(
+			newPos,
+			ObjectRotation.Clockwise180,
+			1.5f);
 
 		// Assert
 		placedObject.Position.Should().Be(newPos);
 		placedObject.Rotation.Should().Be(ObjectRotation.Clockwise180);
-		placedObject.Scale.Should().BeApproximately(1.5f, 0.001f);
+		placedObject.Scale.Should().BeApproximately(
+			1.5f,
+			0.001f);
 	}
 
 	[Theory]
@@ -79,7 +96,9 @@ public class PlacedObjectTests
 		var act = () => new PlacedObject(
 			Guid.NewGuid(),
 			ObjectKind.Chair,
-			new CanvasPoint(0f, 0f),
+			new CanvasPoint(
+				0f,
+				0f),
 			ObjectRotation.None,
 			invalidScale);
 
@@ -97,7 +116,9 @@ public class PlacedObjectTests
 		var act = () => new PlacedObject(
 			Guid.NewGuid(),
 			ObjectKind.Chair,
-			new CanvasPoint(0f, 0f),
+			new CanvasPoint(
+				0f,
+				0f),
 			ObjectRotation.None,
 			5.0f);
 
@@ -121,13 +142,17 @@ public class PlacedObjectTests
 		var placedObject = new PlacedObject(
 			Guid.NewGuid(),
 			ObjectKind.Chair,
-			new CanvasPoint(0f, 0f),
+			new CanvasPoint(
+				0f,
+				0f),
 			ObjectRotation.None,
 			ObjectScale.Default);
 
 		// Act
 		var act = () => placedObject.Update(
-			new CanvasPoint(10f, 10f),
+			new CanvasPoint(
+				10f,
+				10f),
 			ObjectRotation.None,
 			invalidScale);
 
@@ -145,13 +170,17 @@ public class PlacedObjectTests
 		var placedObject = new PlacedObject(
 			Guid.NewGuid(),
 			ObjectKind.Chair,
-			new CanvasPoint(0f, 0f),
+			new CanvasPoint(
+				0f,
+				0f),
 			ObjectRotation.None,
 			ObjectScale.Default);
 
 		// Act
 		var act = () => placedObject.Update(
-			new CanvasPoint(10f, 10f),
+			new CanvasPoint(
+				10f,
+				10f),
 			ObjectRotation.None,
 			0.1f);
 

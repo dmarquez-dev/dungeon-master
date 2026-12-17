@@ -8,7 +8,14 @@ namespace DungeonMaster.Tests.Domain.Entities.Dungeons;
 
 public class DungeonLastModifiedOnFailedMutationTests
 {
-	private static readonly DateTime BackdatedLastModified = new(2000, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+	private static readonly DateTime BackdatedLastModified = new(
+		2000,
+		1,
+		1,
+		0,
+		0,
+		0,
+		DateTimeKind.Utc);
 
 	[Fact]
 	public void RemoveArea_WithExistingFloorAndMissingArea_ReturnsNotFoundAndLeavesLastModifiedUnchanged()
@@ -16,7 +23,9 @@ public class DungeonLastModifiedOnFailedMutationTests
 		// Arrange
 		var dungeon = new Dungeon("Test Dungeon");
 		var floor = dungeon.AddFloor("Entry");
-		BackdateLastModified(dungeon, BackdatedLastModified);
+		BackdateLastModified(
+			dungeon,
+			BackdatedLastModified);
 
 		// Act
 		var outcome = dungeon.RemoveArea(
@@ -36,7 +45,9 @@ public class DungeonLastModifiedOnFailedMutationTests
 		// Arrange
 		var dungeon = new Dungeon("Test Dungeon");
 		var floor = dungeon.AddFloor("Entry");
-		BackdateLastModified(dungeon, BackdatedLastModified);
+		BackdateLastModified(
+			dungeon,
+			BackdatedLastModified);
 
 		// Act
 		var outcome = dungeon.UpdateArea(
@@ -63,21 +74,30 @@ public class DungeonLastModifiedOnFailedMutationTests
 		[
 			new PathSegment(
 				PathSegmentKind.Line,
-				new TilePoint(4, 0),
+				new TilePoint(
+					4,
+					0),
 				null,
 				null),
 			new PathSegment(
 				PathSegmentKind.Line,
-				new TilePoint(0, 4),
+				new TilePoint(
+					0,
+					4),
 				null,
 				null),
 			new PathSegment(
 				PathSegmentKind.Line,
-				new TilePoint(0, 0),
+				new TilePoint(
+					0,
+					0),
 				null,
 				null),
 		];
-		BackdateLastModified(dungeon, BackdatedLastModified);
+
+		BackdateLastModified(
+			dungeon,
+			BackdatedLastModified);
 
 		// Act
 		var outcome = dungeon.UpdateAreaOutline(
@@ -98,7 +118,9 @@ public class DungeonLastModifiedOnFailedMutationTests
 		// Arrange
 		var dungeon = new Dungeon("Test Dungeon");
 		var floor = dungeon.AddFloor("Entry");
-		BackdateLastModified(dungeon, BackdatedLastModified);
+		BackdateLastModified(
+			dungeon,
+			BackdatedLastModified);
 
 		// Act
 		var outcome = dungeon.RemovePlacedObject(
@@ -118,13 +140,17 @@ public class DungeonLastModifiedOnFailedMutationTests
 		// Arrange
 		var dungeon = new Dungeon("Test Dungeon");
 		var floor = dungeon.AddFloor("Entry");
-		BackdateLastModified(dungeon, BackdatedLastModified);
+		BackdateLastModified(
+			dungeon,
+			BackdatedLastModified);
 
 		// Act
 		var outcome = dungeon.UpdatePlacedObject(
 			floor.Id,
 			Guid.NewGuid(),
-			new CanvasPoint(10f, 10f),
+			new CanvasPoint(
+				10f,
+				10f),
 			ObjectRotation.Clockwise90,
 			1f);
 
@@ -145,7 +171,9 @@ public class DungeonLastModifiedOnFailedMutationTests
 			floor.Id,
 			"Grand Foyer",
 			"A large entrance hall.")!;
-		BackdateLastModified(dungeon, BackdatedLastModified);
+		BackdateLastModified(
+			dungeon,
+			BackdatedLastModified);
 
 		// Act
 		var outcome = dungeon.UpdateArea(
@@ -174,5 +202,7 @@ public class DungeonLastModifiedOnFailedMutationTests
 	private static void BackdateLastModified(Entity entity, DateTime lastModified) =>
 		typeof(Entity)
 			.GetProperty(nameof(Entity.LastModified))!
-			.SetValue(entity, lastModified);
+			.SetValue(
+				entity,
+				lastModified);
 }

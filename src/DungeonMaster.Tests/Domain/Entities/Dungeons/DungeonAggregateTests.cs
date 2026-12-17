@@ -35,7 +35,10 @@ public class DungeonAggregateTests
 		dungeon.AddFloor(null);
 
 		// Assert
-		dungeon.Floors.Select(floor => floor.Number).Should().Equal(1, 2, 3);
+		dungeon.Floors.Select(floor => floor.Number).Should().Equal(
+			1,
+			2,
+			3);
 	}
 
 	[Fact]
@@ -52,7 +55,9 @@ public class DungeonAggregateTests
 
 		// Assert
 		dungeon.Floors.Should().HaveCount(2);
-		dungeon.Floors.Select(floor => floor.Number).Should().Equal(1, 2);
+		dungeon.Floors.Select(floor => floor.Number).Should().Equal(
+			1,
+			2);
 	}
 
 	[Fact]
@@ -80,7 +85,9 @@ public class DungeonAggregateTests
 		var third = dungeon.AddFloor("Third");
 
 		// Act
-		dungeon.ReorderFloor(third.Id, 1);
+		dungeon.ReorderFloor(
+			third.Id,
+			1);
 
 		// Assert
 		var ordered = dungeon.Floors.OrderBy(floor => floor.Number).ToList();
@@ -97,7 +104,10 @@ public class DungeonAggregateTests
 		var floor = dungeon.AddFloor("Entry");
 
 		// Act
-		var area = dungeon.AddArea(floor.Id, "Grand Foyer", "A large entrance hall.")!;
+		var area = dungeon.AddArea(
+			floor.Id,
+			"Grand Foyer",
+			"A large entrance hall.")!;
 
 		// Assert
 		floor.Areas.Should().HaveCount(1);
@@ -111,10 +121,15 @@ public class DungeonAggregateTests
 		// Arrange
 		var dungeon = new Dungeon("Test Dungeon");
 		var floor = dungeon.AddFloor("Entry");
-		var area = dungeon.AddArea(floor.Id, "Grand Foyer", null)!;
+		var area = dungeon.AddArea(
+			floor.Id,
+			"Grand Foyer",
+			null)!;
 
 		// Act
-		dungeon.RemoveArea(floor.Id, area.Id);
+		dungeon.RemoveArea(
+			floor.Id,
+			area.Id);
 
 		// Assert
 		floor.Areas.Should().BeEmpty();
@@ -124,10 +139,15 @@ public class DungeonAggregateTests
 	public void Update_SetsAllThreeFields()
 	{
 		// Arrange
-		var dungeon = new Dungeon("Old Name", "Old Desc");
+		var dungeon = new Dungeon(
+			"Old Name",
+			"Old Desc");
 
 		// Act
-		dungeon.Update("New Name", "New Desc", "DM Notes");
+		dungeon.Update(
+			"New Name",
+			"New Desc",
+			"DM Notes");
 
 		// Assert
 		dungeon.Name.Should().Be("New Name");
@@ -277,7 +297,10 @@ public class DungeonAggregateTests
 		// Arrange
 		var dungeon = new Dungeon("Test Dungeon");
 		var floor = dungeon.AddFloor("Entry");
-		var area = dungeon.AddArea(floor.Id, "Grand Foyer", null)!;
+		var area = dungeon.AddArea(
+			floor.Id,
+			"Grand Foyer",
+			null)!;
 
 		// Act
 		var outcome = dungeon.RemoveArea(
@@ -311,7 +334,10 @@ public class DungeonAggregateTests
 		// Arrange
 		var dungeon = new Dungeon("Test Dungeon");
 		var floor = dungeon.AddFloor("Entry");
-		var area = dungeon.AddArea(floor.Id, "Grand Foyer", null)!;
+		var area = dungeon.AddArea(
+			floor.Id,
+			"Grand Foyer",
+			null)!;
 
 		// Act
 		var outcome = dungeon.UpdateArea(
@@ -351,7 +377,10 @@ public class DungeonAggregateTests
 		// Arrange
 		var dungeon = new Dungeon("Test Dungeon");
 		var floor = dungeon.AddFloor("Entry");
-		var area = dungeon.AddArea(floor.Id, "Grand Foyer", null)!;
+		var area = dungeon.AddArea(
+			floor.Id,
+			"Grand Foyer",
+			null)!;
 
 		// Act
 		var outcome = dungeon.UpdateAreaOutline(
@@ -389,7 +418,9 @@ public class DungeonAggregateTests
 		var placed = dungeon.AddPlacedObject(
 			floor.Id,
 			ObjectKind.Barrel,
-			new CanvasPoint(10f, 10f),
+			new CanvasPoint(
+				10f,
+				10f),
 			ObjectRotation.None,
 			ObjectScale.Default)!;
 
@@ -425,7 +456,10 @@ public class DungeonAggregateTests
 		// Arrange
 		var dungeon = new Dungeon("Test Dungeon");
 		var floor = dungeon.AddFloor("Entry");
-		var originalPosition = new CanvasPoint(10f, 10f);
+		var originalPosition = new CanvasPoint(
+			10f,
+			10f);
+
 		var placed = dungeon.AddPlacedObject(
 			floor.Id,
 			ObjectKind.Barrel,
@@ -437,7 +471,9 @@ public class DungeonAggregateTests
 		var outcome = dungeon.UpdatePlacedObject(
 			Guid.NewGuid(),
 			placed.Id,
-			new CanvasPoint(1f, 1f),
+			new CanvasPoint(
+				1f,
+				1f),
 			ObjectRotation.Clockwise90,
 			ObjectScale.Default);
 
@@ -457,7 +493,9 @@ public class DungeonAggregateTests
 		var outcome = dungeon.UpdatePlacedObject(
 			floor.Id,
 			Guid.NewGuid(),
-			new CanvasPoint(1f, 1f),
+			new CanvasPoint(
+				1f,
+				1f),
 			ObjectRotation.None,
 			1.0f);
 
@@ -526,7 +564,10 @@ public class DungeonAggregateTests
 		// Arrange
 		var dungeon = new Dungeon("Test Dungeon");
 		var floor = dungeon.AddFloor("Entry");
-		var area = dungeon.AddArea(floor.Id, "Grand Foyer", null)!;
+		var area = dungeon.AddArea(
+			floor.Id,
+			"Grand Foyer",
+			null)!;
 
 		// Act
 		var act = () => dungeon.UpdateArea(
@@ -564,7 +605,9 @@ public class DungeonAggregateTests
 		// Arrange
 		var dungeon = new Dungeon("Test Dungeon");
 		var floor = dungeon.AddFloor("Entry");
-		var position = new CanvasPoint(64f, 96f);
+		var position = new CanvasPoint(
+			64f,
+			96f);
 
 		// Act
 		var placed = dungeon.AddPlacedObject(
@@ -579,7 +622,10 @@ public class DungeonAggregateTests
 		placed!.Kind.Should().Be(ObjectKind.Chair);
 		placed.Position.Should().Be(position);
 		placed.Rotation.Should().Be(ObjectRotation.Clockwise90);
-		placed.Scale.Should().BeApproximately(2.0f, 0.001f);
+		placed.Scale.Should().BeApproximately(
+			2.0f,
+			0.001f);
+
 		floor.Objects.Should().ContainSingle(placedObject => placedObject.Id == placed.Id);
 	}
 
@@ -594,7 +640,9 @@ public class DungeonAggregateTests
 		var placed = dungeon.AddPlacedObject(
 			Guid.NewGuid(),
 			ObjectKind.Barrel,
-			new CanvasPoint(10f, 10f),
+			new CanvasPoint(
+				10f,
+				10f),
 			ObjectRotation.None,
 			ObjectScale.Default);
 

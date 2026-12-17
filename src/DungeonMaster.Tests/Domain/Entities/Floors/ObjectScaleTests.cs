@@ -10,7 +10,9 @@ public class ObjectScaleTests
 	[InlineData(4.0f, 4.0f)]  // clamped at max
 	public void StepUp_ReturnsExpected(float input, float expected)
 	{
-		ObjectScale.StepUp(input).Should().BeApproximately(expected, 0.001f);
+		ObjectScale.StepUp(input).Should().BeApproximately(
+			expected,
+			0.001f);
 	}
 
 	[Theory]
@@ -18,12 +20,16 @@ public class ObjectScaleTests
 	[InlineData(0.25f, 0.25f)]  // clamped at min
 	public void StepDown_ReturnsExpected(float input, float expected)
 	{
-		ObjectScale.StepDown(input).Should().BeApproximately(expected, 0.001f);
+		ObjectScale.StepDown(input).Should().BeApproximately(
+			expected,
+			0.001f);
 	}
 
 	[Fact]
 	public void Default_IsOne()
 	{
-		ObjectScale.Default.Should().BeApproximately(1.0f, 0.001f);
+		ObjectScale.Default.Should().BeApproximately(
+			1.0f,
+			0.001f);
 	}
 }
