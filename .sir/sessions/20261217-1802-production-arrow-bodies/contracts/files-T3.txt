@@ -1,0 +1,11 @@
+src/DungeonMaster.App/Assets/ObjectAssets/ObjectAssetCatalogue.cs
+src/DungeonMaster.App/Assets/ObjectAssets/ObjectPackRegistry.cs
+src/DungeonMaster.App/Behaviors/HoverOrLongPressBehavior.cs
+src/DungeonMaster.App/Graphics/FloorMapDrawable.cs
+src/DungeonMaster.App/MauiProgram.cs
+src/DungeonMaster.App/Platforms/MacCatalyst/AppDelegate.cs
+src/DungeonMaster.App/Platforms/Windows/App.xaml.cs
+src/DungeonMaster.App/ViewModels/CreateDungeonViewModel.cs
+src/DungeonMaster.App/Views/DungeonDetailPage/ControlsPaletteView.xaml.cs
+src/DungeonMaster.App/Views/DungeonDetailPage/ObjectPaletteView.xaml.cs
+src/DungeonMaster.App/Views/DungeonDetailPage/ToolTileView.xaml.cs

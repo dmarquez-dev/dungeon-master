@@ -1,0 +1,70 @@
+== TWOARG2 fx-twoarg2.cs
+fx-twoarg2.cs:1:5: Foo args=2 | 	Foo(Bar(1, 2), 3);
+fx-twoarg2.cs:1:9: Bar args=2 | 	Foo(Bar(1, 2), 3);
+fx-twoarg2.cs:2:9: Bar args=2 | 	Foo(Bar(1, 2));
+fx-twoarg2.cs:8:13: new args=2 | 	var r = new(0f, 1f);
+fx-twoarg2.cs:13:13: Foo args=2 | 	var r = Foo(1, 2);
+fx-twoarg2.cs:15:5: Foo args=2 | 	Foo(async (a, b) => a, 2);
+fx-twoarg2.cs:16:15: async args=2 | 	var r = async(1, 2);
+== PARTWRAP fx-partwrap.cs
+fx-partwrap.cs:4: Foo args=2 partwrap
+fx-partwrap.cs:6: Foo args=3 partwrap
+fx-partwrap.cs:16: Bar args=2 partwrap
+fx-partwrap.cs:24: Foo args=2 partwrap
+fx-partwrap.cs:27: Foo args=2 partwrap
+fx-partwrap.cs:29: Foo args=2 partwrap
+fx-partwrap.cs:33: Foo args=2 partwrap
+fx-partwrap.cs:35: Foo args=3 partwrap
+fx-partwrap.cs:45: Foo args=3 partwrap
+fx-partwrap.cs:47: Foo args=3 partwrap
+== WRAPIND fx-wrapind.cs
+fx-wrapind.cs:4: Foo args=2 wrapind
+fx-wrapind.cs:7: Foo args=3 wrapind
+fx-wrapind.cs:10: Foo args=2 wrapind
+fx-wrapind.cs:17: => arrowind
+fx-wrapind.cs:39: [ collind
+fx-wrapind.cs:51: { braceind
+fx-wrapind.cs:59: { braceind
+== ARROW fx-arrow.cs
+fx-arrow.cs:3: => method
+fx-arrow.cs:4: => property
+fx-arrow.cs:5: => operator
+fx-arrow.cs:6: => operator
+fx-arrow.cs:9: => get
+fx-arrow.cs:10: => set
+fx-arrow.cs:12: => init
+fx-arrow.cs:13: => method
+fx-arrow.cs:19: => lead
+fx-arrow.cs:20: => lambda
+fx-arrow.cs:23: => lambda-arg
+fx-arrow.cs:25: => lambda-chain
+fx-arrow.cs:27: => lambda
+fx-arrow.cs:42: => block
+fx-arrow.cs:44: => method
+fx-arrow.cs:45: => lambda-arg
+fx-arrow.cs:45: => lambda-arg
+fx-arrow.cs:46: => lambda-arg
+== ARMS fx-arrow.cs
+fx-arrow.cs:15: => arm
+fx-arrow.cs:16: => arm
+fx-arrow.cs:30: => arm
+fx-arrow.cs:31: => arm
+fx-arrow.cs:32: => arm
+== FCHECK fixtures
+fx-le.txt CR=2 LF=2 CRLF=1 loneCR=1 BOM=no SPACELED=0 BLANK=0 WS=ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
+fx-bom.txt CR=3 LF=3 CRLF=3 loneCR=0 BOM=yes SPACELED=1 BLANK=0 WS=cf64742434b017a3ff8cbf0a3a72e799a968e93c5cf205d3bf91095f0ddacbec
+fx-blank.txt CR=3 LF=5 CRLF=3 loneCR=0 BOM=no SPACELED=0 BLANK=2 WS=ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
+== TOKENS fx-tokens.cs
+fx-tokens.cs TOKENS=33 SHA=9d644eabc55e8eaa3a98a3e08c747ba07e6110320e80ec742858c400e8b82f8e
+fx-tokens.cs LINES=9 TRAIL=0 SHAPE=16420bf0244ca586dff4da94ae00c6c17c9842954b3619e52e2304419ba69cd6 IND=67715826098b9927ebf2ca40f2923e0a10885bf1830af1e2f0cb4fc10a0954c8
+cp1-call-rewrapped MUST-EQUAL token-hash=EQUAL OK ws-hash=EQUAL loneCR=0 shape=DIFFER ind=DIFFER LF=12 TRAIL=0
+cp2-indentation-doubled MUST-EQUAL token-hash=EQUAL OK ws-hash=EQUAL loneCR=0 shape=EQUAL ind=DIFFER LF=9 TRAIL=0
+cp3-arrow-body-moved MUST-EQUAL token-hash=EQUAL OK ws-hash=EQUAL loneCR=0 shape=DIFFER ind=DIFFER LF=10 TRAIL=0
+cs1-blank-line-moved MUST-EQUAL token-hash=EQUAL OK ws-hash=EQUAL loneCR=0 shape=DIFFER ind=DIFFER LF=9 TRAIL=0
+cs2-trailing-space MUST-EQUAL token-hash=EQUAL OK ws-hash=EQUAL loneCR=0 shape=EQUAL ind=EQUAL LF=9 TRAIL=1
+cs3-indent-only MUST-EQUAL token-hash=EQUAL OK ws-hash=EQUAL loneCR=0 shape=EQUAL ind=DIFFER LF=9 TRAIL=0
+ct1-identifier-changed MUST-DIFFER token-hash=DIFFER OK ws-hash=DIFFER loneCR=0 shape=DIFFER ind=EQUAL LF=9 TRAIL=0
+ct2-string-whitespace MUST-DIFFER token-hash=DIFFER OK ws-hash=EQUAL loneCR=0 shape=EQUAL ind=EQUAL LF=9 TRAIL=0
+ct3-identifiers-merged MUST-DIFFER token-hash=DIFFER OK ws-hash=EQUAL loneCR=0 shape=EQUAL ind=EQUAL LF=9 TRAIL=0
+ct4-comment-whitespace MUST-DIFFER token-hash=DIFFER OK ws-hash=EQUAL loneCR=0 shape=EQUAL ind=EQUAL LF=9 TRAIL=0
+ct5-line-joined-and-split MUST-EQUAL token-hash=EQUAL OK ws-hash=EQUAL loneCR=0 shape=DIFFER ind=DIFFER LF=9 TRAIL=0
