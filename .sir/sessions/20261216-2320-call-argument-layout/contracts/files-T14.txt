@@ -1,0 +1,3 @@
+src/DungeonMaster.Tests/Domain/CollectionWrapperCachingTests.cs
+src/DungeonMaster.Tests/Domain/Entities/Areas/AreaOutlineTests.cs
+src/DungeonMaster.Tests/Domain/Entities/EntityEqualityTests.cs

@@ -1,0 +1,122 @@
+src/DungeonMaster.App.Tests/Graphics/ShippedPackKindsTests.cs:58:44: Join args=2 | 			$"Kinds only in pack.json: [{string.Join(", ", onlyInManifest)}]. "
+src/DungeonMaster.App.Tests/Graphics/ShippedPackKindsTests.cs:59:54: Join args=2 | 				+ $"Kinds only in ShippedPackKinds: [{string.Join(", ", onlyInLiteral)}].");
+src/DungeonMaster.App.UiTests/DisplayScaleTests.cs:94:13: InlineData args=2 | 	[InlineData("131850", 131850L)]
+src/DungeonMaster.App.UiTests/DisplayScaleTests.cs:95:13: InlineData args=2 | 	[InlineData("0x2030A", 0x2030AL)]
+src/DungeonMaster.App.UiTests/DisplayScaleTests.cs:106:13: InlineData args=2 | 	[InlineData(null, "'(null)'")]
+src/DungeonMaster.App.UiTests/DisplayScaleTests.cs:107:13: InlineData args=2 | 	[InlineData("", "''")]
+src/DungeonMaster.App.UiTests/DisplayScaleTests.cs:108:13: InlineData args=2 | 	[InlineData("abc", "'abc'")]
+src/DungeonMaster.App.UiTests/DisplayScaleTests.cs:109:13: InlineData args=2 | 	[InlineData("0", "'0'")]
+src/DungeonMaster.App.UiTests/DisplayScaleTests.cs:110:13: InlineData args=2 | 	[InlineData("0x0", "'0x0'")]
+src/DungeonMaster.App.UiTests/FloorSidebarAutomationTests.cs:271:47: Units args=2 | 			$"{FloorNotebookButtonId}[0] width = {Units(size.Width, scale)}, height = {Units(size.Height, scale)}"));
+src/DungeonMaster.App.UiTests/FloorSidebarAutomationTests.cs:271:84: Units args=2 | 			$"{FloorNotebookButtonId}[0] width = {Units(size.Width, scale)}, height = {Units(size.Height, scale)}"));
+src/DungeonMaster.App.UiTests/FloorSidebarAutomationTests.cs:365:105: Join args=2 | 			because: $"a keyboard user must be able to reach the floor expand chevron; the walk was [{string.Join(", ", walk)}]");
+src/DungeonMaster.App.UiTests/FloorSidebarAutomationTests.cs:387:45: Units args=2 | 			$"{FloorExpandToggleId}[0] width = {Units(size.Width, scale)}, height = {Units(size.Height, scale)}"));
+src/DungeonMaster.App.UiTests/FloorSidebarAutomationTests.cs:387:82: Units args=2 | 			$"{FloorExpandToggleId}[0] width = {Units(size.Width, scale)}, height = {Units(size.Height, scale)}"));
+src/DungeonMaster.App.UiTests/FloorSidebarAutomationTests.cs:434:46: Units args=2 | 		_output.WriteLine(Line($"clearance = {Units(clearancePixels, scale)} (threshold {MinimumHandleClearance} DIU)"));
+src/DungeonMaster.App.UiTests/UiaFocus.cs:79:17: GeneratedRegex args=3 | 	[GeneratedRegex(@"<[A-Za-z]+\s[^>]*?>", RegexOptions.None, matchTimeoutMilliseconds: 5000)]
+src/DungeonMaster.App.UiTests/UiaFocus.cs:82:17: GeneratedRegex args=3 | 	[GeneratedRegex(@"\sAutomationId=""([^""]*)""", RegexOptions.None, matchTimeoutMilliseconds: 5000)]
+src/DungeonMaster.App.UiTests/UiaFocus.cs:85:17: GeneratedRegex args=3 | 	[GeneratedRegex(@"\sClassName=""([^""]*)""", RegexOptions.None, matchTimeoutMilliseconds: 5000)]
+src/DungeonMaster.Application/DependencyInjection.cs:158:79: Join args=2 | 				$"Handler registration validation failed:{Environment.NewLine}{string.Join(Environment.NewLine, problems)}");
+src/DungeonMaster.Application/DependencyInjection.cs:179:83: Join args=2 | 			? $"{requestType.Name} implements {markers.Count} request markers ({string.Join(", ", markers.Select(marker => marker.Name))}); exactly one is required."
+src/DungeonMaster.Infrastructure/Persistence/Repositories/DungeonWriteRepository.cs:52:51: FindAsync args=2 | 		var dungeon = await dbContext.Dungeons.FindAsync([id], cancellationToken).ConfigureAwait(false);
+src/DungeonMaster.Tests/App/Accessibility/SemanticDescriptionTests.cs:503:37: ConvertToUtf32 args=2 | 			+ $"Text=\"U+{char.ConvertToUtf32(control.Glyph, 0):X4}\"> has "
+src/DungeonMaster.Tests/App/AsyncDiscipline/AsyncVoidIsSignatureForcedTests.cs:37:44: OnAddFloorClicked args=2 | 		+ "\tprivate async void OnAddFloorClicked(object? sender, EventArgs e)\n"
+src/DungeonMaster.Tests/App/AsyncDiscipline/AsyncVoidUnitsAreGuardedTests.cs:24:40: OnSaveClicked args=2 | 		+ "\tprivate async void OnSaveClicked(object? sender, EventArgs e)\n"
+src/DungeonMaster.Tests/App/AsyncDiscipline/AsyncVoidUnitsAreGuardedTests.cs:33:40: OnSaveClicked args=2 | 		+ "\tprivate async void OnSaveClicked(object? sender, EventArgs e)\n"
+src/DungeonMaster.Tests/App/AsyncDiscipline/AsyncVoidUnitsAreGuardedTests.cs:61:40: OnSaveClicked args=2 | 		+ "\tprivate async void OnSaveClicked(object? sender, EventArgs e)\n"
+src/DungeonMaster.Tests/App/AsyncDiscipline/DiscardedTasksAreAbsentTests.cs:25:36: OnRotateClicked args=2 | 		+ "\tprivate void OnRotateClicked(object? sender, EventArgs e)\n"
+src/DungeonMaster.Tests/App/Layout/FloorDragHandleDropTargetTests.cs:55:13: InlineData args=2 | 	[InlineData(0, 0)]
+src/DungeonMaster.Tests/App/Layout/FloorDragHandleDropTargetTests.cs:56:13: InlineData args=2 | 	[InlineData(53.9, 0)]
+src/DungeonMaster.Tests/App/Layout/FloorDragHandleDropTargetTests.cs:57:13: InlineData args=2 | 	[InlineData(58, 1)]
+src/DungeonMaster.Tests/App/Layout/FloorDragHandleDropTargetTests.cs:58:13: InlineData args=2 | 	[InlineData(111, 1)]
+src/DungeonMaster.Tests/App/Layout/FloorDragHandleDropTargetTests.cs:59:13: InlineData args=2 | 	[InlineData(580, 10)]
+src/DungeonMaster.Tests/App/Layout/FloorDragHandleDropTargetTests.cs:84:13: InlineData args=2 | 	[InlineData(54, 0)]
+src/DungeonMaster.Tests/App/Layout/FloorDragHandleDropTargetTests.cs:85:13: InlineData args=2 | 	[InlineData(55, 0)]
+src/DungeonMaster.Tests/App/Layout/FloorDragHandleDropTargetTests.cs:86:13: InlineData args=2 | 	[InlineData(56, 0)]
+src/DungeonMaster.Tests/App/Layout/FloorDragHandleDropTargetTests.cs:87:13: InlineData args=2 | 	[InlineData(57, 1)]
+src/DungeonMaster.Tests/App/Layout/FloorDragHandleDropTargetTests.cs:88:13: InlineData args=2 | 	[InlineData(112, 1)]
+src/DungeonMaster.Tests/App/Layout/FloorDragHandleDropTargetTests.cs:89:13: InlineData args=2 | 	[InlineData(114, 1)]
+src/DungeonMaster.Tests/App/Layout/FloorDragHandleDropTargetTests.cs:90:13: InlineData args=2 | 	[InlineData(115, 2)]
+src/DungeonMaster.Tests/App/Layout/FloorDragHandleDropTargetTests.cs:122:13: InlineData args=2 | 	[InlineData(-40, 0)]
+src/DungeonMaster.Tests/App/Layout/FloorDragHandleDropTargetTests.cs:123:13: InlineData args=2 | 	[InlineData(700, 10)]
+src/DungeonMaster.Tests/App/Theme/ThemeHygieneTests.cs:319:13: InlineData args=2 | 	[InlineData("<Setter Property=\"FontSize\" Value=\"14\" />", true)]
+src/DungeonMaster.Tests/App/Theme/ThemeHygieneTests.cs:320:13: InlineData args=2 | 	[InlineData("<Setter Property=\"FontFamily\" Value=\"EBGaramondRegular\" />", true)]
+src/DungeonMaster.Tests/App/Theme/ThemeHygieneTests.cs:321:13: InlineData args=2 | 	[InlineData("<Setter Property=\"FontSize\" Value=\"{StaticResource DmFontSizeBody}\" />", false)]
+src/DungeonMaster.Tests/App/Theme/ThemeHygieneTests.cs:322:13: InlineData args=2 | 	[InlineData("<Setter Property=\"FontSize\"><Setter.Value><x:Double>14</x:Double></Setter.Value></Setter>", true)]
+src/DungeonMaster.Tests/App/Theme/ThemeHygieneTests.cs:323:13: InlineData args=2 | 	[InlineData("<Setter Property=\"FontFamily\"><Setter.Value><x:String>EBGaramondRegular</x:String></Setter.Value></Setter>", true)]
+src/DungeonMaster.Tests/App/Theme/ThemeHygieneTests.cs:324:13: InlineData args=2 | 	[InlineData("<Setter Property=\"FontFamily\"><Setter.Value><StaticResource Key=\"DmFontBody\" /></Setter.Value></Setter>", false)]
+src/DungeonMaster.Tests/App/Theme/ThemeHygieneTests.cs:512:44: LineOfMatch args=2 | 					yield return $"{relative}:{LineOfMatch(scanned, match)} -> {match.Value}";
+src/DungeonMaster.Tests/App/Theme/ThemeTokenParityTests.cs:131:28: GetRelativePath args=2 | 				$"{Path.GetRelativePath(RepoPaths.AppRoot, literal.Path)} -> {literal.Key}")
+src/DungeonMaster.Tests/App/Theme/TokenNamingTests.cs:522:23: paints args=5 | 				+ "what it paints (Surface, Border, Stroke, Fill, Tint or Text) or register it "
+src/DungeonMaster.Tests/App/ViewModels/NavigationLoadIsObservedTests.cs:13:74: ApplyQueryAttributes args=2 | 	private const string MethodSignature = "public void ApplyQueryAttributes(IDictionary<string, object> query)";
+src/DungeonMaster.Tests/App/Views/PlaceVertexOutcomeIsEnsuredTests.cs:25:83: Snap args=2 | 	private const string NestedUnguardedCall = "var result = session.PlaceVertex(Snap(point.X, point.Y)).ToString();";
+src/DungeonMaster.Tests/App/Views/PlaceVertexOutcomeIsEnsuredTests.cs:29:81: Snap args=2 | 	private const string NestedGuardedCall = "var result = session.PlaceVertex(Snap(point.X, point.Y)).EnsurePlacementOutcome();";
+src/DungeonMaster.Tests/AppCore/Editor/CanvasRectTests.cs:25:13: InlineData args=2 | 	[InlineData(9f, 40f)]
+src/DungeonMaster.Tests/AppCore/Editor/CanvasRectTests.cs:26:13: InlineData args=2 | 	[InlineData(41f, 40f)]
+src/DungeonMaster.Tests/AppCore/Editor/CanvasRectTests.cs:27:13: InlineData args=2 | 	[InlineData(25f, 19f)]
+src/DungeonMaster.Tests/AppCore/Editor/CanvasRectTests.cs:28:13: InlineData args=2 | 	[InlineData(25f, 61f)]
+src/DungeonMaster.Tests/AppCore/Editor/CanvasRectTests.cs:37:13: InlineData args=2 | 	[InlineData(10f, 40f)]
+src/DungeonMaster.Tests/AppCore/Editor/CanvasRectTests.cs:38:13: InlineData args=2 | 	[InlineData(40f, 40f)]
+src/DungeonMaster.Tests/AppCore/Editor/CanvasRectTests.cs:39:13: InlineData args=2 | 	[InlineData(25f, 20f)]
+src/DungeonMaster.Tests/AppCore/Editor/CanvasRectTests.cs:40:13: InlineData args=2 | 	[InlineData(25f, 60f)]
+src/DungeonMaster.Tests/AppCore/Editor/CanvasRectTests.cs:49:13: InlineData args=2 | 	[InlineData(10f, 20f)]
+src/DungeonMaster.Tests/AppCore/Editor/CanvasRectTests.cs:50:13: InlineData args=2 | 	[InlineData(40f, 20f)]
+src/DungeonMaster.Tests/AppCore/Editor/CanvasRectTests.cs:51:13: InlineData args=2 | 	[InlineData(40f, 60f)]
+src/DungeonMaster.Tests/AppCore/Editor/CanvasRectTests.cs:52:13: InlineData args=2 | 	[InlineData(10f, 60f)]
+src/DungeonMaster.Tests/AppCore/Editor/MapEditorStateTests.cs:141:13: InlineData args=2 | 	[InlineData(MapTool.Draw, true)]
+src/DungeonMaster.Tests/AppCore/Editor/MapEditorStateTests.cs:142:13: InlineData args=2 | 	[InlineData(MapTool.Pan, true)]
+src/DungeonMaster.Tests/AppCore/Editor/MapEditorStateTests.cs:143:13: InlineData args=2 | 	[InlineData(MapTool.Place, true)]
+src/DungeonMaster.Tests/AppCore/Editor/MapEditorStateTests.cs:144:13: InlineData args=2 | 	[InlineData(MapTool.Move, false)]
+src/DungeonMaster.Tests/AppCore/Editor/MapEditorStateTests.cs:145:13: InlineData args=2 | 	[InlineData(MapTool.Select, false)]
+src/DungeonMaster.Tests/AppCore/Editor/MapEditorStateTests.cs:146:13: InlineData args=2 | 	[InlineData(MapTool.Erase, false)]
+src/DungeonMaster.Tests/AppCore/Editor/MapEditorStateTests.cs:164:13: InlineData args=2 | 	[InlineData(MapTool.Draw, true)]
+src/DungeonMaster.Tests/AppCore/Editor/MapEditorStateTests.cs:165:13: InlineData args=2 | 	[InlineData(MapTool.Move, true)]
+src/DungeonMaster.Tests/AppCore/Editor/MapEditorStateTests.cs:166:13: InlineData args=2 | 	[InlineData(MapTool.Pan, true)]
+src/DungeonMaster.Tests/AppCore/Editor/MapEditorStateTests.cs:167:13: InlineData args=2 | 	[InlineData(MapTool.Select, true)]
+src/DungeonMaster.Tests/AppCore/Editor/MapEditorStateTests.cs:168:13: InlineData args=2 | 	[InlineData(MapTool.Erase, true)]
+src/DungeonMaster.Tests/AppCore/Editor/MapEditorStateTests.cs:169:13: InlineData args=2 | 	[InlineData(MapTool.Place, false)]
+src/DungeonMaster.Tests/AppCore/Map/AreaOutlineGeometryTests.cs:372:13: InlineData args=2 | 	[InlineData(-5f, 20f)]
+src/DungeonMaster.Tests/AppCore/Map/AreaOutlineGeometryTests.cs:373:13: InlineData args=2 | 	[InlineData(45f, 20f)]
+src/DungeonMaster.Tests/AppCore/Map/AreaOutlineGeometryTests.cs:374:13: InlineData args=2 | 	[InlineData(20f, -5f)]
+src/DungeonMaster.Tests/AppCore/Map/AreaOutlineGeometryTests.cs:375:13: InlineData args=2 | 	[InlineData(20f, 45f)]
+src/DungeonMaster.Tests/AppCore/Map/MapHitTesterTests.cs:320:13: InlineData args=2 | 	[InlineData(90f, 100f)]
+src/DungeonMaster.Tests/AppCore/Map/MapHitTesterTests.cs:321:13: InlineData args=2 | 	[InlineData(110f, 100f)]
+src/DungeonMaster.Tests/AppCore/Map/MapHitTesterTests.cs:322:13: InlineData args=2 | 	[InlineData(100f, 90f)]
+src/DungeonMaster.Tests/AppCore/Map/MapHitTesterTests.cs:323:13: InlineData args=2 | 	[InlineData(100f, 110f)]
+src/DungeonMaster.Tests/AppCore/Map/MapHitTesterTests.cs:324:13: InlineData args=2 | 	[InlineData(90f, 90f)]
+src/DungeonMaster.Tests/AppCore/Map/MapHitTesterTests.cs:325:13: InlineData args=2 | 	[InlineData(110f, 110f)]
+src/DungeonMaster.Tests/AppCore/Map/MapHitTesterTests.cs:348:13: InlineData args=2 | 	[InlineData(89f, 100f)]
+src/DungeonMaster.Tests/AppCore/Map/MapHitTesterTests.cs:349:13: InlineData args=2 | 	[InlineData(111f, 100f)]
+src/DungeonMaster.Tests/AppCore/Map/MapHitTesterTests.cs:350:13: InlineData args=2 | 	[InlineData(100f, 89f)]
+src/DungeonMaster.Tests/AppCore/Map/MapHitTesterTests.cs:351:13: InlineData args=2 | 	[InlineData(100f, 111f)]
+src/DungeonMaster.Tests/AppCore/Map/TileCoordinateHelperTests.cs:12:13: InlineData args=4 | 	[InlineData(0f, 0f, 0, 0)]
+src/DungeonMaster.Tests/AppCore/Map/TileCoordinateHelperTests.cs:13:13: InlineData args=4 | 	[InlineData(10f, 10f, 1, 1)]
+src/DungeonMaster.Tests/AppCore/Map/TileCoordinateHelperTests.cs:14:13: InlineData args=4 | 	[InlineData(19f, 19f, 1, 1)]
+src/DungeonMaster.Tests/AppCore/Map/TileCoordinateHelperTests.cs:15:13: InlineData args=4 | 	[InlineData(40f, 60f, 2, 3)]
+src/DungeonMaster.Tests/AppCore/Map/TileCoordinateHelperTests.cs:16:13: InlineData args=4 | 	[InlineData(41f, 59f, 2, 3)]
+src/DungeonMaster.Tests/AppCore/Map/TileCoordinateHelperTests.cs:109:13: InlineData args=4 | 	[InlineData(0, 0, 0f, 0f)]
+src/DungeonMaster.Tests/AppCore/Map/TileCoordinateHelperTests.cs:110:13: InlineData args=4 | 	[InlineData(1, 2, 20f, 40f)]
+src/DungeonMaster.Tests/AppCore/Map/TileCoordinateHelperTests.cs:111:13: InlineData args=4 | 	[InlineData(3, 5, 60f, 100f)]
+src/DungeonMaster.Tests/AppCore/Map/TileDistanceTests.cs:29:13: InlineData args=3 | 	[InlineData(3, 0, 15)]
+src/DungeonMaster.Tests/AppCore/Map/TileDistanceTests.cs:30:13: InlineData args=3 | 	[InlineData(0, 4, 20)]
+src/DungeonMaster.Tests/AppCore/Map/TileDistanceTests.cs:31:13: InlineData args=3 | 	[InlineData(-3, 0, 15)]
+src/DungeonMaster.Tests/AppCore/Map/TileDistanceTests.cs:67:13: InlineData args=2 | 	[InlineData(2.5f, 2)]
+src/DungeonMaster.Tests/AppCore/Map/TileDistanceTests.cs:68:13: InlineData args=2 | 	[InlineData(3.5f, 4)]
+src/DungeonMaster.Tests/AppCore/Map/TileDistanceTests.cs:69:13: InlineData args=2 | 	[InlineData(4.5f, 4)]
+src/DungeonMaster.Tests/Domain/Entities/Floors/ObjectScaleTests.cs:9:13: InlineData args=2 | 	[InlineData(1.0f, 1.25f)]
+src/DungeonMaster.Tests/Domain/Entities/Floors/ObjectScaleTests.cs:10:13: InlineData args=2 | 	[InlineData(4.0f, 4.0f)]  // clamped at max
+src/DungeonMaster.Tests/Domain/Entities/Floors/ObjectScaleTests.cs:19:13: InlineData args=2 | 	[InlineData(1.0f, 0.75f)]
+src/DungeonMaster.Tests/Domain/Entities/Floors/ObjectScaleTests.cs:20:13: InlineData args=2 | 	[InlineData(0.25f, 0.25f)]  // clamped at min
+src/DungeonMaster.Tests/Domain/ValueObjects/CanvasPointTests.cs:149:13: InlineData args=2 | 	[InlineData(0f, 0f)]
+src/DungeonMaster.Tests/Domain/ValueObjects/CanvasPointTests.cs:150:13: InlineData args=2 | 	[InlineData(12.5f, -7.25f)]
+src/DungeonMaster.Tests/Domain/ValueObjects/CanvasPointTests.cs:151:13: InlineData args=2 | 	[InlineData(float.MaxValue, float.MinValue)]
+src/DungeonMaster.Tests/Domain/ValueObjects/CanvasPointTests.cs:152:13: InlineData args=2 | 	[InlineData(float.Epsilon, -float.Epsilon)]
+src/DungeonMaster.Tests/Infrastructure/Persistence/Configurations/CanvasPointNonFinitePersistenceTests.cs:59:13: InlineData args=2 | 	[InlineData(float.PositiveInfinity, float.PositiveInfinity)]
+src/DungeonMaster.Tests/Infrastructure/Persistence/Configurations/CanvasPointNonFinitePersistenceTests.cs:60:13: InlineData args=2 | 	[InlineData(float.NegativeInfinity, float.NegativeInfinity)]
+src/DungeonMaster.Tests/Infrastructure/Persistence/Configurations/CanvasPointNonFinitePersistenceTests.cs:61:13: InlineData args=2 | 	[InlineData(float.PositiveInfinity, 7.25f)]
+src/DungeonMaster.Tests/Infrastructure/Persistence/Configurations/CanvasPointNonFinitePersistenceTests.cs:62:13: InlineData args=2 | 	[InlineData(12.5f, float.NegativeInfinity)]
+src/DungeonMaster.Tests/Infrastructure/Persistence/MigrationTargetModelTypeNamesTests.cs:51:71: Join args=2 | 		var because = $"migration {lastMigrationId} designates [{string.Join(", ", targetModelNames)}] and the live model has [{string.Join(", ", liveModelNames)}]";
+src/DungeonMaster.Tests/Infrastructure/Persistence/MigrationTargetModelTypeNamesTests.cs:51:134: Join args=2 | 		var because = $"migration {lastMigrationId} designates [{string.Join(", ", targetModelNames)}] and the live model has [{string.Join(", ", liveModelNames)}]";
+src/DungeonMaster.Tests/Infrastructure/Persistence/RenameObjectRotationClockwiseMembersMigrationTests.cs:237:11: VALUES args=4 | 			VALUES ({dungeonId}, {"Sunken Temple"}, {Timestamp}, {Timestamp});
+src/DungeonMaster.Tests/Infrastructure/Persistence/RenameObjectRotationClockwiseMembersMigrationTests.cs:243:11: VALUES args=5 | 			VALUES ({floorId}, {dungeonId}, {1}, {Timestamp}, {Timestamp});
+src/DungeonMaster.Tests/Infrastructure/Persistence/RenameObjectRotationClockwiseMembersMigrationTests.cs:272:11: VALUES args=9 | 			VALUES ({placedObjectId}, {storedFloorId}, {"DoorWood"}, {1.0}, {2.0}, {rotation}, {1.0}, {Timestamp}, {Timestamp});

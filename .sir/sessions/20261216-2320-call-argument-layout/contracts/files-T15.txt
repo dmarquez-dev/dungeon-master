@@ -1,0 +1,9 @@
+src/DungeonMaster.Tests/Domain/Entities/Dungeons/DungeonAggregateTests.cs
+src/DungeonMaster.Tests/Domain/Entities/Dungeons/DungeonLastModifiedOnFailedMutationTests.cs
+src/DungeonMaster.Tests/Domain/Entities/Floors/FloorMethodsTests.cs
+src/DungeonMaster.Tests/Domain/Entities/Floors/FloorObjectMethodsTests.cs
+src/DungeonMaster.Tests/Domain/Entities/Floors/ObjectKindGuardTests.cs
+src/DungeonMaster.Tests/Domain/Entities/Floors/ObjectScaleTests.cs
+src/DungeonMaster.Tests/Domain/Entities/Floors/PlacedObjectTests.cs
+src/DungeonMaster.Tests/Domain/ValueObjects/CanvasPointTests.cs
+src/DungeonMaster.Tests/Domain/ValueObjects/PathSegmentTests.cs

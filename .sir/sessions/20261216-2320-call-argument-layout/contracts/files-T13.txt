@@ -1,0 +1,15 @@
+src/DungeonMaster.Tests/Application/Features/Dungeons/Queries/GetDungeonDetailQueryHandlerTests.cs
+src/DungeonMaster.Tests/Application/Features/Dungeons/Queries/GetDungeonsQueryHandlerTests.cs
+src/DungeonMaster.Tests/Application/Features/Dungeons/Queries/GetFloorDetailQueryHandlerTests.cs
+src/DungeonMaster.Tests/Application/Features/Dungeons/Validators/AddAreaCommandValidatorTests.cs
+src/DungeonMaster.Tests/Application/Features/Dungeons/Validators/AddFloorCommandValidatorTests.cs
+src/DungeonMaster.Tests/Application/Features/Dungeons/Validators/AddPlacedObjectCommandValidatorTests.cs
+src/DungeonMaster.Tests/Application/Features/Dungeons/Validators/CommandValidatorCoverageTests.cs
+src/DungeonMaster.Tests/Application/Features/Dungeons/Validators/CreateDungeonCommandValidatorTests.cs
+src/DungeonMaster.Tests/Application/Features/Dungeons/Validators/NameOnlyValidatorTestBase.cs
+src/DungeonMaster.Tests/Application/Features/Dungeons/Validators/NonFiniteScaleRejectionTests.cs
+src/DungeonMaster.Tests/Application/Features/Dungeons/Validators/UpdateAreaCommandValidatorTests.cs
+src/DungeonMaster.Tests/Application/Features/Dungeons/Validators/UpdateAreaOutlineCommandValidatorTests.cs
+src/DungeonMaster.Tests/Application/Features/Dungeons/Validators/UpdateDungeonCommandValidatorTests.cs
+src/DungeonMaster.Tests/Application/Features/Dungeons/Validators/UpdateFloorCommandValidatorTests.cs
+src/DungeonMaster.Tests/Application/Features/Dungeons/Validators/UpdatePlacedObjectCommandValidatorTests.cs

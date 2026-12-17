@@ -1,0 +1,16 @@
+src/DungeonMaster.App.Tests/Behaviors/CanvasLongPressDetectorTests.cs
+src/DungeonMaster.App.Tests/Behaviors/FakeLongPressTimer.cs
+src/DungeonMaster.App.Tests/Behaviors/HoverOrLongPressBehaviorTests.cs
+src/DungeonMaster.App.Tests/Behaviors/LongPressTimerTests.cs
+src/DungeonMaster.App.Tests/Converters/NotNullConverterTests.cs
+src/DungeonMaster.App.Tests/Hosting/HandledExceptionsRecorderTests.cs
+src/DungeonMaster.App.Tests/Hosting/MauiHostFixture.cs
+src/DungeonMaster.App.Tests/Interop/CapturedSubscriptionTests.cs
+src/DungeonMaster.App.Tests/ViewModels/DungeonDetailViewModelMissingDungeonTests.cs
+src/DungeonMaster.App.UiTests/AppSession.cs
+src/DungeonMaster.App.UiTests/AppSessionDatabaseTests.cs
+src/DungeonMaster.App.UiTests/DisplayScale.cs
+src/DungeonMaster.App.UiTests/DungeonListPageInteractionTests.cs
+src/DungeonMaster.App.UiTests/FloorSidebarAutomationTests.cs
+src/DungeonMaster.App.UiTests/UiTestEnvironment.cs
+src/DungeonMaster.App.UiTests/UiaFocus.cs

@@ -1,0 +1,5 @@
+src/DungeonMaster.Tests/AppCore/Editor/CanvasRectTests.cs
+src/DungeonMaster.Tests/AppCore/Editor/MapEditorStateTests.cs
+src/DungeonMaster.Tests/AppCore/FloorDropIndicatorTests.cs
+src/DungeonMaster.Tests/AppCore/FloorReorderDropTests.cs
+src/DungeonMaster.Tests/AppCore/FloorReorderKeysTests.cs

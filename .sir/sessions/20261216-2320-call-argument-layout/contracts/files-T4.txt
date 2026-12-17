@@ -1,0 +1,9 @@
+src/DungeonMaster.App.Tests/Views/DrawSessionResultGuardTests.cs
+src/DungeonMaster.App.Tests/Views/DungeonDetailPageFloorListTests.cs
+src/DungeonMaster.App.Tests/Views/FloorDragIndicatorPageTests.cs
+src/DungeonMaster.App.Tests/Views/FloorReorderCommandArgsTests.cs
+src/DungeonMaster.App.Tests/Views/FloorReorderDropRoundTripTests.cs
+src/DungeonMaster.App.Tests/Views/FloorSidebarItemKeyboardFocusTests.cs
+src/DungeonMaster.App.Tests/Views/FloorSidebarItemSelectionTests.cs
+src/DungeonMaster.App.Tests/Views/StartSessionButtonTests.cs
+src/DungeonMaster.App.Tests/Views/ZoomLevelGuardTests.cs
