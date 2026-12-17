@@ -30,7 +30,12 @@ public sealed class ShippedPackKindsTests
 	{
 		var pack = Assert.Single(ObjectPackRegistry.AvailablePacks);
 
-		var manifestPath = Path.Combine(AppContext.BaseDirectory, "packs", pack.Id, "pack.json");
+		var manifestPath = Path.Combine(
+			AppContext.BaseDirectory,
+			"packs",
+			pack.Id,
+			"pack.json");
+
 		var manifest = JsonSerializer.Deserialize<PackManifest>(File.ReadAllText(manifestPath));
 
 		Assert.NotNull(manifest);
@@ -40,8 +45,13 @@ public sealed class ShippedPackKindsTests
 			.Select(kind => kind.ToString())
 			.ToList();
 
-		var onlyInManifest = MultisetExcept(manifestKinds, literalKinds);
-		var onlyInLiteral = MultisetExcept(literalKinds, manifestKinds);
+		var onlyInManifest = MultisetExcept(
+			manifestKinds,
+			literalKinds);
+
+		var onlyInLiteral = MultisetExcept(
+			literalKinds,
+			manifestKinds);
 
 		Assert.True(
 			onlyInManifest.Count == 0 && onlyInLiteral.Count == 0,
@@ -55,14 +65,21 @@ public sealed class ShippedPackKindsTests
 	private static List<string> MultisetExcept(IEnumerable<string> left, IEnumerable<string> right)
 	{
 		var remaining = right
-			.GroupBy(kind => kind, StringComparer.Ordinal)
-			.ToDictionary(group => group.Key, group => group.Count(), StringComparer.Ordinal);
+			.GroupBy(
+				kind => kind,
+				StringComparer.Ordinal)
+			.ToDictionary(
+				group => group.Key,
+				group => group.Count(),
+				StringComparer.Ordinal);
 
 		var leftover = new List<string>();
 
 		foreach (var kind in left)
 		{
-			if (remaining.TryGetValue(kind, out var count) && count > 0)
+			if (remaining.TryGetValue(
+				kind,
+				out var count) && count > 0)
 				remaining[kind] = count - 1;
 			else
 				leftover.Add(kind);

@@ -69,14 +69,23 @@ public class FloorMapDrawableNonFiniteTests
 	{
 		var drawable = new FloorMapDrawable
 		{
-			PanOffset = new PointF(10f, 20f),
+			PanOffset = new PointF(
+				10f,
+				20f),
 			ZoomLevel = 0f,
 		};
 
-		var canvas = drawable.ScreenToCanvas(new PointF(50f, 0f));
+		var canvas = drawable.ScreenToCanvas(new PointF(
+			50f,
+			0f));
 
-		Assert.Equal(float.PositiveInfinity, canvas.X);
-		Assert.Equal(float.NegativeInfinity, canvas.Y);
+		Assert.Equal(
+			float.PositiveInfinity,
+			canvas.X);
+
+		Assert.Equal(
+			float.NegativeInfinity,
+			canvas.Y);
 	}
 
 	/// <summary>
@@ -87,14 +96,23 @@ public class FloorMapDrawableNonFiniteTests
 	{
 		var drawable = new FloorMapDrawable
 		{
-			PanOffset = new PointF(10f, 20f),
+			PanOffset = new PointF(
+				10f,
+				20f),
 			ZoomLevel = 0f,
 		};
 
-		var canvas = drawable.ScreenToCanvas(new PointF(10f, 20f));
+		var canvas = drawable.ScreenToCanvas(new PointF(
+			10f,
+			20f));
 
-		Assert.True(float.IsNaN(canvas.X), $"expected NaN X, got {canvas.X}");
-		Assert.True(float.IsNaN(canvas.Y), $"expected NaN Y, got {canvas.Y}");
+		Assert.True(
+			float.IsNaN(canvas.X),
+			$"expected NaN X, got {canvas.X}");
+
+		Assert.True(
+			float.IsNaN(canvas.Y),
+			$"expected NaN Y, got {canvas.Y}");
 	}
 
 	/// <summary>
@@ -105,14 +123,24 @@ public class FloorMapDrawableNonFiniteTests
 	{
 		var drawable = new FloorMapDrawable
 		{
-			PanOffset = new PointF(float.NaN, 20f),
+			PanOffset = new PointF(
+				float.NaN,
+				20f),
 			ZoomLevel = 1f,
 		};
 
-		var canvas = drawable.ScreenToCanvas(new PointF(50f, 80f));
+		var canvas = drawable.ScreenToCanvas(new PointF(
+			50f,
+			80f));
 
-		Assert.True(float.IsNaN(canvas.X), $"expected NaN X, got {canvas.X}");
-		Assert.Equal(60f, canvas.Y, 3);
+		Assert.True(
+			float.IsNaN(canvas.X),
+			$"expected NaN X, got {canvas.X}");
+
+		Assert.Equal(
+			60f,
+			canvas.Y,
+			3);
 	}
 
 	/// <summary>
@@ -123,14 +151,23 @@ public class FloorMapDrawableNonFiniteTests
 	{
 		var drawable = new FloorMapDrawable
 		{
-			PanOffset = new PointF(float.NaN, float.NaN),
+			PanOffset = new PointF(
+				float.NaN,
+				float.NaN),
 			ZoomLevel = 1f,
 		};
 
-		var canvas = drawable.ScreenToCanvas(new PointF(50f, 80f));
+		var canvas = drawable.ScreenToCanvas(new PointF(
+			50f,
+			80f));
 
-		Assert.True(float.IsNaN(canvas.X), $"expected NaN X, got {canvas.X}");
-		Assert.True(float.IsNaN(canvas.Y), $"expected NaN Y, got {canvas.Y}");
+		Assert.True(
+			float.IsNaN(canvas.X),
+			$"expected NaN X, got {canvas.X}");
+
+		Assert.True(
+			float.IsNaN(canvas.Y),
+			$"expected NaN Y, got {canvas.Y}");
 	}
 
 	/// <summary>
@@ -141,16 +178,33 @@ public class FloorMapDrawableNonFiniteTests
 	{
 		var drawable = new FloorMapDrawable
 		{
-			PanOffset = new PointF(10f, 20f),
+			PanOffset = new PointF(
+				10f,
+				20f),
 			ZoomLevel = 1f,
 		};
 
-		var canvas = drawable.ScreenToCanvas(new PointF(50f, 80f));
+		var canvas = drawable.ScreenToCanvas(new PointF(
+			50f,
+			80f));
 
-		Assert.True(float.IsFinite(canvas.X), $"expected finite X, got {canvas.X}");
-		Assert.True(float.IsFinite(canvas.Y), $"expected finite Y, got {canvas.Y}");
-		Assert.Equal(40f, canvas.X, 3);
-		Assert.Equal(60f, canvas.Y, 3);
+		Assert.True(
+			float.IsFinite(canvas.X),
+			$"expected finite X, got {canvas.X}");
+
+		Assert.True(
+			float.IsFinite(canvas.Y),
+			$"expected finite Y, got {canvas.Y}");
+
+		Assert.Equal(
+			40f,
+			canvas.X,
+			3);
+
+		Assert.Equal(
+			60f,
+			canvas.Y,
+			3);
 	}
 
 	/// <summary>
@@ -161,10 +215,27 @@ public class FloorMapDrawableNonFiniteTests
 	[Fact]
 	public void MathClampWithNaNReturnsNaNRatherThanABound()
 	{
-		var clampedNaN = Math.Clamp(float.NaN, 0.25f, 4.0f);
+		var clampedNaN = Math.Clamp(
+			float.NaN,
+			0.25f,
+			4.0f);
 
-		Assert.True(float.IsNaN(clampedNaN), $"expected NaN, got {clampedNaN}");
-		Assert.Equal(4.0f, Math.Clamp(float.PositiveInfinity, 0.25f, 4.0f));
-		Assert.Equal(0.25f, Math.Clamp(float.NegativeInfinity, 0.25f, 4.0f));
+		Assert.True(
+			float.IsNaN(clampedNaN),
+			$"expected NaN, got {clampedNaN}");
+
+		Assert.Equal(
+			4.0f,
+			Math.Clamp(
+				float.PositiveInfinity,
+				0.25f,
+				4.0f));
+
+		Assert.Equal(
+			0.25f,
+			Math.Clamp(
+				float.NegativeInfinity,
+				0.25f,
+				4.0f));
 	}
 }
