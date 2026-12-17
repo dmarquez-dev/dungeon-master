@@ -13,8 +13,8 @@ public sealed class GetDungeonDetailQueryHandler(
 	/// <inheritdoc/>
 	public async Task<DungeonDetailDto?> HandleAsync(
 		GetDungeonDetailQuery query,
-		CancellationToken cancellationToken)
-		=> await readRepository.GetDetailAsync(
-			query.Id,
-			cancellationToken);
+		CancellationToken cancellationToken) =>
+			await readRepository.GetDetailAsync(
+				query.Id,
+				cancellationToken);
 }

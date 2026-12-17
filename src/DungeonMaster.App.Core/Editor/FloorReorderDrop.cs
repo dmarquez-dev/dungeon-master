@@ -24,7 +24,8 @@ public readonly record struct FloorReorderDecision(
 	/// <summary>
 	///		The decision that means "this drop changes nothing".
 	/// </summary>
-	public static FloorReorderDecision None => default;
+	public static FloorReorderDecision None =>
+		default;
 }
 
 /// <summary>

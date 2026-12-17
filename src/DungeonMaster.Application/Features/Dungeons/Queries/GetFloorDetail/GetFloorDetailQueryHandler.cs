@@ -14,9 +14,9 @@ public sealed class GetFloorDetailQueryHandler(
 	/// <inheritdoc/>
 	public async Task<FloorDto?> HandleAsync(
 		GetFloorDetailQuery query,
-		CancellationToken cancellationToken)
-		=> await readRepository.GetFloorDetailAsync(
-			query.DungeonId,
-			query.FloorId,
-			cancellationToken);
+		CancellationToken cancellationToken) =>
+			await readRepository.GetFloorDetailAsync(
+				query.DungeonId,
+				query.FloorId,
+				cancellationToken);
 }

@@ -61,7 +61,8 @@ public record CanvasPoint(float X, float Y)
 	/// </remarks>
 	public float X
 	{
-		get => x;
+		get =>
+			x;
 		init =>
 			x = Finite(
 				value,
@@ -76,7 +77,8 @@ public record CanvasPoint(float X, float Y)
 	/// </remarks>
 	public float Y
 	{
-		get => y;
+		get =>
+			y;
 		init =>
 			y = Finite(
 				value,

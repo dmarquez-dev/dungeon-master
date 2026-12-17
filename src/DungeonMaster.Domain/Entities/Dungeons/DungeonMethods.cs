@@ -451,8 +451,9 @@ public sealed partial class Dungeon
 	///		The matching <see cref="Floors.Floor"/>, or <see langword="null"/> when no floor on this dungeon carries that identifier.
 	///		An absent floor is an expected failure that each caller translates into its own vocabulary, not a defect: eight callers return <see cref="MutationOutcome.NotFound"/> and <see cref="AddArea"/> and <see cref="AddPlacedObject"/> return <see langword="null"/>.
 	/// </returns>
-	private Floors.Floor? FindFloor(Guid floorId) => _floors.FirstOrDefault(floor =>
-		floor.Id == floorId);
+	private Floors.Floor? FindFloor(Guid floorId) =>
+		_floors.FirstOrDefault(floor =>
+			floor.Id == floorId);
 
 	/// <summary>
 	///		Marks the dungeon as modified when an inner floor mutation succeeded, and leaves it untouched otherwise.
