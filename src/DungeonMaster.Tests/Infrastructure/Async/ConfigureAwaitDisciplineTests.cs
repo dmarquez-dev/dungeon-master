@@ -46,7 +46,9 @@ public class ConfigureAwaitDisciplineTests
 		{
 			var fullPath = Path.Combine(
 				sourceRoot,
-				relativePath.Replace('/', Path.DirectorySeparatorChar));
+				relativePath.Replace(
+					'/',
+					Path.DirectorySeparatorChar));
 
 			var lines = File.ReadAllLines(fullPath);
 
@@ -59,12 +61,16 @@ public class ConfigureAwaitDisciplineTests
 					continue;
 				}
 
-				if (!line.Contains("await ", StringComparison.Ordinal))
+				if (!line.Contains(
+					"await ",
+					StringComparison.Ordinal))
 				{
 					continue;
 				}
 
-				if (line.Contains(".ConfigureAwait(false)", StringComparison.Ordinal))
+				if (line.Contains(
+					".ConfigureAwait(false)",
+					StringComparison.Ordinal))
 				{
 					continue;
 				}
@@ -80,7 +86,9 @@ public class ConfigureAwaitDisciplineTests
 				"every await in the Infrastructure layer must carry .ConfigureAwait(false), and nothing in the "
 					+ "build enforces it. Unconfigured sites:"
 					+ Environment.NewLine
-					+ string.Join(Environment.NewLine, unconfigured));
+					+ string.Join(
+						Environment.NewLine,
+						unconfigured));
 	}
 
 	[Fact]
@@ -121,8 +129,12 @@ public class ConfigureAwaitDisciplineTests
 	{
 		var trimmed = line.TrimStart();
 
-		return trimmed.StartsWith("//", StringComparison.Ordinal)
-			|| trimmed.StartsWith("/*", StringComparison.Ordinal)
+		return trimmed.StartsWith(
+			"//",
+			StringComparison.Ordinal)
+			|| trimmed.StartsWith(
+				"/*",
+				StringComparison.Ordinal)
 			|| trimmed.StartsWith('*');
 	}
 
@@ -133,6 +145,10 @@ public class ConfigureAwaitDisciplineTests
 	{
 		var directory = Path.GetDirectoryName(callerFilePath)!;
 
-		return Path.GetFullPath(Path.Combine(directory, "..", "..", ".."));
+		return Path.GetFullPath(Path.Combine(
+			directory,
+			"..",
+			"..",
+			".."));
 	}
 }

@@ -158,13 +158,18 @@ public sealed class CanvasPointNonFinitePersistenceTests : SqliteInMemoryTestBas
 	/// </summary>
 	private async Task SeedOneFinitePlacedObjectAsync()
 	{
-		var dungeon = new Dungeon("Sunken Temple", "A flooded ruin.");
+		var dungeon = new Dungeon(
+			"Sunken Temple",
+			"A flooded ruin.");
+
 		var floor = dungeon.AddFloor(null);
 
 		dungeon.AddPlacedObject(
 			floor.Id,
 			ObjectKind.DoorWood,
-			new CanvasPoint(12.5f, 7.25f),
+			new CanvasPoint(
+				12.5f,
+				7.25f),
 			ObjectRotation.None,
 			1.0f);
 
@@ -196,8 +201,12 @@ public sealed class CanvasPointNonFinitePersistenceTests : SqliteInMemoryTestBas
 		(await reader.ReadAsync(CancellationToken.None)).Should().BeTrue();
 
 		return (
-			Convert.ToDouble(reader.GetValue(0), CultureInfo.InvariantCulture),
-			Convert.ToDouble(reader.GetValue(1), CultureInfo.InvariantCulture),
+			Convert.ToDouble(
+				reader.GetValue(0),
+				CultureInfo.InvariantCulture),
+			Convert.ToDouble(
+				reader.GetValue(1),
+				CultureInfo.InvariantCulture),
 			reader.GetString(2),
 			reader.GetString(3));
 	}

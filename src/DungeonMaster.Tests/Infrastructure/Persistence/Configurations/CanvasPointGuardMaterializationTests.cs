@@ -29,13 +29,18 @@ public sealed class CanvasPointGuardMaterializationTests : SqliteInMemoryTestBas
 	{
 		// Arrange. The row is created through the domain with a finite position, because the guard is precisely
 		// what stops a non-finite one from getting in this way.
-		var dungeon = new Dungeon("Sunken Temple", "A flooded ruin.");
+		var dungeon = new Dungeon(
+			"Sunken Temple",
+			"A flooded ruin.");
+
 		var floor = dungeon.AddFloor(null);
 
 		dungeon.AddPlacedObject(
 			floor.Id,
 			ObjectKind.DoorWood,
-			new CanvasPoint(12.5f, 7.25f),
+			new CanvasPoint(
+				12.5f,
+				7.25f),
 			ObjectRotation.None,
 			1.0f);
 
@@ -82,13 +87,18 @@ public sealed class CanvasPointGuardMaterializationTests : SqliteInMemoryTestBas
 	public async Task LoadAsync_ForAStoredFiniteCoordinate_Succeeds()
 	{
 		// Arrange
-		var dungeon = new Dungeon("Sunken Temple", "A flooded ruin.");
+		var dungeon = new Dungeon(
+			"Sunken Temple",
+			"A flooded ruin.");
+
 		var floor = dungeon.AddFloor(null);
 
 		dungeon.AddPlacedObject(
 			floor.Id,
 			ObjectKind.DoorWood,
-			new CanvasPoint(12.5f, 7.25f),
+			new CanvasPoint(
+				12.5f,
+				7.25f),
 			ObjectRotation.None,
 			1.0f);
 

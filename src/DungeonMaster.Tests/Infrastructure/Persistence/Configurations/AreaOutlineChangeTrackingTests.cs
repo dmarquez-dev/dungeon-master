@@ -13,52 +13,74 @@ namespace DungeonMaster.Tests.Infrastructure.Persistence.Configurations;
 public sealed class AreaOutlineChangeTrackingTests : SqliteInMemoryTestBase
 {
 	private static IReadOnlyList<PathSegment> Outline() =>
-	[
-		new PathSegment(
-			PathSegmentKind.Line,
-			new TilePoint(0, 0),
-			null,
-			null),
-		new PathSegment(
-			PathSegmentKind.Line,
-			new TilePoint(4, 0),
-			null,
-			null),
-		new PathSegment(
-			PathSegmentKind.CubicBezier,
-			new TilePoint(4, 4),
-			new TilePoint(6, 1),
-			new TilePoint(6, 3)),
-	];
+		[
+			new PathSegment(
+				PathSegmentKind.Line,
+				new TilePoint(
+					0,
+					0),
+				null,
+				null),
+			new PathSegment(
+				PathSegmentKind.Line,
+				new TilePoint(
+					4,
+					0),
+				null,
+				null),
+			new PathSegment(
+				PathSegmentKind.CubicBezier,
+				new TilePoint(
+					4,
+					4),
+				new TilePoint(
+					6,
+					1),
+				new TilePoint(
+					6,
+					3)),
+		];
 
 	/// <summary>
 	///		A replacement outline that differs from <see cref="Outline"/> in every segment, and still satisfies the minimum of three segments that <c>Area.SetOutline</c> enforces (MASTER-168).
 	/// </summary>
 	private static IReadOnlyList<PathSegment> EditedOutline() =>
-	[
-		new PathSegment(
-			PathSegmentKind.Line,
-			new TilePoint(9, 9),
-			null,
-			null),
-		new PathSegment(
-			PathSegmentKind.Line,
-			new TilePoint(9, 12),
-			null,
-			null),
-		new PathSegment(
-			PathSegmentKind.Line,
-			new TilePoint(12, 12),
-			null,
-			null),
-	];
+		[
+			new PathSegment(
+				PathSegmentKind.Line,
+				new TilePoint(
+					9,
+					9),
+				null,
+				null),
+			new PathSegment(
+				PathSegmentKind.Line,
+				new TilePoint(
+					9,
+					12),
+				null,
+				null),
+			new PathSegment(
+				PathSegmentKind.Line,
+				new TilePoint(
+					12,
+					12),
+				null,
+				null),
+		];
 
 	private async Task<Guid> SeedAsync()
 	{
 		// Arrange
-		var dungeon = new Dungeon("Sunken Temple", "A flooded ruin.");
+		var dungeon = new Dungeon(
+			"Sunken Temple",
+			"A flooded ruin.");
+
 		var floor = dungeon.AddFloor(null);
-		var area = dungeon.AddArea(floor.Id, "Nave", null)!;
+		var area = dungeon.AddArea(
+			floor.Id,
+			"Nave",
+			null)!;
 
 		dungeon.UpdateAreaOutline(
 			floor.Id,

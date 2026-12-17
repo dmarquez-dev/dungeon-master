@@ -22,13 +22,18 @@ public sealed class PlacedObjectConfigurationTests : SqliteInMemoryTestBase
 	public async Task CommitAsync_ThenReload_KeepsTheScaleTheObjectWasConstructedWith(float scale)
 	{
 		// Arrange
-		var dungeon = new Dungeon("Sunken Temple", "A flooded ruin.");
+		var dungeon = new Dungeon(
+			"Sunken Temple",
+			"A flooded ruin.");
+
 		var floor = dungeon.AddFloor(null);
 
 		dungeon.AddPlacedObject(
 			floor.Id,
 			ObjectKind.DoorWood,
-			new CanvasPoint(12.5f, 7.25f),
+			new CanvasPoint(
+				12.5f,
+				7.25f),
 			ObjectRotation.None,
 			scale);
 
