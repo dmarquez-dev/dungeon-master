@@ -19,7 +19,11 @@ public sealed class AddAreaCommandValidatorTests
 
 	/// <inheritdoc/>
 	protected override AddAreaCommand CreateCommandWithName(string? name) =>
-		new(Guid.NewGuid(), Guid.NewGuid(), name!, null);
+		new(
+			Guid.NewGuid(),
+			Guid.NewGuid(),
+			name!,
+			null);
 
 	[Fact]
 	public void Validate_WithDescriptionExceedingMaxLength_ReturnsSingleDescriptionViolation()
@@ -29,7 +33,9 @@ public sealed class AddAreaCommandValidatorTests
 			Guid.NewGuid(),
 			Guid.NewGuid(),
 			"Throne Room",
-			new string('A', 2001));
+			new string(
+				'A',
+				2001));
 
 		// Act
 		var result = Validator.Validate(command);
@@ -48,7 +54,9 @@ public sealed class AddAreaCommandValidatorTests
 			Guid.NewGuid(),
 			Guid.NewGuid(),
 			"Throne Room",
-			new string('A', 2000));
+			new string(
+				'A',
+				2000));
 
 		// Act
 		var result = Validator.Validate(command);

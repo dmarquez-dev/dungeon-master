@@ -70,7 +70,9 @@ public abstract class NameOnlyValidatorTestBase<TCommand>
 	public void Validate_WithNameExceedingMaxLength_Fails()
 	{
 		// Arrange
-		var command = CreateCommandWithName(new string('A', 101));
+		var command = CreateCommandWithName(new string(
+			'A',
+			101));
 
 		// Act
 		var result = Validator.Validate(command);

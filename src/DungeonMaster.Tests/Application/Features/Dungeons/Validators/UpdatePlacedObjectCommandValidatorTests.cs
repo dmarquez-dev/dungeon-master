@@ -127,7 +127,9 @@ public class UpdatePlacedObjectCommandValidatorTests
 				dungeonId ?? Guid.NewGuid(),
 				floorId ?? Guid.NewGuid(),
 				objectId ?? Guid.NewGuid(),
-				new CanvasPoint(0f, 0f),
+				new CanvasPoint(
+					0f,
+					0f),
 				ObjectRotation.None,
 				newScale);
 }

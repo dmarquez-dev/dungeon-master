@@ -127,17 +127,23 @@ public class UpdateAreaOutlineCommandValidatorTests
 		[
 			new PathSegment(
 				PathSegmentKind.Line,
-				new TilePoint(0, 0),
+				new TilePoint(
+					0,
+					0),
 				null,
 				null),
 			new PathSegment(
 				PathSegmentKind.Line,
-				new TilePoint(1, 0),
+				new TilePoint(
+					1,
+					0),
 				null,
 				null),
 			new PathSegment(
 				PathSegmentKind.Line,
-				new TilePoint(1, 1),
+				new TilePoint(
+					1,
+					1),
 				null,
 				null)
 		];

@@ -110,7 +110,9 @@ public class AddPlacedObjectCommandValidatorTests
 			Guid.NewGuid(),
 			Guid.NewGuid(),
 			ObjectKind.DoorWood,
-			new CanvasPoint(0f, 0f),
+			new CanvasPoint(
+				0f,
+				0f),
 			(ObjectRotation)99,
 			ObjectScale.Default);
 
@@ -131,7 +133,9 @@ public class AddPlacedObjectCommandValidatorTests
 			Guid.NewGuid(),
 			Guid.NewGuid(),
 			ObjectKind.None,
-			new CanvasPoint(0f, 0f),
+			new CanvasPoint(
+				0f,
+				0f),
 			ObjectRotation.None,
 			ObjectScale.Default);
 
@@ -154,7 +158,9 @@ public class AddPlacedObjectCommandValidatorTests
 			Guid.NewGuid(),
 			Guid.NewGuid(),
 			ObjectKind.None,
-			new CanvasPoint(0f, 0f),
+			new CanvasPoint(
+				0f,
+				0f),
 			ObjectRotation.None,
 			ObjectScale.Default);
 
@@ -178,7 +184,9 @@ public class AddPlacedObjectCommandValidatorTests
 			Guid.NewGuid(),
 			Guid.NewGuid(),
 			(ObjectKind)999,
-			new CanvasPoint(0f, 0f),
+			new CanvasPoint(
+				0f,
+				0f),
 			ObjectRotation.None,
 			ObjectScale.Default);
 
@@ -210,7 +218,9 @@ public class AddPlacedObjectCommandValidatorTests
 				dungeonId ?? Guid.NewGuid(),
 				floorId ?? Guid.NewGuid(),
 				ObjectKind.DoorWood,
-				new CanvasPoint(0f, 0f),
+				new CanvasPoint(
+					0f,
+					0f),
 				ObjectRotation.None,
 				scale);
 }
