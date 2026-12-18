@@ -51,11 +51,13 @@
 
 			 The same technique is used at Views/DungeonDetailPage/DungeonDetailPage.xaml:58.
 
-		 CreateCommand is the ONLY binding here that needs the opt-out; the compiler names it and
-		 nothing else. Do not add a speculative one — every unnecessary opt-out silently
-		 un-compiles a binding that was working. Measured 2026-09-01: 7 bindings in this file,
-		 6 compiled, 1 opted out. No revisit is needed; if MAUI's generator later handles
-		 cross-generator members the opt-out can simply go. The Source half is likewise done. -->
+		 RE-MEASURED 2026-12-17 (Microsoft.Maui.Controls 10.0.41, CommunityToolkit.Mvvm 8.4.2). With
+		 the opt-out on the CREATE button removed, the Windows build still reports the MAUIG2045
+		 above for CreateCommand, and it still does with CanExecute = nameof(CanCreate) also removed
+		 from CreateAsync's [RelayCommand]. So CanExecute is not the cause, and the opt-out stays.
+		 Do not add a speculative one elsewhere, since every unnecessary opt-out un-compiles a
+		 binding that was working. 7 bindings in this file: 6 compiled, 1 opted out. The Source
+		 half is done. -->
 	<controls:DmPopup x:Name="Chrome" Title="New Dungeon">
 		<controls:DmPopup.Body>
 			<!-- No Spacing here: DmPopup.ContentSpacing supplies it, so every popup
