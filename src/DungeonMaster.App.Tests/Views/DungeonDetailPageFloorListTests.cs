@@ -189,7 +189,8 @@ public sealed class DungeonDetailPageFloorListTests(MauiHostFixture host)
 
 			Assert.All(
 				Rows(page),
-				row => Assert.False(row.IsExpanded));
+				row =>
+					Assert.False(row.IsExpanded));
 		});
 	}
 
@@ -365,7 +366,8 @@ public sealed class DungeonDetailPageFloorListTests(MauiHostFixture host)
 
 		Assert.NotNull(container);
 
-		return container.Children.Select(child => Assert.IsType<FloorSidebarItem>(child)).ToList();
+		return container.Children.Select(child =>
+			Assert.IsType<FloorSidebarItem>(child)).ToList();
 	}
 
 	private static List<AreaSidebarItem> AreaRows(FloorSidebarItem row)
@@ -374,7 +376,8 @@ public sealed class DungeonDetailPageFloorListTests(MauiHostFixture host)
 
 		Assert.NotNull(container);
 
-		return container.Children.Select(child => Assert.IsType<AreaSidebarItem>(child)).ToList();
+		return container.Children.Select(child =>
+			Assert.IsType<AreaSidebarItem>(child)).ToList();
 	}
 
 	private static void InvokeHandler(FloorSidebarItem item, string name, object args) =>

@@ -40,9 +40,12 @@ public sealed class ShippedPackKindsTests
 
 		Assert.NotNull(manifest);
 
-		var manifestKinds = manifest.Objects.Select(entry => entry.Kind).ToList();
+		var manifestKinds = manifest.Objects.Select(entry =>
+			entry.Kind).ToList();
+
 		var literalKinds = ObjectCatalogueScope.ShippedPackKinds
-			.Select(kind => kind.ToString())
+			.Select(kind =>
+				kind.ToString())
 			.ToList();
 
 		var onlyInManifest = MultisetExcept(
@@ -66,11 +69,14 @@ public sealed class ShippedPackKindsTests
 	{
 		var remaining = right
 			.GroupBy(
-				kind => kind,
+				kind =>
+					kind,
 				StringComparer.Ordinal)
 			.ToDictionary(
-				group => group.Key,
-				group => group.Count(),
+				group =>
+					group.Key,
+				group =>
+					group.Count(),
 				StringComparer.Ordinal);
 
 		var leftover = new List<string>();

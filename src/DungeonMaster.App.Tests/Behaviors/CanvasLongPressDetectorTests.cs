@@ -56,7 +56,8 @@ public sealed class CanvasLongPressDetectorTests
 		using var detector = new CanvasLongPressDetector(timer);
 
 		var raised = 0;
-		detector.LongPressed += (_, _) => raised++;
+		detector.LongPressed += (_, _) =>
+			raised++;
 
 		detector.TouchStarted();
 		detector.TouchEnded();
@@ -84,7 +85,8 @@ public sealed class CanvasLongPressDetectorTests
 		using var detector = new CanvasLongPressDetector(timer);
 
 		var raised = 0;
-		detector.LongPressed += (_, _) => raised++;
+		detector.LongPressed += (_, _) =>
+			raised++;
 
 		detector.TouchStarted();
 		detector.TouchEnded();
@@ -109,7 +111,8 @@ public sealed class CanvasLongPressDetectorTests
 		var detector = new CanvasLongPressDetector(timer);
 
 		var raised = 0;
-		detector.LongPressed += (_, _) => raised++;
+		detector.LongPressed += (_, _) =>
+			raised++;
 
 		detector.TouchStarted();
 		detector.Dispose();
@@ -145,7 +148,8 @@ public sealed class CanvasLongPressDetectorTests
 	[Fact]
 	public void ConstructingWithoutATimerThrowsArgumentNullExceptionNamingTheParameter()
 	{
-		var exception = Assert.Throws<ArgumentNullException>(() => new CanvasLongPressDetector(null!));
+		var exception = Assert.Throws<ArgumentNullException>(() =>
+			new CanvasLongPressDetector(null!));
 
 		Assert.Equal(
 			"timer",

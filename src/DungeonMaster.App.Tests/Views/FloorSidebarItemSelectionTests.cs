@@ -28,7 +28,8 @@ public sealed class FloorSidebarItemSelectionTests(MauiHostFixture host)
 			var item = new FloorSidebarItem { Floor = Floor() };
 			var raised = 0;
 
-			item.SelectRequested += (_, _) => raised++;
+			item.SelectRequested += (_, _) =>
+				raised++;
 
 			InvokeHandler(
 				item,
@@ -54,7 +55,8 @@ public sealed class FloorSidebarItemSelectionTests(MauiHostFixture host)
 			var item = new FloorSidebarItem { Floor = Floor() };
 			var raised = 0;
 
-			item.SelectRequested += (_, _) => raised++;
+			item.SelectRequested += (_, _) =>
+				raised++;
 
 			InvokeHandler(
 				item,
@@ -129,7 +131,8 @@ public sealed class FloorSidebarItemSelectionTests(MauiHostFixture host)
 
 		public bool Expanded
 		{
-			get => _expanded;
+			get =>
+				_expanded;
 			set
 			{
 				if (_expanded == value)

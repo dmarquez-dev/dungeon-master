@@ -28,7 +28,8 @@ public sealed class HoverOrLongPressBehaviorTeardownTests(MauiHostFixture host)
 		host.Invoke(() =>
 		{
 			var view = new BoxView();
-			var behavior = new HoverOrLongPressBehavior(static _ => new FakeLongPressTimer());
+			var behavior = new HoverOrLongPressBehavior(static _ =>
+				new FakeLongPressTimer());
 
 			view.Behaviors.Add(behavior);
 
@@ -59,7 +60,8 @@ public sealed class HoverOrLongPressBehaviorTeardownTests(MauiHostFixture host)
 		host.Invoke(() =>
 		{
 			var view = new BoxView();
-			var behavior = new HoverOrLongPressBehavior(static _ => new FakeLongPressTimer());
+			var behavior = new HoverOrLongPressBehavior(static _ =>
+				new FakeLongPressTimer());
 
 			view.Behaviors.Add(behavior);
 			view.Behaviors.Remove(behavior);
@@ -83,7 +85,8 @@ public sealed class HoverOrLongPressBehaviorTeardownTests(MauiHostFixture host)
 		{
 			var timer = new FakeLongPressTimer();
 			var view = new BoxView();
-			var behavior = new HoverOrLongPressBehavior(_ => timer);
+			var behavior = new HoverOrLongPressBehavior(_ =>
+				timer);
 
 			view.Behaviors.Add(behavior);
 
@@ -203,7 +206,8 @@ public sealed class HoverOrLongPressBehaviorLongPressTests(MauiHostFixture host)
 
 			var raised = 0;
 
-			behavior.LongPressed += (_, _) => raised++;
+			behavior.LongPressed += (_, _) =>
+				raised++;
 
 			pan.SendPanStarted(
 				view,
@@ -240,7 +244,8 @@ public sealed class HoverOrLongPressBehaviorLongPressTests(MauiHostFixture host)
 
 			var raised = 0;
 
-			behavior.LongPressed += (_, _) => raised++;
+			behavior.LongPressed += (_, _) =>
+				raised++;
 
 			pan.SendPanStarted(
 				view,
@@ -278,7 +283,8 @@ public sealed class HoverOrLongPressBehaviorLongPressTests(MauiHostFixture host)
 
 			var raised = 0;
 
-			behavior.LongPressed += (_, _) => raised++;
+			behavior.LongPressed += (_, _) =>
+				raised++;
 
 			pan.SendPanStarted(
 				view,
@@ -307,7 +313,9 @@ public sealed class HoverOrLongPressBehaviorLongPressTests(MauiHostFixture host)
 	{
 		var view = new BoxView();
 
-		behavior = new HoverOrLongPressBehavior(_ => timer);
+		behavior = new HoverOrLongPressBehavior(_ =>
+			timer);
+
 		view.Behaviors.Add(behavior);
 
 		pan = view.GestureRecognizers.OfType<PanGestureRecognizer>().Single();

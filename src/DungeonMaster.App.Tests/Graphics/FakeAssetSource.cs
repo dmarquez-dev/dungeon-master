@@ -66,7 +66,8 @@ internal sealed class FakeAssetSource
 	///		The image this source decoded for one kind, or null if it never decoded one.
 	/// </summary>
 	public RecordingImage? ImageFor(ObjectKind kind) =>
-		Decoded.SingleOrDefault(image => image.Label == PathFor(kind));
+		Decoded.SingleOrDefault(image =>
+			image.Label == PathFor(kind));
 
 	/// <summary>
 	///		The asset path this source uses for a kind.
@@ -118,7 +119,8 @@ internal sealed class ObjectCatalogueScope : IDisposable
 
 	public ObjectCatalogueScope(IReadOnlyList<ObjectKind> kinds) =>
 		ObjectAssetCatalogue.SetPaths(kinds.ToDictionary(
-			kind => kind,
+			kind =>
+				kind,
 			FakeAssetSource.PathFor));
 
 	/// <summary>

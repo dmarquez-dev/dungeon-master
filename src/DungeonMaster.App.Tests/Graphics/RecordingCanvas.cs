@@ -43,7 +43,8 @@ internal sealed class RecordingCanvas : ICanvas
 	/// <inheritdoc/>
 	public Color StrokeColor
 	{
-		set => _strokeColor = value;
+		set =>
+			_strokeColor = value;
 	}
 
 	/// <inheritdoc/>
@@ -164,16 +165,19 @@ internal sealed class RecordingCanvas : ICanvas
 	public void FillRoundedRectangle(float x, float y, float width, float height, float cornerRadius) { }
 
 	/// <inheritdoc/>
-	public SizeF GetStringSize(string value, IFont font, float fontSize) => SizeF.Zero;
+	public SizeF GetStringSize(string value, IFont font, float fontSize) =>
+		SizeF.Zero;
 
 	/// <inheritdoc/>
-	public SizeF GetStringSize(string value, IFont font, float fontSize, HorizontalAlignment horizontalAlignment, VerticalAlignment verticalAlignment) => SizeF.Zero;
+	public SizeF GetStringSize(string value, IFont font, float fontSize, HorizontalAlignment horizontalAlignment, VerticalAlignment verticalAlignment) =>
+		SizeF.Zero;
 
 	/// <inheritdoc/>
 	public void ResetState() { }
 
 	/// <inheritdoc/>
-	public bool RestoreState() => true;
+	public bool RestoreState() =>
+		true;
 
 	/// <inheritdoc/>
 	public void Rotate(float degrees) { }

@@ -70,7 +70,8 @@ public sealed class FloorReorderDropRoundTripTests(MauiHostFixture host)
 			};
 
 			(Guid DraggedFloorId, int TargetNumber)? captured = null;
-			target.ReorderRequested += (_, args) => captured = args;
+			target.ReorderRequested += (_, args) =>
+				captured = args;
 
 			var starting = new DragStartingEventArgs();
 			InvokeHandler(
@@ -111,7 +112,8 @@ public sealed class FloorReorderDropRoundTripTests(MauiHostFixture host)
 			};
 
 			var raised = false;
-			item.ReorderRequested += (_, _) => raised = true;
+			item.ReorderRequested += (_, _) =>
+				raised = true;
 
 			var starting = new DragStartingEventArgs();
 			InvokeHandler(
@@ -145,7 +147,8 @@ public sealed class FloorReorderDropRoundTripTests(MauiHostFixture host)
 			};
 
 			var raised = false;
-			item.ReorderRequested += (_, _) => raised = true;
+			item.ReorderRequested += (_, _) =>
+				raised = true;
 
 			InvokeHandler(
 				item,

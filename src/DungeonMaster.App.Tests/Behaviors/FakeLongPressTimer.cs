@@ -41,7 +41,8 @@ public sealed class FakeLongPressTimer : ILongPressTimer
 	}
 
 	/// <inheritdoc/>
-	public void Stop() => IsRunning = false;
+	public void Stop() =>
+		IsRunning = false;
 
 	/// <summary>
 	///		Raises <see cref="ILongPressTimer.Elapsed"/> on the calling thread if the timer is running, and clears <see cref="IsRunning"/>.
