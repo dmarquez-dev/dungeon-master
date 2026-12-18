@@ -6,7 +6,7 @@
 		     without a WinUI host: on a platform-less TFM the WinUI handler assembly is not in play
 		     and the Element static constructor that walls off net10.0-windows never fires. It is
 		     never shipped and never run — see the conditional OutputType below. -->
-		<TargetFrameworks>net10.0;net10.0-windows10.0.19041.0;net10.0-maccatalyst</TargetFrameworks>
+		<TargetFrameworks>net10.0-windows10.0.19041.0;net10.0;net10.0-maccatalyst</TargetFrameworks>
 
 		<!-- Note for MacCatalyst:
 		The default runtime is maccatalyst-x64, except in Release config, in which case the default is maccatalyst-x64;maccatalyst-arm64.
