@@ -18,4 +18,6 @@ jobs:
 
       - run: dotnet tool restore
 
+      - run: dotnet restore src/DungeonMaster.Infrastructure
+
       - run: dotnet ef migrations has-pending-model-changes --project src/DungeonMaster.Infrastructure
