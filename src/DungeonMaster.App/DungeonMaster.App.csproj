@@ -78,6 +78,12 @@
 		<!-- Versions -->
 		<ApplicationDisplayVersion>0.1.0</ApplicationDisplayVersion>
 		<ApplicationVersion>1</ApplicationVersion>
+		<!-- One package version on every target framework. MAUI derives Version from
+		     ApplicationDisplayVersion on the two platform TFMs only; the plain net10.0 TFM
+		     otherwise keeps the SDK default 1.0.0. Visual Studio's restore reads every TFM
+		     together and fails with NU1105 when PackageVersion differs between them. The
+		     dotnet CLI does not, so a command-line build stays green without this line. -->
+		<Version>$(ApplicationDisplayVersion)</Version>
 
 		<!-- To develop, package, and publish an app to the Microsoft Store, see: https://aka.ms/MauiTemplateUnpackaged -->
 		<WindowsPackageType>None</WindowsPackageType>
