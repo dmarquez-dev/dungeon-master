@@ -299,30 +299,35 @@ public class ObjectKindInfoTests
 	///		Gets one row per pinned kind and its expected default anchor.
 	/// </summary>
 	public static IEnumerable<object[]> ExpectedAnchors =>
-		Expected.Select(e => new object[] { e.Kind, e.Anchor });
+		Expected.Select(e =>
+			new object[] { e.Kind, e.Anchor });
 
 	/// <summary>
 	///		Gets one row per pinned kind and its expected logical size.
 	/// </summary>
 	public static IEnumerable<object[]> ExpectedSizes =>
-		Expected.Select(e => new object[] { e.Kind, e.W, e.H });
+		Expected.Select(e =>
+			new object[] { e.Kind, e.W, e.H });
 
 	/// <summary>
 	///		Gets one row per pinned kind and its expected display name.
 	/// </summary>
 	public static IEnumerable<object[]> ExpectedDisplayNames =>
-		Expected.Select(e => new object[] { e.Kind, e.DisplayName });
+		Expected.Select(e =>
+			new object[] { e.Kind, e.DisplayName });
 
 	/// <summary>
 	///		Gets one row per pinned kind and its expected category.
 	/// </summary>
 	public static IEnumerable<object[]> ExpectedCategories =>
-		Expected.Select(e => new object[] { e.Kind, e.Category });
+		Expected.Select(e =>
+			new object[] { e.Kind, e.Category });
 
 	[Fact]
 	public void GetDefaultAnchor_WithNone_ThrowsArgumentOutOfRangeNamingKind()
 	{
-		FluentActions.Invoking(() => ObjectKindInfo.GetDefaultAnchor(ObjectKind.None))
+		FluentActions.Invoking(() =>
+			ObjectKindInfo.GetDefaultAnchor(ObjectKind.None))
 			.Should().ThrowExactly<ArgumentOutOfRangeException>()
 			.WithParameterName("kind");
 	}
@@ -330,7 +335,8 @@ public class ObjectKindInfoTests
 	[Fact]
 	public void GetDefaultAnchor_WithAnUndefinedValue_ThrowsArgumentOutOfRangeNamingKind()
 	{
-		FluentActions.Invoking(() => ObjectKindInfo.GetDefaultAnchor(UndefinedKind))
+		FluentActions.Invoking(() =>
+			ObjectKindInfo.GetDefaultAnchor(UndefinedKind))
 			.Should().ThrowExactly<ArgumentOutOfRangeException>()
 			.WithParameterName("kind");
 	}
@@ -338,7 +344,8 @@ public class ObjectKindInfoTests
 	[Fact]
 	public void GetObjectSize_WithNone_ThrowsArgumentOutOfRangeNamingKind()
 	{
-		FluentActions.Invoking(() => ObjectKindInfo.GetObjectSize(ObjectKind.None))
+		FluentActions.Invoking(() =>
+			ObjectKindInfo.GetObjectSize(ObjectKind.None))
 			.Should().ThrowExactly<ArgumentOutOfRangeException>()
 			.WithParameterName("kind");
 	}
@@ -346,7 +353,8 @@ public class ObjectKindInfoTests
 	[Fact]
 	public void GetObjectSize_WithAnUndefinedValue_ThrowsArgumentOutOfRangeNamingKind()
 	{
-		FluentActions.Invoking(() => ObjectKindInfo.GetObjectSize(UndefinedKind))
+		FluentActions.Invoking(() =>
+			ObjectKindInfo.GetObjectSize(UndefinedKind))
 			.Should().ThrowExactly<ArgumentOutOfRangeException>()
 			.WithParameterName("kind");
 	}
@@ -354,7 +362,8 @@ public class ObjectKindInfoTests
 	[Fact]
 	public void GetDisplayName_WithNone_ThrowsArgumentOutOfRangeNamingKind()
 	{
-		FluentActions.Invoking(() => ObjectKindInfo.GetDisplayName(ObjectKind.None))
+		FluentActions.Invoking(() =>
+			ObjectKindInfo.GetDisplayName(ObjectKind.None))
 			.Should().ThrowExactly<ArgumentOutOfRangeException>()
 			.WithParameterName("kind");
 	}
@@ -362,7 +371,8 @@ public class ObjectKindInfoTests
 	[Fact]
 	public void GetDisplayName_WithAnUndefinedValue_ThrowsArgumentOutOfRangeNamingKind()
 	{
-		FluentActions.Invoking(() => ObjectKindInfo.GetDisplayName(UndefinedKind))
+		FluentActions.Invoking(() =>
+			ObjectKindInfo.GetDisplayName(UndefinedKind))
 			.Should().ThrowExactly<ArgumentOutOfRangeException>()
 			.WithParameterName("kind");
 	}
@@ -370,7 +380,8 @@ public class ObjectKindInfoTests
 	[Fact]
 	public void GetCategory_WithNone_ThrowsArgumentOutOfRangeNamingKind()
 	{
-		FluentActions.Invoking(() => ObjectKindInfo.GetCategory(ObjectKind.None))
+		FluentActions.Invoking(() =>
+			ObjectKindInfo.GetCategory(ObjectKind.None))
 			.Should().ThrowExactly<ArgumentOutOfRangeException>()
 			.WithParameterName("kind");
 	}
@@ -378,7 +389,8 @@ public class ObjectKindInfoTests
 	[Fact]
 	public void GetCategory_WithAnUndefinedValue_ThrowsArgumentOutOfRangeNamingKind()
 	{
-		FluentActions.Invoking(() => ObjectKindInfo.GetCategory(UndefinedKind))
+		FluentActions.Invoking(() =>
+			ObjectKindInfo.GetCategory(UndefinedKind))
 			.Should().ThrowExactly<ArgumentOutOfRangeException>()
 			.WithParameterName("kind");
 	}
@@ -414,8 +426,11 @@ public class ObjectKindInfoTests
 	[Fact]
 	public void TheExpectedTable_CoversEveryDefinedKindExceptNone()
 	{
-		var pinned = Expected.Select(e => e.Kind);
-		var defined = Enum.GetValues<ObjectKind>().Where(k => k != ObjectKind.None);
+		var pinned = Expected.Select(e =>
+			e.Kind);
+
+		var defined = Enum.GetValues<ObjectKind>().Where(k =>
+			k != ObjectKind.None);
 
 		pinned.Should().OnlyHaveUniqueItems();
 		pinned.Should().BeEquivalentTo(defined);

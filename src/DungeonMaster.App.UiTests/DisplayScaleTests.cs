@@ -85,7 +85,8 @@ public sealed class DisplayScaleTests
 	[InlineData(-96)]
 	public void FromDpiForADpiOfZeroOrLessThrowsArgumentOutOfRangeExceptionNamingDpi(int dpi)
 	{
-		var act = () => DisplayScale.FromDpi(dpi);
+		var act = () =>
+			DisplayScale.FromDpi(dpi);
 
 		act.Should().ThrowExactly<ArgumentOutOfRangeException>().Which.ParamName.Should().Be("dpi");
 	}
@@ -112,7 +113,8 @@ public sealed class DisplayScaleTests
 		string? text,
 		string quoted)
 	{
-		var act = () => DisplayScale.ParseNativeWindowHandle(text);
+		var act = () =>
+			DisplayScale.ParseNativeWindowHandle(text);
 
 		var thrown = act.Should().ThrowExactly<ArgumentException>().Which;
 		thrown.ParamName.Should().Be("nativeWindowHandle");
@@ -122,7 +124,8 @@ public sealed class DisplayScaleTests
 	[Fact]
 	public void ForWindowOfAZeroHandleThrowsInvalidOperationExceptionNaming0x0()
 	{
-		var act = () => DisplayScale.ForWindow((nint)0);
+		var act = () =>
+			DisplayScale.ForWindow((nint)0);
 
 		act.Should().ThrowExactly<InvalidOperationException>().Which.Message.Should().Contain("0x0");
 	}

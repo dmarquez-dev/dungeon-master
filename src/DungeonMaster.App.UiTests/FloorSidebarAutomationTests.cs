@@ -193,7 +193,8 @@ public sealed class FloorSidebarAutomationTests
 
 	private readonly ITestOutputHelper _output;
 
-	public FloorSidebarAutomationTests(ITestOutputHelper output) => _output = output;
+	public FloorSidebarAutomationTests(ITestOutputHelper output) =>
+		_output = output;
 
 	// ---------------------------------------------------------------- controls
 
@@ -245,7 +246,9 @@ public sealed class FloorSidebarAutomationTests
 		_output.WriteLine(Line($"focus at page entry = {entry}"));
 
 		session.PressTab();
-		var moved = AppSession.WaitUntil(() => session.FocusedAutomationId() != entry);
+		var moved = AppSession.WaitUntil(() =>
+			session.FocusedAutomationId() != entry);
+
 		var after = session.FocusedAutomationId();
 		_output.WriteLine(Line($"focus after one Tab = {after}"));
 
@@ -345,7 +348,8 @@ public sealed class FloorSidebarAutomationTests
 		{
 			var previous = session.FocusedAutomationId();
 			session.PressTab();
-			_ = AppSession.WaitUntil(() => session.FocusedAutomationId() != previous);
+			_ = AppSession.WaitUntil(() =>
+				session.FocusedAutomationId() != previous);
 
 			var focused = session.FocusedAutomationId();
 			walk.Add(focused);
@@ -420,7 +424,8 @@ public sealed class FloorSidebarAutomationTests
 		var viewportRight = viewport.Location.X + viewport.Size.Width;
 
 		var handles = session.FindAllElements(FloorDragHandleId);
-		foreach (var (handle, index) in handles.Select((handle, index) => (handle, index)))
+		foreach (var (handle, index) in handles.Select((handle, index) =>
+			(handle, index)))
 		{
 			_output.WriteLine(Line(
 				$"{FloorDragHandleId}[{index}] right = {handle.Location.X + handle.Size.Width}, viewport right = {viewportRight}"));
@@ -461,7 +466,9 @@ public sealed class FloorSidebarAutomationTests
 		toggle.Click();
 		_output.WriteLine(Line($"clicked {FloorExpandToggleId}[0]"));
 
-		var appeared = AppSession.WaitUntil(() => session.CountElements(AddAreaButtonId) > 0);
+		var appeared = AppSession.WaitUntil(() =>
+			session.CountElements(AddAreaButtonId) > 0);
+
 		var after = session.CountElements(AddAreaButtonId);
 		_output.WriteLine(Line($"{AddAreaButtonId} count after activation = {after}"));
 
@@ -535,14 +542,18 @@ public sealed class FloorSidebarAutomationTests
 			session.WaitForElement(CreateDungeonNameEntryId).SendKeys(SeededDungeonName);
 
 			var confirm = session.WaitForElement(CreateDungeonConfirmButtonId);
-			var enabled = AppSession.WaitUntil(() => confirm.Enabled);
+			var enabled = AppSession.WaitUntil(() =>
+				confirm.Enabled);
+
 			enabled.Should().BeTrue(
 				because: $"CREATE is enabled once the name is non-blank, and '{SeededDungeonName}' was typed into {CreateDungeonNameEntryId}");
 			confirm.Click();
 
 			session.FindAllElements(EditDungeonButtonId)[0].Click();
 
-			var loaded = AppSession.WaitUntil(() => session.CountElementsByXPath(LoadedDungeonNameXPath) > 0);
+			var loaded = AppSession.WaitUntil(() =>
+				session.CountElementsByXPath(LoadedDungeonNameXPath) > 0);
+
 			loaded.Should().BeTrue(
 				because: $"the detail page shows '{SeededDungeonName}' only once it has loaded the dungeon, and the floor is added only after that load");
 			session.WaitForElement(AddFloorButtonId).Click();

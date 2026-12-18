@@ -39,7 +39,8 @@ public sealed class DungeonListPageInteractionTests
 
 	private readonly ITestOutputHelper _output;
 
-	public DungeonListPageInteractionTests(ITestOutputHelper output) => _output = output;
+	public DungeonListPageInteractionTests(ITestOutputHelper output) =>
+		_output = output;
 
 	[Fact]
 	public void ASessionOpensAndTheDungeonListPageIsReachable()
