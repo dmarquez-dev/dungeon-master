@@ -1,6 +1,6 @@
 using System.Xml.Linq;
+using AwesomeAssertions;
 using DungeonMaster.Tests.App.Theme;
-using FluentAssertions;
 
 namespace DungeonMaster.Tests.App.Layout;
 
@@ -84,11 +84,13 @@ public class FloorDragHandleTests
 
 		var gestures = handle
 			.Elements()
-			.Where(element => element.Name.LocalName.EndsWith(
-				".GestureRecognizers",
-				StringComparison.Ordinal))
+			.Where(element =>
+				element.Name.LocalName.EndsWith(
+					".GestureRecognizers",
+					StringComparison.Ordinal))
 			.Elements()
-			.Where(element => element.Name.LocalName == "DragGestureRecognizer")
+			.Where(element =>
+				element.Name.LocalName == "DragGestureRecognizer")
 			.ToList();
 
 		gestures
@@ -116,7 +118,8 @@ public class FloorDragHandleTests
 		// SECOND drag source appeared elsewhere in the card while this one was being widened.
 		document
 			.Descendants()
-			.Count(element => element.Name.LocalName == "DragGestureRecognizer")
+			.Count(element =>
+				element.Name.LocalName == "DragGestureRecognizer")
 			.Should()
 			.Be(
 				1,
@@ -254,7 +257,8 @@ public class FloorDragHandleTests
 
 		var components = padding!
 			.Split(',')
-			.Select(component => component.Trim())
+			.Select(component =>
+				component.Trim())
 			.ToList();
 
 		components
@@ -326,7 +330,8 @@ public class FloorDragHandleTests
 	{
 		ControlDocument()
 			.Descendants()
-			.Count(element => (string?)element.Attribute("AutomationId") == HandleAutomationId)
+			.Count(element =>
+				(string?)element.Attribute("AutomationId") == HandleAutomationId)
 			.Should()
 			.Be(
 				1,

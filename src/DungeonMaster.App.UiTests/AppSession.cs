@@ -165,9 +165,12 @@ internal sealed class AppSession : IDisposable
 				nameof(databasePath));
 		}
 
-		string[] files = [fullPath, .. SideFileSuffixes.Select(suffix => fullPath + suffix)];
+		string[] files = [fullPath, .. SideFileSuffixes.Select(suffix =>
+			fullPath + suffix)];
 
-		var allAbsent = WaitUntil(() => files.Select(TryDeleteFile).ToArray().All(absent => absent));
+		var allAbsent = WaitUntil(() =>
+			files.Select(TryDeleteFile).ToArray().All(absent =>
+				absent));
 
 		if (Directory.Exists(directory) && !Directory.EnumerateFileSystemEntries(directory).Any())
 		{
@@ -252,7 +255,8 @@ internal sealed class AppSession : IDisposable
 	///		The real local database is never opened.
 	/// </para>
 	/// </remarks>
-	internal static AppSession Open() => Open(CreateDatabasePath());
+	internal static AppSession Open() =>
+		Open(CreateDatabasePath());
 
 	/// <summary>
 	///		Launches the app under Appium against <paramref name="databasePath"/> and returns the open session.
@@ -412,7 +416,8 @@ internal sealed class AppSession : IDisposable
 	/// <summary>
 	///		The AutomationId of the element that currently holds the keyboard focus.
 	/// </summary>
-	internal string FocusedAutomationId() => UiaFocus.FocusedAutomationId(PageSource);
+	internal string FocusedAutomationId() =>
+		UiaFocus.FocusedAutomationId(PageSource);
 
 	/// <summary>
 	///		Presses Tab once, by sending the key to the application window element.
@@ -421,7 +426,8 @@ internal sealed class AppSession : IDisposable
 	///		The key goes to an ELEMENT rather than through a W3C action chain because this server/driver pair rejects a key input source outright — measured 2026-09-14, see <see cref="UiaFocus"/>.
 	///		The window element is the recipient because the key is meant for whatever holds focus, not for a particular control.
 	/// </remarks>
-	internal void PressTab() => FindByXPath("/*").SendKeys(Keys.Tab);
+	internal void PressTab() =>
+		FindByXPath("/*").SendKeys(Keys.Tab);
 
 	/// <summary>
 	///		The text of the application window element's UIA <c>NativeWindowHandle</c> attribute, as the driver returns it.
@@ -430,7 +436,8 @@ internal sealed class AppSession : IDisposable
 	///		The element is the one <see cref="PressTab"/> sends keys to, the app's top-level window.
 	///		The text is returned unparsed: <see cref="DisplayScale.ParseNativeWindowHandle"/> reads it, and refuses any value that does not name a window, so the caller can quote exactly what was read.
 	/// </remarks>
-	internal string? ReadAppWindowNativeWindowHandle() => FindByXPath("/*").GetAttribute("NativeWindowHandle");
+	internal string? ReadAppWindowNativeWindowHandle() =>
+		FindByXPath("/*").GetAttribute("NativeWindowHandle");
 
 	/// <summary>
 	///		Re-evaluates <paramref name="condition"/> until it holds or <see cref="ConditionTimeout"/> elapses; returns whether it came to hold.
@@ -460,9 +467,10 @@ internal sealed class AppSession : IDisposable
 	/// <summary>
 	///		A one-line description of this session, for console evidence.
 	/// </summary>
-	internal string Describe() => string.Create(
-		CultureInfo.InvariantCulture,
-		$"session={SessionId} app={UiTestEnvironment.AppExecutablePath} server={UiTestEnvironment.ServerUri} database={DatabasePath}");
+	internal string Describe() =>
+		string.Create(
+			CultureInfo.InvariantCulture,
+			$"session={SessionId} app={UiTestEnvironment.AppExecutablePath} server={UiTestEnvironment.ServerUri} database={DatabasePath}");
 
 	/// <summary>
 	///		Ends the session and keeps its database, for a later session of the same test to open through <see cref="Open(string)"/>.

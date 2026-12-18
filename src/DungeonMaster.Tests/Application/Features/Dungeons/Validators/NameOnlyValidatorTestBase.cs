@@ -1,4 +1,4 @@
-using FluentAssertions;
+using AwesomeAssertions;
 using FluentValidation;
 
 namespace DungeonMaster.Tests.Application.Features.Dungeons.Validators;

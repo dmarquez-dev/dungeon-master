@@ -176,7 +176,8 @@ public sealed class StartSessionButtonTests(MauiHostFixture host)
 	{
 		var match = Assert.Single(
 			Descendants(root).OfType<Button>(),
-			candidate => candidate.AutomationId == StartSessionAutomationId);
+			candidate =>
+				candidate.AutomationId == StartSessionAutomationId);
 
 		return match;
 	}

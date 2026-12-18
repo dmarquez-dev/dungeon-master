@@ -1,7 +1,7 @@
 #if DEBUG
+using AwesomeAssertions;
 using DungeonMaster.Application.Common.Dispatch;
 using DungeonMaster.Application.Features.Dungeons.Commands.UpdateArea;
-using FluentAssertions;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace DungeonMaster.App.Tests.Hosting;

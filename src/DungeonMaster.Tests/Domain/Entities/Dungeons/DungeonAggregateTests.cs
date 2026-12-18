@@ -1,8 +1,8 @@
+using AwesomeAssertions;
 using DungeonMaster.Domain.Entities;
 using DungeonMaster.Domain.Entities.Dungeons;
 using DungeonMaster.Domain.Entities.Floors;
 using DungeonMaster.Domain.ValueObjects;
-using FluentAssertions;
 
 namespace DungeonMaster.Tests.Domain.Entities.Dungeons;
 
@@ -35,10 +35,11 @@ public class DungeonAggregateTests
 		dungeon.AddFloor(null);
 
 		// Assert
-		dungeon.Floors.Select(floor => floor.Number).Should().Equal(
-			1,
-			2,
-			3);
+		dungeon.Floors.Select(floor =>
+			floor.Number).Should().Equal(
+				1,
+				2,
+				3);
 	}
 
 	[Fact]
@@ -55,9 +56,10 @@ public class DungeonAggregateTests
 
 		// Assert
 		dungeon.Floors.Should().HaveCount(2);
-		dungeon.Floors.Select(floor => floor.Number).Should().Equal(
-			1,
-			2);
+		dungeon.Floors.Select(floor =>
+			floor.Number).Should().Equal(
+				1,
+				2);
 	}
 
 	[Fact]
@@ -68,7 +70,8 @@ public class DungeonAggregateTests
 		dungeon.AddFloor(null);
 
 		// Act
-		var act = () => dungeon.RemoveFloor(Guid.NewGuid());
+		var act = () =>
+			dungeon.RemoveFloor(Guid.NewGuid());
 
 		// Assert
 		act.Should().NotThrow();
@@ -90,7 +93,9 @@ public class DungeonAggregateTests
 			1);
 
 		// Assert
-		var ordered = dungeon.Floors.OrderBy(floor => floor.Number).ToList();
+		var ordered = dungeon.Floors.OrderBy(floor =>
+			floor.Number).ToList();
+
 		ordered[0].Name.Should().Be("Third");
 		ordered[1].Name.Should().Be("First");
 		ordered[2].Name.Should().Be("Second");
@@ -510,7 +515,8 @@ public class DungeonAggregateTests
 	public void Constructor_WithNullOrWhitespaceName_ThrowsArgumentException(string? name)
 	{
 		// Act
-		var act = () => new Dungeon(name!);
+		var act = () =>
+			new Dungeon(name!);
 
 		// Assert
 		act.Should().Throw<ArgumentException>();
@@ -526,10 +532,11 @@ public class DungeonAggregateTests
 		var dungeon = new Dungeon("Test Dungeon");
 
 		// Act
-		var act = () => dungeon.Update(
-			name!,
-			null,
-			null);
+		var act = () =>
+			dungeon.Update(
+				name!,
+				null,
+				null);
 
 		// Assert
 		act.Should().Throw<ArgumentException>();
@@ -546,10 +553,11 @@ public class DungeonAggregateTests
 		var floor = dungeon.AddFloor("Entry");
 
 		// Act
-		var act = () => dungeon.AddArea(
-			floor.Id,
-			name!,
-			null);
+		var act = () =>
+			dungeon.AddArea(
+				floor.Id,
+				name!,
+				null);
 
 		// Assert
 		act.Should().Throw<ArgumentException>();
@@ -570,12 +578,13 @@ public class DungeonAggregateTests
 			null)!;
 
 		// Act
-		var act = () => dungeon.UpdateArea(
-			floor.Id,
-			area.Id,
-			name!,
-			null,
-			null);
+		var act = () =>
+			dungeon.UpdateArea(
+				floor.Id,
+				area.Id,
+				name!,
+				null,
+				null);
 
 		// Assert
 		act.Should().Throw<ArgumentException>();
@@ -626,7 +635,8 @@ public class DungeonAggregateTests
 			2.0f,
 			0.001f);
 
-		floor.Objects.Should().ContainSingle(placedObject => placedObject.Id == placed.Id);
+		floor.Objects.Should().ContainSingle(placedObject =>
+			placedObject.Id == placed.Id);
 	}
 
 	[Fact]

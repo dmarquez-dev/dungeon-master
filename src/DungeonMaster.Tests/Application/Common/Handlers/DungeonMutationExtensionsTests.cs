@@ -1,8 +1,8 @@
+using AwesomeAssertions;
 using DungeonMaster.Application.Common.Handlers;
 using DungeonMaster.Application.Common.Interfaces;
 using DungeonMaster.Application.Common.Results;
 using DungeonMaster.Domain.Entities.Dungeons;
-using FluentAssertions;
 using NSubstitute;
 
 namespace DungeonMaster.Tests.Application.Common.Handlers;

@@ -57,7 +57,8 @@ public sealed class HandledExceptionsRecorderTests(MauiHostFixture host)
 			});
 
 			var recorded = SpinWait.SpinUntil(
-				() => host.HandledExceptions.Count > before,
+				() =>
+					host.HandledExceptions.Count > before,
 				RecordedTimeout);
 
 			Assert.True(
@@ -77,7 +78,8 @@ public sealed class HandledExceptionsRecorderTests(MauiHostFixture host)
 				exception.Message,
 				StringComparison.Ordinal);
 
-			Assert.True(host.Invoke(() => new ContentPage() is not null));
+			Assert.True(host.Invoke(() =>
+				new ContentPage() is not null));
 		}
 		finally
 		{

@@ -1,4 +1,5 @@
 using System.Collections.Specialized;
+using AwesomeAssertions;
 using DungeonMaster.App.Services.Navigation;
 using DungeonMaster.App.ViewModels;
 using DungeonMaster.Application.Common.Dispatch;
@@ -7,7 +8,6 @@ using DungeonMaster.Application.Features.Dungeons.Queries.GetDungeonDetail;
 using DungeonMaster.Application.Features.Dungeons.Queries.GetFloorDetail;
 using DungeonMaster.Domain.Entities.Floors;
 using DungeonMaster.Domain.ValueObjects;
-using FluentAssertions;
 using NSubstitute;
 using AppDispatcher = DungeonMaster.Application.Common.Dispatch.IDispatcher;
 
@@ -231,7 +231,8 @@ public class FloorScopedRefreshTests
 			2,
 			"the load's query and the fallback reload's");
 
-		raised.Should().NotContain(change => change.Action == NotifyCollectionChangedAction.Replace);
+		raised.Should().NotContain(change =>
+			change.Action == NotifyCollectionChangedAction.Replace);
 	}
 
 	[Fact]
@@ -256,7 +257,8 @@ public class FloorScopedRefreshTests
 			2,
 			"the load's query and the fallback reload's");
 
-		raised.Should().NotContain(change => change.Action == NotifyCollectionChangedAction.Replace);
+		raised.Should().NotContain(change =>
+			change.Action == NotifyCollectionChangedAction.Replace);
 	}
 
 	/// <summary>
@@ -278,7 +280,8 @@ public class FloorScopedRefreshTests
 			2,
 			"the load's query and the fallback reload's");
 
-		raised.Should().NotContain(change => change.Action == NotifyCollectionChangedAction.Replace);
+		raised.Should().NotContain(change =>
+			change.Action == NotifyCollectionChangedAction.Replace);
 	}
 
 	// -- Helpers ------------------------------------------------------------------------------
@@ -428,7 +431,9 @@ public class FloorScopedRefreshTests
 	private static List<NotifyCollectionChangedEventArgs> RecordCollectionChanged(INotifyCollectionChanged collection)
 	{
 		var raised = new List<NotifyCollectionChangedEventArgs>();
-		collection.CollectionChanged += (_, args) => raised.Add(args);
+		collection.CollectionChanged += (_, args) =>
+			raised.Add(args);
+
 		return raised;
 	}
 
@@ -475,15 +480,16 @@ public class FloorScopedRefreshTests
 				.QueryAsync(
 					Arg.Any<IQuery<DungeonDetailDto?>>(),
 					Arg.Any<CancellationToken>())
-				.Returns(_ => Task.FromResult<DungeonDetailDto?>(new DungeonDetailDto(
-					DungeonId,
-					"Dungeon",
-					null,
-					null,
-					Floors.Count,
-					FixedTimestamp,
-					FixedTimestamp,
-					Floors)));
+				.Returns(_ =>
+					Task.FromResult<DungeonDetailDto?>(new DungeonDetailDto(
+						DungeonId,
+						"Dungeon",
+						null,
+						null,
+						Floors.Count,
+						FixedTimestamp,
+						FixedTimestamp,
+						Floors)));
 
 			FloorReadReturns(refreshedFloorIsMissing ? null : RefreshedFloor);
 

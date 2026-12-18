@@ -30,7 +30,8 @@ public sealed class LongPressTimerTests
 		using var timer = new FakeLongPressTimer();
 		var raised = 0;
 
-		timer.Elapsed += (_, _) => raised++;
+		timer.Elapsed += (_, _) =>
+			raised++;
 
 		timer.Start(Delay);
 		timer.Tick();
@@ -52,7 +53,8 @@ public sealed class LongPressTimerTests
 		using var timer = new FakeLongPressTimer();
 		var raised = 0;
 
-		timer.Elapsed += (_, _) => raised++;
+		timer.Elapsed += (_, _) =>
+			raised++;
 
 		timer.Start(Delay);
 		timer.Stop();
@@ -74,7 +76,8 @@ public sealed class LongPressTimerTests
 		using var timer = new FakeLongPressTimer();
 		var raised = 0;
 
-		timer.Elapsed += (_, _) => raised++;
+		timer.Elapsed += (_, _) =>
+			raised++;
 
 		timer.Start(Delay);
 		timer.Start(Delay);
@@ -96,7 +99,8 @@ public sealed class LongPressTimerTests
 
 		timer.Dispose();
 
-		Assert.Throws<ObjectDisposedException>(() => timer.Start(Delay));
+		Assert.Throws<ObjectDisposedException>(() =>
+			timer.Start(Delay));
 	}
 
 	/// <summary>
@@ -109,7 +113,8 @@ public sealed class LongPressTimerTests
 		var timer = new FakeLongPressTimer();
 		var raised = 0;
 
-		timer.Elapsed += (_, _) => raised++;
+		timer.Elapsed += (_, _) =>
+			raised++;
 
 		timer.Start(Delay);
 		timer.Dispose();
@@ -135,7 +140,8 @@ public sealed class LongPressTimerTests
 		using var timer = new FakeLongPressTimer();
 
 		var failure = Assert.Throws<ArgumentOutOfRangeException>(
-			() => timer.Start(TimeSpan.FromMilliseconds(-1)));
+			() =>
+				timer.Start(TimeSpan.FromMilliseconds(-1)));
 
 		Assert.Equal(
 			"delay",
@@ -150,7 +156,8 @@ public sealed class LongPressTimerTests
 	{
 		using var timer = new FakeLongPressTimer();
 
-		timer.Elapsed += (_, _) => throw new InvalidOperationException("handler failed");
+		timer.Elapsed += (_, _) =>
+			throw new InvalidOperationException("handler failed");
 
 		timer.Start(Delay);
 
@@ -195,7 +202,8 @@ public sealed class DispatcherLongPressTimerTests(MauiHostFixture host)
 	public void ANullDispatcherThrowsArgumentNullExceptionNamingDispatcher()
 	{
 		var failure = Assert.Throws<ArgumentNullException>(
-			() => new DispatcherLongPressTimer(null!));
+			() =>
+				new DispatcherLongPressTimer(null!));
 
 		Assert.Equal(
 			"dispatcher",
@@ -225,8 +233,9 @@ public sealed class DispatcherLongPressTimerTests(MauiHostFixture host)
 
 				var startThread = Environment.CurrentManagedThreadId;
 
-				created.Elapsed += (_, _) => observed.TrySetResult(
-					(startThread, Environment.CurrentManagedThreadId));
+				created.Elapsed += (_, _) =>
+					observed.TrySetResult(
+						(startThread, Environment.CurrentManagedThreadId));
 
 				created.Start(TimeSpan.FromMilliseconds(20));
 			});

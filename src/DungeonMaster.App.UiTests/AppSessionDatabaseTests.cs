@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using FluentAssertions;
+using AwesomeAssertions;
 
 namespace DungeonMaster.App.UiTests;
 
@@ -25,18 +25,19 @@ public sealed class AppSessionDatabaseTests
 	///		Values <see cref="AppSession.DatabaseArguments"/> cannot put inside double quotes unchanged: a blank value, one containing a double quote, and one ending in a backslash.
 	///		Built here rather than written as literals so the separator is the platform's own.
 	/// </summary>
-	public static TheoryData<string> UnquotableValues => new()
-	{
-		string.Empty,
-		"   ",
-		Path.Combine(
-			Path.GetTempPath(),
-			"has\"quote",
-			DatabaseFileName),
-		Path.Combine(
-			Path.GetTempPath(),
-			"ends-in-a-separator") + Path.DirectorySeparatorChar,
-	};
+	public static TheoryData<string> UnquotableValues =>
+		new()
+		{
+			string.Empty,
+			"   ",
+			Path.Combine(
+				Path.GetTempPath(),
+				"has\"quote",
+				DatabaseFileName),
+			Path.Combine(
+				Path.GetTempPath(),
+				"ends-in-a-separator") + Path.DirectorySeparatorChar,
+		};
 
 	[Fact]
 	public void DatabaseArgumentsForAFullyQualifiedPathContainingASpaceIsTheSwitchThenThePathInQuotes()
@@ -57,7 +58,8 @@ public sealed class AppSessionDatabaseTests
 	[MemberData(nameof(UnquotableValues))]
 	public void DatabaseArgumentsForAValueItCannotQuoteThrowsArgumentExceptionNamingDatabasePath(string value)
 	{
-		var act = () => AppSession.DatabaseArguments(value);
+		var act = () =>
+			AppSession.DatabaseArguments(value);
 
 		act.Should().Throw<ArgumentException>().Which.ParamName.Should().Be("databasePath");
 	}
@@ -148,7 +150,8 @@ public sealed class AppSessionDatabaseTests
 	{
 		using var session = new SessionDirectory();
 
-		var act = () => AppSession.DeleteSessionDatabase(session.DatabasePath);
+		var act = () =>
+			AppSession.DeleteSessionDatabase(session.DatabasePath);
 
 		act.Should().NotThrow().Which.Should().BeTrue(because: "none of the four files exists");
 	}
@@ -171,7 +174,8 @@ public sealed class AppSessionDatabaseTests
 				path,
 				"x");
 
-			var act = () => AppSession.DeleteSessionDatabase(path);
+			var act = () =>
+				AppSession.DeleteSessionDatabase(path);
 
 			act.Should().Throw<ArgumentException>().Which.ParamName.Should().Be("databasePath");
 			File.Exists(path).Should().BeTrue(because: "a path outside the session root is refused before anything is deleted");
@@ -194,7 +198,8 @@ public sealed class AppSessionDatabaseTests
 	[InlineData("   ")]
 	public void DeleteSessionDatabaseForABlankPathThrowsArgumentExceptionNamingDatabasePath(string value)
 	{
-		var act = () => AppSession.DeleteSessionDatabase(value);
+		var act = () =>
+			AppSession.DeleteSessionDatabase(value);
 
 		act.Should().Throw<ArgumentException>().Which.ParamName.Should().Be("databasePath");
 	}
@@ -230,7 +235,8 @@ public sealed class AppSessionDatabaseTests
 	[InlineData("   ")]
 	public void OpenForABlankPathThrowsArgumentExceptionNamingDatabasePath(string value)
 	{
-		var act = () => AppSession.Open(value);
+		var act = () =>
+			AppSession.Open(value);
 
 		act.Should().Throw<ArgumentException>().Which.ParamName.Should().Be("databasePath");
 	}
@@ -251,7 +257,8 @@ public sealed class AppSessionDatabaseTests
 			AppSession.SessionDatabaseRoot,
 			because: "the case must pass the root rule, so that the refusal under test is the quoting rule's");
 
-		var act = () => AppSession.Open(path);
+		var act = () =>
+			AppSession.Open(path);
 
 		act.Should().Throw<ArgumentException>().Which.ParamName.Should().Be("databasePath");
 	}
@@ -275,7 +282,8 @@ public sealed class AppSessionDatabaseTests
 			because: "the case must pass the quoting rule, so that the refusal under test is the root rule's");
 		try
 		{
-			var act = () => AppSession.Open(path);
+			var act = () =>
+				AppSession.Open(path);
 
 			act.Should().Throw<ArgumentException>().Which.ParamName.Should().Be("databasePath");
 			Directory.Exists(directory).Should().BeFalse(because: "a refused path creates nothing on disk");
@@ -309,12 +317,14 @@ public sealed class AppSessionDatabaseTests
 		/// <summary>
 		///		The directory <see cref="DatabasePath"/> sits in.
 		/// </summary>
-		internal string DirectoryPath => Path.GetDirectoryName(DatabasePath)!;
+		internal string DirectoryPath =>
+			Path.GetDirectoryName(DatabasePath)!;
 
 		/// <summary>
 		///		Creates <see cref="DirectoryPath"/> on disk.
 		/// </summary>
-		internal void Create() => Directory.CreateDirectory(DirectoryPath);
+		internal void Create() =>
+			Directory.CreateDirectory(DirectoryPath);
 
 		public void Dispose()
 		{

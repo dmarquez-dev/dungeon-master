@@ -1,6 +1,6 @@
+using AwesomeAssertions;
 using DungeonMaster.App.Controls;
 
-using FluentAssertions;
 
 namespace DungeonMaster.App.UnitTests.Fixtures;
 
@@ -87,7 +87,8 @@ public class AppFixtureTests
 	[Fact]
 	public void ConstructInflatesAXamlControlAndItsBindableProperties()
 	{
-		var card = _fixture.Construct(() => new DmCard());
+		var card = _fixture.Construct(() =>
+			new DmCard());
 
 		card.Content
 			.Should()
@@ -121,7 +122,8 @@ public class AppFixtureTests
 	[Fact]
 	public void ConstructInflatesTheApplicationShell()
 	{
-		var shell = _fixture.Construct(() => new DungeonMaster.App.AppShell());
+		var shell = _fixture.Construct(() =>
+			new DungeonMaster.App.AppShell());
 
 		shell
 			.Should()

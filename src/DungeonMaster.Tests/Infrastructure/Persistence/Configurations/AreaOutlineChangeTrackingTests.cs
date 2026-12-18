@@ -1,8 +1,8 @@
+using AwesomeAssertions;
 using DungeonMaster.Domain.Entities.Dungeons;
 using DungeonMaster.Domain.ValueObjects;
 using DungeonMaster.Infrastructure.Persistence;
 using DungeonMaster.Infrastructure.Persistence.Repositories;
-using FluentAssertions;
 
 namespace DungeonMaster.Tests.Infrastructure.Persistence.Configurations;
 

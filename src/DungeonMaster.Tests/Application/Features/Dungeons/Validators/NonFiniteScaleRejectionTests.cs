@@ -1,8 +1,8 @@
+using AwesomeAssertions;
 using DungeonMaster.Application.Features.Dungeons.Commands.AddPlacedObject;
 using DungeonMaster.Application.Features.Dungeons.Commands.UpdatePlacedObject;
 using DungeonMaster.Domain.Entities.Floors;
 using DungeonMaster.Domain.ValueObjects;
-using FluentAssertions;
 
 namespace DungeonMaster.Tests.Application.Features.Dungeons.Validators;
 

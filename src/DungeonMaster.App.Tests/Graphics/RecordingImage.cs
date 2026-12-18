@@ -31,10 +31,12 @@ internal sealed class RecordingImage : IImage
 	public bool ThrowOnDispose { get; set; }
 
 	/// <inheritdoc/>
-	public float Width => 10f;
+	public float Width =>
+		10f;
 
 	/// <inheritdoc/>
-	public float Height => 10f;
+	public float Height =>
+		10f;
 
 	/// <inheritdoc/>
 	public void Dispose()
@@ -51,17 +53,20 @@ internal sealed class RecordingImage : IImage
 	}
 
 	/// <inheritdoc/>
-	public IImage Downsize(float maxWidthOrHeight, bool disposeOriginal = false) => this;
+	public IImage Downsize(float maxWidthOrHeight, bool disposeOriginal = false) =>
+		this;
 
 	/// <inheritdoc/>
-	public IImage Downsize(float maxWidth, float maxHeight, bool disposeOriginal = false) => this;
+	public IImage Downsize(float maxWidth, float maxHeight, bool disposeOriginal = false) =>
+		this;
 
 	/// <inheritdoc/>
 	public IImage Resize(float width, float height, ResizeMode resizeMode = ResizeMode.Fit, bool disposeOriginal = false) =>
 		this;
 
 	/// <inheritdoc/>
-	public IImage ToPlatformImage() => this;
+	public IImage ToPlatformImage() =>
+		this;
 
 	/// <inheritdoc/>
 	public void Save(Stream stream, ImageFormat format = ImageFormat.Png, float quality = 1) =>

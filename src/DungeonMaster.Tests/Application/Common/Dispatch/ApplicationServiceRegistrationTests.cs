@@ -1,4 +1,5 @@
 using System.Reflection;
+using AwesomeAssertions;
 using DungeonMaster.Application;
 using DungeonMaster.Application.Common.Dispatch;
 using DungeonMaster.Application.Common.Interfaces;
@@ -7,7 +8,6 @@ using DungeonMaster.Application.Features.Dungeons.Commands.UpdateArea;
 using DungeonMaster.Application.Features.Dungeons.Commands.UpdateDungeon;
 using DungeonMaster.Application.Features.Dungeons.Queries.GetDungeons;
 using DungeonMaster.Tests.Application.Common.Handlers;
-using FluentAssertions;
 using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
 using NSubstitute;

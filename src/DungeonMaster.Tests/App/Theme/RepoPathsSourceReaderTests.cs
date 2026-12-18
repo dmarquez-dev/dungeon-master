@@ -1,4 +1,4 @@
-using FluentAssertions;
+using AwesomeAssertions;
 
 namespace DungeonMaster.Tests.App.Theme;
 
@@ -30,9 +30,10 @@ public sealed class RepoPathsSourceReaderTests : IDisposable
 
 		const string pattern = "*.dm-no-such-extension";
 
-		var act = () => RepoPaths.ReadAppSources(
-			root,
-			pattern);
+		var act = () =>
+			RepoPaths.ReadAppSources(
+				root,
+				pattern);
 
 		var message = act
 			.Should()
@@ -69,9 +70,10 @@ public sealed class RepoPathsSourceReaderTests : IDisposable
 			"Empty.cs",
 			string.Empty);
 
-		var act = () => RepoPaths.ReadAppSources(
-			root,
-			"*.cs");
+		var act = () =>
+			RepoPaths.ReadAppSources(
+				root,
+				"*.cs");
 
 		act
 			.Should()
@@ -100,9 +102,10 @@ public sealed class RepoPathsSourceReaderTests : IDisposable
 			"Blank.cs",
 			"\r\n\t \n\r\n ");
 
-		var act = () => RepoPaths.ReadAppSources(
-			root,
-			"*.cs");
+		var act = () =>
+			RepoPaths.ReadAppSources(
+				root,
+				"*.cs");
 
 		act
 			.Should()
@@ -210,9 +213,10 @@ public sealed class RepoPathsSourceReaderTests : IDisposable
 			"ViewModels",
 			"MissingViewModel.cs");
 
-		var act = () => RepoPaths.ReadAppSourceFile(
-			root,
-			relativePath);
+		var act = () =>
+			RepoPaths.ReadAppSourceFile(
+				root,
+				relativePath);
 
 		act
 			.Should()
@@ -245,11 +249,12 @@ public sealed class RepoPathsSourceReaderTests : IDisposable
 			"EmptyViewModel.cs",
 			string.Empty);
 
-		var act = () => RepoPaths.ReadAppSourceFile(
-			root,
-			Path.Combine(
-				"ViewModels",
-				"EmptyViewModel.cs"));
+		var act = () =>
+			RepoPaths.ReadAppSourceFile(
+				root,
+				Path.Combine(
+					"ViewModels",
+					"EmptyViewModel.cs"));
 
 		act
 			.Should()

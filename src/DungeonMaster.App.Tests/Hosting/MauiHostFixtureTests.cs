@@ -21,7 +21,8 @@ public sealed class MauiHostFixtureTests(MauiHostFixture host, ITestOutputHelper
 	{
 		DmCard? card = null;
 
-		host.Invoke(() => card = new DmCard());
+		host.Invoke(() =>
+			card = new DmCard());
 
 		Assert.NotNull(card);
 	}
@@ -34,7 +35,8 @@ public sealed class MauiHostFixtureTests(MauiHostFixture host, ITestOutputHelper
 	{
 		ContentPage? page = null;
 
-		host.Invoke(() => page = new ContentPage());
+		host.Invoke(() =>
+			page = new ContentPage());
 
 		Assert.NotNull(page);
 	}
@@ -48,7 +50,8 @@ public sealed class MauiHostFixtureTests(MauiHostFixture host, ITestOutputHelper
 	{
 		DungeonDetailPage? page = null;
 
-		host.Invoke(() => page = host.Resolve<DungeonDetailPage>());
+		host.Invoke(() =>
+			page = host.Resolve<DungeonDetailPage>());
 
 		Assert.NotNull(page);
 	}

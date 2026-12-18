@@ -1,7 +1,7 @@
+using AwesomeAssertions;
 using DungeonMaster.Application.Common.Interfaces;
 using DungeonMaster.Application.Features.Dungeons.Queries.GetDungeonDetail;
 using DungeonMaster.Application.Features.Dungeons.Queries.GetFloorDetail;
-using FluentAssertions;
 using NSubstitute;
 
 namespace DungeonMaster.Tests.Application.Features.Dungeons.Queries;

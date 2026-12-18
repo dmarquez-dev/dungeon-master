@@ -1,4 +1,4 @@
-using FluentAssertions;
+using AwesomeAssertions;
 
 namespace DungeonMaster.Tests.App.Theme;
 
@@ -121,14 +121,15 @@ public sealed class RepoPathsTests : IDisposable
 		// The predicates are the production ones, fenced to the constructed tree. Without the fence
 		// the walk would climb past the temporary directory into the real filesystem and the fact
 		// would depend on what happens to sit above %TEMP% on this machine.
-		var act = () => RepoPaths.FindRootFrom(
-			start,
-			Within(
-				tree,
-				RepoPaths.GitEntryExists),
-			Within(
-				tree,
-				RepoPaths.AppProjectExists));
+		var act = () =>
+			RepoPaths.FindRootFrom(
+				start,
+				Within(
+					tree,
+					RepoPaths.GitEntryExists),
+				Within(
+					tree,
+					RepoPaths.AppProjectExists));
 
 		var message = act
 			.Should()

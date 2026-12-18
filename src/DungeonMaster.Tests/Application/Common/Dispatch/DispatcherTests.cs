@@ -1,6 +1,6 @@
+using AwesomeAssertions;
 using DungeonMaster.Application.Common.Dispatch;
 using DungeonMaster.Application.Common.Results;
-using FluentAssertions;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace DungeonMaster.Tests.Application.Common.Dispatch;

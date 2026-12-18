@@ -1,5 +1,5 @@
+using AwesomeAssertions;
 using DungeonMaster.Tests.App.Theme;
-using FluentAssertions;
 
 namespace DungeonMaster.Tests.App.ViewModels;
 
@@ -55,7 +55,8 @@ public class NavigationLoadIsObservedTests
 				"ApplyQueryAttributes must hold the load it starts in a field the page can await, but it discards it at: {0}",
 				string.Join(
 					" | ",
-					discards.Select(line => line.Trim())));
+					discards.Select(line =>
+						line.Trim())));
 	}
 
 	/// <summary>

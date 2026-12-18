@@ -1,7 +1,7 @@
+using AwesomeAssertions;
 using DungeonMaster.Domain.Entities;
 using DungeonMaster.Domain.Entities.Dungeons;
 using DungeonMaster.Domain.Entities.Floors;
-using FluentAssertions;
 
 namespace DungeonMaster.Tests.Domain.Entities.Floors;
 
@@ -11,10 +11,11 @@ public class FloorNumberGuardTests
 	public void Constructor_WithZeroNumber_Throws()
 	{
 		// Act
-		var act = () => new Floor(
-			Guid.NewGuid(),
-			0,
-			"Entry");
+		var act = () =>
+			new Floor(
+				Guid.NewGuid(),
+				0,
+				"Entry");
 
 		// Assert
 		act.Should().ThrowExactly<ArgumentOutOfRangeException>()
@@ -25,10 +26,11 @@ public class FloorNumberGuardTests
 	public void Constructor_WithNegativeNumber_Throws()
 	{
 		// Act
-		var act = () => new Floor(
-			Guid.NewGuid(),
-			-1,
-			"Entry");
+		var act = () =>
+			new Floor(
+				Guid.NewGuid(),
+				-1,
+				"Entry");
 
 		// Assert
 		act.Should().ThrowExactly<ArgumentOutOfRangeException>()
@@ -56,7 +58,8 @@ public class FloorNumberGuardTests
 		var floor = dungeon.AddFloor("Entry");
 
 		// Act
-		var act = () => floor.UpdateNumber(0);
+		var act = () =>
+			floor.UpdateNumber(0);
 
 		// Assert
 		act.Should().ThrowExactly<ArgumentOutOfRangeException>()
@@ -71,7 +74,8 @@ public class FloorNumberGuardTests
 		var floor = dungeon.AddFloor("Entry");
 
 		// Act
-		var act = () => floor.UpdateNumber(-1);
+		var act = () =>
+			floor.UpdateNumber(-1);
 
 		// Assert
 		act.Should().ThrowExactly<ArgumentOutOfRangeException>()

@@ -1,9 +1,9 @@
+using AwesomeAssertions;
 using DungeonMaster.Domain.Entities.Dungeons;
 using DungeonMaster.Domain.Entities.Floors;
 using DungeonMaster.Domain.ValueObjects;
 using DungeonMaster.Infrastructure.Persistence;
 using DungeonMaster.Infrastructure.Persistence.Repositories;
-using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
 
 namespace DungeonMaster.Tests.Infrastructure.Persistence.Configurations;
@@ -60,9 +60,10 @@ public sealed class CanvasPointGuardMaterializationTests : SqliteInMemoryTestBas
 		var storedPositionX = await ReadStoredPositionXAsync(writer);
 
 		using var verify = new AppDbContext(Options);
-		var load = async () => await new DungeonWriteRepository(verify).LoadAsync(
-			dungeon.Id,
-			CancellationToken.None);
+		var load = async () =>
+			await new DungeonWriteRepository(verify).LoadAsync(
+				dungeon.Id,
+				CancellationToken.None);
 
 		// Assert. The bypass is itself asserted, not assumed. Were the write to land as a NULL, a 0 or nothing at all,
 		// the load below would throw for some entirely different reason — or not throw — and the test would be

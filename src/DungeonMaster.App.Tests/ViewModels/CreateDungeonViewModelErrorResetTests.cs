@@ -1,8 +1,8 @@
+using AwesomeAssertions;
 using DungeonMaster.App.ViewModels;
 using DungeonMaster.Application.Common.Dispatch;
 using DungeonMaster.Application.Common.Results;
 
-using FluentAssertions;
 
 using NSubstitute;
 

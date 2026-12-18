@@ -1,7 +1,7 @@
+using AwesomeAssertions;
 using DungeonMaster.Domain.Entities.Dungeons;
 using DungeonMaster.Infrastructure.Persistence;
 using DungeonMaster.Infrastructure.Persistence.Repositories;
-using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
 
 namespace DungeonMaster.Tests.Infrastructure.Persistence.Repositories;
@@ -38,8 +38,11 @@ public sealed class DungeonReadRepositoryTests : SqliteInMemoryTestBase
 
 		// Assert
 		summaries.Should().HaveCount(2);
-		summaries.First(summary => summary.Name == "Caverns").FloorCount.Should().Be(2);
-		summaries.First(summary => summary.Name == "Labyrinth").FloorCount.Should().Be(0);
+		summaries.First(summary =>
+			summary.Name == "Caverns").FloorCount.Should().Be(2);
+
+		summaries.First(summary =>
+			summary.Name == "Labyrinth").FloorCount.Should().Be(0);
 	}
 
 	[Fact]

@@ -96,7 +96,8 @@ public sealed class FloorReorderCommandArgsTests(MauiHostFixture host)
 
 			var target = new FloorSidebarItem { Floor = targetFloor };
 
-			target.ReorderRequested += (_, args) => raised = args;
+			target.ReorderRequested += (_, args) =>
+				raised = args;
 
 			var starting = new DragStartingEventArgs();
 			InvokeHandler(

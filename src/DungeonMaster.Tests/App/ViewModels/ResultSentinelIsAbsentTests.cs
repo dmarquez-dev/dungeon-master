@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
+using AwesomeAssertions;
 using DungeonMaster.Tests.App.Theme;
-using FluentAssertions;
 
 namespace DungeonMaster.Tests.App.ViewModels;
 

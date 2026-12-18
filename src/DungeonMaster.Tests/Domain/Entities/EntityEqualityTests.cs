@@ -1,8 +1,8 @@
+using AwesomeAssertions;
 using DungeonMaster.Domain.Entities;
 using DungeonMaster.Domain.Entities.Areas;
 using DungeonMaster.Domain.Entities.Dungeons;
 using DungeonMaster.Domain.Entities.Floors;
-using FluentAssertions;
 
 namespace DungeonMaster.Tests.Domain.Entities;
 

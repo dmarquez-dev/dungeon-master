@@ -1,6 +1,6 @@
+using AwesomeAssertions;
 using DungeonMaster.App.Core.Map;
 using DungeonMaster.Domain.ValueObjects;
-using FluentAssertions;
 
 namespace DungeonMaster.Tests.AppCore.Map;
 
@@ -455,7 +455,8 @@ public class AreaOutlineGeometryTests
 	public void Area_NullPolygon_ThrowsArgumentNullException()
 	{
 		// Act
-		var act = () => AreaOutlineGeometry.Area(null!);
+		var act = () =>
+			AreaOutlineGeometry.Area(null!);
 
 		// Assert
 		act.Should().Throw<ArgumentNullException>();

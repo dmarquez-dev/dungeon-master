@@ -1,10 +1,10 @@
 using System.Data.Common;
 using System.Globalization;
+using AwesomeAssertions;
 using DungeonMaster.Domain.Entities.Dungeons;
 using DungeonMaster.Domain.Entities.Floors;
 using DungeonMaster.Domain.ValueObjects;
 using DungeonMaster.Infrastructure.Persistence;
-using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
 
 namespace DungeonMaster.Tests.Infrastructure.Persistence.Configurations;
@@ -110,7 +110,8 @@ public sealed class CanvasPointNonFinitePersistenceTests : SqliteInMemoryTestBas
 		command.Parameters.Add(parameter);
 
 		// Act
-		var bind = async () => await command.ExecuteNonQueryAsync(CancellationToken.None);
+		var bind = async () =>
+			await command.ExecuteNonQueryAsync(CancellationToken.None);
 
 		// Assert. ThrowExactly, because the type is load-bearing: the refusal is an InvalidOperationException raised
 		// while binding, not a SqliteException carrying a constraint code, and that distinction is the whole

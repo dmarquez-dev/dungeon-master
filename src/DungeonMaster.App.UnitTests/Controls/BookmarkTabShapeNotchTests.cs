@@ -1,7 +1,7 @@
+using AwesomeAssertions;
 using DungeonMaster.App.Controls;
 using DungeonMaster.App.UnitTests.Fixtures;
 
-using FluentAssertions;
 
 namespace DungeonMaster.App.UnitTests.Controls;
 

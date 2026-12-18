@@ -34,10 +34,12 @@ public class FloorMapDrawableDisposalTests
 
 		public FakeAssetSource Assets { get; } = new();
 
-		public FloorMapDrawable Drawable => _drawable ??= new FloorMapDrawable(
-			() => MapTestScene.Palette,
-			Assets.OpenAsync,
-			Assets.Decode);
+		public FloorMapDrawable Drawable =>
+			_drawable ??= new FloorMapDrawable(
+				() =>
+					MapTestScene.Palette,
+				Assets.OpenAsync,
+				Assets.Decode);
 
 		private FloorMapDrawable? _drawable;
 
@@ -99,7 +101,8 @@ public class FloorMapDrawableDisposalTests
 
 		var thrown = Assert.Throws<ArgumentNullException>(() =>
 			new FloorMapDrawable(
-				() => MapTestScene.Palette,
+				() =>
+					MapTestScene.Palette,
 				null!,
 				assets.Decode));
 
@@ -118,7 +121,8 @@ public class FloorMapDrawableDisposalTests
 
 		var thrown = Assert.Throws<ArgumentNullException>(() =>
 			new FloorMapDrawable(
-				() => MapTestScene.Palette,
+				() =>
+					MapTestScene.Palette,
 				assets.OpenAsync,
 				null!));
 

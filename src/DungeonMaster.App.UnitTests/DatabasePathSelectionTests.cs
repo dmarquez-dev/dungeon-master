@@ -1,4 +1,4 @@
-using FluentAssertions;
+using AwesomeAssertions;
 
 namespace DungeonMaster.App.UnitTests;
 
@@ -37,11 +37,12 @@ public sealed class DatabasePathSelectionTests
 	/// <summary>
 	///		The prefix forms of the switch, each a single argument that starts with the switch name without equalling it.
 	/// </summary>
-	public static TheoryData<string> PrefixForms => new()
-	{
-		DatabasePathSelection.SwitchName + "=" + SwitchPath,
-		DatabasePathSelection.SwitchName + "s",
-	};
+	public static TheoryData<string> PrefixForms =>
+		new()
+		{
+			DatabasePathSelection.SwitchName + "=" + SwitchPath,
+			DatabasePathSelection.SwitchName + "s",
+		};
 
 	[Fact]
 	public void NullCommandLineArgsThrowsArgumentNullExceptionNamingCommandLineArgs()
@@ -85,10 +86,11 @@ public sealed class DatabasePathSelectionTests
 	{
 		const string inProcessOverride = "override-chosen-by-the-test.db";
 
-		var act = () => DatabasePathSelection.Select(
-			inProcessOverride,
-			[Program, DatabasePathSelection.SwitchName],
-			Folder);
+		var act = () =>
+			DatabasePathSelection.Select(
+				inProcessOverride,
+				[Program, DatabasePathSelection.SwitchName],
+				Folder);
 
 		act.Should().NotThrow().Which.Should().Be(inProcessOverride);
 	}
@@ -146,10 +148,11 @@ public sealed class DatabasePathSelectionTests
 	[Fact]
 	public void TheSwitchAsTheLastArgumentThrowsArgumentExceptionNamingCommandLineArgs()
 	{
-		var act = () => DatabasePathSelection.Select(
-			null,
-			[Program, DatabasePathSelection.SwitchName],
-			Folder);
+		var act = () =>
+			DatabasePathSelection.Select(
+				null,
+				[Program, DatabasePathSelection.SwitchName],
+				Folder);
 
 		act.Should().Throw<ArgumentException>().Which.ParamName.Should().Be("commandLineArgs");
 	}
@@ -159,10 +162,11 @@ public sealed class DatabasePathSelectionTests
 	[InlineData("   ")]
 	public void TheSwitchFollowedByABlankValueThrowsArgumentExceptionNamingCommandLineArgs(string value)
 	{
-		var act = () => DatabasePathSelection.Select(
-			null,
-			[Program, DatabasePathSelection.SwitchName, value],
-			Folder);
+		var act = () =>
+			DatabasePathSelection.Select(
+				null,
+				[Program, DatabasePathSelection.SwitchName, value],
+				Folder);
 
 		act.Should().Throw<ArgumentException>().Which.ParamName.Should().Be("commandLineArgs");
 	}
@@ -172,10 +176,11 @@ public sealed class DatabasePathSelectionTests
 	{
 		const string otherSwitch = "--other-switch";
 
-		var act = () => DatabasePathSelection.Select(
-			null,
-			[Program, DatabasePathSelection.SwitchName, otherSwitch],
-			Folder);
+		var act = () =>
+			DatabasePathSelection.Select(
+				null,
+				[Program, DatabasePathSelection.SwitchName, otherSwitch],
+				Folder);
 
 		var exception = act.Should().Throw<ArgumentException>().Which;
 		exception.ParamName.Should().Be("commandLineArgs");
@@ -187,10 +192,11 @@ public sealed class DatabasePathSelectionTests
 	{
 		const string relativePath = "relative.db";
 
-		var act = () => DatabasePathSelection.Select(
-			null,
-			[Program, DatabasePathSelection.SwitchName, relativePath],
-			Folder);
+		var act = () =>
+			DatabasePathSelection.Select(
+				null,
+				[Program, DatabasePathSelection.SwitchName, relativePath],
+				Folder);
 
 		var exception = act.Should().Throw<ArgumentException>().Which;
 		exception.ParamName.Should().Be("commandLineArgs");
@@ -200,10 +206,11 @@ public sealed class DatabasePathSelectionTests
 	[Fact]
 	public void TheSwitchRepeatedWithTheSameValueThrowsArgumentExceptionNamingCommandLineArgs()
 	{
-		var act = () => DatabasePathSelection.Select(
-			null,
-			[Program, DatabasePathSelection.SwitchName, SwitchPath, DatabasePathSelection.SwitchName, SwitchPath],
-			Folder);
+		var act = () =>
+			DatabasePathSelection.Select(
+				null,
+				[Program, DatabasePathSelection.SwitchName, SwitchPath, DatabasePathSelection.SwitchName, SwitchPath],
+				Folder);
 
 		var exception = act.Should().Throw<ArgumentException>().Which;
 		exception.ParamName.Should().Be("commandLineArgs");

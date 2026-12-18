@@ -291,7 +291,8 @@ public sealed class FloorDragIndicatorPageTests(MauiHostFixture host)
 
 	private static List<FloorSidebarItem> Rows(DungeonDetailPage page)
 	{
-		var rows = Container(page).Children.Select(child => Assert.IsType<FloorSidebarItem>(child)).ToList();
+		var rows = Container(page).Children.Select(child =>
+			Assert.IsType<FloorSidebarItem>(child)).ToList();
 
 		Assert.Equal(
 			3,

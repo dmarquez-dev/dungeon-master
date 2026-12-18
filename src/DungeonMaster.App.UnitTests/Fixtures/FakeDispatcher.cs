@@ -20,10 +20,12 @@ internal sealed class FakeDispatcher : IDispatcher
 	/// <summary>
 	///		Always <see langword="false"/>: every thread is the dispatcher's thread here, so nothing ever needs marshalling.
 	/// </summary>
-	public bool IsDispatchRequired => false;
+	public bool IsDispatchRequired =>
+		false;
 
 	/// <inheritdoc/>
-	public IDispatcherTimer CreateTimer() => new FakeDispatcherTimer();
+	public IDispatcherTimer CreateTimer() =>
+		new FakeDispatcherTimer();
 
 	/// <inheritdoc/>
 	public bool Dispatch(Action action)
@@ -87,10 +89,12 @@ internal sealed class FakeDispatcherTimer : IDispatcherTimer
 	public event EventHandler? Tick;
 
 	/// <inheritdoc/>
-	public void Start() => IsRunning = true;
+	public void Start() =>
+		IsRunning = true;
 
 	/// <inheritdoc/>
-	public void Stop() => IsRunning = false;
+	public void Stop() =>
+		IsRunning = false;
 
 	/// <summary>
 	///		Raises <see cref="Tick"/>, so the event has a caller and the compiler does not report it as never raised.
@@ -113,5 +117,6 @@ internal sealed class FakeDispatcherProvider : IDispatcherProvider
 	private readonly FakeDispatcher _dispatcher = new();
 
 	/// <inheritdoc/>
-	public IDispatcher GetForCurrentThread() => _dispatcher;
+	public IDispatcher GetForCurrentThread() =>
+		_dispatcher;
 }

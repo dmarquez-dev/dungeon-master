@@ -1,0 +1,14 @@
+src/DungeonMaster.Tests/Application/Features/Dungeons/Queries/GetDungeonDetailQueryHandlerTests.cs
+src/DungeonMaster.Tests/Domain/CollectionWrapperCachingTests.cs
+src/DungeonMaster.Tests/Domain/Entities/Areas/AreaOutlineTests.cs
+src/DungeonMaster.Tests/Domain/Entities/Dungeons/DungeonAggregateTests.cs
+src/DungeonMaster.Tests/Domain/Entities/Floors/FloorNumberGuardTests.cs
+src/DungeonMaster.Tests/Domain/Entities/Floors/FloorObjectMethodsTests.cs
+src/DungeonMaster.Tests/Domain/Entities/Floors/ObjectKindGuardTests.cs
+src/DungeonMaster.Tests/Domain/Entities/Floors/PlacedObjectTests.cs
+src/DungeonMaster.Tests/Domain/ValueObjects/CanvasPointTests.cs
+src/DungeonMaster.Tests/Domain/ValueObjects/PathSegmentTests.cs
+src/DungeonMaster.Tests/Infrastructure/Persistence/Configurations/CanvasPointGuardMaterializationTests.cs
+src/DungeonMaster.Tests/Infrastructure/Persistence/Configurations/CanvasPointNonFinitePersistenceTests.cs
+src/DungeonMaster.Tests/Infrastructure/Persistence/Repositories/DungeonReadRepositoryFloorDetailTests.cs
+src/DungeonMaster.Tests/Infrastructure/Persistence/Repositories/DungeonReadRepositoryTests.cs

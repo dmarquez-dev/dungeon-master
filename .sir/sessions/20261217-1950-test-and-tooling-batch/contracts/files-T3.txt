@@ -1,0 +1,17 @@
+src/DungeonMaster.Tests/App/Accessibility/FloorExpandToggleTests.cs
+src/DungeonMaster.Tests/App/AsyncDiscipline/AsyncDisciplineScanner.cs
+src/DungeonMaster.Tests/App/AsyncDiscipline/AsyncVoidIsSignatureForcedTests.cs
+src/DungeonMaster.Tests/App/AsyncDiscipline/AsyncVoidUnitsAreGuardedTests.cs
+src/DungeonMaster.Tests/App/AsyncDiscipline/DiscardedTasksAreAbsentTests.cs
+src/DungeonMaster.Tests/App/AsyncDiscipline/SyncOverAsyncIsAbsentTests.cs
+src/DungeonMaster.Tests/App/Layout/FloorDragHandleDropTargetTests.cs
+src/DungeonMaster.Tests/App/Layout/FloorDragHandleTests.cs
+src/DungeonMaster.Tests/App/Theme/RepoPathsSourceReaderTests.cs
+src/DungeonMaster.Tests/App/Theme/RepoPathsTests.cs
+src/DungeonMaster.Tests/App/ViewModels/NavigationLoadIsObservedTests.cs
+src/DungeonMaster.Tests/AppCore/Editor/MapEditorStateTests.cs
+src/DungeonMaster.Tests/AppCore/Map/AreaOutlineGeometryTests.cs
+src/DungeonMaster.Tests/AppCore/Map/DrawSessionResultZeroValueTests.cs
+src/DungeonMaster.Tests/AppCore/OptimisticGhostSequenceTests.cs
+src/DungeonMaster.Tests/AppCore/Presentation/DungeonDetailPresentationMapperTests.cs
+src/DungeonMaster.Tests/AppCore/Presentation/PresentationItemTests.cs

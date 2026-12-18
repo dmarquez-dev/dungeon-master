@@ -1,6 +1,6 @@
+using AwesomeAssertions;
 using DungeonMaster.App.Core.Map;
 using DungeonMaster.Domain.ValueObjects;
-using FluentAssertions;
 
 namespace DungeonMaster.Tests.AppCore.Map;
 
@@ -67,7 +67,8 @@ public class DrawSessionResultZeroValueTests
 
 		// Assert
 		values.Should().HaveCount(4);
-		values.Where(result => (int)result == 0).Should().ContainSingle()
+		values.Where(result =>
+			(int)result == 0).Should().ContainSingle()
 			.Which.Should().Be(DrawSessionResult.None);
 	}
 }

@@ -1,5 +1,5 @@
+using AwesomeAssertions;
 using DungeonMaster.App.Core.Editor;
-using FluentAssertions;
 
 namespace DungeonMaster.Tests.App.Layout;
 
@@ -38,10 +38,11 @@ public class FloorDragHandleDropTargetTests
 			.Range(
 				0,
 				11)
-			.Select(index => new FloorListBand(
-				FloorListBandKind.FloorCard,
-				index * CardPitch,
-				CardHeight))
+			.Select(index =>
+				new FloorListBand(
+					FloorListBandKind.FloorCard,
+					index * CardPitch,
+					CardHeight))
 			.ToList();
 
 	/// <summary>

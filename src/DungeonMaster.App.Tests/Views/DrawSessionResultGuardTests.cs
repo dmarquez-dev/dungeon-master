@@ -22,7 +22,8 @@ public class DrawSessionResultGuardTests
 	public void EnsurePlacementOutcome_WithNone_ThrowsNamingTheNoPlacementAttemptCase()
 	{
 		var exception = Assert.Throws<ArgumentOutOfRangeException>(
-			() => DrawSessionResult.None.EnsurePlacementOutcome());
+			() =>
+				DrawSessionResult.None.EnsurePlacementOutcome());
 
 		Assert.Equal(
 			DrawSessionResult.None,
@@ -40,7 +41,8 @@ public class DrawSessionResultGuardTests
 	public void EnsurePlacementOutcome_WithAValueOutsideTheDeclaredMembers_ThrowsNamingTheUnrecognisedCase()
 	{
 		var exception = Assert.Throws<ArgumentOutOfRangeException>(
-			() => ((DrawSessionResult)999).EnsurePlacementOutcome());
+			() =>
+				((DrawSessionResult)999).EnsurePlacementOutcome());
 
 		Assert.Equal(
 			(DrawSessionResult)999,

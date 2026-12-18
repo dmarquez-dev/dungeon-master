@@ -1,7 +1,7 @@
+using AwesomeAssertions;
 using DungeonMaster.Domain.Entities.Dungeons;
 using DungeonMaster.Domain.Entities.Floors;
 using DungeonMaster.Domain.ValueObjects;
-using FluentAssertions;
 
 namespace DungeonMaster.Tests.Domain.Entities.Areas;
 
@@ -58,8 +58,10 @@ public class AreaOutlineTests
 
 		// Assert
 		var updated = dungeon.Floors
-			.First(dungeonFloor => dungeonFloor.Id == floor.Id).Areas
-			.First(dungeonArea => dungeonArea.Id == area.Id);
+			.First(dungeonFloor =>
+				dungeonFloor.Id == floor.Id).Areas
+			.First(dungeonArea =>
+				dungeonArea.Id == area.Id);
 
 		updated.Outline.Should().HaveCount(4);
 	}
@@ -71,10 +73,11 @@ public class AreaOutlineTests
 		var dungeon = new Dungeon("Test");
 
 		// Act
-		var act = () => dungeon.UpdateAreaOutline(
-			Guid.NewGuid(),
-			Guid.NewGuid(),
-			new List<PathSegment>());
+		var act = () =>
+			dungeon.UpdateAreaOutline(
+				Guid.NewGuid(),
+				Guid.NewGuid(),
+				new List<PathSegment>());
 
 		// Assert
 		act.Should().NotThrow();
@@ -88,10 +91,11 @@ public class AreaOutlineTests
 		var floor = dungeon.AddFloor(null);
 
 		// Act
-		var act = () => dungeon.UpdateAreaOutline(
-			floor.Id,
-			Guid.NewGuid(),
-			new List<PathSegment>());
+		var act = () =>
+			dungeon.UpdateAreaOutline(
+				floor.Id,
+				Guid.NewGuid(),
+				new List<PathSegment>());
 
 		// Assert
 		act.Should().NotThrow();
@@ -164,10 +168,11 @@ public class AreaOutlineTests
 			null)!;
 
 		// Act
-		var act = () => dungeon.UpdateAreaOutline(
-			floor.Id,
-			area.Id,
-			null!);
+		var act = () =>
+			dungeon.UpdateAreaOutline(
+				floor.Id,
+				area.Id,
+				null!);
 
 		// Assert
 		act.Should().ThrowExactly<ArgumentNullException>()
@@ -186,10 +191,11 @@ public class AreaOutlineTests
 			null)!;
 
 		// Act
-		var act = () => dungeon.UpdateAreaOutline(
-			floor.Id,
-			area.Id,
-			new List<PathSegment>());
+		var act = () =>
+			dungeon.UpdateAreaOutline(
+				floor.Id,
+				area.Id,
+				new List<PathSegment>());
 
 		// Assert
 		act.Should().ThrowExactly<ArgumentException>()
@@ -238,25 +244,26 @@ public class AreaOutlineTests
 			original);
 
 		// Act
-		var act = () => dungeon.UpdateAreaOutline(
-			floor.Id,
-			area.Id,
-			[
-				new PathSegment(
-					PathSegmentKind.Line,
-					new TilePoint(
-						7,
-						7),
-					null,
-					null),
-				new PathSegment(
-					PathSegmentKind.Line,
-					new TilePoint(
-						8,
-						8),
-					null,
-					null),
-			]);
+		var act = () =>
+			dungeon.UpdateAreaOutline(
+				floor.Id,
+				area.Id,
+				[
+					new PathSegment(
+						PathSegmentKind.Line,
+						new TilePoint(
+							7,
+							7),
+						null,
+						null),
+					new PathSegment(
+						PathSegmentKind.Line,
+						new TilePoint(
+							8,
+							8),
+						null,
+						null),
+				]);
 
 		// Assert
 		act.Should().ThrowExactly<ArgumentException>()

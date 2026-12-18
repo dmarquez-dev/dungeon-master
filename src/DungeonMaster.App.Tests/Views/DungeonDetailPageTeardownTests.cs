@@ -73,21 +73,27 @@ public sealed class DungeonDetailPageTeardownTests(MauiHostFixture host)
 	/// </summary>
 	private sealed class StubElementHandler : IViewHandler
 	{
-		public object? PlatformView => null;
+		public object? PlatformView =>
+			null;
 
-		public object? ContainerView => null;
+		public object? ContainerView =>
+			null;
 
 		public bool HasContainer { get; set; }
 
 		public IView? VirtualView { get; private set; }
 
-		public IMauiContext? MauiContext => null;
+		public IMauiContext? MauiContext =>
+			null;
 
-		IElement? IElementHandler.VirtualView => VirtualView;
+		IElement? IElementHandler.VirtualView =>
+			VirtualView;
 
-		public void DisconnectHandler() => VirtualView = null;
+		public void DisconnectHandler() =>
+			VirtualView = null;
 
-		public Size GetDesiredSize(double widthConstraint, double heightConstraint) => Size.Zero;
+		public Size GetDesiredSize(double widthConstraint, double heightConstraint) =>
+			Size.Zero;
 
 		public void Invoke(string command, object? args)
 		{
@@ -101,7 +107,8 @@ public sealed class DungeonDetailPageTeardownTests(MauiHostFixture host)
 		{
 		}
 
-		public void SetVirtualView(IElement view) => VirtualView = view as IView;
+		public void SetVirtualView(IElement view) =>
+			VirtualView = view as IView;
 
 		public void UpdateValue(string property)
 		{

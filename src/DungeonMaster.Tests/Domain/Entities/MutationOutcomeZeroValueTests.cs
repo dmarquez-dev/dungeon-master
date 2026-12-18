@@ -1,5 +1,5 @@
+using AwesomeAssertions;
 using DungeonMaster.Domain.Entities;
-using FluentAssertions;
 
 namespace DungeonMaster.Tests.Domain.Entities;
 

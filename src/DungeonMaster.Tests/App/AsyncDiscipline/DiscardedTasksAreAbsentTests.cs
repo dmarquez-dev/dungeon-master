@@ -1,5 +1,5 @@
+using AwesomeAssertions;
 using DungeonMaster.Tests.App.Theme;
-using FluentAssertions;
 
 namespace DungeonMaster.Tests.App.AsyncDiscipline;
 
@@ -165,6 +165,7 @@ public class DiscardedTasksAreAbsentTests
 				"G2 bans the discard token in this layer, but these lines state one: {0}",
 				string.Join(
 					" | ",
-					violations.Select(violation => violation.Describe())));
+					violations.Select(violation =>
+						violation.Describe())));
 	}
 }

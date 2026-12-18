@@ -25,9 +25,12 @@ public sealed class CapturedSubscriptionTests
 		RecordingTarget? resolved = target;
 
 		var subscription = new CapturedSubscription<RecordingTarget>(
-			() => resolved,
-			candidate => candidate.Subscribe(),
-			candidate => candidate.Unsubscribe());
+			() =>
+				resolved,
+			candidate =>
+				candidate.Subscribe(),
+			candidate =>
+				candidate.Unsubscribe());
 
 		subscription.Attach();
 
@@ -55,9 +58,12 @@ public sealed class CapturedSubscriptionTests
 		var target = new RecordingTarget();
 
 		var subscription = new CapturedSubscription<RecordingTarget>(
-			() => target,
-			candidate => candidate.Subscribe(),
-			candidate => candidate.Unsubscribe());
+			() =>
+				target,
+			candidate =>
+				candidate.Subscribe(),
+			candidate =>
+				candidate.Unsubscribe());
 
 		subscription.Attach();
 		subscription.Detach();
@@ -78,9 +84,12 @@ public sealed class CapturedSubscriptionTests
 		var target = new RecordingTarget();
 
 		var subscription = new CapturedSubscription<RecordingTarget>(
-			() => target,
-			candidate => candidate.Subscribe(),
-			candidate => candidate.Unsubscribe());
+			() =>
+				target,
+			candidate =>
+				candidate.Subscribe(),
+			candidate =>
+				candidate.Unsubscribe());
 
 		subscription.Attach();
 		subscription.Attach();
@@ -105,9 +114,12 @@ public sealed class CapturedSubscriptionTests
 		var resolved = first;
 
 		var subscription = new CapturedSubscription<RecordingTarget>(
-			() => resolved,
-			candidate => candidate.Subscribe(),
-			candidate => candidate.Unsubscribe());
+			() =>
+				resolved,
+			candidate =>
+				candidate.Subscribe(),
+			candidate =>
+				candidate.Unsubscribe());
 
 		subscription.Attach();
 		subscription.Detach();
@@ -141,9 +153,12 @@ public sealed class CapturedSubscriptionTests
 		var target = new RecordingTarget();
 
 		var subscription = new CapturedSubscription<RecordingTarget>(
-			() => null,
-			candidate => candidate.Subscribe(),
-			candidate => candidate.Unsubscribe());
+			() =>
+				null,
+			candidate =>
+				candidate.Subscribe(),
+			candidate =>
+				candidate.Unsubscribe());
 
 		subscription.Attach();
 		subscription.Detach();
@@ -166,8 +181,10 @@ public sealed class CapturedSubscriptionTests
 
 		public int UnsubscribeCount { get; private set; }
 
-		public void Subscribe() => SubscribeCount++;
+		public void Subscribe() =>
+			SubscribeCount++;
 
-		public void Unsubscribe() => UnsubscribeCount++;
+		public void Unsubscribe() =>
+			UnsubscribeCount++;
 	}
 }

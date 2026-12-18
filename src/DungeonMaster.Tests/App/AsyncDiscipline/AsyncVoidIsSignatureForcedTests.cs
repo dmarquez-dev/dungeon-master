@@ -1,5 +1,5 @@
+using AwesomeAssertions;
 using DungeonMaster.Tests.App.Theme;
-using FluentAssertions;
 
 namespace DungeonMaster.Tests.App.AsyncDiscipline;
 
@@ -136,6 +136,7 @@ public class AsyncVoidIsSignatureForcedTests
 				"G3 allows async void only where the signature forces it, but these declarations state neither an override nor an On-handler name: {0}",
 				string.Join(
 					" | ",
-					violations.Select(violation => violation.Describe())));
+					violations.Select(violation =>
+						violation.Describe())));
 	}
 }

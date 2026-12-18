@@ -1,7 +1,7 @@
+using AwesomeAssertions;
 using DungeonMaster.App.Core.Map;
 using DungeonMaster.Domain.Entities.Floors;
 using DungeonMaster.Domain.ValueObjects;
-using FluentAssertions;
 
 using AreaItem = DungeonMaster.App.Core.Presentation.AreaItem;
 using PlacedObjectItem = DungeonMaster.App.Core.Presentation.PlacedObjectItem;

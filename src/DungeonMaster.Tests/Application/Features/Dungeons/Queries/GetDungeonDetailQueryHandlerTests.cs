@@ -1,6 +1,6 @@
+using AwesomeAssertions;
 using DungeonMaster.Application.Common.Interfaces;
 using DungeonMaster.Application.Features.Dungeons.Queries.GetDungeonDetail;
-using FluentAssertions;
 using NSubstitute;
 
 namespace DungeonMaster.Tests.Application.Features.Dungeons.Queries;
@@ -69,8 +69,10 @@ public class GetDungeonDetailQueryHandlerTests
 		result!.Id.Should().Be(id);
 		result.Name.Should().Be("The Vault");
 		result.Floors.Should().SatisfyRespectively(
-			floor => floor.Should().BeSameAs(firstFloor),
-			floor => floor.Should().BeSameAs(secondFloor));
+			floor =>
+				floor.Should().BeSameAs(firstFloor),
+			floor =>
+				floor.Should().BeSameAs(secondFloor));
 	}
 
 	[Fact]

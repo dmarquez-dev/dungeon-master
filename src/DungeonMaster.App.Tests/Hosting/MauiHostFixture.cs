@@ -130,7 +130,8 @@ public sealed class MauiHostFixture : IDisposable
 	///		This member is an addition to section 1 of contracts/maui-host-fixture.md, made under that contract's "Startup exception masking" clause, which requires the exposure and leaves its shape to this task.
 	///		</para>
 	/// </remarks>
-	public IReadOnlyList<Exception> HandledExceptions => [.. _handledExceptions];
+	public IReadOnlyList<Exception> HandledExceptions =>
+		[.. _handledExceptions];
 
 	/// <summary>
 	///		Runs <paramref name="work"/> on the host's UI dispatcher and waits for it.

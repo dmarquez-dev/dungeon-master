@@ -1,5 +1,5 @@
+using AwesomeAssertions;
 using DungeonMaster.Domain.ValueObjects;
-using FluentAssertions;
 
 namespace DungeonMaster.Tests.Domain.ValueObjects;
 
@@ -115,7 +115,8 @@ public class CanvasPointTests
 			7.25f);
 
 		// Act
-		var act = () => existing with { X = x };
+		var act = () =>
+			existing with { X = x };
 
 		// Assert
 		act.Should().ThrowExactly<ArgumentOutOfRangeException>()
@@ -134,7 +135,8 @@ public class CanvasPointTests
 			7.25f);
 
 		// Act
-		var act = () => existing with { Y = y };
+		var act = () =>
+			existing with { Y = y };
 
 		// Assert
 		act.Should().ThrowExactly<ArgumentOutOfRangeException>()

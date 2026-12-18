@@ -1,9 +1,9 @@
+using AwesomeAssertions;
 using DungeonMaster.App.Core.Map;
 using DungeonMaster.Domain.Entities.Areas;
 using DungeonMaster.Domain.Entities.Floors;
 using DungeonMaster.Domain.ValueObjects;
 using DungeonMaster.Tests.Infrastructure.Persistence;
-using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
 using DomainDungeon = DungeonMaster.Domain.Entities.Dungeons.Dungeon;
 
@@ -296,7 +296,8 @@ public sealed class CollectionWrapperCachingTests : SqliteInMemoryTestBase
 		await using var context = CreateContext();
 
 		var area = await context.Set<Area>().SingleAsync(
-			candidate => candidate.Id == seedArea.Id,
+			candidate =>
+				candidate.Id == seedArea.Id,
 			CancellationToken.None);
 
 		var beforeReload = area.Outline;
