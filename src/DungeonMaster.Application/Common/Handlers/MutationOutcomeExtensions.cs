@@ -60,8 +60,7 @@ public static class MutationOutcomeExtensions
 		string outOfRangeMessage) =>
 			outcome switch
 			{
-				MutationOutcome.Success =>
-					Result.Success(),
+				MutationOutcome.Success => Result.Success(),
 				MutationOutcome.NotFound =>
 					Result.Failure(
 						notFoundMessage,

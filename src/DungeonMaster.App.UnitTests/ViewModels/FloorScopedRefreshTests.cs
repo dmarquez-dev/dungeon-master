@@ -341,8 +341,7 @@ public class FloorScopedRefreshTests
 
 		return command switch
 		{
-			nameof(MapCanvasViewModel.AddAreaCommand) =>
-				canvas.AddAreaCommand.ExecuteAsync(floorId),
+			nameof(MapCanvasViewModel.AddAreaCommand) => canvas.AddAreaCommand.ExecuteAsync(floorId),
 			nameof(MapCanvasViewModel.RemoveAreaCommand) =>
 				canvas.RemoveAreaCommand.ExecuteAsync(new RemoveAreaArgs(
 					floorId,
@@ -410,16 +409,13 @@ public class FloorScopedRefreshTests
 
 		return command switch
 		{
-			nameof(FloorListViewModel.AddFloorCommand) =>
-				floorList.AddFloorCommand.ExecuteAsync(null),
-			nameof(FloorListViewModel.RemoveFloorCommand) =>
-				floorList.RemoveFloorCommand.ExecuteAsync(floorId),
+			nameof(FloorListViewModel.AddFloorCommand) => floorList.AddFloorCommand.ExecuteAsync(null),
+			nameof(FloorListViewModel.RemoveFloorCommand) => floorList.RemoveFloorCommand.ExecuteAsync(floorId),
 			nameof(FloorListViewModel.ReorderFloorCommand) =>
 				floorList.ReorderFloorCommand.ExecuteAsync(new ReorderFloorArgs(
 					floorId,
 					2)),
-			nameof(DungeonHeaderViewModel.SaveCommand) =>
-				header.SaveCommand.ExecuteAsync(null),
+			nameof(DungeonHeaderViewModel.SaveCommand) => header.SaveCommand.ExecuteAsync(null),
 			_ =>
 				throw new ArgumentOutOfRangeException(
 					nameof(command),
