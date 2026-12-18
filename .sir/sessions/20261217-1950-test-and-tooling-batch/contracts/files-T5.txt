@@ -1,0 +1,10 @@
+src/DungeonMaster.App.UiTests/AppSession.cs
+src/DungeonMaster.App.UiTests/AppSessionDatabaseTests.cs
+src/DungeonMaster.App.UiTests/DisplayScaleTests.cs
+src/DungeonMaster.App.UiTests/DungeonListPageInteractionTests.cs
+src/DungeonMaster.App.UiTests/FloorSidebarAutomationTests.cs
+src/DungeonMaster.App.UnitTests/Assets/ObjectAssets/ObjectKindInfoTests.cs
+src/DungeonMaster.App.UnitTests/DatabasePathSelectionTests.cs
+src/DungeonMaster.App.UnitTests/Fixtures/AppFixtureTests.cs
+src/DungeonMaster.App.UnitTests/Fixtures/FakeDispatcher.cs
+src/DungeonMaster.App.UnitTests/ViewModels/FloorScopedRefreshTests.cs

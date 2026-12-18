@@ -1,0 +1,53 @@
+{
+  "id": "20261217-1950-test-and-tooling-batch",
+  "name": "test-and-tooling-batch",
+  "scope": "standard",
+  "status": "WRAPPED",
+  "integration": "pr",
+  "branchType": "chore",
+  "started": "2026-12-17T19:50:19Z",
+  "ended": "2026-12-18T22:08:13Z",
+  "brief": "Close six open .sir/backlog.md rows (by line at 9c173b9: :44, :39, :24, :23, :12, :38) on one PR-mode branch. :44 puts every one-line => body in the four test projects on its own line, token stream unchanged, switch arms and => in comments or strings left alone. :39 migrates the test projects from FluentAssertions 8.9.0 to AwesomeAssertions, as dotnet-format section 12 requires, fixing every compile break. :24 adds a repository-local .config/dotnet-tools.json pinning dotnet-ef 10.0.11. :23 adds a GitHub Actions pull-request workflow that restores that tool and runs dotnet ef migrations has-pending-model-changes on the Infrastructure project, proven locally with a must-fail control. :12 runs a build experiment on CreateDungeonPopup's MAUIG2045 opt-out and records the finding in its XAML comment, with no behaviour change. :38 lists the App's Windows target framework first and tries to reproduce MSB3270 with Visual Studio's MSBuild; a Visual Studio build and F5 check at Gate 3 decides whether that row closes.",
+  "parent": null,
+  "children": [],
+  "runs": [
+    {
+      "phase": "discuss",
+      "cc": "04424d05-b66b-4c14-a5ea-87e797d1863b",
+      "sir": "1.0.62",
+      "started": "2026-12-17T19:50:19Z",
+      "ended": "2026-12-17T20:04:42Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "spec",
+      "cc": "2d1d214b-e74f-4c96-a526-4ae85bbb697d",
+      "sir": "1.0.62",
+      "started": "2026-12-17T20:05:46Z",
+      "ended": "2026-12-17T23:14:13Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "implement",
+      "cc": "b6fc2aa6-aae6-4590-9a70-c5bcd6fcfe97",
+      "sir": "1.0.62",
+      "started": "2026-12-17T23:37:08Z",
+      "ended": "2026-12-18T00:40:53Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "review",
+      "cc": "b585d1d8-8d7b-4c2a-9a6e-7cbb9ea1ff0d",
+      "sir": "1.0.62",
+      "started": "2026-12-18T00:43:07Z",
+      "ended": "2026-12-18T22:08:13Z",
+      "outcome": "complete"
+    }
+  ],
+  "metrics": {
+    "userInteractions": 7,
+    "escalationsRaised": 5,
+    "reviewRounds": 2
+  },
+  "pushed": true
+}

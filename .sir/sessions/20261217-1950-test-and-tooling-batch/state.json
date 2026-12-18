@@ -1,0 +1,172 @@
+{
+  "session": "20261217-1950-test-and-tooling-batch",
+  "updatedAt": "2026-12-18T20:14:11Z",
+  "worktree": "C:/dm-wt/20261217-1950-test-and-tooling-batch",
+  "branch": "chore/test-and-tooling-batch",
+  "verification": [
+    {
+      "command": "dotnet build C:/dm-wt/20261217-1950-test-and-tooling-batch/src/DungeonMaster.sln",
+      "runnable": true,
+      "probe": "Build succeeded. 0 Warning(s) 0 Error(s), exit=0, Time Elapsed 00:00:30.82"
+    },
+    {
+      "command": "dotnet test C:/dm-wt/20261217-1950-test-and-tooling-batch/src/DungeonMaster.sln --no-build",
+      "runnable": true,
+      "probe": "exit=0; Passed! Failed 0 Passed 238 (DungeonMaster.App.UnitTests.dll), Passed 1065 (DungeonMaster.Tests.dll), Passed 152 (DungeonMaster.App.Tests.dll)"
+    },
+    {
+      "command": "dotnet build C:/dm-wt/20261217-1950-test-and-tooling-batch/src/DungeonMaster.App.UiTests/DungeonMaster.App.UiTests.csproj",
+      "runnable": true,
+      "probe": "Build succeeded. 0 Warning(s) 0 Error(s), exit=0 (the project is not in DungeonMaster.sln)"
+    },
+    {
+      "command": "dotnet ef migrations has-pending-model-changes --project C:/dm-wt/20261217-1950-test-and-tooling-batch/src/DungeonMaster.Infrastructure",
+      "runnable": true,
+      "probe": "exit=0; The Entity Framework tools version '10.0.3' is older than that of the runtime '10.0.11'. ... No changes have been made to the model since the last migration."
+    }
+  ],
+  "tasks": [
+    { "id": "T1", "status": "done", "model": "opus", "startRef": "9c173b9d26dfac370f81a8f5af5b53c2c9e637fb", "revisionRounds": 0, "commit": "47a660c8ec5ab43aa843ee4e9897435e56e08d0b" },
+    { "id": "T2", "status": "done", "model": "opus", "startRef": "47a660c8ec5ab43aa843ee4e9897435e56e08d0b", "revisionRounds": 0, "commit": "bca0399339309541c32f629b2609b21f25c1cef7" },
+    { "id": "T3", "status": "done", "model": "opus", "startRef": "47a660c8ec5ab43aa843ee4e9897435e56e08d0b", "revisionRounds": 0, "commit": "f437200342e7530f7a847cf8b7a1a2b897e1dd1f" },
+    { "id": "T4", "status": "done", "model": "opus", "startRef": "47a660c8ec5ab43aa843ee4e9897435e56e08d0b", "revisionRounds": 0, "commit": "7dcef3d59ee400be142f9b32fdf53d88196737aa" },
+    { "id": "T5", "status": "done", "model": "opus", "startRef": "47a660c8ec5ab43aa843ee4e9897435e56e08d0b", "revisionRounds": 0, "commit": "bfd1229c07ae13dbfad2f33a49657ff33d111384" },
+    { "id": "T6", "status": "done", "model": "opus", "startRef": "47a660c8ec5ab43aa843ee4e9897435e56e08d0b", "revisionRounds": 0, "commit": "7321cfd98b49363396069d5d42d50fa9c2afd257" },
+    { "id": "T7", "status": "done", "model": "opus", "startRef": "7321cfd98b49363396069d5d42d50fa9c2afd257", "revisionRounds": 1, "commit": "9311f7f2e2ba5ea4dab94b50a91d6cebd40edaa7" },
+    { "id": "T8", "status": "done", "model": "opus", "startRef": "9311f7f2e2ba5ea4dab94b50a91d6cebd40edaa7", "revisionRounds": 1, "commit": "4e8077368fed3c9c347137ae9ffffc12e1494ef0" },
+    { "id": "T9", "status": "done", "model": "opus", "startRef": "fb3cb278df1c7c8e7a4d75f26965116f434edc65", "revisionRounds": 0 }
+  ],
+  "escalations": [
+    {
+      "id": "E1",
+      "question": "Backlog row :39 (assertion library): dotnet-format section 12 names AwesomeAssertions and rejects FluentAssertions as commercially licensed from v8, while every test project uses FluentAssertions 8.9.0. Migrate the tests, amend the convention, or leave the row out?",
+      "reason": "ambiguous",
+      "resolved": true,
+      "answer": "Migrate the test projects to AwesomeAssertions (Gate 1, recommended option). dm-conventions is not edited. Recorded as discussion.md D4.",
+      "options": [
+        {
+          "summary": "Migrate the test projects to AwesomeAssertions",
+          "rationale": "The convention's licence rule rejects FluentAssertions v8; migrating makes the code match the convention.",
+          "evidence": { "kind": "repo", "sources": ["../dm-conventions/backend/dotnet-format.md:999", "Directory.Packages.props:20"] }
+        },
+        {
+          "summary": "Amend dotnet-format section 12 to name FluentAssertions",
+          "rationale": "The row's own recommendation; it did not weigh the licence rule.",
+          "evidence": { "kind": "repo", "sources": [".sir/backlog.md:39"] }
+        },
+        {
+          "summary": "Leave row :39 out of this session",
+          "rationale": "Keeps the batch smaller.",
+          "evidence": { "kind": "judgment" }
+        }
+      ]
+    },
+    {
+      "id": "E2",
+      "question": "Backlog row :23 (has-pending-model-changes CI check): add a GitHub Actions pull-request workflow now, or leave the check for row :40's release workflow?",
+      "reason": "ambiguous",
+      "resolved": true,
+      "answer": "Add a PR-check workflow now (Gate 1, recommended option). Recorded as discussion.md D5.",
+      "options": [
+        {
+          "summary": "Add a GitHub Actions pull-request workflow now",
+          "rationale": "The check needs only the Infrastructure project and its design-time factory, not the release decisions row :40 waits on.",
+          "evidence": { "kind": "repo", "sources": ["src/DungeonMaster.Infrastructure/Persistence/AppDbContextFactory.cs", "global.json"] }
+        },
+        {
+          "summary": "Leave the check for row :40's release workflow",
+          "rationale": "Row :40 says the check attaches to that workflow once it exists.",
+          "evidence": { "kind": "repo", "sources": [".sir/backlog.md:40"] }
+        }
+      ]
+    },
+    {
+      "id": "E3",
+      "taskId": "T7",
+      "question": "T7's legs K and E both print MAUIG2045 for CreateCommand (4 of 4 builds: g2045-K, gen-K, g2045-E, gen-E), where C3 section 3.2 records the architect's 0. Under TreatWarningsAsErrors (Directory.Build.props:5) the generated-source builds of criteria 6 and 7 exit 1 and emit no xsg.cs, so those frozen criteria cannot be met. C3 section 3.3's table selects OUTCOME-Z (K yes, E yes). How should T7 proceed?",
+      "reason": "expensive-to-reverse",
+      "resolved": true,
+      "answer": "Adopt OUTCOME-Z (the recommended option). T7 criteria 6 and 7 amended (A1) to the shipped file's generated source and to recording legs K and E's failed generated-source builds; T7 re-dispatched to write the OUTCOME-Z block and finish criteria 6, 9-12.",
+      "options": [
+        {
+          "summary": "Adopt OUTCOME-Z and amend criteria 6 and 7 to the generated-source evidence of the restored baseline (opt-out in place)",
+          "rationale": "Section 3.3 foresees K=yes, E=yes; the result reproduced in all four builds and matches the comment's own 2026-09-01 diagnostic verbatim; the baseline gen build (gen-B) exits 0 and gives the 7/6/1 counts, with the reflection Binding directly after bindingExtension6.Path = \"CreateCommand\", which is what OUTCOME-Z's '6 compiled, 1 opted out' states.",
+          "evidence": { "kind": "repo", "sources": ["src/DungeonMaster.App/Views/CreateDungeonPopup/CreateDungeonPopup.xaml", "Directory.Build.props", ".sir/sessions/20261217-1950-test-and-tooling-batch/contracts/C3-tooling.md", ".sir/sessions/20261217-1950-test-and-tooling-batch/contracts/popup-comment-outcomes.txt"] }
+        },
+        {
+          "summary": "Reconcile with the architect's measurement first: re-run leg K on a fresh copy of 9c173b9 after dotnet build-server shutdown, then choose the outcome",
+          "rationale": "The contract's measured outcome (X) is contradicted and the cause is not determined; if the diagnostic depends on build-server state, neither X nor Z is a safe statement for the comment.",
+          "evidence": { "kind": "judgment" }
+        },
+        {
+          "summary": "Keep criteria 6 and 7 on legs K and E, adding -p:TreatWarningsAsErrors=false so the generator emits files despite the diagnostic",
+          "rationale": "Keeps the original intent, generated source for each leg; unmeasured whether emission then succeeds or the 7/6/1 figures hold.",
+          "evidence": { "kind": "judgment" }
+        }
+      ]
+    },
+    {
+      "id": "E4",
+      "taskId": "T8",
+      "question": "Gate 3 fix-now on human check H1 (Visual Studio restore fails with NU1105: DungeonMaster.App's PackageVersion is 0.1.0 on two TFMs and 1.0.0 on net10.0) adds a Version property, with its comment, after DungeonMaster.App.csproj line 80. T8's frozen criteria 1 (App csproj changes only at line 9) and 3 (fcheck CR=140) then cannot hold. Amend T8's criteria for the fix?",
+      "reason": "expensive-to-reverse",
+      "resolved": true,
+      "answer": "Amend T8 (the recommended option): criteria 1 and 3 allow the Version block after line 80, and criteria 8-12 add the per-TFM PackageVersion check, a fresh CLI build and the three suites, a clean VS MSBuild run, a git status check, and the user's Visual Studio re-observation before commit. This escalation was Gate 3's own offer, raised by the user's fix-now answer on H1, not a stop the session hit. Recorded as A2.",
+      "options": [
+        {
+          "summary": "Amend T8 criteria 1 and 3 for the inserted Version block and add the fix's own criteria",
+          "rationale": "Criterion 1 names the inserted block after line 80; criterion 3's fcheck figure becomes 140 plus the inserted lines; new criteria: PackageVersion 0.1.0 on all three TFMs by dotnet msbuild -getProperty (must-fire at fb3cb27: net10.0 prints 1.0.0), CLI solution build 0 warnings with suites at 238/1065/152, VS MSBuild run 0 MSB3270 and 0 errors, no packages.lock.json change, and the user's Visual Studio re-observation before commit.",
+          "evidence": { "kind": "repo", "sources": ["src/DungeonMaster.App/DungeonMaster.App.csproj", ".sir/sessions/20261217-1950-test-and-tooling-batch/manifest.json"] }
+        },
+        {
+          "summary": "Do not amend; carry the NU1105 fix to the backlog instead",
+          "rationale": "Leaves T8's criteria as signed; row 2026-11-04 stays open, rewritten to name NU1105 and the Version fix.",
+          "evidence": { "kind": "judgment" }
+        }
+      ]
+    },
+    {
+      "id": "E5",
+      "taskId": "T7",
+      "question": "Between 17:26Z and 17:29Z on 2026-12-18 the machine's .NET SDKs 10.0.400 and 10.0.403 were removed and 11.0.101 installed (dotnet --list-sdks prints only 11.0.101), while global.json pins 10.0.400 with rollForward latestPatch, so every dotnet build fails at SDK resolution (EXIT=155). T7's Gate 3 re-run of leg E and T8's A2 Version fix both need dotnet builds. How to proceed?",
+      "reason": "external-contract",
+      "resolved": true,
+      "answer": "The user had another session reinstall the .NET 10 SDK: 10.0.405 resolves for global.json (checked 19:38Z). It had no workloads, so restore failed on NETSDK1147; asked again, the user granted explicit permission for the orchestrator to install them, and `dotnet workload restore C:/dm-wt/20261217-1950-test-and-tooling-batch/src/DungeonMaster.sln` installed workload version 10.0.405.2 (maui-windows 10.0.110, maccatalyst/ios/macos/tvos 27.3.10074, android), EXIT=0, a write outside the repository on the user's machine authorised by this answer. The App then built with 0 warnings and 0 errors. That workload set is newer than the one the branch was built with, so a build rewrites src/DungeonMaster.App/packages.lock.json (maccatalyst 26.5 to 27.3, an implicit package 10.0.14 to 10.0.16); the orchestrator restores that file to HEAD after each build and commits no lock change. Both Gate 3 fixes run as briefed on that toolchain.",
+      "options": [
+        {
+          "summary": "User reinstalls a .NET SDK 10.0.4xx, then both Gate 3 fixes run as briefed",
+          "rationale": "Restores the toolchain global.json pins, so leg E, the T8 builds and suites, and the Visual Studio re-check measure the real commands.",
+          "evidence": { "kind": "repo", "sources": ["global.json"] }
+        },
+        {
+          "summary": "Carry both fixes to the backlog and take the approval on the branch as it stands",
+          "rationale": "Nothing on the branch was built against a changed toolchain; the NU1105 fix and the leg E re-run become rows, row 2026-11-04 stays open, and A2's added T8 criteria are recorded as not run.",
+          "evidence": { "kind": "judgment" }
+        }
+      ]
+    }
+  ],
+  "amendments": [
+    {
+      "id": "A1",
+      "escalation": "E3",
+      "artifact": "manifest.json",
+      "before": "T7 criteria 6 and 7: legs K and E's generated-source builds (gen-K, gen-E) exit 0 and their xsg.cs gives 7 / 6 / 1 with the reflection Binding after CreateCommand.",
+      "after": "T7 criterion 6: the shipped file's gen-B build leaves EXIT=0 and its xsg.cs gives 7 / 6 / 1 after CreateCommand; criterion 7: gen-K.log and gen-E.log each hold 2 CreateCommand MAUIG2045 lines and no xsg.cs is emitted, gen-B.log 0 as control.",
+      "inFlight": []
+    },
+    {
+      "id": "A2",
+      "escalation": "E4",
+      "artifact": "manifest.json",
+      "before": "T8 criterion 1: App csproj changes only at line 9; criterion 3: its fcheck prints CR=140 LF=140 CRLF=140; 7 criteria.",
+      "after": "T8 criterion 1 also allows the Version block (a comment and <Version>$(ApplicationDisplayVersion)</Version>) after line 80; criterion 3's figure is 140 plus that block's lines; criteria 8-12 added: PackageVersion 0.1.0 on all three TFMs (fb3cb27 control: net10.0 1.0.0), fresh CLI build and suites at 238/1065/152, VS MSBuild 0 MSB3270 and 0 NU1105, git status lists only the App csproj, and the user's Visual Studio re-observation before commit.",
+      "inFlight": []
+    }
+  ],
+  "metrics": {
+    "userInteractions": 7,
+    "escalationsRaised": 5,
+    "reviewRounds": 2
+  }
+}

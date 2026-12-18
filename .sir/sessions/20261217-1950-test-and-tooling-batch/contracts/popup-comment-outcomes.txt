@@ -1,0 +1,34 @@
+# Replacement for lines 54-58 of src/DungeonMaster.App/Views/CreateDungeonPopup/CreateDungeonPopup.xaml
+# (C3 section 3). Exactly one of the three blocks below replaces those five lines; each block runs
+# from the line after its BEGIN marker to the line before its END marker. Every block line starts
+# with two tabs and one space, as lines 54-58 do. The marker lines are not part of the text.
+# BEGIN OUTCOME-X  (control build and experiment build both print no MAUIG2045)
+		 RE-MEASURED 2026-12-17 (Microsoft.Maui.Controls 10.0.41, CommunityToolkit.Mvvm 8.4.2). With
+		 the opt-out on the CREATE button removed, the Windows build reports no MAUIG2045, both with
+		 and without CanExecute = nameof(CanCreate) on CreateAsync's [RelayCommand], while a binding
+		 to a property that does not exist still fails with it. The generated source binds
+		 CreateCommand by reflection in both runs and CancelCommand by a compiled TypedBinding. So
+		 CanExecute is not the cause, the generator now falls back for CreateCommand without
+		 saying so, and the opt-out changes nothing at runtime: it keeps that fallback written down
+		 here. Keep it, and do not add a speculative one elsewhere, since every unnecessary opt-out
+		 un-compiles a binding that was working. 7 bindings in this file: 6 compiled, 1 opted out.
+		 The Source half is done. -->
+# END OUTCOME-X
+# BEGIN OUTCOME-Y  (control build prints MAUIG2045 for CreateCommand, experiment build prints none)
+		 RE-MEASURED 2026-12-17 (Microsoft.Maui.Controls 10.0.41, CommunityToolkit.Mvvm 8.4.2). With
+		 the opt-out on the CREATE button removed, the Windows build still reports the MAUIG2045
+		 above for CreateCommand; with CanExecute = nameof(CanCreate) also removed from CreateAsync's
+		 [RelayCommand], it reports none. So CanExecute is the cause. The command needs its
+		 CanExecute, so the opt-out stays. Do not add a speculative one elsewhere, since every
+		 unnecessary opt-out un-compiles a binding that was working. 7 bindings in this file:
+		 6 compiled, 1 opted out. The Source half is done. -->
+# END OUTCOME-Y
+# BEGIN OUTCOME-Z  (control build and experiment build both print MAUIG2045 for CreateCommand)
+		 RE-MEASURED 2026-12-17 (Microsoft.Maui.Controls 10.0.41, CommunityToolkit.Mvvm 8.4.2). With
+		 the opt-out on the CREATE button removed, the Windows build still reports the MAUIG2045
+		 above for CreateCommand, and it still does with CanExecute = nameof(CanCreate) also removed
+		 from CreateAsync's [RelayCommand]. So CanExecute is not the cause, and the opt-out stays.
+		 Do not add a speculative one elsewhere, since every unnecessary opt-out un-compiles a
+		 binding that was working. 7 bindings in this file: 6 compiled, 1 opted out. The Source
+		 half is done. -->
+# END OUTCOME-Z
