@@ -1,3 +1,6 @@
+using DungeonMaster.App.Startup;
+using DungeonMaster.App.Views;
+
 namespace DungeonMaster.App;
 
 /// <summary>
@@ -5,12 +8,24 @@ namespace DungeonMaster.App;
 /// </summary>
 public partial class App : Microsoft.Maui.Controls.Application
 {
+	private readonly IDatabaseStartup _databaseStartup;
+
 	/// <summary>
 	///		Initializes a new instance of <see cref="App"/> and loads XAML resources.
 	/// </summary>
-	public App()
+	/// <param name="databaseStartup">
+	///		The database startup each window's <see cref="StartupPage"/> runs before the main page is shown.
+	///		MAUI resolves <see cref="App"/> from the container, which supplies the one registered instance.
+	/// </param>
+	/// <exception cref="ArgumentNullException">
+	///		Thrown when <paramref name="databaseStartup"/> is null.
+	/// </exception>
+	public App(IDatabaseStartup databaseStartup)
 	{
+		ArgumentNullException.ThrowIfNull(databaseStartup);
+
 		InitializeComponent();
+		_databaseStartup = databaseStartup;
 
 #if WINDOWS
 		// The WinUI system brushes (scrollbar, text selection, ComboBox popup) have to be
@@ -24,18 +39,23 @@ public partial class App : Microsoft.Maui.Controls.Application
 	}
 
 	/// <summary>
-	///		Creates the main application window hosting the <see cref="AppShell"/>.
+	///		Creates the main application window, showing a <see cref="StartupPage"/> that prepares the database and then replaces itself with a new <see cref="AppShell"/>.
 	///		The window takes its title from the app's display name (<c>AppInfo.Current.Name</c>, which the csproj <c>ApplicationTitle</c> sets).
 	/// </summary>
 	/// <param name="activationState">
 	///		The activation state provided by the platform at startup.
 	/// </param>
 	/// <returns>
-	///		A new <see cref="Window"/> containing the application shell.
+	///		A new <see cref="Window"/> whose page is a <see cref="StartupPage"/> over this application's <see cref="IDatabaseStartup"/>.
 	/// </returns>
 	protected override Window CreateWindow(IActivationState? activationState)
 	{
-		return new Window(new AppShell())
+		var startupPage = new StartupPage(
+			_databaseStartup,
+			() =>
+				new AppShell());
+
+		return new Window(startupPage)
 		{
 			Title = AppInfo.Current.Name,
 		};

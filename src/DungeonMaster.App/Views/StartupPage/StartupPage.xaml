@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+	xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+	xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+	x:Class="DungeonMaster.App.Views.StartupPage"
+	Shell.NavBarIsVisible="False"
+	BackgroundColor="{StaticResource DmSurfaceTavern}">
+
+	<Grid Padding="{StaticResource DmPaddingPage}">
+
+		<!-- Loading view. Visible from construction until the database startup returns, so the
+			 window never shows an empty page while the folder, the migration-history check and
+			 the migrations run. -->
+		<VerticalStackLayout
+			x:Name="LoadingView"
+			AutomationId="StartupLoadingView"
+			Spacing="{StaticResource DmSpaceMedium}"
+			HorizontalOptions="Center"
+			VerticalOptions="Center">
+			<ActivityIndicator
+				x:Name="LoadingIndicator"
+				IsRunning="True"
+				Color="{StaticResource DmAccentGold}"
+				SemanticProperties.Description="Preparing the database" />
+			<Label
+				Text="Preparing your dungeons."
+				FontFamily="{StaticResource DmFontBody}"
+				FontSize="{StaticResource DmFontSizeBody}"
+				TextColor="{StaticResource DmTextTavern}"
+				HorizontalTextAlignment="Center" />
+		</VerticalStackLayout>
+
+		<!-- Error view. Shown in place of the loading view when the startup does not return
+			 Ready; the heading says what happened in words, so colour is not the only carrier,
+			 and the message below it is the outcome's own text. -->
+		<VerticalStackLayout
+			x:Name="ErrorView"
+			AutomationId="StartupErrorView"
+			IsVisible="False"
+			Spacing="{StaticResource DmSpaceMedium}"
+			VerticalOptions="Center">
+			<Label
+				Text="The database could not be prepared"
+				FontFamily="{StaticResource DmFontTitle}"
+				FontSize="{StaticResource DmFontSizeHeading}"
+				TextColor="{StaticResource DmAccentGoldLight}"
+				SemanticProperties.HeadingLevel="Level1" />
+			<Label
+				x:Name="ErrorMessageLabel"
+				AutomationId="StartupErrorMessage"
+				FontFamily="{StaticResource DmFontBody}"
+				FontSize="{StaticResource DmFontSizeBody}"
+				TextColor="{StaticResource DmTextTavern}" />
+		</VerticalStackLayout>
+
+	</Grid>
+</ContentPage>

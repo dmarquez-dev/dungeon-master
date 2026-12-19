@@ -1,5 +1,9 @@
+using DungeonMaster.App.Startup;
+
 using Microsoft.Maui.Controls.Xaml;
 using Microsoft.Maui.Dispatching;
+
+using NSubstitute;
 
 using Xunit.Sdk;
 
@@ -29,12 +33,13 @@ public sealed class AppFixture : IDisposable
 	/// </summary>
 	/// <remarks>
 	///		The order is load-bearing.
-	///		<c>new App()</c> runs <c>InitializeComponent</c>, which inflates <c>App.xaml</c> and can construct <c>BindableObject</c>s; those look for a dispatcher as they are created, so the provider is in place first.
+	///		The <see cref="DungeonMaster.App.App"/> constructor runs <c>InitializeComponent</c>, which inflates <c>App.xaml</c> and can construct <c>BindableObject</c>s; those look for a dispatcher as they are created, so the provider is in place first.
+	///		The application is given a substitute <see cref="IDatabaseStartup"/>, because its only constructor requires one and no test in this assembly opens a window from it, so nothing ever runs the startup.
 	/// </remarks>
 	public AppFixture()
 	{
 		DispatcherProvider.SetCurrent(new FakeDispatcherProvider());
-		Application = new DungeonMaster.App.App();
+		Application = new DungeonMaster.App.App(Substitute.For<IDatabaseStartup>());
 	}
 
 	/// <summary>

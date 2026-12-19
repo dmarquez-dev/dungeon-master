@@ -34,7 +34,7 @@ namespace DungeonMaster.App.Tests.Hosting;
 ///			</item>
 ///		</list>
 ///		<para>
-///		The host runs <c>MauiProgram.CreateMauiApp()</c>, which applies EF migrations.
+///		The host runs <c>MauiProgram.CreateMauiApp()</c>, which applies no migration; EF migrations run when the window's <c>StartupPage</c> first appears and calls <c>IDatabaseStartup.RunAsync</c>.
 ///		The constructor points <see cref="MauiProgram.DatabasePathOverride"/> at a fresh file under <see cref="Path.GetTempPath"/> before the WinUI application starts, so no test run touches the user's real database.
 ///		</para>
 /// </remarks>
