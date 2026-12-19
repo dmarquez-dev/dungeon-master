@@ -19,6 +19,17 @@
 		-->
 		<PlatformTarget>x64</PlatformTarget>
 		<!--
+			Microsoft.Windows.SDK.BuildTools.MSIX.MrtCore.PriGen.targets, in the build folder of the
+			Microsoft.Windows.SDK.BuildTools.MSIX package, sets RuntimeIdentifiers to
+			win-x86;win-x64;win-arm64 when it is empty (on .NET 8 and later). Visual Studio's restore
+			imports that package targets file and `dotnet restore` does not, so the two restores wrote
+			different packages.lock.json graphs. Setting the property here makes both evaluate the same
+			graph: win-x64, the platform PlatformTarget above builds for. The singular RuntimeIdentifier
+			stays unset, because it changes OutDir, which CopyAppPriForTestHost and test discovery
+			depend on.
+		-->
+		<RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+		<!--
 			Required by the in-process WinUI application host in Hosting/MauiHostFixture.cs.
 			The Windows App SDK injects its bootstrap initializer only for OutputType=Exe, so a
 			test library loaded by testhost.exe has to opt in explicitly. Without it the SDK
