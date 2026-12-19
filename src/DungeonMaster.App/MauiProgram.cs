@@ -2,6 +2,7 @@ using CommunityToolkit.Maui;
 using Plugin.Maui.KeyListener;
 using DungeonMaster.Application;
 using DungeonMaster.App.Services.Navigation;
+using DungeonMaster.App.Startup;
 using DungeonMaster.App.ViewModels;
 using DungeonMaster.App.Views;
 using DungeonMaster.Infrastructure;
@@ -43,6 +44,7 @@ public static class MauiProgram
 	/// <summary>
 	///		Builds the <see cref="MauiApp"/> that <see cref="CreateMauiApp"/> returns, letting a caller change its services before the container is built.
 	///		In a Debug build it then checks that every command and query has exactly one registered handler.
+	///		It registers a singleton <see cref="IDatabaseStartup"/> for this build's database path and creates no folder, opens no database and applies no migration itself.
 	/// </summary>
 	/// <param name="configureServices">
 	///		Called with the service collection after every registration this method makes and before the container is built, or null to change nothing.
@@ -137,18 +139,26 @@ public static class MauiProgram
 
 		// DatabasePathOverride is read exactly once per build, here, where the connection string is built.
 		// Setting it after this method has returned has no effect on the application it built.
-		// A malformed launch switch throws from the selection and fails startup: the catch below
-		// covers only the file-system and migration steps and deliberately does not reach it.
+		// A malformed launch switch throws from the selection and fails startup. IDatabaseStartup returns
+		// only the folder, history-check and migration failures as an outcome, and it never sees this one.
 		var dbPath = DatabasePathSelection.Select(
 			DatabasePathOverride,
 			Environment.GetCommandLineArgs(),
 			Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData));
 
-		var dbFolder = Path.GetDirectoryName(dbPath);
 		var connectionString = $"Data Source={dbPath}";
 
 		builder.Services.AddApplicationServices();
 		builder.Services.AddInfrastructureServices(connectionString);
+
+		// This method creates no folder, opens no database and applies no migration. The folder, the
+		// migration-history check and the migration run when this one instance's RunAsync is called,
+		// against the database path selected above.
+		builder.Services.AddSingleton<IDatabaseStartup>(
+			services =>
+				new DatabaseStartup(
+					dbPath,
+					services));
 
 		// Shell navigation, behind an interface so no view model reads Shell.Current itself.
 		// A singleton: it holds no state and reads the ambient Shell on each call.
@@ -185,43 +195,6 @@ public static class MauiProgram
 			ApplicationServiceCollectionExtensions.ValidateHandlerRegistrations(scope.ServiceProvider);
 		}
 #endif
-
-		// The database folder and the migration are the two startup steps that touch the file system.
-		// Neither may take the shell down: a failure here is logged and the app still starts.
-		var startupStep = "creating the database folder";
-
-		try
-		{
-			// Null or empty only when the database path is a filesystem root, which the default
-			// path never is; there is then no folder to create.
-			if (!string.IsNullOrEmpty(dbFolder))
-			{
-				Directory.CreateDirectory(dbFolder);
-			}
-
-			startupStep = "applying database migrations";
-
-			// The migration is awaited synchronously on purpose: there is no schema until it completes and
-			// CreateMauiApp is not async. It runs before the MAUI application loop installs a
-			// SynchronizationContext, so GetResult cannot deadlock. The timeout converts the indefinite
-			// __EFMigrationsLock wait EF documents into a caught, logged failure.
-			using var startupCts = new CancellationTokenSource(TimeSpan.FromSeconds(30));
-
-			app.Services
-				.MigrateDatabaseAsync(startupCts.Token)
-				.GetAwaiter()
-				.GetResult();
-		}
-		catch (Exception exception) when (
-			exception is IOException
-				or UnauthorizedAccessException
-				or OperationCanceledException
-				or Microsoft.Data.Sqlite.SqliteException
-				or Microsoft.EntityFrameworkCore.DbUpdateException)
-		{
-			System.Diagnostics.Debug.WriteLine(
-				$"Startup failed while {startupStep}: {exception}");
-		}
 
 		return app;
 	}
