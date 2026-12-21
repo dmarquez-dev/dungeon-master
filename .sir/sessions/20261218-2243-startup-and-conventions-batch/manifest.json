@@ -1,0 +1,249 @@
+{
+  "session": "20261218-2243-startup-and-conventions-batch",
+  "createdAt": "2026-12-18T23:37:22Z",
+  "track": "standard",
+  "baseBranch": "main",
+  "contracts": [
+    "contracts/C1-startup.md",
+    "contracts/C2-conventions.md",
+    "contracts/C3-lock-files.md",
+    "contracts/arms.pl",
+    "contracts/eol.py",
+    "contracts/arms-files.txt",
+    "contracts/arms-expected.txt",
+    "contracts/sites-row37.txt",
+    "contracts/attr-files.txt",
+    "contracts/h2_unknown_migration.py",
+    "contracts/C4-arm-unwrap.md",
+    "contracts/arms-expected-post.txt"
+  ],
+  "tasks": [
+    {
+      "id": "T7",
+      "title": "Join the 13 switch-expression arms whose value is one line onto their => line (C4; Gate 2 D1)",
+      "agent": "sir-backend-engineer",
+      "domain": "backend",
+      "owns": [
+        "src/DungeonMaster.App.UnitTests/ViewModels/FloorScopedRefreshTests.cs",
+        "src/DungeonMaster.App/Views/DungeonDetailPage/DrawSessionResultGuard.cs",
+        "src/DungeonMaster.Application/Common/Handlers/MutationOutcomeExtensions.cs",
+        "src/DungeonMaster.Application/Common/Results/ResultMessage.cs"
+      ],
+      "dependsOn": [],
+      "acceptance": [
+        "Each of the four owned files holds exactly the bytes of C4 section 2 applied to its arms in C4 section 1 (C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261218-2243-startup-and-conventions-batch/contracts/C4-arm-unwrap.md): `sha256sum C:/dm-wt/20261218-2243-startup-and-conventions-batch/<file>` prints the sha256 C4 section 3 gives for that file (`9ba330c8...3fa5` FloorScopedRefreshTests.cs, `bb584838...7306` DrawSessionResultGuard.cs, `8471542d...1417` MutationOutcomeExtensions.cs, `461d067f...3cc4` ResultMessage.cs, in full in C4). Red step: run before the edit, each prints a different hash; report both.",
+        "The arm census matches its frozen post-state: `perl C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261218-2243-startup-and-conventions-batch/contracts/arms.pl census --root C:/dm-wt/20261218-2243-startup-and-conventions-batch C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261218-2243-startup-and-conventions-batch/contracts/arms-files.txt | diff --strip-trailing-cr - C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261218-2243-startup-and-conventions-batch/contracts/arms-expected-post.txt` prints nothing, and the census's last line is `TOTAL FILES=13 ARMS=149 INLINE=131 LEAD=0 WRAPPED=18`. Red step: before the edit, the same pipeline followed by `| grep -c -e '^[<>]'` prints 62 (measured at 60472ab).",
+        "`python C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261218-2243-startup-and-conventions-batch/contracts/eol.py <file>` prints `LONECR=0 BARELF=0 BOM=0 FINAL=CRLF` for each owned file, with `CRLF=535` (FloorScopedRefreshTests.cs), `CRLF=40` (DrawSessionResultGuard.cs), `CRLF=83` (MutationOutcomeExtensions.cs) and `CRLF=79` (ResultMessage.cs); at 60472ab they are 539, 43, 84 and 84.",
+        "With `tasklist | grep -c -e DungeonMaster.App.exe` printing 0 first, `dotnet build C:/dm-wt/20261218-2243-startup-and-conventions-batch/src/DungeonMaster.sln --no-incremental` exits 0 with `    0 Warning(s)` and `    0 Error(s)` in its summary.",
+        "`dotnet test C:/dm-wt/20261218-2243-startup-and-conventions-batch/src/DungeonMaster.Tests/DungeonMaster.Tests.csproj --no-build` prints `Failed:     0` and `Total:  1065`.",
+        "`dotnet test C:/dm-wt/20261218-2243-startup-and-conventions-batch/src/DungeonMaster.App.UnitTests/DungeonMaster.App.UnitTests.csproj --no-build` prints `Failed:     0` and `Total:   238`.",
+        "`dotnet test C:/dm-wt/20261218-2243-startup-and-conventions-batch/src/DungeonMaster.App.Tests/DungeonMaster.App.Tests.csproj --no-build` prints `Failed:     0` and `Total:   152`."
+      ]
+    },
+    {
+      "id": "T6",
+      "title": "Give the App.Tests project one runtime-identifier graph for Visual Studio and the CLI, and keep the App lock refresh (C3)",
+      "agent": "sir-backend-engineer",
+      "domain": "backend",
+      "owns": [
+        "src/DungeonMaster.App.Tests/DungeonMaster.App.Tests.csproj",
+        "src/DungeonMaster.App.Tests/packages.lock.json",
+        "src/DungeonMaster.App/packages.lock.json"
+      ],
+      "dependsOn": [
+        "T7"
+      ],
+      "acceptance": [
+        "With package imports (as Visual Studio evaluates): `dotnet msbuild C:/dm-wt/20261218-2243-startup-and-conventions-batch/src/DungeonMaster.App.Tests/DungeonMaster.App.Tests.csproj -getProperty:RuntimeIdentifiers` prints exactly `win-x64`. Red step: run before the edit, it prints `win-x86;win-x64;win-arm64` (measured at 60472ab, C3 section 1); report both outputs.",
+        "Without package imports (as `dotnet restore` evaluates): the same command with `-p:ExcludeRestorePackageImports=true` added prints exactly `win-x64`. Red step: before the edit it prints an empty line (measured at 60472ab, C3 section 1); report both outputs.",
+        "The singular property stays unset (C3 section 2: a singular `RuntimeIdentifier` changes `OutDir`, which `CopyAppPriForTestHost` and test discovery depend on): `dotnet msbuild C:/dm-wt/20261218-2243-startup-and-conventions-batch/src/DungeonMaster.App.Tests/DungeonMaster.App.Tests.csproj -getProperty:RuntimeIdentifier` prints an empty line. Preserved by design (empty at 60472ab), newly tested by this command after the edit.",
+        "An XML comment in the csproj, beside the new property, names `Microsoft.Windows.SDK.BuildTools.MSIX.MrtCore.PriGen.targets`, says Visual Studio's restore imports it and `dotnet restore` does not, and says the property makes both evaluate the same graph: `grep -c -e 'MrtCore.PriGen.targets' C:/dm-wt/20261218-2243-startup-and-conventions-batch/src/DungeonMaster.App.Tests/DungeonMaster.App.Tests.csproj` prints 1 or more (0 at 60472ab), and the reviewer reads the comment.",
+        "After `dotnet restore C:/dm-wt/20261218-2243-startup-and-conventions-batch/src/DungeonMaster.sln` exits 0, `sha256sum C:/dm-wt/20261218-2243-startup-and-conventions-batch/src/DungeonMaster.App.Tests/packages.lock.json` prints `2ae9c36f143e8d8ea17be4c08fb7ec0868a183c74fe69f7f3831772e9fad2b90` (C3 section 2: the base file plus one `net10.0-windows10.0.19041/win-x64` section, 39 added lines; base sha256 `c6a7cc93c5ddb10568571d94ff0856a9cc3eb8bde6b66790bc8ffe9b1aec30d4`).",
+        "Restore stability: after `dotnet restore C:/dm-wt/20261218-2243-startup-and-conventions-batch/src/DungeonMaster.sln --force` exits 0, the same `sha256sum` still prints `2ae9c36f143e8d8ea17be4c08fb7ec0868a183c74fe69f7f3831772e9fad2b90`.",
+        "The App lock refresh is kept (C3 section 3; Gate 2 D2 gave the file to T6): after both restores above, `sha256sum C:/dm-wt/20261218-2243-startup-and-conventions-batch/src/DungeonMaster.App/packages.lock.json` prints `fe45e2d9a4c89d1fe7d05219002f86957e9849d62a30dbb73247a1f318214822`. Preserved by design (the working tree held these bytes when the session started), newly tested after this task's restores.",
+        "`python C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261218-2243-startup-and-conventions-batch/contracts/eol.py C:/dm-wt/20261218-2243-startup-and-conventions-batch/src/DungeonMaster.App.Tests/DungeonMaster.App.Tests.csproj` prints `LONECR=0 BARELF=0 BOM=0 FINAL=CRLF` with `CRLF=` equal to 82 plus the number of lines the task added (82 at 60472ab).",
+        "Build: with `tasklist | grep -c -e DungeonMaster.App.exe` printing 0 first (a running App locks `bin`, .sir/lessons.md:29), `dotnet build C:/dm-wt/20261218-2243-startup-and-conventions-batch/src/DungeonMaster.sln --no-incremental` exits 0 and its output's summary holds `    0 Warning(s)` and `    0 Error(s)` (`grep -c -E '^ +0 Warning\\(s\\)'` and `grep -c -E '^ +0 Error\\(s\\)'` on the saved output each print 1; the form was measured on a scratch copy with this property, C3 section 2).",
+        "`dotnet test C:/dm-wt/20261218-2243-startup-and-conventions-batch/src/DungeonMaster.App.Tests/DungeonMaster.App.Tests.csproj --no-build` after that build prints `Failed:     0` and `Total:   152` (measured 152 of 152 on a scratch copy with this property, C3 section 2). Preserved, newly tested under the new runtime-identifier graph."
+      ]
+    },
+    {
+      "id": "T1",
+      "title": "Find the migration ids a database lists and the assembly does not ship (C1 section 1)",
+      "agent": "sir-backend-engineer",
+      "domain": "backend",
+      "owns": [
+        "src/DungeonMaster.Infrastructure/InfrastructureServiceCollectionExtensions.cs",
+        "src/DungeonMaster.Tests/Infrastructure/Persistence/UnknownAppliedMigrationsTests.cs"
+      ],
+      "dependsOn": [
+        "T6"
+      ],
+      "acceptance": [
+        "`InfrastructureServiceCollectionExtensions` declares `FindUnknownAppliedMigrationsAsync(this IServiceProvider services, CancellationToken cancellationToken)` returning `Task<IReadOnlyList<string>>`, exactly as C1 section 1 declares it; the reviewer reads the declaration.",
+        "Lines 1-60 of the file are unchanged (C1 section 1: audit records cite `:51-60`): `head -n 60 C:/dm-wt/20261218-2243-startup-and-conventions-batch/src/DungeonMaster.Infrastructure/InfrastructureServiceCollectionExtensions.cs | sha256sum` prints `6b90ffee9871accfbecbfb17c59ecfaabbd8825834771aadf834ba9b07c52ba0` (measured on the worktree's CRLF bytes at 60472ab).",
+        "A test in `UnknownAppliedMigrationsTests` calls the method on a provider built with `AddInfrastructureServices` over a path under `Path.GetTempPath()` where no file exists, and asserts the result is empty and that no file exists at the path afterwards. Demonstrated discrimination: inject a defect that creates the file (for example, migrating before reading); report the site, the bytes injected, the command and its failure, and the read-back of the revert.",
+        "A test asserts an empty result for a real SQLite file migrated by `MigrateDatabaseAsync` (all 4 shipped migrations applied). Demonstrated discrimination: inject a defect that compares against a shipped list missing one id; report the window as for the criterion above.",
+        "A test asserts an empty result for a real SQLite file migrated only to `20260805014736_InitialCreate` (a prefix of the shipped history).",
+        "A test inserts the row `29991231000000_NotShipped` into `__EFMigrationsHistory` of a migrated real SQLite file and asserts the result is exactly `[\"29991231000000_NotShipped\"]`. Demonstrated discrimination: inject `return [];` as the method's result; report the window.",
+        "A test inserts the pre-squash id `20260511004006_InitialCreate` (the INFRA-020 case, `docs/audit/02-infrastructure.md:1236` and `:1245`) into a migrated real SQLite file's history and asserts the result contains it.",
+        "A test asserts that the SHA-256 of the database file is the same before and after a call that returns an unknown id. Demonstrated discrimination: inject a write through the context (for example a `PRAGMA user_version` statement) into the method; report the window.",
+        "A test asserts that a null `services` throws `ArgumentNullException` whose `ParamName` is `services` (C1 section 1). The assertion is on `ParamName`, because without the guard `GetRequiredService` would throw the same type with a different name (predicted `provider`, not measured); demonstrate by deleting the guard and reporting the window.",
+        "A test asserts that an already-cancelled token makes the call throw `OperationCanceledException` (C1 section 1).",
+        "`dotnet test C:/dm-wt/20261218-2243-startup-and-conventions-batch/src/DungeonMaster.Tests/DungeonMaster.Tests.csproj --no-build --filter \"FullyQualifiedName~ConfigureAwaitDisciplineTests\"` prints `Failed:     0` and `Passed:     2`; the file is in that guard's `ScopedFiles`, so every new `await` carries `.ConfigureAwait(false)` on its own line (backend discipline, async). Demonstrated discrimination: remove `.ConfigureAwait(false)` from one new `await`; report the window and the line the fact names.",
+        "The method's XML documentation follows dotnet-format section 9 as composed into the backend discipline: `<summary>`, both `<param>`s, `<returns>` and an `<exception>` for each type C1 section 1 says it throws, every description on its own line after `///` and two TABs (the reviewer reads it with `cat -A`).",
+        "With `tasklist | grep -c -e DungeonMaster.App.exe` printing 0 first, `dotnet build C:/dm-wt/20261218-2243-startup-and-conventions-batch/src/DungeonMaster.sln --no-incremental` exits 0 with `    0 Warning(s)` and `    0 Error(s)` in its summary.",
+        "`dotnet test C:/dm-wt/20261218-2243-startup-and-conventions-batch/src/DungeonMaster.Tests/DungeonMaster.Tests.csproj --no-build` prints `Failed:     0` and a `Total:` equal to 1065 (60472ab) plus the number of test cases this task added, which the report states.",
+        "`python C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261218-2243-startup-and-conventions-batch/contracts/eol.py <file>` prints `LONECR=0 BARELF=0 BOM=0 FINAL=CRLF` for each of the two owned files."
+      ]
+    },
+    {
+      "id": "T2",
+      "title": "Move the database startup off BuildMauiApp behind IDatabaseStartup (C1 sections 2-5)",
+      "agent": "sir-backend-engineer",
+      "domain": "backend",
+      "owns": [
+        "src/DungeonMaster.App/Startup/**",
+        "src/DungeonMaster.App/MauiProgram.cs",
+        "src/DungeonMaster.App/DatabasePathSelection.cs",
+        "src/DungeonMaster.App.UnitTests/Startup/**",
+        "src/DungeonMaster.App.Tests/Hosting/DatabaseStartupRegistrationTests.cs"
+      ],
+      "dependsOn": [
+        "T1"
+      ],
+      "acceptance": [
+        "`src/DungeonMaster.App/Startup/IDatabaseStartup.cs`, `DatabaseStartupOutcome.cs` and `DatabaseStartupStatus.cs` exist and declare the members C1 sections 2-4 declare, with no public constructor on `DatabaseStartupOutcome`; the reviewer compares them with C1.",
+        "No blocking wait remains in `MauiProgram.cs` (backend discipline, async: do not block on an asynchronous call): `grep -v -E '^\\s*//' C:/dm-wt/20261218-2243-startup-and-conventions-batch/src/DungeonMaster.App/MauiProgram.cs | grep -c -e GetAwaiter -e GetResult -e '\\.Wait('` prints 0. At 60472ab it prints 2 (must-match `:212` `.GetAwaiter()` and `:213` `.GetResult();`; near-miss the comment at `:206`, excluded). Control that must not move: `grep -c -e DatabasePathSelection <same file>` prints 3 before and after.",
+        "A test in `DatabaseStartupRegistrationTests` (App.Tests, host collection) sets `MauiProgram.DatabasePathOverride` to a file under a fresh directory beneath `Path.GetTempPath()`, calls `MauiProgram.BuildMauiApp(null)` on the host thread (as `MauiProgramStartupCheckTests.cs:32` calls it with a delegate), restores the override in a `finally`, and asserts that neither the directory nor the file exists. Demonstrated discrimination: re-insert a creation of the database folder into `BuildMauiApp`; report the window.",
+        "A test resolves `IDatabaseStartup` from the host's services twice and asserts both are the same non-null instance (C1 section 5: singleton). Demonstrated discrimination: register it as transient; report the window.",
+        "A test in `src/DungeonMaster.App.UnitTests/Startup/` runs the production `IDatabaseStartup` over a path whose folder does not exist under `Path.GetTempPath()` and asserts `Status` is `Ready`, the folder and file exist, and `__EFMigrationsHistory` lists the 4 shipped ids.",
+        "A test runs it over a real SQLite file migrated only to `20260805014736_InitialCreate` and asserts `Ready` with the 4 shipped ids listed afterwards.",
+        "A test runs it over a migrated real SQLite file whose history also lists `29991231000000_NotShipped`, and asserts `Status` is `UnknownMigrations`, `Message` contains the id and the database path verbatim, and the file's SHA-256 is unchanged. Demonstrated discrimination: make the coordinator migrate despite unknown ids; report the window.",
+        "A test where a step raises `System.IO.IOException` asserts `Status` `Failed` and a `Message` containing the database path and the step's name.",
+        "A test where a step raises `System.UnauthorizedAccessException` asserts `Failed` with the path and step name in `Message`.",
+        "A test where a step raises `Microsoft.Data.Sqlite.SqliteException` asserts `Failed` with the path and step name in `Message`.",
+        "A test where a step raises `Microsoft.EntityFrameworkCore.DbUpdateException` asserts `Failed` with the path and step name in `Message`.",
+        "A test where a step raises `System.OperationCanceledException` asserts `Failed` with the path and step name in `Message`.",
+        "A test with the timeout shortened through the coordinator's constructor and a step that waits on its token asserts `Failed` with a `Message` saying the startup did not finish within the timeout (C1 section 4).",
+        "The production timeout is 30 seconds (C1 section 4; `MauiProgram.cs:208` at 60472ab): the reviewer reads the `file:line` the report cites for it.",
+        "A test where a step raises `InvalidOperationException` asserts that `RunAsync`'s task faults with it (C1 section 4: not handled).",
+        "A test installs a `SynchronizationContext` on the calling thread, runs `RunAsync` with a step that records `SynchronizationContext.Current`, and asserts the step did not run on the installed context (C1 section 4). Demonstrated discrimination: remove the hop off the caller's context; report the window.",
+        "A test asserts `DatabaseStartupOutcome.UnknownMigrations` with a whitespace `databasePath` and a one-id list throws `ArgumentException` with `ParamName` `databasePath`.",
+        "A test asserts `DatabaseStartupOutcome.UnknownMigrations` with a null list throws `ArgumentNullException` with `ParamName` `unknownMigrationIds`.",
+        "A test asserts `DatabaseStartupOutcome.UnknownMigrations` with an empty list throws `ArgumentException` with `ParamName` `unknownMigrationIds`.",
+        "A test asserts `DatabaseStartupOutcome.Failed` with a whitespace `message` throws `ArgumentException` with `ParamName` `message`.",
+        "No comment in `MauiProgram.cs` describes a step `BuildMauiApp` no longer performs: `grep -c -e 'catch below' -e 'awaited synchronously' -e 'startup steps that touch' C:/dm-wt/20261218-2243-startup-and-conventions-batch/src/DungeonMaster.App/MauiProgram.cs` prints 0 (3 at 60472ab: `:140`, `:189`, `:204`), and the reviewer reads the file's remaining comments.",
+        "`DatabasePathSelection.cs:9` no longer says `CreateMauiApp` creates the directory: `grep -c -e 'creates the directory itself' C:/dm-wt/20261218-2243-startup-and-conventions-batch/src/DungeonMaster.App/DatabasePathSelection.cs` prints 0 (1 at 60472ab), and the sentence names the type that now creates it.",
+        "Every public type and member the task adds carries XML documentation per dotnet-format section 9 as composed into the backend discipline (descriptions on their own line after `///` and two TABs); the reviewer reads the layout, and `dotnet build C:/dm-wt/20261218-2243-startup-and-conventions-batch/src/DungeonMaster.App/DungeonMaster.App.csproj -f net10.0 -p:GenerateDocumentationFile=true -p:TreatWarningsAsErrors=false --no-incremental` reports no `CS15xx` diagnostic in any `src/DungeonMaster.App` file the task creates or edits (no build file sets `GenerateDocumentationFile`, `.sir/lessons.md:28`; amended by E2, A1).",
+        "`dotnet test C:/dm-wt/20261218-2243-startup-and-conventions-batch/src/DungeonMaster.Tests/DungeonMaster.Tests.csproj --no-build --filter \"FullyQualifiedName~DungeonMaster.Tests.App.AsyncDiscipline\"` prints `Failed:     0` (the guards scan every App `*.cs`, new files included).",
+        "With `tasklist | grep -c -e DungeonMaster.App.exe` printing 0 first, `dotnet build C:/dm-wt/20261218-2243-startup-and-conventions-batch/src/DungeonMaster.sln --no-incremental` exits 0 with `    0 Warning(s)` and `    0 Error(s)` in its summary.",
+        "`dotnet test C:/dm-wt/20261218-2243-startup-and-conventions-batch/src/DungeonMaster.App.UnitTests/DungeonMaster.App.UnitTests.csproj --no-build` prints `Failed:     0` and `Total:` equal to 238 (60472ab) plus this task's added cases, which the report states.",
+        "`dotnet test C:/dm-wt/20261218-2243-startup-and-conventions-batch/src/DungeonMaster.App.Tests/DungeonMaster.App.Tests.csproj --no-build` prints `Failed:     0` and `Total:` equal to 152 plus this task's added cases.",
+        "`dotnet test C:/dm-wt/20261218-2243-startup-and-conventions-batch/src/DungeonMaster.Tests/DungeonMaster.Tests.csproj --no-build` prints `Failed:     0`.",
+        "`python C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261218-2243-startup-and-conventions-batch/contracts/eol.py <file>` prints `LONECR=0 BARELF=0 BOM=0 FINAL=CRLF` for every file the task creates or edits."
+      ]
+    },
+    {
+      "id": "T3",
+      "title": "Show a startup page that runs the database startup, then the dungeon list or an error view",
+      "agent": "sir-frontend-engineer",
+      "domain": "frontend",
+      "owns": [
+        "src/DungeonMaster.App/Views/StartupPage/**",
+        "src/DungeonMaster.App/App.xaml.cs",
+        "src/DungeonMaster.App/AssemblyInfo.cs",
+        "src/DungeonMaster.App.UnitTests/Fixtures/AppFixture.cs",
+        "src/DungeonMaster.App.UnitTests/Views/**",
+        "src/DungeonMaster.App.Tests/Hosting/StartupWindowTests.cs",
+        "src/DungeonMaster.App.Tests/Hosting/MauiHostFixture.cs"
+      ],
+      "dependsOn": [
+        "T2"
+      ],
+      "acceptance": [
+        "`App`'s only public constructor is `App(IDatabaseStartup databaseStartup)` (C1 section 5; backend discipline, dependency injection: declared in the constructor, nothing resolved at runtime from a container); the reviewer reads `App.xaml.cs`.",
+        "A test asserts that the window `App` creates has a `StartupPage` as its `Page`. Demonstrated discrimination: make `CreateWindow` host `AppShell` directly; report the window.",
+        "The window keeps its title: `grep -c -e 'Title = AppInfo.Current.Name' C:/dm-wt/20261218-2243-startup-and-conventions-batch/src/DungeonMaster.App/App.xaml.cs` prints 1 (1 at 60472ab). Preserved by design.",
+        "A test constructs a `StartupPage` over an `IDatabaseStartup` whose `RunAsync` has not completed, starts it, and asserts the loading view is visible and the error view is not (frontend discipline: every fetch has a declared loading state).",
+        "A test completes `RunAsync` with `DatabaseStartupOutcome.Ready` and asserts the hosting `Window`'s `Page` is the page the page's main-page factory returned (feasibility measured: under an `AppFixture`-like context `new Window(page)` then `window.Page = new AppShell()` swaps the page).",
+        "A test completes `RunAsync` with an `UnknownMigrations` outcome and asserts the error view is visible, shows the outcome's `Message` verbatim, and the window still holds the `StartupPage` (frontend discipline: declared error state).",
+        "A test completes `RunAsync` with a `Failed` outcome and asserts the error view is visible and shows the outcome's `Message` verbatim.",
+        "A test faults `RunAsync` with an exception and asserts the error view is visible with text containing the exception's message, and that nothing escapes the page's `async void` handler (an escaping exception fail-fasts the host, `MauiHostFixture.cs` remarks).",
+        "When the error view appears, a screen reader learns why without the user moving to it: on Windows the heading and the message are announced through `SemanticScreenReader.Default.Announce`, and on Mac Catalyst the message receives semantic focus (frontend discipline, accessibility floor); the reviewer reads the `file:line` the report cites, and human check H4 is the Windows observation (amended by E4, A3: MAUI 10.0.41's Windows `SetSemanticFocus` makes no focus call).",
+        "`dotnet test C:/dm-wt/20261218-2243-startup-and-conventions-batch/src/DungeonMaster.Tests/DungeonMaster.Tests.csproj --no-build --filter \"FullyQualifiedName~DungeonMaster.Tests.App.AsyncDiscipline\"` prints `Failed:     0`. Demonstrated discrimination: place an `await` before the `try` in the page's `async void` lifecycle override; report the window and the fact that failed.",
+        "`dotnet test C:/dm-wt/20261218-2243-startup-and-conventions-batch/src/DungeonMaster.Tests/DungeonMaster.Tests.csproj --no-build --filter \"FullyQualifiedName~DungeonMaster.Tests.App.Theme|FullyQualifiedName~DungeonMaster.Tests.App.XamlIndentation\"` prints `Failed:     0` (both scan every App `*.xaml` by glob through `RepoPaths.AppSourceFiles`).",
+        "A host test in `StartupWindowTests` waits up to 30 seconds for `Application.Current.Windows[0].Page` to become an `AppShell` in the fixture's host (fresh database under `Path.GetTempPath()`), and asserts it did. Demonstrated discrimination: make the main-page factory return a `ContentPage`; report the window.",
+        "A host test asserts that after that swap the fixture's database file's `__EFMigrationsHistory` lists the 4 shipped ids.",
+        "`MauiHostFixture.cs`'s remark no longer says the host applies migrations in `CreateMauiApp`: `grep -c -e 'which applies EF migrations' C:/dm-wt/20261218-2243-startup-and-conventions-batch/src/DungeonMaster.App.Tests/Hosting/MauiHostFixture.cs` prints 0 (1 at 60472ab, `:37`), the new sentence says where migrations now run, and no other line of the file changes (the reviewer compares the file with the task's start copy).",
+        "`AppFixture` constructs `App` with a stub `IDatabaseStartup`, and its remark no longer cites the removed parameterless constructor: `grep -c -e 'new App()' C:/dm-wt/20261218-2243-startup-and-conventions-batch/src/DungeonMaster.App.UnitTests/Fixtures/AppFixture.cs` prints 0 (1 at 60472ab).",
+        "`CreateWindow`'s documentation no longer says the window hosts `AppShell`: `grep -c -e 'hosting the <see cref=\"AppShell\"/>' C:/dm-wt/20261218-2243-startup-and-conventions-batch/src/DungeonMaster.App/App.xaml.cs` prints 0 (1 at 60472ab).",
+        "Every public type and member the task adds carries XML documentation per dotnet-format section 9 (composed into the backend and test disciplines, not the frontend one; every App `.cs` file follows it, so it is the repository's convention for this task too) (descriptions on their own line after `///` and two TABs).",
+        "With `tasklist | grep -c -e DungeonMaster.App.exe` printing 0 first, `dotnet build C:/dm-wt/20261218-2243-startup-and-conventions-batch/src/DungeonMaster.sln --no-incremental` exits 0 with `    0 Warning(s)` and `    0 Error(s)` in its summary.",
+        "`dotnet build C:/dm-wt/20261218-2243-startup-and-conventions-batch/src/DungeonMaster.App.UiTests/DungeonMaster.App.UiTests.csproj` exits 0 with `    0 Warning(s)` and `    0 Error(s)` (the project is not in the solution; 0/0 at 60472ab per the session's verification record).",
+        "`dotnet test C:/dm-wt/20261218-2243-startup-and-conventions-batch/src/DungeonMaster.App.UnitTests/DungeonMaster.App.UnitTests.csproj --no-build` prints `Failed:     0` and `Total:` equal to 238 plus the cases T2 and this task added, which the report states.",
+        "`dotnet test C:/dm-wt/20261218-2243-startup-and-conventions-batch/src/DungeonMaster.App.Tests/DungeonMaster.App.Tests.csproj --no-build` prints `Failed:     0` and `Total:` equal to 152 plus the cases T2 and this task added.",
+        "`dotnet test C:/dm-wt/20261218-2243-startup-and-conventions-batch/src/DungeonMaster.Tests/DungeonMaster.Tests.csproj --no-build` prints `Failed:     0`.",
+        "`python C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261218-2243-startup-and-conventions-batch/contracts/eol.py <file>` prints `LONECR=0 BARELF=0 FINAL=CRLF` for every file the task creates or edits, and `BOM=0` for every `.cs` file."
+      ]
+    },
+    {
+      "id": "T4",
+      "title": "Record the session's work on UI-002 and INFRA-020 in AMENDED blocks",
+      "agent": "sir-architect",
+      "domain": "architecture",
+      "owns": [
+        "docs/audit/02-infrastructure.md",
+        "docs/audit/03-app-shell-and-views.md"
+      ],
+      "dependsOn": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "acceptance": [
+        "`02-infrastructure.md` lines 1-1264 (through the blank line that closes INFRA-020) are unchanged: `head -n 1264 C:/dm-wt/20261218-2243-startup-and-conventions-batch/docs/audit/02-infrastructure.md | sha256sum` prints `a67358bccd253e7d8dd62731099cff4d4f76724bb2a98a940902c2dd5a316a29` (measured on the worktree at 60472ab).",
+        "`02-infrastructure.md` from `## Layer verdict` to the end is unchanged: `tail -n +<L> <file> | sha256sum`, with `<L>` the line `grep -n -e '^## Layer verdict' <file>` prints, prints `b09ce98f01a47b876854e0ae42dd06a56a3f219d61072f37c390bf28c75c4d09` (`<L>` was 1265 at 60472ab).",
+        "Line 1265 of `02-infrastructure.md` begins `**[AMENDED 20261218-2243-startup-and-conventions-batch, 2026-12-18 -- ` (form of `03-app-shell-and-views.md:411`), and `grep -c -e '^\\*\\*\\[AMENDED 20261218-2243-startup-and-conventions-batch' <file>` prints 1.",
+        "The INFRA-020 block states that the remedy \"have startup detect an unrecognised `__EFMigrationsHistory` and refuse\" was acted on, naming `FindUnknownAppliedMigrationsAsync`, `DatabaseStartupStatus.UnknownMigrations` and their files, and the T1 and T2 commit hashes the orchestrator hands at dispatch.",
+        "The INFRA-020 block states the stale-comment remedy's status with its evidence: `grep -rn -e 'DB default backs' C:/dm-wt/20261218-2243-startup-and-conventions-batch/src --include=*.cs` prints nothing (nothing at 60472ab).",
+        "The INFRA-020 block states the CI remedy's status with its evidence: `.github/workflows/ef-model-check.yml:25` runs `dotnet ef migrations has-pending-model-changes` (at 60472ab).",
+        "The INFRA-020 block states the note-beside-the-migrations remedy's status with its evidence: `grep -rln -e 20260511004006 C:/dm-wt/20261218-2243-startup-and-conventions-batch/src` prints nothing and the repository root holds no README (both at 60472ab), and it says the refusal now names such an id at startup.",
+        "`03-app-shell-and-views.md` lines 1-2674 are unchanged, UI-002 included (spec.md Assumptions: the UI-002 block goes at the end of Records): `head -n 2674 C:/dm-wt/20261218-2243-startup-and-conventions-batch/docs/audit/03-app-shell-and-views.md | sha256sum` prints `c1555a6092f8e93a604b67cfc3f71c89b20a300f9685a806de1e2dd4f82efb43`.",
+        "`03-app-shell-and-views.md` from `## Layer verdict` to the end is unchanged: the same `tail` form prints `e7e945021aaaa500720e0cd173a6cbfe9bf57dc75cef11c2e52b588772f0e7d3` (`## Layer verdict` was line 2675 at 60472ab).",
+        "Line 2675 of `03-app-shell-and-views.md` begins `**[AMENDED 20261218-2243-startup-and-conventions-batch, 2026-12-18 -- ` and its first sentence names `UI-002` and its range `:140-169` (`:169` is UI-002's last text line, `:170` blank, `:171` `### UI-003`, at f092862; amended by E3, A2); `grep -c -e '^\\*\\*\\[AMENDED 20261218-2243-startup-and-conventions-batch' <file>` prints 1.",
+        "The UI-002 block states that both suggested remedies were acted on - the readable error state and the migration off the construction path - naming `IDatabaseStartup`, the startup page and their files, and the T2 and T3 commit hashes the orchestrator hands at dispatch.",
+        "The UI-002 block says why it sits at the end of Records rather than inside UI-002: an insertion after `:168` would shift the cross-file citations into this file (`01-domain-application.md` cites `:171-266` six times, `02-infrastructure.md` cites `:1235` six times, `00-master-index.md:307` cites `:1393`) and the file's own line references, and none of those reaches `:2675`.",
+        "Each block ends with `]` as the last character of its last line, followed by one blank line and then `## Layer verdict`.",
+        "Every `file:line` either block cites is read with `grep -n` on that file in the worktree at dispatch and holds the text the block says it holds; the report lists each with its read-back.",
+        "`python C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261218-2243-startup-and-conventions-batch/contracts/eol.py <file>` prints `LONECR=0 BARELF=0 BOM=0 FINAL=CRLF` for both files (both `CRLF=1300` and `CRLF=2706` at 60472ab, growing by the lines added)."
+      ]
+    },
+    {
+      "id": "T5",
+      "title": "Amend dm-conventions backend/dotnet-format.md sections 3 and 7 (C2; owns resolves against C:/dm-wt/20261218-2243-conventions)",
+      "agent": "sir-backend-engineer",
+      "domain": "backend",
+      "owns": [
+        "backend/dotnet-format.md"
+      ],
+      "dependsOn": [
+        "T7"
+      ],
+      "acceptance": [
+        "Section 3 (between `## 3. Parameter Formatting` and `## 4. Control Flow Braces`) states, as a permission, that an attribute's argument list may stay on one line whatever its argument count, and gives the reason that an `[InlineData]` row is a row of a data table, not a call statement (backlog row :36, C2 section 2).",
+        "Section 3 states that an attribute argument list wrapped one argument per line also conforms, so the five wrapped lists frozen in C2 section 2 match its wording; the reviewer compares them.",
+        "Section 3 names the case of a call wrapped inside an expression that itself continues (an `if` condition continued by `||` or `&&`, a tuple element, a fluent chain) and states that the call's arguments sit one tab deeper than the line holding the call's `(` even where that is the depth of the continuation lines or block body that follow (backlog row :37, C2 section 3).",
+        "Section 3 shows one C2 section 3 site as a code example whose lines carry the same leading TAB counts as the site's lines; identifiers may be generalised, depths may not (the reviewer compares `cat -A` of the example with the C2 excerpt).",
+        "The row :37 sites match that layout, preserved and newly tested: `perl -ne 'print if /^# BEGIN ctok.pl/../^# END ctok.pl/' C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261217-1802-production-arrow-bodies/contracts/C1-measurement.md` extracts `ctok.pl`, and `perl <ctok.pl> wrapind --root C:/dm-wt/20261218-2243-startup-and-conventions-batch C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261218-2243-startup-and-conventions-batch/contracts/sites-row37.txt` prints 0 lines. Must-fail control: on a copy of `src/DungeonMaster.App/Platforms/Windows/App.xaml.cs` with one more TAB before `theme,` on line 134, `perl <ctok.pl> wrapind <copy>` prints `<copy>:133: TryGetValue args=2 wrapind` (measured).",
+        "Section 7 states that a switch-expression arm is a row of a lookup table, not a lambda or member body, and, as a rule, that an arm whose value fits on one line keeps it on the `=>` line (backlog row :38 as decided at Gate 2 D1, applied arm by arm; C2 section 4).",
+        "Section 7 states, as a permission, that an arm whose value spans several lines may start it on the next line, one tab deeper, or begin it on the `=>` line, and that both conform (Gate 2 D1; C2 section 4; after T7 the 18 such arms are the census's `WRAPPED`).",
+        "The arm census matches its frozen post-T7 form: `perl C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261218-2243-startup-and-conventions-batch/contracts/arms.pl census --root C:/dm-wt/20261218-2243-startup-and-conventions-batch C:/Users/dmarq/Development/Repos/dungeon-master/.sir/sessions/20261218-2243-startup-and-conventions-batch/contracts/arms-files.txt` piped to `diff --strip-trailing-cr - <contracts>/arms-expected-post.txt` prints nothing; its last line is `TOTAL FILES=13 ARMS=149 INLINE=131 LEAD=0 WRAPPED=18` (run after T7's commit, from which T5 starts).",
+        "The arm instrument can fail: `perl <contracts>/arms.pl selftest <empty dir>` prints `SELFTEST PASS=3 FAIL=0`, its `CONTROL-WRAPPED-ARM` check being the must-differ case.",
+        "The attribute census holds, preserved and newly tested: `sed 's#^#C:/dm-wt/20261218-2243-startup-and-conventions-batch/#' <contracts>/attr-files.txt | xargs grep -h -E '^\\s*\\[(InlineData|GeneratedRegex)\\(.*,.*\\)\\]' | wc -l` prints 94 (measured; near-miss: the one-argument form over the same files prints 39).",
+        "No line outside sections 3 and 7 changes: `perl -ne 'print if 1../^## 3\\. /' C:/dm-wt/20261218-2243-conventions/backend/dotnet-format.md | sha256sum` prints `f095c890997aab9b0e7f42b5dd339b9e2d44d8d113c3a40f11af109c06f9adc1`, the form `/^## 4\\. /../^## 7\\. /` prints `82d1a7ea463fccd8300301a128c8e872e65aad3f03741764db8670e0ccfdb9d5`, and the form `/^## 8\\. /..eof` prints `4faf26103cf34332c6e3cfd04a03184eee05016b8d540b2ae6bf11199560e73e` (all three measured at 6d61bd5).",
+        "The edit adds no top-level section: `grep -c -E '^## [0-9]+\\.' <file>` prints 12 and `grep -c -E '^[0-9]+\\. \\[' <file>` prints 12 (both 12 at 6d61bd5).",
+        "`python <contracts>/eol.py C:/dm-wt/20261218-2243-conventions/backend/dotnet-format.md` prints `LONECR=0 BARELF=0 BOM=0 FINAL=CRLF` with `CRLF=` equal to 1148 plus the lines added (1148 at 6d61bd5)."
+      ]
+    }
+  ]
+}

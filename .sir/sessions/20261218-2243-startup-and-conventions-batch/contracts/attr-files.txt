@@ -1,0 +1,13 @@
+src/DungeonMaster.App.UiTests/DisplayScaleTests.cs
+src/DungeonMaster.App.UiTests/UiaFocus.cs
+src/DungeonMaster.Tests/App/Layout/FloorDragHandleDropTargetTests.cs
+src/DungeonMaster.Tests/App/Theme/ThemeHygieneTests.cs
+src/DungeonMaster.Tests/AppCore/Editor/CanvasRectTests.cs
+src/DungeonMaster.Tests/AppCore/Editor/MapEditorStateTests.cs
+src/DungeonMaster.Tests/AppCore/Map/AreaOutlineGeometryTests.cs
+src/DungeonMaster.Tests/AppCore/Map/MapHitTesterTests.cs
+src/DungeonMaster.Tests/AppCore/Map/TileCoordinateHelperTests.cs
+src/DungeonMaster.Tests/AppCore/Map/TileDistanceTests.cs
+src/DungeonMaster.Tests/Domain/Entities/Floors/ObjectScaleTests.cs
+src/DungeonMaster.Tests/Domain/ValueObjects/CanvasPointTests.cs
+src/DungeonMaster.Tests/Infrastructure/Persistence/Configurations/CanvasPointNonFinitePersistenceTests.cs

@@ -1,0 +1,53 @@
+{
+  "id": "20261218-2243-startup-and-conventions-batch",
+  "name": "startup-and-conventions-batch",
+  "scope": "standard",
+  "status": "WRAPPED",
+  "integration": "pr",
+  "branchType": "feat",
+  "brief": "Clear six backlog rows in one Standard session. Startup: move the EF migration off CreateMauiApp's synchronous path, so the first window shows a loading state and then either the dungeon list or an error view the user can see; the 30-second timeout and the five caught exception types each reach that view. Before migrating, refuse a database whose migration history lists an id the app does not ship, naming those ids and the database path (the open half of MASTER-093 / INFRA-020). Conventions: amend dm-conventions' backend/dotnet-format.md on its own branch and pull request, to permit one-line attribute argument lists, keep the current layout of a call wrapped inside a continued expression, and keep a switch-expression arm's value on its => line, re-checking each row's sites at 60472ab. Lock file: set the property that makes Visual Studio's and the CLI's restore of the App.Tests lock file agree, proven by a Visual Studio human check. Three human checks: normal launch, unknown-migration refusal, and the two restores.",
+  "started": "2026-12-18T22:43:00Z",
+  "ended": "2026-12-21T18:28:56Z",
+  "parent": null,
+  "children": [],
+  "runs": [
+    {
+      "phase": "discuss",
+      "cc": "738feb2b-6537-4f29-8a68-4d43ecb22b32",
+      "sir": "1.0.62",
+      "started": "2026-12-18T22:43:00Z",
+      "ended": "2026-12-18T22:52:20Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "spec",
+      "cc": "d45ece8b-6af0-4e82-b543-d34f3eeb4566",
+      "sir": "1.0.62",
+      "started": "2026-12-18T22:55:08Z",
+      "ended": "2026-12-18T23:49:50Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "implement",
+      "cc": "f29a5534-2657-4ae1-a433-ccae7926ee34",
+      "sir": "1.0.62",
+      "started": "2026-12-18T23:51:44Z",
+      "ended": "2026-12-19T04:18:51Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "review",
+      "cc": "07547140-2266-4bf7-a019-268ef9ed6cb2",
+      "sir": "1.0.62",
+      "started": "2026-12-19T04:31:53Z",
+      "ended": "2026-12-21T18:28:56Z",
+      "outcome": "complete"
+    }
+  ],
+  "metrics": {
+    "userInteractions": 6,
+    "escalationsRaised": 4,
+    "reviewRounds": 2
+  },
+  "pushed": true
+}
