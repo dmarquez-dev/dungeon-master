@@ -9,7 +9,7 @@
 			Stroke="{StaticResource DmBorderParchment}"
 			StrokeThickness="{StaticResource DmStrokeHairline}"
 			Padding="{StaticResource DmPaddingCompact}"
-			WidthRequest="220"
+			WidthRequest="{StaticResource DmWidthPalette}"
 			HorizontalOptions="Start">
 		<Border.StrokeShape>
 			<RoundRectangle CornerRadius="{StaticResource DmRadiusLoose}" />
@@ -49,7 +49,7 @@
 					SelectedIndexChanged="OnPackPickerChanged" />
 
 			<!-- Category rows populated in code-behind -->
-			<ScrollView x:Name="CategoryScrollView" HeightRequest="280" VerticalScrollBarVisibility="Always">
+			<ScrollView x:Name="CategoryScrollView" HeightRequest="{StaticResource DmHeightPaletteCategories}" VerticalScrollBarVisibility="Always">
 				<VerticalStackLayout x:Name="CategoriesContainer" Spacing="{StaticResource DmSpaceMedium}" />
 			</ScrollView>
 

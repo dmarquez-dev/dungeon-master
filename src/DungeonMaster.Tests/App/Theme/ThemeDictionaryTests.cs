@@ -83,6 +83,10 @@ public class ThemeDictionaryTests
 			"DmSpaceLarge", "DmSpaceXL",
 			"DmPaddingTight", "DmPaddingIconToggle", "DmPaddingCompact", "DmPaddingControl",
 			"DmPaddingCard", "DmPaddingPanel", "DmPaddingPage",
+			// The panel and container sizes: the palette widths, the category list height, the
+			// sidebar column and the notebook's measured offset.
+			"DmWidthPalette", "DmWidthPaletteSecondary", "DmHeightPaletteCategories",
+			"DmWidthSidebar", "DmMarginNotebook",
 			// Font families. Bound as FontFamily="..." by Tasks 4-11; a typo in one of
 			// these fails silently at runtime rather than at build, so they are guarded.
 			"DmFontTitle", "DmFontTitleStrong", "DmFontTitleDecorative",
