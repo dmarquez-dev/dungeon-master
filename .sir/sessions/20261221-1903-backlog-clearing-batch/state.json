@@ -1,0 +1,143 @@
+{
+  "session": "20261221-1903-backlog-clearing-batch",
+  "updatedAt": "2026-12-21T21:43:19Z",
+  "worktree": "C:/dm-wt/20261221-1903-backlog-clearing-batch",
+  "branch": "feat/backlog-clearing-batch",
+  "verification": [
+    {
+      "command": "dotnet build src/DungeonMaster.sln",
+      "runnable": true,
+      "probe": "Build succeeded. 0 Warning(s) 0 Error(s) Time Elapsed 00:00:34.04, exit=0"
+    },
+    {
+      "command": "dotnet test src/DungeonMaster.sln --no-build",
+      "runnable": true,
+      "probe": "Passed! - Failed: 0, Passed: 1076 (DungeonMaster.Tests); Passed: 271 (DungeonMaster.App.UnitTests); Passed: 157 (DungeonMaster.App.Tests), exit=0"
+    }
+  ],
+  "tasks": [
+    { "id": "T1", "status": "done", "startRef": "2487792504724d701c16d779a1f722cd5987b375", "model": "opus", "revisionRounds": 0, "commit": "d5b42cd7b3aa85c762368331cffcf3fb163ccbb2" },
+    { "id": "T2", "status": "done", "startRef": "d5b42cd7b3aa85c762368331cffcf3fb163ccbb2", "model": "opus", "revisionRounds": 0, "commit": "c9994f47de13cc6bf343765acc99b72119009e08" },
+    { "id": "T3", "status": "done", "startRef": "c9994f47de13cc6bf343765acc99b72119009e08", "model": "opus", "revisionRounds": 0, "commit": "281de355315e60fb52eeb50df6882b6d17cf991d" },
+    { "id": "T4", "status": "done", "startRef": "281de355315e60fb52eeb50df6882b6d17cf991d", "model": "opus", "revisionRounds": 0, "commit": "e46dfa53de1d6dcda5cf288cf23de9508d999b56" },
+    { "id": "T5", "status": "done", "startRef": "e46dfa53de1d6dcda5cf288cf23de9508d999b56", "model": "opus", "revisionRounds": 0, "commit": "3df6386354cddaa6694efd841d01c5d5fecce24a" }
+  ],
+  "escalations": [
+    {
+      "id": "E1",
+      "question": "Line 33, the release workflow, says decide first: platforms, artifact form, version source, release trigger. Include it, and on what terms?",
+      "reason": "ambiguous",
+      "resolved": true,
+      "answer": "Include, tag-driven: Windows only, zipped self-contained win-x64, version from a pushed v* tag, tag-triggered (option 1, Gate 1).",
+      "options": [
+        {
+          "summary": "Include: Windows only, zipped self-contained win-x64, version from a pushed v* tag, tag-triggered",
+          "rationale": "Smallest release meeting the row's check; a tag gives a rising version with no workflow push to main, which CLAUDE.md forbids",
+          "evidence": { "kind": "judgment" }
+        },
+        {
+          "summary": "Include, and ask the four choices at Gate 2",
+          "rationale": "Defers the four release choices to the spec gate",
+          "evidence": { "kind": "judgment" }
+        },
+        {
+          "summary": "Leave line 33 out",
+          "rationale": "Keeps the session to the rows that need no release decisions",
+          "evidence": { "kind": "judgment" }
+        }
+      ]
+    },
+    {
+      "id": "E2",
+      "question": "Line 11 needs no code, only a reading: the floor-name label's pixel width in Accessibility Insights or Inspect, divided by the display scale. Add it as a Gate 3 human check you perform?",
+      "reason": "ambiguous",
+      "resolved": true,
+      "answer": "Yes, add it as a Gate 3 human check (option 1, Gate 1).",
+      "options": [
+        {
+          "summary": "Yes, add it as a Gate 3 human check",
+          "rationale": "Closes a sixth row for one reading",
+          "evidence": { "kind": "judgment" }
+        },
+        {
+          "summary": "Leave line 11 out",
+          "rationale": "Keeps the session to rows closed by changes",
+          "evidence": { "kind": "judgment" }
+        }
+      ]
+    },
+    {
+      "id": "E3",
+      "taskId": "T1",
+      "question": "T1 criterion 14 asks for new fixtures that are 'raw string literals or arrays matching the file's existing fixture style', but every base fixture in SyncOverAsyncIsAbsentTests.cs (:20, 29, 38, 47, 57) is a concatenated regular string; the implementer matched that style. How is criterion 14 settled?",
+      "reason": "ambiguous",
+      "resolved": true,
+      "answer": "Amend criterion 14 (option 1, recommended): new fixtures match the file's existing fixture style (concatenated string literals with \\n/\\t escapes); no code change. Done as A1.",
+      "options": [
+        {
+          "summary": "Amend criterion 14 to 'new fixtures match the file's existing fixture style (concatenated string literals with \\n/\\t escapes)'; no code change",
+          "rationale": "Corrects the frozen text's false premise so the record says what was actually required, and keeps criterion 15's escape-only line-ending rule intact",
+          "evidence": { "kind": "repo", "sources": ["src/DungeonMaster.Tests/App/AsyncDiscipline/SyncOverAsyncIsAbsentTests.cs"] }
+        },
+        {
+          "summary": "Accept criterion 14 as met under its 'matching the file's existing fixture style' clause, with no amendment",
+          "rationale": "Same code outcome without editing frozen text; the premise error stays in the manifest",
+          "evidence": { "kind": "repo", "sources": ["src/DungeonMaster.Tests/App/AsyncDiscipline/SyncOverAsyncIsAbsentTests.cs"] }
+        },
+        {
+          "summary": "Hold the letter: rewrite the five new fixtures as raw string literals or string[] arrays",
+          "rationale": "Meets the text as written, but diverges from the file's own fixtures and a raw multi-line literal would carry raw CRLF bytes against criterion 15",
+          "evidence": { "kind": "judgment" }
+        }
+      ]
+    },
+    {
+      "id": "E4",
+      "taskId": "T5",
+      "question": "T5 criterion 7 says every GitHub context value a script reads 'reaches it through the step's env: mapping', but criterion 13 drives the tag step through GITHUB_REF_NAME, and GitHub ignores env: assignments to GITHUB_* names, so the mapping cannot be the channel (value identical either way; no ${{ in any run: body). How is criterion 7 settled?",
+      "reason": "external-contract",
+      "resolved": true,
+      "answer": "Amend criterion 7 (option 1, recommended): keep the workflow; criterion 7 now requires context values to be named in env: and read as environment variables, notes that GitHub ignores a GITHUB_* mapping, and forbids a comment claiming the mapping carries the value; the comment at release.yml:36-38 is corrected. Done as A2; T5 re-dispatched for the comment.",
+      "options": [
+        {
+          "summary": "Accept the work; amend criterion 7 to 'no run: body contains ${{; context values a script reads are named in the step's env:', and correct the comment at release.yml:36-38",
+          "rationale": "The criterion's injection-hardening purpose is met and the workflow behaves identically; only the frozen wording and one comment are wrong",
+          "evidence": { "kind": "external", "sources": ["https://docs.github.com/en/actions/reference/workflows-and-actions/variables"] }
+        },
+        {
+          "summary": "Rename the mappings to RELEASE_TAG and BUILD_NUMBER, and amend criterion 13 to set RELEASE_TAG",
+          "rationale": "The env: mapping then really is the channel, at the cost of a revision round and new tag-log evidence",
+          "evidence": { "kind": "judgment" }
+        },
+        {
+          "summary": "Drop the GITHUB_* mappings and amend criterion 7 to exempt runner default variables",
+          "rationale": "The file then states no inert configuration",
+          "evidence": { "kind": "judgment" }
+        }
+      ]
+    }
+  ],
+  "amendments": [
+    {
+      "id": "A1",
+      "escalation": "E3",
+      "artifact": "manifest.json",
+      "before": "T1 criterion 14: '... New fixtures are raw string literals or arrays matching the file's existing fixture style.'",
+      "after": "T1 criterion 14: '... New fixtures match the file's existing fixture style (concatenated string literals with \\n/\\t escapes).'",
+      "inFlight": []
+    },
+    {
+      "id": "A2",
+      "escalation": "E4",
+      "artifact": "manifest.json",
+      "before": "T5 criterion 7: '... every GitHub context value a script reads (the tag name, the run number) reaches it through the step's `env:` mapping, as an environment variable.'",
+      "after": "T5 criterion 7: '... is named in the step's `env:` mapping and read by the script as an environment variable. Where the name is a runner default (`GITHUB_*`), GitHub ignores the mapping and the runner's own variable supplies the same value; no comment in the workflow claims the mapping carries it.'",
+      "inFlight": []
+    }
+  ],
+  "metrics": {
+    "userInteractions": 5,
+    "escalationsRaised": 4,
+    "reviewRounds": 0
+  }
+}
