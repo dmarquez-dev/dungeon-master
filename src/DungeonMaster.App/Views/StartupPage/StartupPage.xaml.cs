@@ -103,6 +103,32 @@ public partial class StartupPage : ContentPage
 		ErrorMessageLabel.Text = message;
 		ErrorView.IsVisible = true;
 
+		try
+		{
+			AnnounceError(message);
+		}
+		catch (Exception)
+		{
+			// Ignored on purpose. The error view is already visible with the message by now, and the
+			// announcement is best-effort: it only repeats that text to a screen reader. Letting the
+			// exception out would end in OnAppearing's catch, which would replace the real message with
+			// "The database startup stopped unexpectedly", call this method again, and throw again from
+			// the dispatched call, where nothing catches it.
+		}
+	}
+
+	/// <summary>
+	///		Tells the screen reader about the error view, which <see cref="ShowError"/> has already made visible showing <paramref name="message"/>.
+	/// </summary>
+	/// <param name="message">
+	///		The message the error view shows.
+	/// </param>
+	/// <remarks>
+	///		<see cref="ShowError"/> calls this only after the error view is visible, and ignores any exception it throws, because the announcement is best-effort.
+	///		It is virtual so a test can replace it, and make it throw, without a platform screen reader.
+	/// </remarks>
+	protected virtual void AnnounceError(string message)
+	{
 #if WINDOWS
 		// The heading and the message are announced together, so Narrator reads why the dungeons
 		// did not open without the user moving to the text. SetSemanticFocus cannot do it here: its
