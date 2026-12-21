@@ -23,12 +23,9 @@ internal static class DrawSessionResultGuard
 		this DrawSessionResult result) =>
 			result switch
 			{
-				DrawSessionResult.Added =>
-					result,
-				DrawSessionResult.Closed =>
-					result,
-				DrawSessionResult.Ignored =>
-					result,
+				DrawSessionResult.Added => result,
+				DrawSessionResult.Closed => result,
+				DrawSessionResult.Ignored => result,
 				DrawSessionResult.None =>
 					throw new ArgumentOutOfRangeException(
 						nameof(result),

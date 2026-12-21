@@ -1262,6 +1262,54 @@ inside `Migrate()`. Update the stale comment at `PlacedObjectConfiguration.cs:36
 `dotnet ef migrations has-pending-model-changes` to CI so future configuration edits cannot drift
 from the snapshot unnoticed.
 
+**[AMENDED 20261218-2243-startup-and-conventions-batch, 2026-12-18 -- this entry's startup remedy was
+acted on: startup now finds a migration history that lists an id this build does not ship and refuses
+before any migration runs. Of the entry's other three remedies, two were already in place at this
+session's base and one is not done as written.** Form follows the `AMENDED 20261106-2050-detail-page-trio`
+block at `03-app-shell-and-views.md:411`. The block sits directly after this entry, the last in Records,
+so no line above `## Layer verdict` moves.
+
+*Detect an unrecognised `__EFMigrationsHistory` and refuse (acted on).*
+`FindUnknownAppliedMigrationsAsync`, an `IServiceProvider` extension at
+`src/DungeonMaster.Infrastructure/InfrastructureServiceCollectionExtensions.cs:85`, reads the history
+through `GetAppliedMigrationsAsync` (`:97`) without migrating and returns every applied id the assembly's
+`GetMigrations()` does not list (commit `b740095`, task `T1`). `DatabaseStartup`, in
+`src/DungeonMaster.App/Startup/DatabaseStartup.cs`, calls it at `:183` and, when it returns any id,
+returns `DatabaseStartupStatus.UnknownMigrations`
+(`src/DungeonMaster.App/Startup/DatabaseStartupStatus.cs:21`) at `:190`, before the migration step at
+`:196` (commit `3880896`, task `T2`). That outcome's message, built at
+`src/DungeonMaster.App/Startup/DatabaseStartupOutcome.cs:86`, names every such id and the database path
+and says "No migration was applied and the database was not changed."; since commit `f092862` (task `T3`)
+the window's startup page shows it in place of the dungeon list. The pre-squash id is tested by name:
+`FindUnknownAppliedMigrationsAsync_WhenTheHistoryListsThePreSquashInitialCreate_ReportsIt` at
+`src/DungeonMaster.Tests/Infrastructure/Persistence/UnknownAppliedMigrationsTests.cs:145` (told: the
+session's `T1` review record). The refusal in the running app is human check H2 at Gate 3; this task ran
+nothing.
+
+*Update the stale comment (already gone at this session's base).*
+`grep -rn -e 'DB default backs' src --include=*.cs` prints nothing at `f092862` (measured by task `T4`)
+and printed nothing at `60472ab`, the session's base (told: orchestrator's measurement). The `Scale`
+configuration is now
+`src/DungeonMaster.Infrastructure/Persistence/Configurations/PlacedObjectConfiguration.cs:44-46`, with no
+comment. This session traced no history, so the commit that removed the comment is not named here.
+
+*Add `dotnet ef migrations has-pending-model-changes` to CI (already in place at this session's base).*
+`.github/workflows/ef-model-check.yml:25` runs
+`dotnet ef migrations has-pending-model-changes --project src/DungeonMaster.Infrastructure`, at `f092862`
+(measured by task `T4`) and at `60472ab` (told: orchestrator's measurement). This session did not add it.
+
+*Put the pre-squash decision beside the migrations or in the README (not done as written).*
+`grep -rln -e 20260511004006 src` printed nothing at `60472ab`, and the repository root held no README
+there (told: orchestrator's measurements). At `f092862` the root still holds none
+(`find <root> -maxdepth 1 -iname 'readme*'` prints nothing),
+`grep -rln -e 20260511004006 src/DungeonMaster.Infrastructure` prints nothing, and the same grep over
+`src` prints two test files only, `src/DungeonMaster.App.UnitTests/Startup/DatabaseStartupOutcomeTests.cs`
+and `src/DungeonMaster.Tests/Infrastructure/Persistence/UnknownAppliedMigrationsTests.cs`, written by
+tasks `T2` and `T1`. So the decision is still written down only in `7a4bb2d`'s message. What changed is
+what a database holding `20260511004006_InitialCreate` meets: the refusal now names that id and the
+database path at startup and applies no migration, where the entry expected the new baseline's
+`CreateTable` calls to fail inside `Migrate()`. The front matter and the prose above are left as written.]
+
 ## Layer verdict
 
 The Infrastructure layer holds its shape. It depends only on Domain and Application, it leaks

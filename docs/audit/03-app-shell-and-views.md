@@ -2672,6 +2672,45 @@ can distinguish a guarded call site from an unguarded one**; only a static check
 added, a repeated vertex ignored, the polygon closing on the origin tap, and no "Could not complete that map
 action" banner, which is the signature a misfiring guard would produce.
 
+**[AMENDED 20261218-2243-startup-and-conventions-batch, 2026-12-18 -- on `UI-002` (`:140-169`): both of
+its suggested remedies were acted on, and the app's construction no longer creates the database folder or
+applies a migration.** Form follows the `AMENDED 20261106-2050-detail-page-trio` block in this file at
+`:411`.
+
+*Why this block is here.* It sits at the end of Records rather than inside `UI-002` because an insertion
+after `:168`, or after the entry's last line `:169`, would shift every line from `:171` on, and lines past
+there are cited from other files: `01-domain-application.md` cites `:171-266` six times,
+`02-infrastructure.md` cites `:1235` six times and `00-master-index.md:307` cites `:1393` (each counted
+with `grep -c` on its file by task `T4`). This file's own line references would shift too, among them
+`:201`, cited at `:414`. None of those reaches `:2675`, where this block starts.
+
+*Readable error state (acted on).* `DatabaseStartup` (`src/DungeonMaster.App/Startup/DatabaseStartup.cs`),
+behind `IDatabaseStartup` (`src/DungeonMaster.App/Startup/IDatabaseStartup.cs:6`), runs the folder
+creation, the migration-history check and the migration under one timeout of 30 seconds (`:127`). An
+`IOException`, `UnauthorizedAccessException`, `OperationCanceledException`, `SqliteException` or
+`DbUpdateException` (`:210-215`), or the timeout (`:200`), ends the run as `DatabaseStartupStatus.Failed`
+with a message naming the step, the database path and the cause (`:220-221`); any other exception faults
+the returned task (commit `3880896`, task `T2`). The startup page,
+`src/DungeonMaster.App/Views/StartupPage/StartupPage.xaml.cs`, shows the message in its error view
+(`ShowError`, `:99-104`), and shows a faulted task's message there too, from its `catch` at `:73-76`
+(commit `f092862`, task `T3`). The error state is the startup page's, not the shell's: the `AppShell` is
+created only when the outcome is `Ready` (`:82-85`, `:96`).
+
+*Migration off the construction path (acted on).* Where it created the folder and migrated,
+`BuildMauiApp`, which `CreateMauiApp` calls (`src/DungeonMaster.App/MauiProgram.cs:41`), now registers one
+`IDatabaseStartup` singleton (`:157-161`), under a comment saying the method creates no folder, opens no
+database and applies no migration (`:154-156`) (commit `3880896`). `App`'s only constructor takes that
+instance (`src/DungeonMaster.App/App.xaml.cs:23`), and `CreateWindow` opens the window on a `StartupPage`
+whose factory builds the `AppShell` (`:53-58`) (commit `f092862`). The page awaits `RunAsync` once, on its
+first appearance (`StartupPage.xaml.cs:68`), and `RunAsync` starts the steps on the thread pool
+(`DatabaseStartup.cs:134-135`). That the loading view paints before the dungeon list is a human check (H1
+at Gate 3), not measured by this task.
+
+*Recorded by review, not acted on.* The session's `T3` review, advisory A1: in `OnAppearing`'s `catch` the
+error view is shown through `Dispatcher.Dispatch` outside the `try` (`StartupPage.xaml.cs:75-76`), so an
+exception thrown by `ShowError` there would reach the dispatcher unobserved. The front matter,
+`locations:` included, and the prose above are left as written.]
+
 ## Layer verdict
 
 This half of the App layer holds its shape at the edges and loses it in the middle. The shell, the list

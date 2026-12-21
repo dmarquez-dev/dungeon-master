@@ -1,0 +1,164 @@
+{
+  "session": "20261218-2243-startup-and-conventions-batch",
+  "updatedAt": "2026-12-21T18:16:20Z",
+  "worktree": "C:/dm-wt/20261218-2243-startup-and-conventions-batch",
+  "branch": "feat/startup-and-conventions-batch",
+  "verification": [
+    {
+      "command": "dotnet build src/DungeonMaster.sln",
+      "runnable": true,
+      "probe": "Build succeeded. 0 Warning(s) 0 Error(s) Time Elapsed 00:00:28.81, exit=0 (it rewrote src/DungeonMaster.App/packages.lock.json: net10.0-maccatalyst26.5 to 27.3, ILLink 10.0.14 to 10.0.16, 6 insertions and 6 deletions)"
+    },
+    {
+      "command": "dotnet test src/DungeonMaster.sln --no-build",
+      "runnable": true,
+      "probe": "Passed! - Failed: 0, Passed: 238 (DungeonMaster.App.UnitTests.dll); Passed: 1065 (DungeonMaster.Tests.dll); Passed: 152 (DungeonMaster.App.Tests.dll); exit=0"
+    },
+    {
+      "command": "dotnet build src/DungeonMaster.App.UiTests/DungeonMaster.App.UiTests.csproj",
+      "runnable": true,
+      "probe": "Build succeeded. 0 Warning(s) 0 Error(s) Time Elapsed 00:00:01.61, exit=0 (the project is not in src/DungeonMaster.sln: grep -c UiTests prints 0; its Appium run needs the launched app and was not probed)"
+    }
+  ],
+  "tasks": [
+    { "id": "T7", "status": "done", "startRef": "60472ab6d486bd269be207fffcbc1d65ad672b74", "model": "opus", "revisionRounds": 0, "commit": "f9ea38beed9e57e3730b0286747d252aef9e3de7" },
+    { "id": "T6", "status": "done", "startRef": "f9ea38beed9e57e3730b0286747d252aef9e3de7", "model": "opus", "revisionRounds": 0, "commit": "63e6af48b52fb2402827f1341d322dcfad6af55e" },
+    { "id": "T1", "status": "done", "startRef": "63e6af48b52fb2402827f1341d322dcfad6af55e", "model": "opus", "revisionRounds": 0, "commit": "b74009581231ea0b21d031aad95e95bb1ada3f0d" },
+    { "id": "T2", "status": "done", "startRef": "b74009581231ea0b21d031aad95e95bb1ada3f0d", "model": "opus", "revisionRounds": 1, "commit": "aa414af72b3cf9a4785fdc8aa1054747f7991fa4" },
+    { "id": "T3", "status": "done", "startRef": "38808965378b6115eb392d1fd760ac792b41a278", "model": "opus", "revisionRounds": 1, "commit": "239d0dc73cbee167ddf0158a20ba92abc801214e" },
+    { "id": "T4", "status": "done", "startRef": "f092862e790a90a1ac9fc96b8c65c21c27411103", "model": "opus", "revisionRounds": 0, "commit": "e8a04bfa68b13e2fae23c35272101d30bddaac7c" },
+    { "id": "T5", "status": "done", "startRef": "6d61bd5a438b98e7a3da8e94756b6d6923ede4d1", "model": "opus", "revisionRounds": 0, "commit": "f2f4b7a75c233df3b2be50cbcad11eff3e644c2e" }
+  ],
+  "escalations": [
+    {
+      "id": "E1",
+      "question": "How many rows go in this session? The three dotnet-format rows mean writing to, committing in, and opening a PR on ../dm-conventions, a repository outside this session's worktree.",
+      "reason": "expensive-to-reverse",
+      "resolved": true,
+      "answer": "All six (Recommended)",
+      "options": [
+        {
+          "summary": "All six rows: the startup pair, the dotnet-format trio and the lock file",
+          "rationale": "The user asked to clear as many backlog rows as possible; the dotnet-format rows are prose edits whose checks are re-runnable at the base.",
+          "evidence": { "kind": "repo", "sources": [".sir/backlog.md", ".sir/sessions/20261218-2243-startup-and-conventions-batch/discussion.md"] }
+        },
+        {
+          "summary": "Five rows, with the lock-file row staying open",
+          "rationale": "The lock-file row's proof needs a Visual Studio restore, which only the user can run.",
+          "evidence": { "kind": "repo", "sources": [".sir/backlog.md", ".sir/lessons.md"] }
+        },
+        {
+          "summary": "Three rows in this repository only: the startup pair and the lock file",
+          "rationale": "Keeps every write inside this session's worktree and leaves ../dm-conventions untouched.",
+          "evidence": { "kind": "repo", "sources": [".sir/config.json", ".sir/backlog.md"] }
+        }
+      ]
+    },
+    {
+      "id": "E2",
+      "taskId": "T2",
+      "question": "T2 criterion 23 says the build's GenerateDocumentationFile catches a missing doc comment, but no build file sets that property (0 matches; .sir/lessons.md:28). Every new public member is documented by the reviewer's read and a scoped documentation build. How is criterion 23 judged?",
+      "reason": "expensive-to-reverse",
+      "resolved": true,
+      "answer": "Read + doc build (Recommended): rule criterion 23 met on the reviewer's read plus a scoped documentation-generating build of the App project, and amend its wording to name that build (A1).",
+      "options": [
+        {
+          "summary": "Met on the reviewer's read plus a scoped documentation-generating build; amend criterion 23 to name that build",
+          "rationale": "Replaces a check that never runs with one that does, and also catches unresolved crefs; the build already reports no CS15xx for T2's files.",
+          "evidence": { "kind": "repo", "sources": [".sir/lessons.md", ".sir/sessions/20261218-2243-startup-and-conventions-batch/reviews/T2.md"] }
+        },
+        {
+          "summary": "Met on the reviewer's read alone; record the false clause as a criterion-authoring lesson",
+          "rationale": "The criterion already asks the reviewer to read the layout; cheaper, but cref resolution stays unchecked.",
+          "evidence": { "kind": "repo", "sources": [".sir/lessons.md"] }
+        },
+        {
+          "summary": "Option 2 now, plus a backlog row to enable GenerateDocumentationFile repository-wide",
+          "rationale": "Turning it on fails 37 CS1591 in ObjectKind.cs and reports 14 on MAUI-generated types, so it is its own work and cannot settle criterion 23 now.",
+          "evidence": { "kind": "repo", "sources": ["src/DungeonMaster.Domain/Entities/Floors/ObjectKind.cs", ".sir/sessions/20261218-2243-startup-and-conventions-batch/reviews/T2.md"] }
+        }
+      ]
+    },
+    {
+      "id": "E3",
+      "taskId": "T4",
+      "question": "T4 criterion 10 requires the UI-002 block's first sentence to name the range :140-168, but UI-002 ends at :169 (:170 blank, :171 is UI-003), and the block names :140-169. How is criterion 10 settled?",
+      "reason": "expensive-to-reverse",
+      "resolved": true,
+      "answer": "Amend to :140-169 (Recommended): change criterion 10's range to :140-169 and accept the block as written (A2).",
+      "options": [
+        {
+          "summary": "Amend criterion 10's range to :140-169 and accept the block as written",
+          "rationale": "Matches the measured entry and the repository's range convention (UI-003 is cited :171-266, ending at its last text line); criterion 12 still holds.",
+          "evidence": { "kind": "repo", "sources": ["docs/audit/03-app-shell-and-views.md", "docs/audit/01-domain-application.md"] }
+        },
+        {
+          "summary": "Amend criterion 10 to require only that the first sentence names UI-002, dropping the range",
+          "rationale": "Removes the false figure without choosing a new one; the block already meets it.",
+          "evidence": { "kind": "judgment" }
+        },
+        {
+          "summary": "Keep criterion 10 and have T4 revise the first sentence to :140-168",
+          "rationale": "Meets the letter, but records a range that cuts off UI-002's last line and fails criterion 14's read-back.",
+          "evidence": { "kind": "judgment" }
+        }
+      ]
+    },
+    {
+      "id": "E4",
+      "taskId": "T3",
+      "question": "T3 criterion 9 says the error message receives semantic focus, but MAUI 10.0.41's Windows SetSemanticFocus only checks for a platform view and returns, so it was never met on Windows (H4 failed), and the Gate 3 revision now announces the heading and message to Narrator instead. How does criterion 9 stand?",
+      "reason": "expensive-to-reverse",
+      "resolved": true,
+      "answer": "Amend it (Recommended): criterion 9 now says that on Windows the heading and message are announced through SemanticScreenReader.Default.Announce and on Mac Catalyst the message receives semantic focus, with H4 as the Windows observation (A3). The H4 re-check then passed: Narrator spoke the heading and the message unprompted; H5, Narrator off, showed the error view with no crash.",
+      "options": [
+        {
+          "summary": "Amend criterion 9: on Windows the heading and message are announced to the screen reader; on Mac Catalyst the message receives semantic focus; settled by the H4 re-observation",
+          "rationale": "Matches what the code now does and the goal H4 tests, that a screen-reader user hears why the dungeons did not open, with no change to the tab order.",
+          "evidence": { "kind": "repo", "sources": ["src/DungeonMaster.App/Views/StartupPage/StartupPage.xaml.cs", ".sir/sessions/20261218-2243-startup-and-conventions-batch/reviews/T3.md"] }
+        },
+        {
+          "summary": "Keep criterion 9 and move real focus to the message on Windows in a second revision round: make the TextBlock a tab stop and call Focus(FocusState.Programmatic), then re-run H4",
+          "rationale": "Keeps the criterion literally true, but puts static text in the tab order, and whether Narrator follows it as the view flips is unverified.",
+          "evidence": { "kind": "judgment" }
+        },
+        {
+          "summary": "Keep criterion 9 as written, record it not met on Windows, and carry a backlog row for a real Windows focus move",
+          "rationale": "Ships the audible fix and keeps the gap on record without changing signed text.",
+          "evidence": { "kind": "judgment" }
+        }
+      ]
+    }
+  ],
+  "amendments": [
+    {
+      "id": "A1",
+      "escalation": "E2",
+      "artifact": "manifest.json",
+      "before": "T2 criterion 23: '...; the build's `GenerateDocumentationFile` catches a missing one, the reviewer reads the layout.'",
+      "after": "T2 criterion 23: '...; the reviewer reads the layout, and `dotnet build <worktree>/src/DungeonMaster.App/DungeonMaster.App.csproj -f net10.0 -p:GenerateDocumentationFile=true -p:TreatWarningsAsErrors=false --no-incremental` reports no `CS15xx` diagnostic in any `src/DungeonMaster.App` file the task creates or edits (...amended by E2, A1).'",
+      "inFlight": []
+    },
+    {
+      "id": "A2",
+      "escalation": "E3",
+      "artifact": "manifest.json",
+      "before": "T4 criterion 10: '... its first sentence names `UI-002` and its range `:140-168`; ...'",
+      "after": "T4 criterion 10: '... its first sentence names `UI-002` and its range `:140-169` (`:169` is UI-002's last text line, `:170` blank, `:171` `### UI-003`, at f092862; amended by E3, A2); ...'",
+      "inFlight": []
+    },
+    {
+      "id": "A3",
+      "escalation": "E4",
+      "artifact": "manifest.json",
+      "before": "T3 criterion 9: 'When the error view appears, its message receives semantic focus (frontend discipline, accessibility floor: focus moves predictably after an action that changes what is on screen); the reviewer reads the `file:line` the report cites.'",
+      "after": "T3 criterion 9: 'When the error view appears, a screen reader learns why without the user moving to it: on Windows the heading and the message are announced through `SemanticScreenReader.Default.Announce`, and on Mac Catalyst the message receives semantic focus (frontend discipline, accessibility floor); the reviewer reads the `file:line` the report cites, and human check H4 is the Windows observation (amended by E4, A3: MAUI 10.0.41's Windows `SetSemanticFocus` makes no focus call).'",
+      "inFlight": ["T3"]
+    }
+  ],
+  "metrics": {
+    "userInteractions": 6,
+    "escalationsRaised": 4,
+    "reviewRounds": 2
+  }
+}

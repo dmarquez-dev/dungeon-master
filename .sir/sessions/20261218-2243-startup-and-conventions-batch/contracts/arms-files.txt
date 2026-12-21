@@ -1,0 +1,13 @@
+src/DungeonMaster.App.UnitTests/Theme/MauiConversionMatrixTests.cs
+src/DungeonMaster.App.UnitTests/ViewModels/FloorScopedRefreshTests.cs
+src/DungeonMaster.App/Assets/ObjectAssets/ObjectKindInfo.cs
+src/DungeonMaster.App/Behaviors/HandCursorBehavior.cs
+src/DungeonMaster.App/Graphics/FloorMapDrawable.cs
+src/DungeonMaster.App/Platforms/Windows/PlatformCanvasCursor.Windows.cs
+src/DungeonMaster.App/Views/DungeonDetailPage/DrawSessionResultGuard.cs
+src/DungeonMaster.App/Views/DungeonDetailPage/DungeonDetailPage.xaml.cs
+src/DungeonMaster.Application/Common/Handlers/MutationOutcomeExtensions.cs
+src/DungeonMaster.Application/Common/Results/ResultMessage.cs
+src/DungeonMaster.Tests/App/Accessibility/SemanticDescriptionTests.cs
+src/DungeonMaster.Tests/App/Theme/TokenBindingFixture.cs
+src/DungeonMaster.Tests/AppCore/Map/MapHitTesterTests.cs

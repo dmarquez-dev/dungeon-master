@@ -57,16 +57,11 @@ public static class ResultMessage
 				FormatValidation(
 					error,
 					validationErrors),
-			Results.ErrorCategory.NotFound =>
-				error,
-			Results.ErrorCategory.Conflict =>
-				error,
-			Results.ErrorCategory.Unauthorized =>
-				"You are not signed in.",
-			Results.ErrorCategory.Forbidden =>
-				"You do not have permission to do that.",
-			_ =>
-				error ?? "The operation failed.",
+			Results.ErrorCategory.NotFound => error,
+			Results.ErrorCategory.Conflict => error,
+			Results.ErrorCategory.Unauthorized => "You are not signed in.",
+			Results.ErrorCategory.Forbidden => "You do not have permission to do that.",
+			_ => error ?? "The operation failed.",
 		};
 	}
 

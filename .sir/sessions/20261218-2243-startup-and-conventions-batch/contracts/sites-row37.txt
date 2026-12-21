@@ -1,0 +1,8 @@
+src/DungeonMaster.App/Platforms/Windows/App.xaml.cs
+src/DungeonMaster.App.UiTests/DisplayScale.cs
+src/DungeonMaster.App.UnitTests/Theme/MauiPropertyTypeTests.cs
+src/DungeonMaster.Tests/App/Theme/GeometryScaleTests.cs
+src/DungeonMaster.Tests/App/Theme/ThemeSource.cs
+src/DungeonMaster.Tests/App/Theme/TokenBindingFixture.cs
+src/DungeonMaster.Tests/App/ViewModels/NavigationLoadIsObservedTests.cs
+src/DungeonMaster.Tests/App/Views/PlaceVertexOutcomeIsEnsuredTests.cs

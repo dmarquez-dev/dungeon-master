@@ -58,4 +58,59 @@ public static class InfrastructureServiceCollectionExtensions
 
 		await dbContext.Database.MigrateAsync(cancellationToken).ConfigureAwait(false);
 	}
+
+	/// <summary>
+	///		Finds the migration IDs the database's migration history lists and this assembly does not ship.
+	///		The database is only read: no migration is applied, no row is written, and a missing database file is not created.
+	/// </summary>
+	/// <param name="services">
+	///		The application service provider used to resolve the database context factory.
+	/// </param>
+	/// <param name="cancellationToken">
+	///		Token used to cancel the check.
+	/// </param>
+	/// <returns>
+	///		The unknown migration IDs, compared ordinally, each once and in the order the history lists them.
+	///		The list is empty when every applied migration is shipped, when the history table does not exist, and when no database file exists.
+	/// </returns>
+	/// <exception cref="ArgumentNullException">
+	///		Thrown when <paramref name="services"/> is <see langword="null"/>.
+	/// </exception>
+	/// <exception cref="OperationCanceledException">
+	///		Thrown when <paramref name="cancellationToken"/> is cancelled.
+	/// </exception>
+	/// <exception cref="Microsoft.Data.Sqlite.SqliteException">
+	///		Thrown when the database file exists and is not a readable SQLite database.
+	/// </exception>
+	public static async Task<IReadOnlyList<string>> FindUnknownAppliedMigrationsAsync(
+		this IServiceProvider services,
+		CancellationToken cancellationToken)
+	{
+		ArgumentNullException.ThrowIfNull(services);
+
+		var dbContextFactory = services.GetRequiredService<IDbContextFactory<AppDbContext>>();
+		var dbContext = await dbContextFactory.CreateDbContextAsync(cancellationToken).ConfigureAwait(false);
+		await using var dbContextScope = dbContext.ConfigureAwait(false);
+
+		// The history is read without migrating: for a missing database file it is empty and no file is created,
+		// and UnknownAppliedMigrationsTests fails if an EF Core upgrade changes either.
+		var appliedMigrations = await dbContext.Database.GetAppliedMigrationsAsync(cancellationToken).ConfigureAwait(false);
+
+		var shippedMigrations = dbContext.Database
+			.GetMigrations()
+			.ToHashSet(StringComparer.Ordinal);
+
+		var reportedMigrations = new HashSet<string>(StringComparer.Ordinal);
+		var unknownMigrations = new List<string>();
+
+		foreach (var appliedMigration in appliedMigrations)
+		{
+			if (!shippedMigrations.Contains(appliedMigration) && reportedMigrations.Add(appliedMigration))
+			{
+				unknownMigrations.Add(appliedMigration);
+			}
+		}
+
+		return unknownMigrations;
+	}
 }

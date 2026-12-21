@@ -6,7 +6,7 @@ namespace DungeonMaster.App;
 /// <remarks>
 ///		<para>
 ///		Pure: <see cref="Select"/> reads no environment, no file system and no static state, and creates no directory.
-///		<see cref="MauiProgram.CreateMauiApp"/> hands it everything it reads and creates the directory itself.
+///		<see cref="MauiProgram.CreateMauiApp"/> hands it everything it reads, and <see cref="Startup.DatabaseStartup"/> creates the directory when the database startup runs.
 ///		</para>
 ///		<para>
 ///		A malformed switch fails startup rather than falling back to the default.
