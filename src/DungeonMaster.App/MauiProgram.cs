@@ -18,12 +18,12 @@ public static class MauiProgram
 {
 	/// <summary>
 	///		Overrides, in process, the SQLite file the application migrates and opens.
-	///		Set before the WinUI application starts; read once per build, inside <see cref="BuildMauiApp"/>.
+	///		Read once per build, inside <see cref="BuildMauiApp"/>.
 	///		Null, empty or whitespace defers to the <see cref="DatabasePathSelection.SwitchName"/> launch switch, and the default location under <see cref="Environment.SpecialFolder.LocalApplicationData"/> applies only when that switch is absent.
 	/// </summary>
 	/// <remarks>
 	///		A process-wide static rather than a parameter because the production callers of <see cref="CreateMauiApp"/> are the two platform entry points, the <c>CreateMauiApp()</c> overrides in <c>Platforms/Windows/App.xaml.cs</c> and <c>Platforms/MacCatalyst/AppDelegate.cs</c>, which take none.
-	///		Single-writer: the test host fixture sets it before <c>Application.Start</c> and nothing writes it afterwards.
+	///		It is written by the test host fixture, which sets it before <c>Application.Start</c>, and by <c>DatabaseStartupRegistrationTests</c>, which later sets it and restores the value it found around a build of its own.
 	///		When it is set it wins and the command line is not read, so the test host's own arguments cannot redirect the database.
 	///		The out-of-process route is the launch switch <c>--database-path</c>, followed by a fully qualified path, which a process starting the application (the UI test harness) passes on its command line; see <see cref="DatabasePathSelection"/>.
 	///		Either route is a declared configuration value, not one inferred from an environment name or an environment variable.
