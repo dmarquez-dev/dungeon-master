@@ -4,7 +4,7 @@ using DungeonMaster.Tests.App.Theme;
 namespace DungeonMaster.Tests.App.AsyncDiscipline;
 
 /// <summary>
-///		Rule G4 of the session contract: no non-comment line in the application source contains <c>GetAwaiter().GetResult()</c> or <c>.Wait()</c>.
+///		Rule G4 of the session contract: no non-comment line in the application source contains <c>GetAwaiter().GetResult()</c> or <c>.Wait()</c>, and no non-comment line ending with <c>.GetAwaiter()</c> is followed by a non-comment line beginning with <c>.GetResult()</c>.
 /// </summary>
 /// <remarks>
 ///		<para>
@@ -60,6 +60,69 @@ public class SyncOverAsyncIsAbsentTests
 		+ "\tpublic static bool Confirm(IPopupResult<bool> result)\n"
 		+ "\t{\n"
 		+ "\t\treturn result.Result;\n"
+		+ "\t}\n"
+		+ "}\n";
+
+	private const string SourceBlockingOnATaskWithGetAwaiterAndGetResultOnTwoLines =
+		"public sealed class SampleDrawable\n"
+		+ "{\n"
+		+ "\tprivate Stream Open(string path)\n"
+		+ "\t{\n"
+		+ "\t\treturn FileSystem\n"
+		+ "\t\t\t.OpenAppPackageFileAsync(path)\n"
+		+ "\t\t\t.GetAwaiter()\n"
+		+ "\t\t\t.GetResult();\n"
+		+ "\t}\n"
+		+ "}\n";
+
+	private const string SourceWhoseGetAwaiterLineIsFollowedByOnCompleted =
+		"public sealed class SampleDrawable\n"
+		+ "{\n"
+		+ "\tprivate void Watch(Task pending, Action continuation)\n"
+		+ "\t{\n"
+		+ "\t\tpending\n"
+		+ "\t\t\t.GetAwaiter()\n"
+		+ "\t\t\t.OnCompleted(continuation);\n"
+		+ "\t}\n"
+		+ "}\n";
+
+	private const string SourceWhoseSplitBlockingCallHasItsGetAwaiterLineCommentedOut =
+		"public sealed class SampleDrawable\n"
+		+ "{\n"
+		+ "\tprivate Stream Open(string path)\n"
+		+ "\t{\n"
+		+ "\t\treturn FileSystem\n"
+		+ "\t\t\t.OpenAppPackageFileAsync(path)\n"
+		+ "\t\t\t// .GetAwaiter()\n"
+		+ "\t\t\t.GetResult();\n"
+		+ "\t}\n"
+		+ "}\n";
+
+	private const string SourceWhoseSplitBlockingCallHasItsGetResultLineCommentedOut =
+		"public sealed class SampleDrawable\n"
+		+ "{\n"
+		+ "\tprivate Stream Open(string path)\n"
+		+ "\t{\n"
+		+ "\t\treturn FileSystem\n"
+		+ "\t\t\t.OpenAppPackageFileAsync(path)\n"
+		+ "\t\t\t.GetAwaiter()\n"
+		+ "\t\t\t// .GetResult();\n"
+		+ "\t}\n"
+		+ "}\n";
+
+	private const string SourceWithTwoBlockingCallsEachSplitAcrossTwoLines =
+		"public sealed class SampleDrawable\n"
+		+ "{\n"
+		+ "\tprivate void Load(string path, Task pending)\n"
+		+ "\t{\n"
+		+ "\t\tvar stream = FileSystem\n"
+		+ "\t\t\t.OpenAppPackageFileAsync(path)\n"
+		+ "\t\t\t.GetAwaiter() \t\n"
+		+ "\t\t\t.GetResult();\n"
+		+ "\t\tConsume(stream);\n"
+		+ "\t\tpending\n"
+		+ "\t\t\t.GetAwaiter()\n"
+		+ "\t\t\t.GetResult();\n"
 		+ "\t}\n"
 		+ "}\n";
 
@@ -196,5 +259,102 @@ public class SyncOverAsyncIsAbsentTests
 					" | ",
 					violations.Select(violation =>
 						violation.Describe())));
+	}
+
+	/// <summary>
+	///		A blocking call split across two lines, one ending with <c>.GetAwaiter()</c> and the next beginning with <c>.GetResult()</c>, is reported once, at the <c>.GetAwaiter()</c> line.
+	/// </summary>
+	[Fact]
+	public void ScanG4ReportsABlockingCallSplitAcrossTwoLinesOnceAtTheGetAwaiterLine()
+	{
+		// Arrange
+		var lines = AsyncDisciplineScanner.ToLines(SourceBlockingOnATaskWithGetAwaiterAndGetResultOnTwoLines);
+
+		// Act
+		var violations = AsyncDisciplineScanner.ScanG4(
+			lines,
+			"fixture");
+
+		// Assert
+		violations
+			.Should()
+			.ContainSingle()
+			.Which
+			.LineNumber
+			.Should()
+			.Be(7);
+	}
+
+	/// <summary>
+	///		A line ending with <c>.GetAwaiter()</c> whose next line begins with something other than <c>.GetResult()</c> is not reported.
+	/// </summary>
+	[Fact]
+	public void ScanG4ReportsNothingWhenAGetAwaiterLineIsFollowedByALineOtherThanGetResult()
+	{
+		// Arrange
+		var lines = AsyncDisciplineScanner.ToLines(SourceWhoseGetAwaiterLineIsFollowedByOnCompleted);
+
+		// Act
+		var violations = AsyncDisciplineScanner.ScanG4(
+			lines,
+			"fixture");
+
+		// Assert
+		violations
+			.Should()
+			.BeEmpty();
+	}
+
+	/// <summary>
+	///		A blocking call split across two lines is not reported when either line of the pair is a <c>//</c> comment line.
+	/// </summary>
+	[Fact]
+	public void ScanG4ReportsNothingWhenEitherLineOfASplitBlockingCallIsACommentLine()
+	{
+		// Arrange
+		var getAwaiterLineCommentedOut = AsyncDisciplineScanner.ToLines(SourceWhoseSplitBlockingCallHasItsGetAwaiterLineCommentedOut);
+		var getResultLineCommentedOut = AsyncDisciplineScanner.ToLines(SourceWhoseSplitBlockingCallHasItsGetResultLineCommentedOut);
+
+		// Act
+		var getAwaiterLineViolations = AsyncDisciplineScanner.ScanG4(
+			getAwaiterLineCommentedOut,
+			"fixture");
+
+		var getResultLineViolations = AsyncDisciplineScanner.ScanG4(
+			getResultLineCommentedOut,
+			"fixture");
+
+		// Assert
+		getAwaiterLineViolations
+			.Should()
+			.BeEmpty();
+
+		getResultLineViolations
+			.Should()
+			.BeEmpty();
+	}
+
+	/// <summary>
+	///		Two independent blocking calls, each split across two lines, are reported once each, at their own <c>.GetAwaiter()</c> lines.
+	/// </summary>
+	[Fact]
+	public void ScanG4ReportsEachOfTwoSplitBlockingCallsOnceAtItsOwnGetAwaiterLine()
+	{
+		// Arrange
+		var lines = AsyncDisciplineScanner.ToLines(SourceWithTwoBlockingCallsEachSplitAcrossTwoLines);
+
+		// Act
+		var violations = AsyncDisciplineScanner.ScanG4(
+			lines,
+			"fixture");
+
+		// Assert
+		violations
+			.Select(violation =>
+				violation.LineNumber)
+			.Should()
+			.Equal(
+				7,
+				11);
 	}
 }
