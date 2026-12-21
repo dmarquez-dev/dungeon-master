@@ -40,6 +40,7 @@
 			Spacing="{StaticResource DmSpaceMedium}"
 			VerticalOptions="Center">
 			<Label
+				x:Name="ErrorHeadingLabel"
 				Text="The database could not be prepared"
 				FontFamily="{StaticResource DmFontTitle}"
 				FontSize="{StaticResource DmFontSizeHeading}"

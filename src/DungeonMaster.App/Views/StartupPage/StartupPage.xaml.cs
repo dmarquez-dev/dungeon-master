@@ -103,13 +103,23 @@ public partial class StartupPage : ContentPage
 		ErrorMessageLabel.Text = message;
 		ErrorView.IsVisible = true;
 
-		// Focus moves to the text that replaced the loading view, so a screen reader announces why
-		// the dungeons did not open. With no platform view there is nothing to focus: on a label with
-		// no handler, SetSemanticFocus throws NullReferenceException ("Can't access view from a null
-		// handler"), measured under DungeonMaster.App.UnitTests, where no page has a handler.
+#if WINDOWS
+		// The heading and the message are announced together, so Narrator reads why the dungeons
+		// did not open without the user moving to the text. SetSemanticFocus cannot do it here: its
+		// Windows body in Microsoft.Maui 10.0.41 only checks for a platform view and returns, and
+		// with it Narrator stayed on the heading. Announce raises a UI Automation notification event
+		// carrying the text, and Narrator speaks notification events.
+		SemanticScreenReader.Default.Announce($"{ErrorHeadingLabel.Text}. {message}");
+#else
+		// VoiceOver is asked to move to the text that replaced the loading view: on Mac Catalyst,
+		// SetSemanticFocus posts a UIAccessibility notification naming the label's platform view.
+		// With no platform view there is nothing to focus: on a label with no handler,
+		// SetSemanticFocus throws NullReferenceException ("Can't access view from a null handler"),
+		// measured under DungeonMaster.App.UnitTests, where no page has a handler.
 		if (ErrorMessageLabel.Handler?.PlatformView is not null)
 		{
 			ErrorMessageLabel.SetSemanticFocus();
 		}
+#endif
 	}
 }
