@@ -5,8 +5,13 @@
 		     (src/DungeonMaster.App.UnitTests) can reference this project and construct MAUI types
 		     without a WinUI host: on a platform-less TFM the WinUI handler assembly is not in play
 		     and the Element static constructor that walls off net10.0-windows never fires. It is
-		     never shipped and never run — see the conditional OutputType below. -->
-		<TargetFrameworks>net10.0-windows10.0.19041.0;net10.0;net10.0-maccatalyst</TargetFrameworks>
+		     never shipped and never run — see the conditional OutputType below.
+
+		     The Mac Catalyst platform version is written out (27.3) rather than left to the
+		     workload's default. Without it, Visual Studio's restore keyed this project's lock file
+		     net10.0-maccatalyst26.0 while dotnet restore keyed it net10.0-maccatalyst27.3, and a
+		     workload update moves the default again. See ADR-002 in docs/architecture-decisions.md. -->
+		<TargetFrameworks>net10.0-windows10.0.19041.0;net10.0;net10.0-maccatalyst27.3</TargetFrameworks>
 
 		<!-- Note for MacCatalyst:
 		The default runtime is maccatalyst-x64, except in Release config, in which case the default is maccatalyst-x64;maccatalyst-arm64.

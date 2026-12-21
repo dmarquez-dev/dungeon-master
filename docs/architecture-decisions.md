@@ -125,3 +125,82 @@ dropping it. Until one of those happens, no work is scheduled against the five p
 - **Implement the target fully — the four input guards, a solution platform and a run profile:** Rejected — this is the resolution `XCUT-004` and `UI-021` prefer, and it is the correct one eventually. It was rejected now because it cannot be done honestly from here. A `UIResponder.IsFirstResponder` walk, a native `UIPinchGestureRecognizer` for the pinch centroid, and an explicit secondary-button check are all guards whose entire purpose is a runtime behaviour, and no runtime behaviour can be observed in this environment. Writing them unverified would convert five honestly declared gaps into five untested implementations that look finished — a strictly worse position than the one recorded here, and one the revisit condition above is designed to reach properly instead.
 - **Keep the target but add a solution platform and a macCatalyst run profile:** Rejected — it would make the repository look as though the target can be built and launched from the solution, which is exactly the appearance-of-support `XCUT-004` objects to. A run profile nobody here can run is another comment pretending to be a commitment.
 - **Leave the ambiguity in place and revisit it when a Mac appears:** Rejected — this is the status quo, and `XCUT-004` identifies it as the defect itself. A parked decision with no written trigger is the same ambiguity wearing a different hat, which is why the revisit condition above is stated rather than implied.
+
+---
+
+## ADR-002: The Mac Catalyst Target Names Its Platform Version
+
+**Status:** Accepted
+
+**Context:**
+`src/DungeonMaster.App/packages.lock.json` is a tracked lock file (`RestorePackagesWithLockFile` is
+set in `Directory.Build.props`). Its Mac Catalyst sections were keyed two different ways depending on
+who restored: `dotnet restore` wrote `net10.0-maccatalyst27.3`, and a Visual Studio restore rewrote
+those keys to `net10.0-maccatalyst26.0` (as reported in `.sir/backlog.md` and `.sir/lessons.md`; the
+IDE rewrite was not reproduced here). After any Visual Studio restore the lock file was dirty.
+The project declared the target as `net10.0-maccatalyst`, with no platform version, so the version in
+the key was whatever the Mac Catalyst workload chose as its default at restore time.
+
+This record separates what was measured on this machine from what was inferred. The Visual Studio
+IDE itself could not be driven during the investigation, so nothing below is an observation of the
+IDE; the IDE's behaviour is confirmed only by the human check named at the end.
+
+*Measured toolchain, 2026-12-21* (commands and full output in the session's investigation log):
+
+- `dotnet --version` printed `10.0.405`; `dotnet workload --version` printed `10.0.405.2`.
+- `dotnet workload list` printed `maccatalyst  27.3.10074/10.0.100  SDK 10.0.400, VS 18.13.12514.329`.
+- Two Mac Catalyst manifests sit side by side under `C:/Program Files/dotnet/sdk-manifests/10.0.100/microsoft.net.sdk.maccatalyst/`: `26.0.11017` and `27.3.10074` (plus `27.2.11039` in the `11.0.100` band). The installed workload set `10.0.400/workloadsets/10.0.405.2` maps `Microsoft.NET.Sdk.MacCatalyst` to `27.3.10074/10.0.100`. `C:/ProgramData/dotnet/workloads/X64/10.0.400/InstallState` is empty.
+- Visual Studio's command-line MSBuild (`C:/Program Files/Microsoft Visual Studio/18/Community/MSBuild/Current/Bin/MSBuild.exe ... -getProperty:TargetPlatformVersion -getProperty:NETCoreSdkVersion -p:TargetFramework=net10.0-maccatalyst`) printed `27.3` and `10.0.405`, the same as the CLI. Adding `-p:BuildingInsideVisualStudio=true -p:DesignTimeBuild=true` still printed `27.3`. Command-line Visual Studio MSBuild does not reproduce the IDE's key.
+
+*How the workload picks the version (read from the installed packs).* With no version in the target
+framework, the Mac Catalyst SDK pack fills `TargetPlatformVersion` in
+`targets/Xamarin.Shared.Sdk.TargetFrameworkInference.props` (lines 14-15): an `Exe` gets
+`_XamarinTargetPlatformVersionExecutable`, anything else gets `_XamarinTargetPlatformVersionLibrary`.
+In pack `Microsoft.MacCatalyst.Sdk.net10.0_27.3/27.3.10074` those are `27.3` and `26.0`
+(`targets/Microsoft.MacCatalyst.Sdk.Versions.props` lines 9-10). In pack
+`Microsoft.MacCatalyst.Sdk.net10.0_26.0/26.0.11017`, which the `26.0.11017` manifest loads, both are
+`26.0`. So `26.0` — the Visual Studio key — is what the workload produces for this project by either
+of two routes, and both were reproduced from the command line:
+
+1. *The library default of the current workload.* `dotnet msbuild ... -p:TargetFramework=net10.0-maccatalyst -p:OutputType=Library` printed `TargetPlatformVersion 26.0` (`Exe`, the project's own value for that target, prints `27.3`). An IDE evaluation that saw this project as anything other than `Exe` at that point would key the lock file `26.0`.
+2. *The older side-by-side manifest.* With the workload resolver pointed at a copy of the `26.0.11017` Apple manifests (`DOTNETSDK_WORKLOAD_MANIFEST_ROOTS` plus `DOTNETSDK_WORKLOAD_MANIFEST_IGNORE_DEFAULT_ROOTS`, a simulation, not the IDE), the same evaluation printed `26.0` for the `Exe`. A restore of the unchanged project under that simulation rewrote exactly three lines of the lock file, `net10.0-maccatalyst27.3` to `net10.0-maccatalyst26.0` — the same shape as the Visual Studio rewrite.
+
+Which of the two routes the IDE takes was not established. Candidate causes ruled out: a different
+SDK (VS MSBuild resolves `10.0.405`, as the CLI does), a different workload set selected by the
+command-line VS MSBuild (it prints `27.3`), and the IDE global properties `BuildingInsideVisualStudio`
+and `DesignTimeBuild` (still `27.3`).
+
+**Decision:**
+The Mac Catalyst target framework names its platform version:
+`src/DungeonMaster.App/DungeonMaster.App.csproj:14` is now
+`<TargetFrameworks>net10.0-windows10.0.19041.0;net10.0;net10.0-maccatalyst27.3</TargetFrameworks>`,
+with an XML comment above it pointing here. A version in the target framework is read before the
+workload's default is consulted, so neither route above can change it. Measured: with the explicit
+version, the `OutputType=Library` evaluation prints `27.3`, the `26.0.11017` simulation prints `27.3`,
+and a restore under that simulation leaves the lock file byte-identical to the committed one, where
+the unversioned project had rewritten it. `27.3` is chosen because it is the key the CLI already
+writes, so the committed lock file does not change: two consecutive
+`dotnet restore src/DungeonMaster.sln` runs, and a third with `--force`, each left it at its committed
+sha256, with `net10.0-maccatalyst27.3` as its only Mac Catalyst key, three times.
+
+This is outcome **F**: a repository-owned setting was found and applied. It closes the difference on
+every route reproduced here; that it closes it in the Visual Studio IDE is inferred, not observed.
+
+**Consequences:**
+- Mac Catalyst build output moves from `bin/Debug/net10.0-maccatalyst/` to `bin/Debug/net10.0-maccatalyst27.3/` (seen in the session's solution build). A search of `src` outside `bin` and `obj` for the pattern `net10\.0-maccatalyst[/\\]` finds nothing; the same pattern does find this file's ADR-001 build-output line, so it can match.
+- A workload update no longer moves this key. Earlier, workload set `10.0.405.2` rewrote `26.5` to `27.3` on an unchanged tree (recorded in `.sir/lessons.md`, not re-measured here); with the version written out, a newer workload changes which SDK pack builds the target, not the lock-file key. (Inferred: no newer workload was installed to test it.)
+- If the IDE takes route 2, it will build the Mac Catalyst target with the `26.0.11017` pack, which lists only `26.0` as a valid version and warns `27.3 is not a valid TargetPlatformVersion for MacCatalyst. This warning will become an error in future versions of the MacCatalyst workload.` Measured under the simulation, by running only that pack's validation target; the installed `27.3.10074` pack prints no warning. A restore is unaffected (measured under the same simulation); that a Mac Catalyst build in the IDE would show the warning is inferred.
+- Environments without the Mac Catalyst workload: the setting lives only in the App project file. The `ef-model-check` workflow on its ubuntu runner restores `src/DungeonMaster.Infrastructure` alone (`.github/workflows/ef-model-check.yml:23`), whose references are Domain and Application, neither of which references the App, so the App project is never evaluated there. That is read from the files, not run: it is **unconfirmed**, and the session pull request's `ef-model-check` run is the check.
+- Human check H-D6 is the confirming observation: a Visual Studio restore, then `dotnet restore src/DungeonMaster.sln`, each leave `git diff -- src/DungeonMaster.App/packages.lock.json` empty.
+
+**Revisit condition:**
+Revisit when H-D6 fails, since then the IDE has a route this record did not reproduce. Revisit also
+when the installed Mac Catalyst workload stops listing `27.3` as a valid target platform version
+(today `targets/Microsoft.MacCatalyst.Sdk.SupportedTargetPlatforms.props` in the `27.3.10074` pack lists
+`26.0` and `27.3` without `DefineConstantsOnly`), or when the app needs a newer Apple SDK. The version
+is then raised deliberately, in one line, and the lock file is regenerated in the same change.
+
+**Alternatives Considered:**
+- **Pin the workload set in `global.json` (`sdk.workloadVersion`):** Rejected — it could address route 2 only, since route 1 happens inside the current workload. It was not tried, and the belief that it would require every machine to have that exact workload set installed is untested.
+- **Name `26.0` instead of `27.3`:** Rejected — `26.0` is the version both manifests accept without a warning, but it rewrites the committed lock file's keys, and the Mac Catalyst app would build against an older Apple SDK than the installed workload's default. Not tried.
+- **Change nothing and record that Visual Studio restores dirty the lock file (outcome N):** Rejected — a setting the repository owns was found and measured closing both reproduced routes.

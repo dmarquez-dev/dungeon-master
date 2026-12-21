@@ -30,7 +30,12 @@ namespace DungeonMaster.App.UnitTests.Theme;
 public class MauiPropertyTypeTests
 {
 	/// <summary>
-	///		Properties whose declared type depends on the element that owns them — the trap class the whole guard exists for.
+	///		The XAML namespace a bare token element such as <c>&lt;GridLength&gt;</c> in a theme dictionary is read in.
+	/// </summary>
+	private const string MauiXamlNamespace = "http://schemas.microsoft.com/dotnet/2021/maui";
+
+	/// <summary>
+	///		Properties whose declared type depends on the element that owns them — the trap class the whole guard exists for, plus the entries named in <see cref="NonTrapElementPairs"/>.
 	///		Restated from <c>TokenTypeMatchesTargetPropertyTests.PropertyTypesByElement</c>.
 	/// </summary>
 	private static readonly Dictionary<string, string> PropertyTypesByElement =
@@ -42,6 +47,7 @@ public class MauiPropertyTypeTests
 			["BoxView.CornerRadius"] = "CornerRadius",
 			["RoundRectangle.CornerRadius"] = "CornerRadius",
 			["Border.StrokeShape"] = "IShape",
+			["ColumnDefinition.Width"] = "GridLength",
 		};
 
 	/// <summary>
@@ -106,6 +112,20 @@ public class MauiPropertyTypeTests
 		"BoxView.CornerRadius",
 		"RoundRectangle.CornerRadius",
 		"Border.StrokeShape",
+	];
+
+	/// <summary>
+	///		The element-qualified entries that are NOT in the trap class, named so that the table cannot gain an entry nobody accounted for.
+	/// </summary>
+	/// <remarks>
+	///		<para>
+	///		<c>ColumnDefinition.Width</c> is element-qualified because <c>Width</c> by name would also claim <c>VisualElement.Width</c>, a <c>double</c>.
+	///		It is here because the <c>GridLength</c> token <c>DmWidthSidebar</c> is bound to it.
+	///		</para>
+	/// </remarks>
+	private static readonly string[] NonTrapElementPairs =
+	[
+		"ColumnDefinition.Width",
 	];
 
 	/// <summary>
@@ -249,7 +269,7 @@ public class MauiPropertyTypeTests
 	}
 
 	/// <summary>
-	///		All six trap-class pairs are still covered by name.
+	///		All six trap-class pairs are still covered by name, and every other element-qualified entry is one named in <see cref="NonTrapElementPairs"/>.
 	/// </summary>
 	[Fact]
 	public void AllSixCornerRadiusTrapPairsAreStillCoveredByName()
@@ -257,11 +277,89 @@ public class MauiPropertyTypeTests
 		PropertyTypesByElement
 			.Keys
 			.Should()
-			.BeEquivalentTo(
+			.Contain(
 				TrapClassPairs,
 				"the six corner-radius-bearing properties span four types and the two int ones "
 				+ "reject a double; dropping one shrinks the guard without failing anything else. "
 				+ $"{MauiVersion}");
+
+		PropertyTypesByElement
+			.Keys
+			.Should()
+			.BeEquivalentTo(
+				TrapClassPairs.Concat(NonTrapElementPairs),
+				"an element-qualified entry is either a trap pair or a named non-trap entry, so the "
+				+ $"table cannot grow or shrink without this list saying so. {MauiVersion}");
+	}
+
+	/// <summary>
+	///		<c>ColumnDefinition.WidthProperty</c>, the property a <c>DmWidthSidebar</c> binding sets, is declared as a <c>GridLength</c>.
+	/// </summary>
+	/// <remarks>
+	///		<para>
+	///		The element-qualified table fact reads the CLR property first; this reads the bindable property itself, because its return type is what <c>BindableProperty.TryConvert</c> converts a resource value to.
+	///		</para>
+	/// </remarks>
+	[Fact]
+	public void TheColumnDefinitionWidthBindablePropertyIsAGridLength()
+	{
+		ColumnDefinition
+			.WidthProperty
+			.ReturnType
+			.Should()
+			.Be<GridLength>(
+				"DmWidthSidebar is a GridLength token because this is the property it is bound to. "
+				+ $"{MauiVersion}");
+	}
+
+	/// <summary>
+	///		The bare <c>&lt;GridLength&gt;</c> element a theme dictionary declares a token with resolves, through the MAUI XAML namespace's own <c>XmlnsDefinition</c> mappings, to <c>Microsoft.Maui.GridLength</c> and to nothing else.
+	/// </summary>
+	/// <remarks>
+	///		<para>
+	///		<c>DungeonMaster.Tests.App.Theme.TokenTypeMatchesTargetPropertyTests.TokenElementTypes</c> maps the element name to the type name <c>GridLength</c> by transcription.
+	///		This is the reflection that says the element name and the type are the same thing.
+	///		</para>
+	///		<para>
+	///		A definition whose <c>Target</c> is another XAML namespace rather than a CLR namespace names no type here, so <c>Type.GetType</c> returns null for it and it drops out; the check is over the CLR namespaces the MAUI namespace maps to directly.
+	///		</para>
+	/// </remarks>
+	[Fact]
+	public void TheGridLengthTokenElementResolvesToMicrosoftMauiGridLength()
+	{
+		var definitions = MauiControls
+			.GetCustomAttributes<XmlnsDefinitionAttribute>()
+			.Where(definition =>
+				string.Equals(
+					definition.XmlNamespace,
+					MauiXamlNamespace,
+					StringComparison.Ordinal))
+			.ToList();
+
+		definitions
+			.Should()
+			.NotBeEmpty(
+				"the MAUI XAML namespace must map to at least one CLR namespace or no bare element "
+				+ $"resolves at all, and the check below would read nothing. {MauiVersion}");
+
+		var resolved = definitions
+			.Select(definition =>
+				Type.GetType($"{definition.Target}.GridLength, {definition.AssemblyName ?? MauiControls.GetName().Name}"))
+			.OfType<Type>()
+			.Distinct()
+			.ToList();
+
+		resolved
+			.Should()
+			.ContainSingle(
+				"a <GridLength> element must name exactly one type in the MAUI XAML namespace. "
+				+ $"{MauiVersion}")
+			.Which
+			.FullName
+			.Should()
+			.Be(
+				"Microsoft.Maui.GridLength",
+				$"the GridLength token element must produce the type ColumnDefinition.Width declares. {MauiVersion}");
 	}
 
 	/// <summary>

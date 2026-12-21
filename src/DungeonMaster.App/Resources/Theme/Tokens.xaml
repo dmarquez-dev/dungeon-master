@@ -692,6 +692,48 @@
 	<Thickness x:Key="DmPaddingPage">16,12</Thickness>
 
 	<!-- ═══════════════════════════════════════════════════════════════
+		 Geometry: the panel and container sizes
+
+		 ROLES, NOT A SCALE, exactly as the padding roles above. Each token is named for the
+		 dimension it sets and then the SURFACE it sizes. Pick the role, not the number.
+
+		 DmWidthPalette is SHARED. The controls palette and the object palette stack in one
+		 column (the VerticalStackLayout in DungeonDetailPage.xaml that holds
+		 ControlsPaletteView above ObjectPaletteView) and must keep a common edge, so they
+		 take one width rather than two numbers that happen to agree.
+
+		 DmWidthPaletteSecondary is not a free number. 272 is five 48-wide chip columns, four
+		 DmSpaceXS gaps between them and the DmPaddingCompact horizontal padding on either
+		 side: 5x48 + 4x4 + 2x8. The columns and their gaps are declared in
+		 SecondaryPaletteView.xaml and the 48-high rows are added in SecondaryPaletteView.xaml.cs;
+		 change any term and this value moves with it.
+
+		 The MinimumWidthRequest of 204 in ObjectPaletteView.xaml is 220 minus that view's own
+		 DmPaddingCompact horizontal padding (2x8). It was deliberately NOT tokenised when this
+		 family was introduced and stays a literal, recorded in
+		 GeometryScaleTests.MinimumSizePendingMigration.
+
+		 DmWidthSidebar is a GridLength because it sizes a column, and a token cannot be bound
+		 inside the ColumnDefinitions shorthand string; the page grid declares its columns in
+		 the element form to take it.
+
+		 DmMarginNotebook is a MEASURED offset: the notebook's resting position over the map,
+		 read off the screen rather than derived from any layout. Audit entry UI-032 suggests
+		 replacing it with a layout relationship; until that is done it is kept as a token, so
+		 the number has one named home.
+	═══════════════════════════════════════════════════════════════ -->
+	<!-- The controls and object palettes, which stack in one column and share this edge. -->
+	<x:Double x:Key="DmWidthPalette">220</x:Double>
+	<!-- The secondary object palette: five chip columns wide. -->
+	<x:Double x:Key="DmWidthPaletteSecondary">272</x:Double>
+	<!-- The object palette's scrolling category list. -->
+	<x:Double x:Key="DmHeightPaletteCategories">280</x:Double>
+	<!-- The dungeon detail page's sidebar column. -->
+	<GridLength x:Key="DmWidthSidebar">300</GridLength>
+	<!-- The dungeon notebook's resting offset over the map. -->
+	<Thickness x:Key="DmMarginNotebook">32,158,0,0</Thickness>
+
+	<!-- ═══════════════════════════════════════════════════════════════
 		 Geometry: the touch-target floor
 
 		 ONE value, and it is not a ramp. 44 is the platform touch target — the minimum

@@ -205,6 +205,105 @@ public class StartupPageTests
 		window.Page.Should().BeSameAs(page);
 	}
 
+	/// <summary>
+	///		Verifies that when the startup reports a failure and the screen-reader announcement throws, the page still shows its error view with the outcome's message verbatim and nothing escapes the <c>async void</c> override.
+	/// </summary>
+	[Fact]
+	public void Appearing_WhenTheStartupReportsAFailureAndTheAnnouncementThrows_ShowsTheOutcomesMessageAndNothingEscapes()
+	{
+		// Arrange
+		var outcome = DatabaseStartupOutcome.Failed(@"Applying the migrations to C:\data\dungeon-master.db failed: disk I/O error.");
+		var completion = new TaskCompletionSource<DatabaseStartupOutcome>();
+
+		var page = _fixture.Construct(() =>
+			new AppearingStartupPage(
+				StartupReturning(completion.Task),
+				() =>
+					new ContentPage()));
+
+		page.AnnouncingError = message =>
+			throw new InvalidOperationException("The screen reader could not take the announcement.");
+
+		var window = new Window(page);
+		var context = new PumpingSynchronizationContext();
+
+		// Act
+		context.RunInside(page.Appear);
+		completion.SetResult(outcome);
+		context.Pump();
+
+		// Assert
+		context.Escaped.Should().BeEmpty("an exception escaping an async void override fail-fasts the process");
+		ViewNamed(page, "ErrorView").IsVisible.Should().BeTrue();
+		ErrorMessageOf(page).Should().Be(outcome.Message);
+		window.Page.Should().BeSameAs(page);
+	}
+
+	/// <summary>
+	///		Verifies that when the startup's task faults and the screen-reader announcement throws, the page still shows its error view with the unexpected-stop text and the exception's message, and nothing escapes the <c>async void</c> override.
+	/// </summary>
+	[Fact]
+	public void Appearing_WhenTheStartupFaultsAndTheAnnouncementThrows_ShowsTheExceptionsMessageAndNothingEscapes()
+	{
+		// Arrange
+		var failure = new InvalidOperationException("The startup was stopped by a fault no outcome describes.");
+		var completion = new TaskCompletionSource<DatabaseStartupOutcome>();
+
+		var page = _fixture.Construct(() =>
+			new AppearingStartupPage(
+				StartupReturning(completion.Task),
+				() =>
+					new ContentPage()));
+
+		page.AnnouncingError = message =>
+			throw new InvalidOperationException("The screen reader could not take the announcement.");
+
+		var window = new Window(page);
+		var context = new PumpingSynchronizationContext();
+
+		// Act
+		context.RunInside(page.Appear);
+		completion.SetException(failure);
+		context.Pump();
+
+		// Assert
+		context.Escaped.Should().BeEmpty("an exception escaping an async void override fail-fasts the process");
+		ViewNamed(page, "ErrorView").IsVisible.Should().BeTrue();
+		ErrorMessageOf(page).Should().Be($"The database startup stopped unexpectedly: {failure.Message}");
+		window.Page.Should().BeSameAs(page);
+	}
+
+	/// <summary>
+	///		Verifies that when the startup reports a failure the page makes its screen-reader announcement exactly once, with the outcome's message.
+	/// </summary>
+	[Fact]
+	public void Appearing_WhenTheStartupReportsAFailure_AnnouncesTheOutcomesMessageOnce()
+	{
+		// Arrange
+		var outcome = DatabaseStartupOutcome.Failed(@"Applying the migrations to C:\data\dungeon-master.db failed: disk I/O error.");
+		var completion = new TaskCompletionSource<DatabaseStartupOutcome>();
+		var announced = new List<string>();
+
+		var page = _fixture.Construct(() =>
+			new AppearingStartupPage(
+				StartupReturning(completion.Task),
+				() =>
+					new ContentPage()));
+
+		page.AnnouncingError = announced.Add;
+
+		var context = new PumpingSynchronizationContext();
+
+		// Act
+		context.RunInside(page.Appear);
+		completion.SetResult(outcome);
+		context.Pump();
+
+		// Assert
+		announced.Should().ContainSingle().Which.Should().Be(outcome.Message);
+		context.Escaped.Should().BeEmpty();
+	}
+
 	private static IDatabaseStartup StartupReturning(Task<DatabaseStartupOutcome> run)
 	{
 		var databaseStartup = Substitute.For<IDatabaseStartup>();

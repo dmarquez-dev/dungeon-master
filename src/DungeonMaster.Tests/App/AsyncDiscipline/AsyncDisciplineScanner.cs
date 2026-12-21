@@ -167,7 +167,10 @@ public static partial class AsyncDisciplineScanner
 	}
 
 	/// <summary>
-	///		G4 — no non-comment line contains <c>GetAwaiter().GetResult()</c> or <c>.Wait()</c>.
+	///		G4 — no non-comment line contains <c>GetAwaiter().GetResult()</c> or <c>.Wait()</c>, and no blocking call is split across two lines.
+	///		The split form is a non-comment line ending with <c>.GetAwaiter()</c>, trailing whitespace allowed, immediately followed by a non-comment line beginning with <c>.GetResult()</c> after its leading whitespace.
+	///		A split call is reported once, at its <c>.GetAwaiter()</c> line, and never at its <c>.GetResult()</c> line.
+	///		The comment rule covers both lines of the pair: when either one is a comment line, the pair is not reported.
 	///		<c>.Result</c> is deliberately outside this rule: <c>NavigationExtensions.cs</c> reads <c>IPopupResult</c>.<c>Result</c>, an ordinary property a source scan cannot tell apart from <c>Task.Result</c>.
 	/// </summary>
 	public static IReadOnlyList<Violation> ScanG4(IReadOnlyList<string> lines, string origin) =>
@@ -178,7 +181,10 @@ public static partial class AsyncDisciplineScanner
 					StringComparison.Ordinal)
 				|| entry.Text.Contains(
 					".Wait()",
-					StringComparison.Ordinal))
+					StringComparison.Ordinal)
+				|| StartsASplitGetAwaiterGetResult(
+					lines,
+					entry.Index))
 			.Select(entry =>
 				new Violation(
 					origin,
@@ -273,6 +279,25 @@ public static partial class AsyncDisciplineScanner
 
 		return count;
 	}
+
+	/// <summary>
+	///		Reports whether the line at <paramref name="index"/> ends with <c>.GetAwaiter()</c>, trailing whitespace allowed, and the next line begins with <c>.GetResult()</c> after its leading whitespace.
+	///		The comment rule holds for both lines of the pair: <see cref="ScanG4"/> passes only non-comment lines here, and a line whose trimmed form begins with <c>.GetResult()</c> cannot begin with <c>//</c>.
+	/// </summary>
+	private static bool StartsASplitGetAwaiterGetResult(
+		IReadOnlyList<string> lines,
+		int index) =>
+			index + 1 < lines.Count
+			&& lines[index]
+				.TrimEnd()
+				.EndsWith(
+					".GetAwaiter()",
+					StringComparison.Ordinal)
+			&& lines[index + 1]
+				.TrimStart()
+				.StartsWith(
+					".GetResult()",
+					StringComparison.Ordinal);
 
 	private static IEnumerable<(int Index, string Text)> NonCommentLines(IReadOnlyList<string> lines) =>
 		lines

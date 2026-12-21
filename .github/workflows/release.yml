@@ -1,0 +1,97 @@
+name: Release
+
+# Publishes a self-contained, unpackaged Windows x64 build of the App when a version tag such
+# as v1.2.3 is pushed, and attaches it, zipped, to a GitHub Release for that tag. The tag is the
+# version source: it gives a rising version without this workflow ever writing to main, which
+# this repository forbids (every change reaches main through a pull request).
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  windows-release:
+    name: Windows x64 release
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      # House style, as in ef-model-check.yml: check out with CRLF line endings, which the
+      # formatting rules the build enforces expect.
+      - run: git config --global core.autocrlf true
+
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - run: dotnet workload restore src/DungeonMaster.App/DungeonMaster.App.csproj
+
+      # No expression appears inside a script: each context value a script reads is named in the
+      # step's env:. For GITHUB_* names GitHub ignores the mapping, and the runner's own variable
+      # of that name supplies the identical value, so the mapping only documents the dependency.
+      - name: Validate the tag
+        env:
+          GITHUB_REF_NAME: ${{ github.ref_name }}
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          if ($tag -cnotmatch '^v([0-9]+)\.([0-9]+)\.([0-9]+)$') {
+            Write-Output "::error::Tag '$tag' is not a release tag of the form vX.Y.Z."
+            exit 1
+          }
+          $version = "$($Matches[1]).$($Matches[2]).$($Matches[3])"
+          Write-Output "Release version $version from tag $tag."
+          "RELEASE_VERSION=$version" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+      # ApplicationDisplayVersion is the three-part version from the tag. ApplicationVersion is
+      # the run number: it rises with every run of this workflow and needs no stored state, but
+      # it resets if this workflow file is renamed. It lands as the fourth part of the Windows
+      # package identity version (v0.2.0 on run 7 gives Identity Version 0.2.0.7).
+      #
+      # The restore is not locked (no RestoreLockedMode): a Release restore of the App adds
+      # maccatalyst-arm64 runtime-identifier sections to packages.lock.json, so locked mode
+      # fails with NU1004 (measured on a copy of the tree at 2487792). The runner's checkout is
+      # discarded after the job, so the rewritten lock file reaches nothing.
+      - name: Publish
+        env:
+          GITHUB_RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          dotnet publish src/DungeonMaster.App/DungeonMaster.App.csproj `
+            -f net10.0-windows10.0.19041.0 `
+            -c Release `
+            -p:WindowsPackageType=None `
+            -p:SelfContained=true `
+            -p:WindowsAppSDKSelfContained=true `
+            -p:ApplicationDisplayVersion=$env:RELEASE_VERSION `
+            -p:ApplicationVersion=$env:GITHUB_RUN_NUMBER `
+            -o release/publish
+          if ($LASTEXITCODE -ne 0) {
+            exit $LASTEXITCODE
+          }
+
+      # The publish folder's contents sit at the root of the archive.
+      - name: Zip
+        run: |
+          $zip = "DungeonMaster-$env:RELEASE_VERSION-win-x64.zip"
+          Compress-Archive -Path release/publish/* -DestinationPath "release/$zip"
+          "RELEASE_ZIP=$zip" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+      - name: Create the GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REF_NAME: ${{ github.ref_name }}
+          GITHUB_RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          gh release create $env:GITHUB_REF_NAME "release/$env:RELEASE_ZIP" `
+            --verify-tag `
+            --title "Dungeon Master $env:RELEASE_VERSION (build $env:GITHUB_RUN_NUMBER)" `
+            --notes "Self-contained Windows x64 build. Unzip it anywhere and run DungeonMaster.App.exe."
+          if ($LASTEXITCODE -ne 0) {
+            exit $LASTEXITCODE
+          }

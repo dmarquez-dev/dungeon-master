@@ -66,6 +66,7 @@ public class TokenTypeMatchesTargetPropertyTests : IClassFixture<TokenBindingFix
 			["x:Int32"] = "int",
 			["x:String"] = "string",
 			["Thickness"] = "Thickness",
+			["GridLength"] = "GridLength",
 			["Color"] = "Color",
 			["SolidColorBrush"] = "Brush",
 			["Style"] = "Style",
@@ -85,6 +86,11 @@ public class TokenTypeMatchesTargetPropertyTests : IClassFixture<TokenBindingFix
 	///		They are the rest of the trap class — <c>Frame.CornerRadius</c> is <c>System.Single</c> and rejects a double just as <c>Button</c>'s does — and seeding them costs nothing, whereas discovering them the way <c>Button</c> was discovered costs a release.
 	///		</para>
 	///		<para>
+	///		<c>ColumnDefinition.Width</c> is the one entry outside the trap class, and it is element-qualified for the same reason the trap class is.
+	///		<c>Width</c> by name would also claim <c>VisualElement.Width</c>, which is a <c>double</c>, so a name-only entry would type one of the two wrongly.
+	///		It is here because <c>DmWidthSidebar</c>, a <c>GridLength</c> token, is bound to it.
+	///		</para>
+	///		<para>
 	///		RE-ESTABLISHED BY REFLECTION in <c>DungeonMaster.App.UnitTests.Theme.MauiPropertyTypeTests</c>, which is the only assembly in this repository that can see these types at all.
 	///		</para>
 	/// </remarks>
@@ -97,6 +103,7 @@ public class TokenTypeMatchesTargetPropertyTests : IClassFixture<TokenBindingFix
 			["BoxView.CornerRadius"] = "CornerRadius",
 			["RoundRectangle.CornerRadius"] = "CornerRadius",
 			["Border.StrokeShape"] = "IShape",
+			["ColumnDefinition.Width"] = "GridLength",
 		};
 
 	/// <summary>

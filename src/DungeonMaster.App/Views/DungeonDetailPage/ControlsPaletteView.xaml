@@ -31,7 +31,7 @@
 			Stroke="{StaticResource DmBorderParchment}"
 			StrokeThickness="{StaticResource DmStrokeHairline}"
 			Padding="{StaticResource DmPaddingCompact}"
-			WidthRequest="220"
+			WidthRequest="{StaticResource DmWidthPalette}"
 			HorizontalOptions="Start">
 		<Border.StrokeShape>
 			<RoundRectangle CornerRadius="{StaticResource DmRadiusLoose}" />

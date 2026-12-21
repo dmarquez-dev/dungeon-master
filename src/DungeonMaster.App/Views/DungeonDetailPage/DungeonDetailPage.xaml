@@ -190,9 +190,12 @@
 			 DmToolbarHeight constant to agree — a number read off a screenshot, which went stale
 			 silently whenever the toolbar's contents grew and clipped the tool tiles. -->
 		<Grid Grid.Row="4"
-			  ColumnDefinitions="*,300"
 			  RowDefinitions="Auto,*"
 			  ColumnSpacing="{StaticResource DmSpaceXL}">
+			<Grid.ColumnDefinitions>
+				<ColumnDefinition Width="*" />
+				<ColumnDefinition Width="{StaticResource DmWidthSidebar}" />
+			</Grid.ColumnDefinitions>
 
 			<!-- Map toolbar. Hidden until a floor is selected with Opacity, NOT IsVisible: a
 				 collapsed element contributes nothing to an Auto row, so IsVisible="False" would
@@ -831,6 +834,6 @@
 			IsVisible="False"
 			HorizontalOptions="Start"
 			VerticalOptions="Start"
-			Margin="32,158,0,0" />
+			Margin="{StaticResource DmMarginNotebook}" />
 	</Grid>
 </ContentPage>
