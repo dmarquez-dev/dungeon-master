@@ -1,0 +1,71 @@
+{
+  "session": "20261222-1923-release-packaging",
+  "updatedAt": "2026-12-22T22:17:56Z",
+  "worktree": "C:/dm-wt/20261222-1923-release-packaging",
+  "branch": "ci/release-packaging",
+  "verification": [
+    {
+      "command": "pwsh -NoProfile -File .github/scripts/Build-Release.ps1 -BuildNumber 9 -OutputDirectory <scratch>/probe/base -EnvironmentFile <scratch>/probe/base.env",
+      "runnable": true,
+      "probe": "Release zip C:\\Users\\dmarq\\AppData\\Local\\Temp\\claude\\s\\788468102697\\scratchpad\\sir\\20261222-1923-release-packaging\\probe\\base\\DungeonMaster-0.1.0-win-x64.zip, exit=0"
+    },
+    {
+      "command": "pwsh -NoProfile -File .github/scripts/Test-ReleaseVersion.ps1 -WorkingDirectory <empty scratch dir>",
+      "runnable": true,
+      "probe": "TOTAL PASS=18 FAIL=0, exit=0"
+    },
+    {
+      "command": "dotnet build src/DungeonMaster.sln",
+      "runnable": true,
+      "probe": "0 Warning(s), 0 Error(s), Time Elapsed 00:00:18.83, exit=0"
+    },
+    {
+      "command": "dotnet test src/DungeonMaster.sln --no-build",
+      "runnable": true,
+      "probe": "Passed!  - Failed:     0, Passed:  1085, Skipped:     0, Total:  1085, Duration: 2 s - DungeonMaster.Tests.dll (net10.0); App.UnitTests 281 and App.Tests 157 passed likewise; exit=0"
+    },
+    {
+      "command": "ISCC.exe (Inno Setup 6 compiler)",
+      "runnable": true,
+      "probe": "re-probed at Gate 3 at the tip 98c00d0: Build-Installer.ps1 printed 'ISCC C:\\Users\\dmarq\\AppData\\Local\\Programs\\Inno Setup 6\\ISCC.exe' and 'Release installer ...\\g3\\release\\DungeonMaster-0.1.0-win-x64-Setup.exe', exit=0 (not on PATH: which: no iscc)"
+    },
+    {
+      "command": "%LOCALAPPDATA%/Programs/Inno Setup 6/ISCC.exe /DAppVersion=0.1.0 /DPublishDir=<stub> /O<dir> <model .iss> (after Gate 2 D1's per-user install)",
+      "runnable": true,
+      "probe": "OK_EXIT=0 SETUP_EXISTS=True FILEVERSION=0.1.0; without /DAppVersion NOVERSION_EXIT=2"
+    }
+  ],
+  "tasks": [
+    { "id": "T1", "status": "done", "model": "opus", "startRef": "0c7590ca99614779af4d06d343c3efa807cd01b2", "revisionRounds": 1, "commit": "bb6600563ee9d56c0c6d8a11b6d2a7565493a731" },
+    { "id": "T2", "status": "done", "model": "opus", "startRef": "5461a5aa4c2a557d70cd54f86f182bfa36c98796", "revisionRounds": 0, "commit": "48c2a050b321d5fe478197d81275a1396e87576d" },
+    { "id": "T3", "status": "done", "model": "opus", "startRef": "48c2a050b321d5fe478197d81275a1396e87576d", "revisionRounds": 1, "commit": "f7b5b40862648dd954de7ed218f81b598e9ba8c0" },
+    { "id": "T4", "status": "done", "model": "opus", "startRef": "70dd68e2c8b152152b2fa4fe753ba804b9998292", "revisionRounds": 0, "commit": "98c00d08836755f3cb978a1f1ace3534ec107796" }
+  ],
+  "escalations": [
+    {
+      "id": "E1",
+      "question": "What artifact form should each per-merge release ship for an easy Windows install?",
+      "reason": "ambiguous",
+      "resolved": true,
+      "answer": "Option 1: an Inno Setup Setup.exe installer plus the slimmed portable zip (Gate 1, discussion.md D2).",
+      "options": [
+        {
+          "summary": "Inno Setup Setup.exe plus slimmed zip",
+          "rationale": "Per-user install with a Start-menu shortcut and an Add/Remove Programs entry, no admin prompt, no change to the app's code; zip kept for portable use.",
+          "evidence": { "kind": "judgment" }
+        },
+        {
+          "summary": "Velopack Setup.exe with auto-update from GitHub Releases",
+          "rationale": "Adds a NuGet package and a startup hook in the App's Windows entry point; fit with an unpackaged MAUI build unverified.",
+          "evidence": { "kind": "external", "sources": ["docs.velopack.io GitHub Actions page"] }
+        },
+        {
+          "summary": "Slimmed zip only",
+          "rationale": "Smallest change; no installer.",
+          "evidence": { "kind": "judgment" }
+        }
+      ]
+    }
+  ],
+  "metrics": { "userInteractions": 3, "escalationsRaised": 1, "reviewRounds": 2 }
+}

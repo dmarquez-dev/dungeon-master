@@ -1,0 +1,49 @@
+{
+  "id": "20261222-1923-release-packaging",
+  "name": "release-packaging",
+  "scope": "standard",
+  "status": "WRAPPED",
+  "brief": "Make each per-merge Windows release lean and easy to install. The App csproj slims the release publish at publish time: English-only resources (SatelliteResourceLanguages en plus a target removing WinUI .mui files outside en-us), no .pdb, no .gitkeep from the pack asset glob, and no onnxruntime.dll, DirectML.dll or NPUDetect.dll, which the app was measured not to load. That takes 683 files and about 295 MiB down to 466 files and about 252 MiB, and the zip from 115 to about 97 MiB. Build-Release.ps1 also reports the publish folder. A new Inno Setup definition and Build-Installer.ps1 compile DungeonMaster-<version>-win-x64-Setup.exe, a per-user install into %LocalAppData%\\Programs with a Start-menu shortcut, an uninstall entry and no admin prompt, leaving the database on uninstall. release.yml builds the installer in both jobs, attaches the Setup.exe and the zip with new notes, uploads both in the dry run, and corrects the build-number claim, which ADR-003 also corrects. ADR-004 records the packaging decision. The workflow is proven locally on clean exports.",
+  "started": "2026-12-22T19:23:34Z",
+  "ended": "2026-12-22T22:25:49Z",
+  "parent": null,
+  "children": [],
+  "integration": "pr",
+  "branchType": "ci",
+  "runs": [
+    {
+      "phase": "discuss",
+      "cc": "78bf7296-4566-4bf2-992e-c4d2f35a4a2f",
+      "sir": "1.0.62",
+      "started": "2026-12-22T19:23:34Z",
+      "ended": "2026-12-22T19:28:01Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "spec",
+      "cc": "db46514a-209c-4d1c-85f7-da00b4eeb72d",
+      "sir": "1.0.62",
+      "started": "2026-12-22T19:29:04Z",
+      "ended": "2026-12-22T20:17:20Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "implement",
+      "cc": "5888c2ec-5412-4323-afde-e1b6e47c31ad",
+      "sir": "1.0.62",
+      "started": "2026-12-22T20:44:40Z",
+      "ended": "2026-12-22T21:49:31Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "review",
+      "cc": "ef8ba05f-a008-488d-be4c-fef4838b30c6",
+      "sir": "1.0.62",
+      "started": "2026-12-22T21:51:51Z",
+      "ended": "2026-12-22T22:25:43Z",
+      "outcome": "complete"
+    }
+  ],
+  "pushed": true,
+  "metrics": { "userInteractions": 3, "escalationsRaised": 1, "reviewRounds": 2 }
+}
