@@ -1,7 +1,8 @@
 name: Release
 
 # Every push to main publishes a versioned, self-contained, unpackaged Windows x64 build of the
-# App as a GitHub Release, and every pull request to main gets a dry run of the same build.
+# App as a GitHub Release with two assets, a per-user installer and a portable zip of the same
+# files, and every pull request to main gets a dry run of the same build.
 #
 # Versioning. A release is tagged vMAJOR.MINOR.PATCH, and its version is MAJOR.MINOR.PATCH.
 # MAJOR and MINOR are the first two parts of the one ApplicationDisplayVersion element in
@@ -16,9 +17,10 @@ name: Release
 # Triggers. A push to main (each merged pull request, whatever its merge method) and a manual
 # workflow_dispatch run the release job; a dispatch on any branch but main fails before it
 # builds. There is no path filter: every push to main releases, a pull request that changes only
-# documentation included. The release job computes the version, builds the zip, and creates the
-# tag and the GitHub Release itself, because a tag or release created with the workflow's
-# GITHUB_TOKEN starts no further workflow run: a separate tag-triggered workflow would never run.
+# documentation included. The release job computes the version, builds the installer and the
+# zip, and creates the tag and the GitHub Release itself, because a tag or release created with
+# the workflow's GITHUB_TOKEN starts no further workflow run: a separate tag-triggered workflow
+# would never run.
 #
 # Ordering. Every release run shares one concurrency group that cancels nothing and keeps up to
 # 100 pending runs (queue: max), so releases run one at a time in the order they were queued. A
@@ -30,12 +32,16 @@ name: Release
 # request's dry runs queue in a group of their own.
 #
 # Dry run. A pull request to main gets a dry run that tests the version computation, then builds
-# and zips the release exactly as the release job does and uploads the zip as a workflow
-# artifact. It creates no tag and no release.
+# the release, its installer and its zip exactly as the release job does and uploads the
+# installer and the zip as two workflow artifacts. It creates no tag and no release.
 #
-# ApplicationVersion is the run number of this workflow. Every run of this file advances it, pull
-# request dry runs included, so the build numbers of successive releases rise but can skip
-# numbers. It resets if this file is renamed.
+# ApplicationVersion is the run number of this workflow. Each new run of this file takes the
+# next run number, pull request dry runs included, but a re-run keeps the number of the run it
+# re-runs. So the build numbers of successive releases rise from run to run and can skip
+# numbers, except that a re-run repeats an earlier number: re-running an older failed release
+# run after a later run has released gives a release a lower build number than the one before
+# it, and re-running a release run that succeeded makes a second release with the same build
+# number. It resets if this file is renamed.
 
 on:
   push:
@@ -96,14 +102,27 @@ jobs:
           Write-Output "Releasing from $ref."
 
       # Build-Release.ps1 computes the version, publishes, zips the publish folder to
-      # release/DungeonMaster-<version>-win-x64.zip and appends RELEASE_VERSION and RELEASE_ZIP to
-      # GITHUB_ENV for the later steps. ApplicationVersion is the run number: it lands as the
-      # fourth part of the Windows package identity version (0.2.0 on run 7 gives 0.2.0.7).
+      # release/DungeonMaster-<version>-win-x64.zip and appends RELEASE_VERSION, RELEASE_ZIP and
+      # RELEASE_PUBLISH (the publish folder) to GITHUB_ENV for the later steps. ApplicationVersion
+      # is the run number: it lands as the fourth part of the Windows package identity version
+      # (0.2.0 on run 7 gives 0.2.0.7).
       - name: Build the release zip
         env:
           GITHUB_RUN_NUMBER: ${{ github.run_number }}
         run: |
           pwsh -NoProfile -File .github/scripts/Build-Release.ps1 -BuildNumber $env:GITHUB_RUN_NUMBER -OutputDirectory release -EnvironmentFile $env:GITHUB_ENV
+          if ($LASTEXITCODE -ne 0) {
+            exit $LASTEXITCODE
+          }
+
+      # Build-Installer.ps1 compiles .github/installer/DungeonMaster.iss with Inno Setup 6 over the
+      # publish folder into release/DungeonMaster-<version>-win-x64-Setup.exe, an installer that
+      # installs for the user's account with no administrator prompt, and appends RELEASE_SETUP to
+      # GITHUB_ENV. It finds the Inno Setup 6 the runner image has preinstalled: ISCC.exe on PATH,
+      # or under Program Files (x86) or Program Files.
+      - name: Build the installer
+        run: |
+          pwsh -NoProfile -File .github/scripts/Build-Installer.ps1 -PublishDirectory $env:RELEASE_PUBLISH -Version $env:RELEASE_VERSION -OutputDirectory release -EnvironmentFile $env:GITHUB_ENV
           if ($LASTEXITCODE -ne 0) {
             exit $LASTEXITCODE
           }
@@ -116,10 +135,10 @@ jobs:
           GITHUB_SHA: ${{ github.sha }}
           GITHUB_RUN_NUMBER: ${{ github.run_number }}
         run: |
-          gh release create "v$env:RELEASE_VERSION" $env:RELEASE_ZIP `
+          gh release create "v$env:RELEASE_VERSION" $env:RELEASE_SETUP $env:RELEASE_ZIP `
             --target $env:GITHUB_SHA `
             --title "Dungeon Master $env:RELEASE_VERSION (build $env:GITHUB_RUN_NUMBER)" `
-            --notes "Self-contained Windows x64 build. Unzip it anywhere and run DungeonMaster.App.exe." `
+            --notes "Windows x64. Install: run the Setup.exe, which installs for your user account with no administrator prompt and adds a Start menu shortcut and an uninstall entry. Portable: unzip the .zip anywhere and run DungeonMaster.App.exe. Both are unsigned, so Windows SmartScreen may warn before the first run." `
             --generate-notes
           if ($LASTEXITCODE -ne 0) {
             exit $LASTEXITCODE
@@ -133,8 +152,8 @@ jobs:
       run:
         shell: pwsh
     steps:
-      # The first four steps and "Build the release zip" repeat the release job's byte for byte,
-      # comments aside: change them in both jobs together.
+      # The first four steps, "Build the release zip" and "Build the installer" repeat the release
+      # job's byte for byte, comments aside: change them in both jobs together.
       - run: git config --global core.autocrlf true
 
       - uses: actions/checkout@v7
@@ -165,8 +184,24 @@ jobs:
             exit $LASTEXITCODE
           }
 
-      # With archive: false the zip is uploaded as itself, named by its file name. No tag, no release.
-      - uses: actions/upload-artifact@v7
+      - name: Build the installer
+        run: |
+          pwsh -NoProfile -File .github/scripts/Build-Installer.ps1 -PublishDirectory $env:RELEASE_PUBLISH -Version $env:RELEASE_VERSION -OutputDirectory release -EnvironmentFile $env:GITHUB_ENV
+          if ($LASTEXITCODE -ne 0) {
+            exit $LASTEXITCODE
+          }
+
+      # With archive: false each file is uploaded as itself, named by its file name: the installer
+      # as one artifact and the zip as another. No tag, no release.
+      - name: Upload the installer
+        uses: actions/upload-artifact@v7
+        with:
+          path: ${{ env.RELEASE_SETUP }}
+          archive: false
+          if-no-files-found: error
+
+      - name: Upload the zip
+        uses: actions/upload-artifact@v7
         with:
           path: ${{ env.RELEASE_ZIP }}
           archive: false
