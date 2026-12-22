@@ -204,3 +204,108 @@ is then raised deliberately, in one line, and the lock file is regenerated in th
 - **Pin the workload set in `global.json` (`sdk.workloadVersion`):** Rejected — it could address route 2 only, since route 1 happens inside the current workload. It was not tried, and the belief that it would require every machine to have that exact workload set installed is untested.
 - **Name `26.0` instead of `27.3`:** Rejected — `26.0` is the version both manifests accept without a warning, but it rewrites the committed lock file's keys, and the Mac Catalyst app would build against an older Apple SDK than the installed workload's default. Not tried.
 - **Change nothing and record that Visual Studio restores dirty the lock file (outcome N):** Rejected — a setting the repository owns was found and measured closing both reproduced routes.
+
+---
+
+## ADR-003: Every Merge to main Publishes a Versioned Windows Release
+
+**Status:** Accepted
+
+**Context:**
+`.github/workflows/release.yml` already published a self-contained, unpackaged Windows x64 build of
+the app and attached `DungeonMaster-<version>-win-x64.zip` to a GitHub Release, but only when a `v*`
+tag was pushed by hand, and the version came from that tag's name. Measured on 2026-12-22, before
+this change: `git ls-remote --tags origin` printed nothing and
+`gh run list --workflow release.yml --limit 5` printed nothing, so the repository had no tags and
+the workflow had never run on GitHub. A merged pull request produced no downloadable build unless
+someone tagged it, and nothing recorded which version came next.
+
+The goal is that every pull request merged into `main` publishes a new, versioned, downloadable
+Windows x64 build as a GitHub Release, with no manual tagging and no third-party action.
+
+Two GitHub behaviours shape the design, both taken from GitHub's documentation and neither observed
+here. A tag or release created with a workflow's own `GITHUB_TOKEN` does not start another workflow
+run (GitHub docs on `GITHUB_TOKEN`: "events triggered by the `GITHUB_TOKEN` will not create a new
+workflow run", with `workflow_dispatch` and `repository_dispatch` as the exceptions). And a
+`concurrency` group by default (`queue: single`) keeps at most one pending run, cancelling an older
+pending run when a newer one queues, while `queue: max` keeps up to 100 pending runs (GitHub docs,
+workflow syntax, `concurrency`).
+
+**Decision:**
+Every push to `main` publishes a release, and its version is computed from the project file and the
+repository's own tags.
+
+*The version.* MAJOR and MINOR are the first two components of the single
+`<ApplicationDisplayVersion>` element in `src/DungeonMaster.App/DungeonMaster.App.csproj` (`0.1.0`
+when this record was written); any third component there is ignored. A release tag has the form
+`vMAJOR.MINOR.PATCH`: its whole name matches `^v([0-9]{1,9})\.([0-9]{1,9})\.([0-9]{1,9})$`,
+case-sensitively. Every other tag (`v0.1.0-rc1`, `V0.1.5`, `v0.1`, `v0.1.2.3`) is ignored. PATCH is
+one more than the highest PATCH among the release tags whose MAJOR and MINOR equal the project
+file's, each component compared as an integer (so `v0.1.10` is above `v0.1.9`), or 0 when there is
+none. The first release is therefore `v0.1.0`. A minor or major bump is made by a pull request that
+edits that `<ApplicationDisplayVersion>` value; the first release after it merges is patch 0 of the
+new MAJOR.MINOR, unless a release tag of that MAJOR.MINOR already exists. The computation is
+`.github/scripts/Get-ReleaseVersion.ps1`, which reads the tags with `git tag --list` and changes
+nothing; the release job checks out with `fetch-depth: 0`, so every tag is present.
+
+*Trigger and publication.* `release.yml` releases on `push` to `main` and on `workflow_dispatch`. A
+push to `main` is every merged pull request, whatever the merge method, so releasing does not depend
+on merging with a merge commit. There is no path filter: a pull request that changes only
+documentation or records still releases. The version is computed, the zip is published, and the tag
+and the GitHub Release are created in the same job as the build, because a tag or release created
+with `GITHUB_TOKEN` starts no further workflow run, so a second workflow waiting for the tag would
+never start. `gh release create` creates the tag `v<version>` on the run's commit (`--target` the
+commit the run built), attaches the zip, and takes its notes from GitHub's generator
+(`--generate-notes`), after one fixed line saying how to run the build. A `workflow_dispatch` run
+from a branch other than `main` fails at its branch check before it builds, so every release is of a
+`main` commit.
+
+*Serialisation.* Releases share one workflow-level `concurrency` group, with
+`cancel-in-progress: false` and `queue: max`; each pull request's dry runs use a group of their own,
+so a dry run never waits behind a release. `cancel-in-progress: false` stops a new run cancelling a
+run that is already computing and publishing a version. It is not enough on its own: with the
+default `queue: single`, a newer pending run cancels an older pending one, so of three quick merges
+the first would release, the second would be cancelled while it waited for the first, and the third
+would release, losing the middle release. `queue: max` keeps every pending run, up to 100, and
+GitHub's documentation orders the waiting runs by when each began waiting. Because the release runs
+are serialised, each computes its version only after the release run before it has finished, so no
+two releases are given the same version, and releases are made in the order their runs were queued.
+Serialisation does not stop two runs computing the same version: a release run that fails before it
+creates its tag leaves that version to be computed again, by the next release run or by a re-run of
+the failed one, and every pull request dry run computes the version the next release will take.
+
+*The pull request dry run.* A pull request to `main` runs a second job in the same file. It runs the
+committed fixture test of the version computation (`.github/scripts/Test-ReleaseVersion.ps1`, which
+runs the computation in fixture git repositories against known tag sets), then the same version
+computation, publish and zip as a release, through the same script
+(`.github/scripts/Build-Release.ps1`), and uploads the zip as a workflow artifact. It creates no tag
+and no release, and it has no write permission: the workflow grants `contents: read`, and only the
+release job is granted `contents: write`.
+
+*Build identity.* `ApplicationDisplayVersion` is the release version, and `ApplicationVersion` stays
+the workflow's run number, as it was before this change. Every run of `release.yml` advances the run
+number, pull request dry runs included, so the numbers of successive releases rise but are not
+consecutive. The publish keeps `-p:RestoreLockedMode=true`, so a release restores exactly what the
+committed lock files name or fails.
+
+**Consequences:**
+- Every merge to `main` produces a tag, a GitHub Release and a zip, including a merge that changes only documentation. The release list grows by one per merge; that is the cost of having no manual step.
+- A re-run of a release run, or a `workflow_dispatch` on `main`, of a commit that already has a release makes a second release of that same commit with the next patch number. This was accepted rather than guarded against: the run does not look for an existing release of its commit.
+- A hand-pushed tag no longer starts a release. A hand-pushed tag in the release-tag form still counts, so the next release's PATCH is one above it.
+- A minor or major bump is a one-line pull request to `src/DungeonMaster.App/DungeonMaster.App.csproj`, and the release that pull request's merge makes is the first of the new version.
+- **Measured, locally.** These results were measured on a local machine while this change was made, not on GitHub. The version script, run as `pwsh -NoProfile -File .github/scripts/Get-ReleaseVersion.ps1 -ProjectPath <fixture>/App.csproj -RepositoryPath <fixture>` in 12 fixture git repositories with known tag sets, printed the expected version for each (0.1.0, 0.1.1, 0.1.3, 0.1.11, 0.1.4, 0.1.0, 0.1.5, 0.1.0, 0.1.2, 0.1.7, 0.2.0 and 1.4.1) and exited 0. In 6 error fixtures (a project file that does not exist, one that is not XML, one with no `<ApplicationDisplayVersion>` element, one with two, a malformed value, and a directory that is not a git repository) it exited 1 with a `Get-ReleaseVersion:` line. The build script, run as `pwsh -NoProfile -File .github/scripts/Build-Release.ps1 -BuildNumber 7 -OutputDirectory <export>/release -EnvironmentFile <file>` on a fresh CRLF export with no tags, exited 0: the zip `DungeonMaster-0.1.0-win-x64.zip` held 683 file entries with `DungeonMaster.App.exe` at the root, the executable's `FileVersion` was `0.1.0.0`, and the generated `Package.appxmanifest` held `Version="0.1.0.7"`. The same script exited 1 for a build number of 0, for an `ApplicationDisplayVersion` of `0.1-beta` (before any publish folder was created), and when the zip already existed. The fixture test, run as `pwsh -NoProfile -File .github/scripts/Test-ReleaseVersion.ps1 -WorkingDirectory <empty directory>`, printed 18 `PASS` lines and `TOTAL PASS=18 FAIL=0` and exited 0, also with an empty global git configuration (`GIT_CONFIG_GLOBAL` naming an empty file, and `GIT_CONFIG_NOSYSTEM=1`), and left its working directory empty. Seven defects, each injected into its own copy of the version script (PATCH compared as text, MAJOR.MINOR compared as a text prefix, the tag pattern without its end anchor, PATCH taken as the count of release tags whose MAJOR and MINOR match the project file's, PATCH not incremented, a missing version defaulting to `0.0`, git's exit code ignored), each made the fixture test exit 1 with the cases predicted for that defect failing. The workflow was run by a step driver that ran each job's `run:` steps in order, except the step that sets the global git configuration, the `dotnet workload restore` step and the release job's `gh release create` step, which it did not run; it ran each of the others as `pwsh -NoProfile -Command ". '<script>'"` with the export as its working directory, on fresh exports of the repository with no `obj/` or `bin/`, cloned with CRLF line endings as the jobs' `core.autocrlf true` checkout produces. The dry-run job passed the fixture test 18 of 18 and built `DungeonMaster-0.1.0-win-x64.zip` with 683 entries and the executable at the root. The release job, on an export tagged `v0.1.0`, computed `0.1.1` and built an executable whose `FileVersion` was `0.1.1.0`. The release job with the ref `refs/heads/feature` stopped at its branch check with exit 1 and built nothing. The dry run on an export with LF line endings failed its build step with exit 1 and 942 `error IDE0055` lines, which is why both jobs still set `core.autocrlf true` before their checkout. The dry run on an export whose `ApplicationDisplayVersion` was `0.1-beta` failed its build step with exit 1 and created no publish folder.
+- **Not observed when this record was written.** No run of the new workflow has happened on GitHub. The first GitHub release run on a merge to `main`, the pull request dry run on GitHub (including GitHub's acceptance of `queue: max` and of the concurrency group expression), and the `queue: max` ordering of quick successive releases were not observed. The serialisation argument above rests on GitHub's documentation, not on a run. The local runs above did not run the step that sets the global git configuration, `dotnet workload restore`, the `uses:` steps (checkout, .NET setup and artifact upload) or `gh release create`, so no tag, release or workflow artifact was created. That the downloaded zip launches on a machine with no .NET SDK was not observed either.
+
+**Revisit condition:**
+Revisit when a release per merge proves too frequent to be useful, for example when merges that
+change only documentation or records crowd the release list enough that batching or a path filter is
+wanted. Revisit also if GitHub changes how `concurrency` queues pending runs, since the guarantee
+that no merge loses its release rests on `queue: max`; if a release run on GitHub is seen to skip a merge
+or to take a version already released; or if a tag or release created with `GITHUB_TOKEN` starts to
+trigger workflow runs, which would make a separate tagging workflow possible.
+
+**Alternatives Considered:**
+- **Release Drafter:** Rejected — pull request labels pick the bump, which puts a third-party action in the release path and a labelling discipline on every pull request; a missing or wrong label picks the wrong version. The rule above needs neither.
+- **Conventional commits through release-please or GitVersion:** Rejected — release-please batches several merges into one release, which contradicts one release per merge, and GitVersion decides version numbers from a configuration file and the commit history rather than from one value a pull request edits. Each adds a third-party tool to the release path.
+- **Keep the tag-triggered workflow this replaces:** Rejected — a release needed someone to choose a number and push a `v*` tag by hand after a merge. The repository had no tags and the workflow had never run on GitHub (both measured in the Context above).
+- **A separate workflow that creates the tag and hands off to a tag-triggered release workflow:** Rejected — impossible as described: a tag created with the workflow's `GITHUB_TOKEN` starts no workflow run, so the tag-triggered workflow would never start. Making it start would need a token other than `GITHUB_TOKEN`, stored as a secret, which this decision avoids.

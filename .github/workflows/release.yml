@@ -1,22 +1,66 @@
 name: Release
 
-# Publishes a self-contained, unpackaged Windows x64 build of the App when a version tag such
-# as v1.2.3 is pushed, and attaches it, zipped, to a GitHub Release for that tag. The tag is the
-# version source: it gives a rising version without this workflow ever writing to main, which
-# this repository forbids (every change reaches main through a pull request).
+# Every push to main publishes a versioned, self-contained, unpackaged Windows x64 build of the
+# App as a GitHub Release, and every pull request to main gets a dry run of the same build.
+#
+# Versioning. A release is tagged vMAJOR.MINOR.PATCH, and its version is MAJOR.MINOR.PATCH.
+# MAJOR and MINOR are the first two parts of the one ApplicationDisplayVersion element in
+# src/DungeonMaster.App/DungeonMaster.App.csproj; any third part there is ignored. PATCH is one
+# more than the highest PATCH among the release tags of that MAJOR.MINOR, or 0 when there is
+# none, so the first release is v0.1.0. A release tag is a tag whose whole name is v followed by
+# three dot-separated integers, compared as integers; every other tag is ignored. To bump the
+# minor or major version, merge a pull request that edits ApplicationDisplayVersion in that
+# csproj: the next release is then the new MAJOR.MINOR with PATCH 0. The rule is implemented by
+# .github/scripts/Get-ReleaseVersion.ps1 and checked by .github/scripts/Test-ReleaseVersion.ps1.
+#
+# Triggers. A push to main (each merged pull request, whatever its merge method) and a manual
+# workflow_dispatch run the release job; a dispatch on any branch but main fails before it
+# builds. There is no path filter: every push to main releases, a pull request that changes only
+# documentation included. The release job computes the version, builds the zip, and creates the
+# tag and the GitHub Release itself, because a tag or release created with the workflow's
+# GITHUB_TOKEN starts no further workflow run: a separate tag-triggered workflow would never run.
+#
+# Ordering. Every release run shares one concurrency group that cancels nothing and keeps up to
+# 100 pending runs (queue: max), so releases run one at a time in the order they were queued. A
+# release run computes its version only after the run queued before it has finished, so it sees
+# the tag of every earlier release and no two releases take the same version. Runs can still
+# compute the same version: a run that fails before it creates its tag leaves its version to the
+# next run, a re-run of a failed run computes its version afresh from the tags that exist then,
+# and every pull request dry run computes the version the next release would take. Each pull
+# request's dry runs queue in a group of their own.
+#
+# Dry run. A pull request to main gets a dry run that tests the version computation, then builds
+# and zips the release exactly as the release job does and uploads the zip as a workflow
+# artifact. It creates no tag and no release.
+#
+# ApplicationVersion is the run number of this workflow. Every run of this file advances it, pull
+# request dry runs included, so the build numbers of successive releases rise but can skip
+# numbers. It resets if this file is renamed.
 
 on:
   push:
-    tags:
-      - "v*"
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('release-dry-run-{0}', github.ref) || 'release' }}
+  cancel-in-progress: false
+  queue: max
 
 jobs:
   windows-release:
     name: Windows x64 release
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     runs-on: windows-latest
+    permissions:
+      contents: write
     defaults:
       run:
         shell: pwsh
@@ -25,7 +69,10 @@ jobs:
       # formatting rules the build enforces expect.
       - run: git config --global core.autocrlf true
 
+      # All history and every tag: the version computation reads the release tags.
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-dotnet@v6
         with:
@@ -36,58 +83,91 @@ jobs:
       # No expression appears inside a script: each context value a script reads is named in the
       # step's env:. For GITHUB_* names GitHub ignores the mapping, and the runner's own variable
       # of that name supplies the identical value, so the mapping only documents the dependency.
-      - name: Validate the tag
+      # A workflow_dispatch can run on any branch; only main is released.
+      - name: Check the branch
         env:
-          GITHUB_REF_NAME: ${{ github.ref_name }}
+          GITHUB_REF: ${{ github.ref }}
         run: |
-          $tag = $env:GITHUB_REF_NAME
-          if ($tag -cnotmatch '^v([0-9]+)\.([0-9]+)\.([0-9]+)$') {
-            Write-Output "::error::Tag '$tag' is not a release tag of the form vX.Y.Z."
+          $ref = $env:GITHUB_REF
+          if ($ref -cne 'refs/heads/main') {
+            Write-Output "::error::Ref '$ref' is not refs/heads/main: only main is released."
             exit 1
           }
-          $version = "$($Matches[1]).$($Matches[2]).$($Matches[3])"
-          Write-Output "Release version $version from tag $tag."
-          "RELEASE_VERSION=$version" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          Write-Output "Releasing from $ref."
 
-      # ApplicationDisplayVersion is the three-part version from the tag. ApplicationVersion is
-      # the run number: it rises with every run of this workflow and needs no stored state, but
-      # it resets if this workflow file is renamed. It lands as the fourth part of the Windows
-      # package identity version (v0.2.0 on run 7 gives Identity Version 0.2.0.7).
-      - name: Publish
+      # Build-Release.ps1 computes the version, publishes, zips the publish folder to
+      # release/DungeonMaster-<version>-win-x64.zip and appends RELEASE_VERSION and RELEASE_ZIP to
+      # GITHUB_ENV for the later steps. ApplicationVersion is the run number: it lands as the
+      # fourth part of the Windows package identity version (0.2.0 on run 7 gives 0.2.0.7).
+      - name: Build the release zip
         env:
           GITHUB_RUN_NUMBER: ${{ github.run_number }}
         run: |
-          dotnet publish src/DungeonMaster.App/DungeonMaster.App.csproj `
-            -f net10.0-windows10.0.19041.0 `
-            -c Release `
-            -p:WindowsPackageType=None `
-            -p:SelfContained=true `
-            -p:WindowsAppSDKSelfContained=true `
-            -p:RestoreLockedMode=true `
-            -p:ApplicationDisplayVersion=$env:RELEASE_VERSION `
-            -p:ApplicationVersion=$env:GITHUB_RUN_NUMBER `
-            -o release/publish
+          pwsh -NoProfile -File .github/scripts/Build-Release.ps1 -BuildNumber $env:GITHUB_RUN_NUMBER -OutputDirectory release -EnvironmentFile $env:GITHUB_ENV
           if ($LASTEXITCODE -ne 0) {
             exit $LASTEXITCODE
           }
 
-      # The publish folder's contents sit at the root of the archive.
-      - name: Zip
-        run: |
-          $zip = "DungeonMaster-$env:RELEASE_VERSION-win-x64.zip"
-          Compress-Archive -Path release/publish/* -DestinationPath "release/$zip"
-          "RELEASE_ZIP=$zip" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
-
-      - name: Create the GitHub Release
+      # This step creates the tag, on the commit this run built: the version is one above every
+      # existing release tag of its MAJOR.MINOR, so no tag of that name exists yet.
+      - name: Create the tag and the GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_REF_NAME: ${{ github.ref_name }}
+          GITHUB_SHA: ${{ github.sha }}
           GITHUB_RUN_NUMBER: ${{ github.run_number }}
         run: |
-          gh release create $env:GITHUB_REF_NAME "release/$env:RELEASE_ZIP" `
-            --verify-tag `
+          gh release create "v$env:RELEASE_VERSION" $env:RELEASE_ZIP `
+            --target $env:GITHUB_SHA `
             --title "Dungeon Master $env:RELEASE_VERSION (build $env:GITHUB_RUN_NUMBER)" `
-            --notes "Self-contained Windows x64 build. Unzip it anywhere and run DungeonMaster.App.exe."
+            --notes "Self-contained Windows x64 build. Unzip it anywhere and run DungeonMaster.App.exe." `
+            --generate-notes
           if ($LASTEXITCODE -ne 0) {
             exit $LASTEXITCODE
           }
+
+  windows-dry-run:
+    name: Windows x64 release dry run
+    if: github.event_name == 'pull_request'
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      # The first four steps and "Build the release zip" repeat the release job's byte for byte,
+      # comments aside: change them in both jobs together.
+      - run: git config --global core.autocrlf true
+
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - run: dotnet workload restore src/DungeonMaster.App/DungeonMaster.App.csproj
+
+      - name: Test the version computation
+        env:
+          RUNNER_TEMP: ${{ runner.temp }}
+        run: |
+          pwsh -NoProfile -File .github/scripts/Test-ReleaseVersion.ps1 -WorkingDirectory $env:RUNNER_TEMP
+          if ($LASTEXITCODE -ne 0) {
+            exit $LASTEXITCODE
+          }
+
+      - name: Build the release zip
+        env:
+          GITHUB_RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          pwsh -NoProfile -File .github/scripts/Build-Release.ps1 -BuildNumber $env:GITHUB_RUN_NUMBER -OutputDirectory release -EnvironmentFile $env:GITHUB_ENV
+          if ($LASTEXITCODE -ne 0) {
+            exit $LASTEXITCODE
+          }
+
+      # With archive: false the zip is uploaded as itself, named by its file name. No tag, no release.
+      - uses: actions/upload-artifact@v7
+        with:
+          path: ${{ env.RELEASE_ZIP }}
+          archive: false
+          if-no-files-found: error
