@@ -21,9 +21,13 @@ name: Release
 # GITHUB_TOKEN starts no further workflow run: a separate tag-triggered workflow would never run.
 #
 # Ordering. Every release run shares one concurrency group that cancels nothing and keeps up to
-# 100 pending runs (queue: max), so releases run one at a time in the order they were queued, and
-# two quick merges never compute the same version. Each pull request's dry runs queue in a group
-# of their own.
+# 100 pending runs (queue: max), so releases run one at a time in the order they were queued. A
+# release run computes its version only after the run queued before it has finished, so it sees
+# the tag of every earlier release and no two releases take the same version. Runs can still
+# compute the same version: a run that fails before it creates its tag leaves its version to the
+# next run, a re-run of a failed run computes its version afresh from the tags that exist then,
+# and every pull request dry run computes the version the next release would take. Each pull
+# request's dry runs queue in a group of their own.
 #
 # Dry run. A pull request to main gets a dry run that tests the version computation, then builds
 # and zips the release exactly as the release job does and uploads the zip as a workflow
