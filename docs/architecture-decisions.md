@@ -209,7 +209,7 @@ is then raised deliberately, in one line, and the lock file is regenerated in th
 
 ## ADR-003: Every Merge to main Publishes a Versioned Windows Release
 
-**Status:** Accepted
+**Status:** Accepted. Its release assets and the pull request dry run's upload are amended by ADR-004.
 
 **Context:**
 `.github/workflows/release.yml` already published a self-contained, unpackaged Windows x64 build of
@@ -283,10 +283,14 @@ and no release, and it has no write permission: the workflow grants `contents: r
 release job is granted `contents: write`.
 
 *Build identity.* `ApplicationDisplayVersion` is the release version, and `ApplicationVersion` stays
-the workflow's run number, as it was before this change. Every run of `release.yml` advances the run
-number, pull request dry runs included, so the numbers of successive releases rise but are not
-consecutive. The publish keeps `-p:RestoreLockedMode=true`, so a release restores exactly what the
-committed lock files name or fails.
+the workflow's run number, as it was before this change. Each new run of `release.yml` takes the
+next run number, pull request dry runs included, but a re-run keeps the number of the run it re-runs
+(`github.run_number` does not change on a re-run, per GitHub's contexts reference). So the numbers
+of successive releases rise from run to run and are not consecutive, except that a re-run repeats an
+earlier number: re-running an older failed release run after a later run has released gives a
+release a lower build number than the one before it, and re-running a release run that succeeded
+makes a second release with the same build number. The publish keeps `-p:RestoreLockedMode=true`, so
+a release restores exactly what the committed lock files name or fails.
 
 **Consequences:**
 - Every merge to `main` produces a tag, a GitHub Release and a zip, including a merge that changes only documentation. The release list grows by one per merge; that is the cost of having no manual step.
@@ -309,3 +313,121 @@ trigger workflow runs, which would make a separate tagging workflow possible.
 - **Conventional commits through release-please or GitVersion:** Rejected — release-please batches several merges into one release, which contradicts one release per merge, and GitVersion decides version numbers from a configuration file and the commit history rather than from one value a pull request edits. Each adds a third-party tool to the release path.
 - **Keep the tag-triggered workflow this replaces:** Rejected — a release needed someone to choose a number and push a `v*` tag by hand after a merge. The repository had no tags and the workflow had never run on GitHub (both measured in the Context above).
 - **A separate workflow that creates the tag and hands off to a tag-triggered release workflow:** Rejected — impossible as described: a tag created with the workflow's `GITHUB_TOKEN` starts no workflow run, so the tag-triggered workflow would never start. Making it start would need a token other than `GITHUB_TOKEN`, stored as a secret, which this decision avoids.
+
+---
+
+## ADR-004: Each Release Ships a Per-User Installer and a Slimmed Portable Zip
+
+**Status:** Accepted
+
+**Context:**
+ADR-003 made every merge to `main` publish `DungeonMaster-<version>-win-x64.zip`, the zipped output
+of a self-contained, unpackaged `dotnet publish`. The first release, v0.1.0, was downloaded and
+unzipped, and the user reported the download as bloated.
+
+Measured on 2026-12-22 by a recursive listing of the publish folder (PowerShell
+`Get-ChildItem -Recurse -File -Force` over a publish by `.github/scripts/Build-Release.ps1` of
+the commit this change starts from; the unzipped v0.1.0 download also held 683 files), the
+payload was 683 files, about 295 MiB. The same listing found 119 locale folders at the root, holding
+172 `.mui` files and 34 .NET satellite assemblies; 5 `.pdb` files, the debug symbols of the app's
+own assemblies; 5 `.gitkeep` files, git placeholders that the pack asset glob in the App's project
+file shipped; and the Windows ML binaries `onnxruntime.dll` and `DirectML.dll` and the `NpuDetect`
+folder, which arrive because the Windows App SDK depends on its ML package.
+
+Three ways to ship were weighed: an Inno Setup installer plus the slimmed zip, a Velopack installer
+with automatic updates from GitHub Releases, and the slimmed zip alone. The choice was the Inno
+Setup installer plus the slimmed zip. The app keeps its database under the user's local application
+data folder (`%LocalAppData%\DungeonMaster`), not beside the executable, so an install folder need
+not be writable by the app, and an uninstall need not touch the user's dungeons.
+
+**Decision:**
+Each release ships two assets built from one slimmed publish: a per-user Inno Setup installer, which
+is the download the release notes name first, and the portable zip.
+
+*The installer.* `.github/scripts/Build-Installer.ps1` compiles
+`.github/installer/DungeonMaster.iss` with Inno Setup's command-line compiler, ISCC, passing the
+release version and the publish folder as defines, and writes the installer beside the zip. The
+installer installs per user: `PrivilegesRequired=lowest` makes Setup run without administrative
+privileges, so there is no administrator prompt, and the app goes to
+`%LocalAppData%\Programs\Dungeon Master`. It adds a Start-menu shortcut and an uninstall entry, the
+per-user one Inno Setup writes. The installer definition has no section that installs or deletes
+anything under `%LocalAppData%\DungeonMaster`, so uninstalling leaves the database in place. Its
+AppId is `{1A915DD8-55A4-4348-81A0-76E3413D6B74}`, and it must never change: a release with another
+AppId would be a different application to Windows, installed beside the old one rather than over it.
+The installer is unsigned. Windows SmartScreen may warn before its first run, and that is accepted;
+code signing is left to a backlog row.
+
+*Finding ISCC.* Given `-IsccPath`, `Build-Installer.ps1` uses that file and tries nothing else.
+Otherwise it uses the first `ISCC.exe` that exists, in this order: the one `PATH` resolves;
+`Inno Setup 6\ISCC.exe` under each machine-wide Program Files folder, the WOW64 one first; and
+`%LocalAppData%\Programs\Inno Setup 6\ISCC.exe`, a per-user Inno Setup install. When none exists it
+fails with one `Build-Installer:` line naming the paths it tried. GitHub's runner image
+documentation lists Inno Setup 6.7.1 as installed but gives no path, so which of these routes the
+runner takes is not known.
+
+*The slimming.* Three changes in `src/DungeonMaster.App/DungeonMaster.App.csproj` do it, and
+`Build-Release.ps1`'s publish arguments do not change, so a plain `dotnet publish` with the same
+arguments produces the same payload. The pack asset glob excludes every `.gitkeep`.
+`SatelliteResourceLanguages` is `en`, so no .NET satellite assembly folder for another culture is
+copied. A target, `TrimReleasePublishPayload`, runs after the publish list is computed and removes
+from it every `.mui` file outside `en-us\`, the three ML files `onnxruntime.dll`, `DirectML.dll` and
+`NPUDetect.dll`, and every `.pdb`. It removes nothing else: `onnxruntime_providers_shared.dll` and
+`Microsoft.Windows.AI.MachineLearning.dll` with its `.winmd` and projection stay, and the projection
+is listed in the app's `deps.json`. The target edits only the publish list, so a build's `bin/`
+output keeps the `.mui`, ML and `.pdb` files. The other two changes act when the project is
+evaluated, so they reach `bin/` too: a debug build also has no `.gitkeep` and no satellite assembly
+folder for another culture.
+
+*Why `en-us` is kept.* The `.mui` files are WinUI's string tables, two per locale folder, which the
+Windows App SDK's build targets add themselves rather than as satellite assemblies, so
+`SatelliteResourceLanguages` does not reach them. The app's own text is English. Keeping the `en-us`
+table leaves WinUI a string table to fall back to on any Windows display language. That is judgment:
+the fallback on a Windows whose display language is not English was not measured, and the slimmed
+build was launched only on a machine whose UI culture is `en-US`.
+
+*The ML evidence.* Measured on 2026-12-22 with a launch probe that started the published
+`DungeonMaster.App.exe` against a scratch database (`--database-path`), waited for its window and
+then read the modules the process had loaded: with the three ML files present, and with them
+removed, the app opened its window titled `Dungeon Master`, and in neither run did it load
+`onnxruntime.dll`, `DirectML.dll`, `NPUDetect.dll` or `Microsoft.Windows.AI.MachineLearning.dll`. A
+control copy with `Microsoft.ui.xaml.dll` deleted opened no window, so the probe can fail.
+
+*Release mechanics.* The installer is `DungeonMaster-<version>-win-x64-Setup.exe` and the zip is
+still `DungeonMaster-<version>-win-x64.zip`. Both jobs of `.github/workflows/release.yml` gain a
+`Build the installer` step after `Build the release zip`: `Build-Release.ps1` now also hands on the
+publish folder's path as `RELEASE_PUBLISH`, and the new step passes it and `RELEASE_VERSION` to
+`Build-Installer.ps1`, which hands on the installer's path as `RELEASE_SETUP`. The release job's
+`gh release create` attaches the installer and the zip. Its fixed notes line names the installer
+first (it installs for the user's account with no administrator prompt and adds a Start menu
+shortcut and an uninstall entry), then the zip as the portable option, and says both are unsigned.
+The pull request dry run uploads both files, each as itself rather than inside an artifact archive.
+Versioning, triggers and serialisation are ADR-003's, unchanged.
+
+**Consequences:**
+- A user installs Dungeon Master by running the Setup.exe, with no administrator prompt, and starts it from the Start menu, or unzips the portable zip anywhere as before. By design an uninstall leaves the dungeons in place; the install and the uninstall themselves are not yet observed (below).
+- Every release run and every pull request dry run now also compiles the installer, so both depend on ISCC being on the runner. If the runner image stops providing Inno Setup, both jobs fail at `Build the installer` with the `Build-Installer:` line naming the paths tried, and no release is made.
+- The AppId above is frozen for the life of the application.
+- The installer and the zip are unsigned, so Windows SmartScreen may warn before the first run of either until code signing is added.
+- A debug build changes too: its `bin/` output has no `.gitkeep` and no .NET satellite assembly folder for another culture. Only the publish target's removals are limited to the publish.
+- **Measured, locally.** These results were measured on a local machine on 2026-12-22 while this change was made, not on GitHub. The recursive listing above, over the slimmed publish, found 466 files, about 252 MiB, against 683 files and about 295 MiB before, and its zip was about 97 MiB against about 115 MiB (the zip files' lengths), holding 466 entries, no `.pdb` and `DungeonMaster.App.exe` at its root. The slimmed publish held one locale folder, `en-us`, with 2 `.mui` files, no .NET satellite assembly, no `.pdb`, no `.gitkeep`, all 29 pack images, and none of the three ML files. The launch probe above opened the slimmed build's window titled `Dungeon Master` and found none of the ML files loaded. `Build-Installer.ps1`, run with ISCC 6.7.1 installed per user (the last route of the discovery order), compiled `DungeonMaster-0.1.0-win-x64-Setup.exe` from a real slimmed publish, and the installer's `FileVersion` read `0.1.0`; a compile without the version define failed with the installer definition's message naming `AppVersion`. The workflow was run by the step driver ADR-003 describes, on fresh CRLF exports of the repository, again not running the step that sets the global git configuration, `dotnet workload restore`, the `uses:` steps (checkout, .NET setup and both uploads) or `gh release create`. The dry-run job passed every step it ran, its `Build the installer` step compiling `DungeonMaster-0.1.0-win-x64-Setup.exe`, and its publish reproduced the 466 files, about 252 MiB, and the zip of about 97 MiB. The release job, on an export tagged `v0.1.0`, computed `0.1.1` and passed every step it ran, its `Build the installer` step compiling `DungeonMaster-0.1.1-win-x64-Setup.exe`. The release job with a ref other than `main` stopped at its branch check, and the dry run on an export with LF line endings failed its build step, as each must.
+- **Not observed when this record was written.** No run of the changed workflow has happened on GitHub: ISCC on the GitHub runner, and which discovery route it takes there, the dry run uploading two files, and a release attaching two assets with the new notes were not observed. Installing and uninstalling on a real machine were not observed: the per-user install folder, the absence of an administrator prompt, the Start-menu shortcut, the uninstall entry and the database surviving an uninstall rest on Inno Setup's documentation and on the installer definition's contents, not on a run. WinUI's text on a Windows whose display language is not English was not observed. The SmartScreen warning on the unsigned installer was not observed either.
+
+**Revisit condition:**
+Revisit when the releases can be code signed, since signing is what would remove the SmartScreen
+prompt the unsigned installer and zip accept. Revisit when a feature needs Windows ML, which means
+restoring `onnxruntime.dll`, `DirectML.dll` and `NPUDetect.dll` to the publish; if anyone reports
+missing or wrong WinUI text on a Windows whose display language is not English, which means
+restoring the other locales' `.mui` files; and if automatic updates are wanted, which reopens
+Velopack below. Revisit also if the GitHub runner image stops providing Inno Setup.
+
+**Alternatives Considered:**
+- **Velopack:** Rejected — it builds a Setup.exe that updates the app automatically from GitHub Releases, but it adds a NuGet package and a startup hook in the App's Windows entry point, its fit with an unpackaged MAUI build was not verified, and automatic updates were not asked for.
+- **The slimmed zip alone:** Rejected — it ships the smaller payload but no Start-menu shortcut and no uninstall entry, so the user still picks a folder, unzips and finds the executable by hand. It remains as the portable asset.
+- **MSIX:** Rejected — sideloading an MSIX package needs a signing certificate the installing machine trusts, which this project does not have, and a packaged build keeps its app data in its own package-virtualised folder (noted in the App's project file), not in the `%LocalAppData%\DungeonMaster` folder today's builds use.
+- **IL trimming, ReadyToRun or single-file publish:** Rejected — none was asked for, and each changes how the app's code is compiled or loaded rather than leaving out files the app does not use, so each would need testing of its own beyond the launch probe (judgment). Not tried.
+- **Keeping every locale's `.mui` files:** Rejected — they filled most of the 119 locale folders, and the app's own text is English only. The `en-us` table is kept as WinUI's fallback, and a report of missing WinUI text reverses this (Revisit condition).
+- **Keeping the ML binaries:** Rejected — the app loaded none of them, with them or without them (the launch probe above), and `onnxruntime.dll` (20.6 MB) and `DirectML.dll` (17.7 MB) were the second and third largest files in the v0.1.0 download.
+- **Excluding the ML package through a package reference:** Rejected — `Microsoft.WindowsAppSDK.ML` arrives as a dependency of the Windows App SDK, so excluding it takes a package reference of its own, which is a restore input: it changes the committed `packages.lock.json` files that `-p:RestoreLockedMode=true` holds every release to. The publish-time removal changes no restore input.
+- **The Windows App SDK's `MicrosoftWindowsAppSDKFilesExcluded` item:** Rejected — it is an item the Windows App SDK's self-contained build targets (`Microsoft.WindowsAppSDK.SelfContained.targets`) remove from the package files they copy, matched by each file's path inside the versioned NuGet package folders, so the exclusion would be written against one Windows App SDK version's layout, and it acts on every build rather than on the publish only (judgment, read from the targets). Not tried.
+- **Deleting files after publish in `Build-Release.ps1`:** Rejected — the release would then differ from what `dotnet publish` with the same arguments produces, so a local publish would no longer reproduce a release. Keeping every change in the project file keeps the two the same and leaves `Build-Release.ps1`'s publish arguments unchanged.
+- **`-p:DebugType=none`:** Rejected — measured on 2026-12-22, a slimmed publish with it and one with the `.pdb` removal held the same 466 paths and the same total size and differed only in the content of the five `DungeonMaster.*.dll` assemblies, so the setting changes the compiled assemblies, and passing it would change `Build-Release.ps1`'s publish arguments. Removing the `.pdb` files from the publish list leaves the assemblies as every other build compiles them.
