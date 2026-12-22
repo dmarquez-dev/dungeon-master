@@ -1,0 +1,71 @@
+--- packages.lock.json at 62adb4a
++++ packages.lock.json after T3
+@@ -365,6 +365,13 @@
+         "contentHash": "/a1aJz4m7ylhEDf25ugQChLQoN5XwoGjWw/BoR/ZWWKsO1v4DdJElS1uyngahz4B/eOzjFk1KNTkarRLE5wsIg=="
+       }
+     },
++    "net10.0/maccatalyst-arm64": {
++      "SQLitePCLRaw.lib.e_sqlite3": {
++        "type": "Transitive",
++        "resolved": "2.1.12",
++        "contentHash": "fWi8Dbknuhgg72fWinIdjXVaqO1hHL4YBBwVLnr7e1c9TAZwJ0QE38j9syW1hwx6HaqEVTwI+O07WPdZn8Rp0w=="
++      }
++    },
+     "net10.0/maccatalyst-x64": {
+       "SQLitePCLRaw.lib.e_sqlite3": {
+         "type": "Transitive",
+@@ -749,6 +756,13 @@
+         "contentHash": "/a1aJz4m7ylhEDf25ugQChLQoN5XwoGjWw/BoR/ZWWKsO1v4DdJElS1uyngahz4B/eOzjFk1KNTkarRLE5wsIg=="
+       }
+     },
++    "net10.0-maccatalyst27.3/maccatalyst-arm64": {
++      "SQLitePCLRaw.lib.e_sqlite3": {
++        "type": "Transitive",
++        "resolved": "2.1.12",
++        "contentHash": "fWi8Dbknuhgg72fWinIdjXVaqO1hHL4YBBwVLnr7e1c9TAZwJ0QE38j9syW1hwx6HaqEVTwI+O07WPdZn8Rp0w=="
++      }
++    },
+     "net10.0-maccatalyst27.3/maccatalyst-x64": {
+       "SQLitePCLRaw.lib.e_sqlite3": {
+         "type": "Transitive",
+@@ -1285,6 +1299,40 @@
+         "contentHash": "/a1aJz4m7ylhEDf25ugQChLQoN5XwoGjWw/BoR/ZWWKsO1v4DdJElS1uyngahz4B/eOzjFk1KNTkarRLE5wsIg=="
+       }
+     },
++    "net10.0-windows10.0.19041/maccatalyst-arm64": {
++      "Microsoft.Graphics.Win2D": {
++        "type": "Transitive",
++        "resolved": "1.3.2",
++        "contentHash": "xAv4+Xj8wePW1innIUSXebX6UHMGDzOxwKPwYNUNY7mBrsRL/hPFEtuPLpBSxc3iBnuaCogPDCDeN7T4b1xV0Q==",
++        "dependencies": {
++          "Microsoft.WindowsAppSDK": "1.6.241114003"
++        }
++      },
++      "Microsoft.Web.WebView2": {
++        "type": "Transitive",
++        "resolved": "1.0.3179.45",
++        "contentHash": "3pokSH5CnN0G6rGhGFo1y87inxYhNxBQ2Vdf0wlvBj99KHxQJormjDACmqRnFeUsmuNFIhWwfAL1ztq7wD5qRA=="
++      },
++      "Microsoft.WindowsAppSDK.Foundation": {
++        "type": "Transitive",
++        "resolved": "1.8.251220000",
++        "contentHash": "3S64+LoMIXLO/488auf1/qk1gt5Hr7RpdF0iUb82A+NoByX+6eScNhL3kZf2TIiOcwxfGjtefYJC4MOqXD2IrA==",
++        "dependencies": {
++          "Microsoft.WindowsAppSDK.Base": "1.8.251216001",
++          "Microsoft.WindowsAppSDK.InteractiveExperiences": "1.8.251217001"
++        }
++      },
++      "SQLitePCLRaw.lib.e_sqlite3": {
++        "type": "Transitive",
++        "resolved": "2.1.12",
++        "contentHash": "fWi8Dbknuhgg72fWinIdjXVaqO1hHL4YBBwVLnr7e1c9TAZwJ0QE38j9syW1hwx6HaqEVTwI+O07WPdZn8Rp0w=="
++      },
++      "System.Speech": {
++        "type": "Transitive",
++        "resolved": "10.0.1",
++        "contentHash": "Sra5Gv7qcZzLuQW4alVglQpnDgJiqeGmbwz8WLZa1QdqmTo4bi7FYQP5CJAzlwLDcmHrBS2L7+W6HqFT14HBTA=="
++      }
++    },
+     "net10.0-windows10.0.19041/maccatalyst-x64": {
+       "Microsoft.Graphics.Win2D": {
+         "type": "Transitive",

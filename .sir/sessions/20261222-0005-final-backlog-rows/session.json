@@ -1,0 +1,49 @@
+{
+  "id": "20261222-0005-final-backlog-rows",
+  "name": "final-backlog-rows",
+  "scope": "standard",
+  "branchType": "chore",
+  "integration": "pr",
+  "status": "WRAPPED",
+  "brief": "Work through the seven rows of .sir/backlog.md at 62adb4a. The release workflow's Publish step restores in locked mode once the input that pulls maccatalyst-arm64 sections into a win-x64 Release publish is found and the App lock file settled (line 34). The secondary-palette comment in DungeonDetailPage.xaml.cs is reworded to the measured 220/228/4 geometry with no pixel moved (line 33). MASTER-158 closes DELIBERATELY UNCHANGED with an AMENDED block on UIKIT-027 (line 28), and MASTER-176 gains an AMENDED note closing its carried drag-handle tab-stop follow-up as the accepted cost (line 10). At Gate 3 the user measures the floor-name label's width in DIU (line 11) and profiles three Release-build stalls (line 12), the readings recorded in the session's measurements.md. Closed rows are removed at Gate 3; line 32, the first GitHub release run, stays for after the merge.",
+  "started": "2026-12-22T00:05:58Z",
+  "ended": "2026-12-22T02:14:57Z",
+  "pushed": true,
+  "parent": null,
+  "children": [],
+  "runs": [
+    {
+      "cc": "a46ff8c1-b1ed-4486-a524-818f867414d5",
+      "phase": "discuss",
+      "sir": "1.0.62",
+      "started": "2026-12-22T00:05:58Z",
+      "ended": "2026-12-22T00:16:56Z",
+      "outcome": "complete"
+    },
+    {
+      "cc": "1e91200a-a74d-4122-8b2d-c30ced159b59",
+      "phase": "spec",
+      "sir": "1.0.62",
+      "started": "2026-12-22T00:17:48Z",
+      "ended": "2026-12-22T01:08:02Z",
+      "outcome": "complete"
+    },
+    {
+      "cc": "a872e59c-eac8-45c6-bf19-7587bcece70a",
+      "phase": "implement",
+      "sir": "1.0.62",
+      "started": "2026-12-22T01:10:43Z",
+      "ended": "2026-12-22T01:34:07Z",
+      "outcome": "complete"
+    },
+    {
+      "cc": "97493bb1-5cec-4565-8141-96b969ec7625",
+      "phase": "review",
+      "sir": "1.0.62",
+      "started": "2026-12-22T01:39:00Z",
+      "ended": "2026-12-22T02:14:57Z",
+      "outcome": "complete"
+    }
+  ],
+  "metrics": { "userInteractions": 3, "escalationsRaised": 3, "reviewRounds": 0 }
+}
