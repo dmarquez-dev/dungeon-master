@@ -6,6 +6,7 @@
   },
   "disciplines": {
     "backend": ["../dm-conventions/backend/dotnet-format.md"],
+    "frontend": ["../dm-conventions/backend/dotnet-format.md"],
     "test": ["../dm-conventions/backend/dotnet-format.md"]
   }
 }
