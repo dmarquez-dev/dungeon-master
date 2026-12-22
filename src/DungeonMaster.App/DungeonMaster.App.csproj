@@ -103,8 +103,10 @@
 
 		<!-- The app's own text is English only, so only English .NET satellite resource assemblies
 		     are copied. Without this, the release publish carries package satellite assemblies in
-		     folders for other cultures. It does not reach the WinUI .mui string tables;
-		     the TrimReleasePublishPayload target below handles those. -->
+		     folders for other cultures. The property applies when the project is evaluated, so it
+		     acts on every build as well as on the publish: bin/ has no satellite assembly folder for
+		     another culture, after a debug build too. It does not reach the WinUI .mui string tables; the
+		     TrimReleasePublishPayload target below removes those, from the publish only. -->
 		<SatelliteResourceLanguages>en</SatelliteResourceLanguages>
 	</PropertyGroup>
 
@@ -142,7 +144,9 @@
 
 		<!-- Object pack assets — logical name includes pack id prefix, e.g. "2_Minute_Tabletop/Objects/furniture/bed.png" -->
 		<!-- The .gitkeep files are git placeholders that keep pack folders in the repository.
-		     They are not assets, so they are excluded and do not ship. -->
+		     They are not assets, so they are excluded. The Exclude applies when the project is
+		     evaluated, so no build output under bin/ carries them, a debug build included, and
+		     the publish does not ship them. -->
 		<MauiAsset Include="Resources\Assets\Packs\**" Exclude="Resources\Assets\Packs\**\.gitkeep" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
 	</ItemGroup>
 
@@ -160,20 +164,24 @@
 	  <ProjectReference Include="..\DungeonMaster.Infrastructure\DungeonMaster.Infrastructure.csproj" />
 	</ItemGroup>
 
-	<!-- Slims the Windows publish (dotnet publish, which Build-Release.ps1 runs) and nothing else:
-	     it edits the publish list only, so the build output under bin/ keeps every file and every
-	     .pdb, and a debug run is unchanged.
+	<!-- Slims the Windows publish (dotnet publish, which Build-Release.ps1 runs). This target
+	     edits the publish list only, so a build's output under bin/ keeps the .mui, ML and .pdb
+	     files it removes from the publish. It is not the only slimming in this file:
+	     SatelliteResourceLanguages and the .gitkeep Exclude on the pack assets apply when the
+	     project is evaluated, so they change bin/ for every build, a debug build included.
 
 	     .mui: the Windows App SDK adds WinUI's string tables (Microsoft.ui.xaml.dll.mui and
 	     Microsoft.UI.Xaml.Phone.dll.mui) in one folder per Windows display language.
 	     SatelliteResourceLanguages does not reach them. The app's own text is English, so only
-	     en-us\ is kept, as the string table WinUI falls back to on every display language.
+	     en-us\ is kept, to leave WinUI a string table to fall back to on any display language.
+	     That fallback is judgment, not a measurement: the slimmed build was launched only on a
+	     machine whose UI culture is en-US.
 
 	     onnxruntime.dll, DirectML.dll, NPUDetect.dll: machine-learning files the app does not
 	     use. A release build launched with them and without them, and in neither run did the
-	     process load any of the three (launch probe, contract C1 section 8 of SIR session
-	     20261222-1923-release-packaging, 2026-12-22). Only these three are removed; the other
-	     machine-learning files stay.
+	     process load any of the three (launch probe, 2026-12-22; ADR-004 in
+	     docs/architecture-decisions.md records the measurement). Only these three are removed;
+	     the other machine-learning files stay.
 
 	     .pdb: debug symbols are not shipped in a release. -->
 	<Target Name="TrimReleasePublishPayload" AfterTargets="ComputeResolvedFilesToPublishList" Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">
