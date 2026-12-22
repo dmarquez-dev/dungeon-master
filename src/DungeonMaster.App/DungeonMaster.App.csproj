@@ -100,6 +100,12 @@
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">15.0</SupportedOSPlatformVersion>
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</SupportedOSPlatformVersion>
 		<TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</TargetPlatformMinVersion>
+
+		<!-- The app's own text is English only, so only English .NET satellite resource assemblies
+		     are copied. Without this, the release publish carries package satellite assemblies in
+		     folders for other cultures. It does not reach the WinUI .mui string tables;
+		     the TrimReleasePublishPayload target below handles those. -->
+		<SatelliteResourceLanguages>en</SatelliteResourceLanguages>
 	</PropertyGroup>
 
 	<ItemGroup>
@@ -135,7 +141,9 @@
 		<MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
 
 		<!-- Object pack assets — logical name includes pack id prefix, e.g. "2_Minute_Tabletop/Objects/furniture/bed.png" -->
-		<MauiAsset Include="Resources\Assets\Packs\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
+		<!-- The .gitkeep files are git placeholders that keep pack folders in the repository.
+		     They are not assets, so they are excluded and do not ship. -->
+		<MauiAsset Include="Resources\Assets\Packs\**" Exclude="Resources\Assets\Packs\**\.gitkeep" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -151,5 +159,29 @@
 	  <ProjectReference Include="..\DungeonMaster.App.Core\DungeonMaster.App.Core.csproj" />
 	  <ProjectReference Include="..\DungeonMaster.Infrastructure\DungeonMaster.Infrastructure.csproj" />
 	</ItemGroup>
+
+	<!-- Slims the Windows publish (dotnet publish, which Build-Release.ps1 runs) and nothing else:
+	     it edits the publish list only, so the build output under bin/ keeps every file and every
+	     .pdb, and a debug run is unchanged.
+
+	     .mui: the Windows App SDK adds WinUI's string tables (Microsoft.ui.xaml.dll.mui and
+	     Microsoft.UI.Xaml.Phone.dll.mui) in one folder per Windows display language.
+	     SatelliteResourceLanguages does not reach them. The app's own text is English, so only
+	     en-us\ is kept, as the string table WinUI falls back to on every display language.
+
+	     onnxruntime.dll, DirectML.dll, NPUDetect.dll: machine-learning files the app does not
+	     use. A release build launched with them and without them, and in neither run did the
+	     process load any of the three (launch probe, contract C1 section 8 of SIR session
+	     20261222-1923-release-packaging, 2026-12-22). Only these three are removed; the other
+	     machine-learning files stay.
+
+	     .pdb: debug symbols are not shipped in a release. -->
+	<Target Name="TrimReleasePublishPayload" AfterTargets="ComputeResolvedFilesToPublishList" Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">
+		<ItemGroup>
+			<ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(ResolvedFileToPublish.Extension)' == '.mui' and !$([System.String]::Copy('%(ResolvedFileToPublish.RelativePath)').StartsWith('en-us\', StringComparison.OrdinalIgnoreCase))" />
+			<ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(ResolvedFileToPublish.Filename)%(ResolvedFileToPublish.Extension)' == 'onnxruntime.dll' or '%(ResolvedFileToPublish.Filename)%(ResolvedFileToPublish.Extension)' == 'DirectML.dll' or '%(ResolvedFileToPublish.Filename)%(ResolvedFileToPublish.Extension)' == 'NPUDetect.dll'" />
+			<ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(ResolvedFileToPublish.Extension)' == '.pdb'" />
+		</ItemGroup>
+	</Target>
 
 </Project>

@@ -1,13 +1,17 @@
 <#
 .SYNOPSIS
-	Builds the self-contained Windows x64 release zip of the App and records its version and path.
+	Builds the self-contained Windows x64 release zip of the App and records its version, the zip's
+	path and the path of the publish folder it was zipped from.
 
 .DESCRIPTION
 	Computes the release version with the sibling Get-ReleaseVersion.ps1, publishes the App
 	self-contained and unpackaged for win-x64 with that version, zips the publish folder's
 	contents, at the archive root, to <OutputDirectory>/DungeonMaster-<version>-win-x64.zip, and
-	appends RELEASE_VERSION=<version> and RELEASE_ZIP=<zip path> to EnvironmentFile, in that order.
-	The release workflow passes $env:GITHUB_ENV as EnvironmentFile, so its later steps read both.
+	appends three lines to EnvironmentFile, in this order: RELEASE_VERSION=<version>,
+	RELEASE_ZIP=<zip path> and RELEASE_PUBLISH=<publish folder path>. The publish folder is
+	<OutputDirectory>/publish, the folder the zip holds the contents of; its path is written in
+	full, with no trailing separator, so a later step can package the same files again. The
+	release workflow passes $env:GITHUB_ENV as EnvironmentFile, so its later steps read all three.
 
 	The repository root is the directory two levels above this script, never the current
 	directory. OutputDirectory and EnvironmentFile, when relative, resolve against the current
@@ -23,7 +27,7 @@
 	The directory that receives the publish folder and the zip. The zip must not exist yet.
 
 .PARAMETER EnvironmentFile
-	The file the two NAME=value lines are appended to, as UTF-8 without a byte order mark.
+	The file the three NAME=value lines are appended to, as UTF-8 without a byte order mark.
 
 .EXAMPLE
 	pwsh -NoProfile -File .github/scripts/Build-Release.ps1 -BuildNumber 7 -OutputDirectory release -EnvironmentFile $env:GITHUB_ENV
@@ -135,6 +139,7 @@ catch {
 $environmentLines = [string[]] @(
 	"RELEASE_VERSION=$version"
 	"RELEASE_ZIP=$zipPath"
+	"RELEASE_PUBLISH=$publishPath"
 )
 
 try {
@@ -144,7 +149,7 @@ try {
 		[System.Text.UTF8Encoding]::new($false))
 }
 catch {
-	Exit-WithFailure "appending RELEASE_VERSION and RELEASE_ZIP to environment file '$EnvironmentFile' failed: $($_.Exception.GetBaseException().Message)"
+	Exit-WithFailure "appending RELEASE_VERSION, RELEASE_ZIP and RELEASE_PUBLISH to environment file '$EnvironmentFile' failed: $($_.Exception.GetBaseException().Message)"
 }
 
 exit 0
