@@ -90,8 +90,11 @@ if (Test-Path -LiteralPath $zipPath) {
 	Exit-WithFailure "release zip '$zipPath' already exists"
 }
 
-# Step 4. ApplicationVersion is the build number; it lands as the fourth part of the Windows
-# package identity version (0.2.0 with build number 7 gives Identity Version 0.2.0.7).
+# Step 4. ApplicationVersion is the build number. The build is unpackaged (WindowsPackageType=None):
+# 0.2.0 with build number 7 gives Identity Version 0.2.0.7 in the Package.appxmanifest generated
+# under obj, but no package manifest reaches the publish folder, and the exe's FileVersion is
+# 0.2.0.0. The build number does reach the published dll: its AssemblyMetadata attribute
+# Microsoft.Maui.ApplicationModel.AppInfo.Version is 0.2.0.7.
 $publishPath = [System.IO.Path]::Combine($outputPath, 'publish')
 
 $publishArguments = @(
