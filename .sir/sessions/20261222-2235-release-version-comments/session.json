@@ -1,0 +1,95 @@
+{
+  "id": "20261222-2235-release-version-comments",
+  "name": "release-version-comments",
+  "scope": "small",
+  "branchType": "ci",
+  "status": "WRAPPED",
+  "started": "2026-12-22T22:35:52Z",
+  "ended": "2026-12-22T23:02:25Z",
+  "integration": "pr",
+  "criteria": [
+    "C1: Before publishing, the task confirms no DungeonMaster.App process is running (PowerShell `Get-Process -Name DungeonMaster.App -ErrorAction SilentlyContinue | Measure-Object`, Count 0) and saves that command and its output to `precheck.log` in its scratch directory.",
+    "C2: The task writes a UTC start stamp and the exact command line into `publish.log` in its scratch directory, then runs, from the repository root, `dotnet publish src/DungeonMaster.App/DungeonMaster.App.csproj -f net10.0-windows10.0.19041.0 -c Release -p:WindowsPackageType=None -p:SelfContained=true -p:WindowsAppSDKSelfContained=true -p:RestoreLockedMode=true -p:ApplicationDisplayVersion=0.2.0 -p:ApplicationVersion=7 -o <scratch>/publish` (the argument list of `.github/scripts/Build-Release.ps1:97-112` with version 0.2.0 and build number 7), appending its full output to that log; the publish exits 0.",
+    "C3: The task reports three readings, each with the command that printed it, saved to `readings.log` in its scratch directory: (a) whether `src/DungeonMaster.App/obj/Release/net10.0-windows10.0.19041.0/win-x64/resizetizer/m/Package.appxmanifest` exists, its LastWriteTimeUtc set against C2's start stamp (a file older than the stamp is not a reading of this publish and is reported as such), and the `Version` attribute of its `Identity` element; (b) every file named `*.appxmanifest` or `AppxManifest.xml` under `<scratch>/publish`, or that there is none; (c) the `FileVersion` and `ProductVersion` of `<scratch>/publish/DungeonMaster.App.exe` from `(Get-Item <path>).VersionInfo`; (d) the value of the `AssemblyMetadata` attribute keyed `Microsoft.Maui.ApplicationModel.AppInfo.Version` in `<scratch>/publish/DungeonMaster.App.dll`, read from the assembly's metadata without running it, with the dll's LastWriteTimeUtc set against C2's start stamp.",
+    "C4: The comment at `.github/workflows/release.yml:104-108` and the Step 4 comment at `.github/scripts/Build-Release.ps1:93-94` make no claim about where ApplicationVersion lands (package identity version, FileVersion or any other field) beyond what C3's readings show, use the 0.2.0 / 7 example only with the values C3 measured for it, say that the run number reaches the published dll as reading (d) shows, call what is absent from the publish folder the package manifest (never just \"manifest\", since the exe and dll embed the Win32 application manifest), claim nothing about what MAUI's `AppInfo` returns at run time, and keep the rest of what they say today (release.yml: what Build-Release.ps1 computes, the zip path, the three GITHUB_ENV variables, and that ApplicationVersion is the run number; Build-Release.ps1: that this is Step 4 and that ApplicationVersion is the build number).",
+    "C5: The change is comment-only, run by the orchestrator before the review: `git diff --minimal --numstat 0f25de7` in the repository root lists exactly `.github/scripts/Build-Release.ps1` and `.github/workflows/release.yml`; every `-` and `+` content line of `git diff --minimal -U0 0f25de7 -- .github/workflows/release.yml .github/scripts/Build-Release.ps1` is, after leading whitespace, a line starting `#`; and no changed line of release.yml lies inside a `run: |` block scalar. The checker proving this prints a failure on two must-fail controls: the same diff with one added non-comment line, and a copy of release.yml with a `# injected` line added inside a `run: |` block.",
+    "C6: Both files stay all-CRLF in the working tree: CR count equals LF count in each by `tr -cd '\\r' < <file> | wc -c` and `tr -cd '\\n' < <file> | wc -c` (at 0f25de7: release.yml CR=210 LF=210, Build-Release.ps1 CR=155 LF=155), and each file's LF count changes only by the net number of comment lines the diff adds or removes.",
+    "C7: Every comment line the diff adds is at most 100 characters, CR excluded, keeps the indentation of the comment block it replaces, and is wrapped as the surrounding comments are (the longest existing comment line at 0f25de7 is 99 characters in release.yml and 100 in Build-Release.ps1, by a Python count over the CRLF-split bytes of lines starting `#` after whitespace).",
+    "C8: `[System.Management.Automation.Language.Parser]::ParseFile` over `.github/scripts/Build-Release.ps1` under `pwsh -NoProfile` reports 0 errors after the change (0 at 0f25de7).",
+    "C9: After the publish, `git status --porcelain` in the repository root, run by the orchestrator, shows no modified tracked file other than the two target files: every `packages.lock.json` and every other tracked file is unchanged.",
+    "C10: The task never runs `DungeonMaster.App.exe`, and writes only the two target files and its scratch directory, apart from the obj and bin output the publish itself produces.",
+    "C11: Backlog row `.sir/backlog.md:30` (20261222-1923-release-packaging, the run-number claim) is removed by the orchestrator at Gate 3, keyed on its own date-and-id opening, with its neighbours read back and CR and LF counted before and after."
+  ],
+  "parent": null,
+  "children": [],
+  "runs": [
+    {
+      "cc": "a4750caa-c160-4e60-a6a7-cf444a7b45df",
+      "phase": "small",
+      "sir": "1.0.62",
+      "started": "2026-12-22T22:35:52Z",
+      "ended": "2026-12-22T23:02:25Z",
+      "outcome": "complete"
+    }
+  ],
+  "metrics": {
+    "userInteractions": 2,
+    "escalationsRaised": 1,
+    "reviewRounds": 1
+  },
+  "escalations": [
+    {
+      "id": "E1",
+      "taskId": "T1",
+      "question": "Gate 3 fix-now of reviewer advisories A1 (the published dll carries AssemblyMetadata Microsoft.Maui.ApplicationModel.AppInfo.Version 0.2.0.7, which the comments omit) and A2 (\"no manifest\" should say \"no package manifest\"): fixing A1 needs a reading C3 did not take and a claim C4 forbade, so it amends C3 and C4.",
+      "reason": "expensive-to-reverse",
+      "resolved": true,
+      "answer": "Fix it now, for both A1 and A2: C3 gains reading (d) and C4 requires the comments to say what (d) shows and to name the package manifest.",
+      "options": [
+        {
+          "summary": "Fix it now",
+          "rationale": "A comment read as \"the run number ships nowhere\" could lead a maintainer to drop -p:ApplicationVersion and silently change the dll AppInfo.Version metadata, which is the misreading this backlog row exists to prevent.",
+          "evidence": {
+            "kind": "repo",
+            "sources": [
+              ".github/workflows/release.yml",
+              ".github/scripts/Build-Release.ps1",
+              "src/DungeonMaster.App/App.xaml.cs"
+            ]
+          }
+        },
+        {
+          "summary": "Carry",
+          "rationale": "Commit the comments as they are and add a backlog row to measure the dll metadata and mention it.",
+          "evidence": {
+            "kind": "judgment"
+          }
+        },
+        {
+          "summary": "Drop",
+          "rationale": "The comments are true as written; only their omission misleads.",
+          "evidence": {
+            "kind": "judgment"
+          }
+        }
+      ]
+    }
+  ],
+  "amendments": [
+    {
+      "id": "A1",
+      "escalation": "E1",
+      "criterion": "C3",
+      "before": "C3: The task reports three readings, each with the command that printed it, saved to `readings.log` in its scratch directory: (a) whether `src/DungeonMaster.App/obj/Release/net10.0-windows10.0.19041.0/win-x64/resizetizer/m/Package.appxmanifest` exists, its LastWriteTimeUtc set against C2's start stamp (a file older than the stamp is not a reading of this publish and is reported as such), and the `Version` attribute of its `Identity` element; (b) every file named `*.appxmanifest` or `AppxManifest.xml` under `<scratch>/publish`, or that there is none; (c) the `FileVersion` and `ProductVersion` of `<scratch>/publish/DungeonMaster.App.exe` from `(Get-Item <path>).VersionInfo`.",
+      "after": "C3: The task reports three readings, each with the command that printed it, saved to `readings.log` in its scratch directory: (a) whether `src/DungeonMaster.App/obj/Release/net10.0-windows10.0.19041.0/win-x64/resizetizer/m/Package.appxmanifest` exists, its LastWriteTimeUtc set against C2's start stamp (a file older than the stamp is not a reading of this publish and is reported as such), and the `Version` attribute of its `Identity` element; (b) every file named `*.appxmanifest` or `AppxManifest.xml` under `<scratch>/publish`, or that there is none; (c) the `FileVersion` and `ProductVersion` of `<scratch>/publish/DungeonMaster.App.exe` from `(Get-Item <path>).VersionInfo`; (d) the value of the `AssemblyMetadata` attribute keyed `Microsoft.Maui.ApplicationModel.AppInfo.Version` in `<scratch>/publish/DungeonMaster.App.dll`, read from the assembly's metadata without running it, with the dll's LastWriteTimeUtc set against C2's start stamp."
+    },
+    {
+      "id": "A2",
+      "escalation": "E1",
+      "criterion": "C4",
+      "before": "C4: The comment at `.github/workflows/release.yml:104-108` and the Step 4 comment at `.github/scripts/Build-Release.ps1:93-94` make no claim about where ApplicationVersion lands (package identity version, FileVersion or any other field) beyond what C3's readings show, use the 0.2.0 / 7 example only with the values C3 measured for it, and keep the rest of what they say today (release.yml: what Build-Release.ps1 computes, the zip path, the three GITHUB_ENV variables, and that ApplicationVersion is the run number; Build-Release.ps1: that this is Step 4 and that ApplicationVersion is the build number).",
+      "after": "C4: The comment at `.github/workflows/release.yml:104-108` and the Step 4 comment at `.github/scripts/Build-Release.ps1:93-94` make no claim about where ApplicationVersion lands (package identity version, FileVersion or any other field) beyond what C3's readings show, use the 0.2.0 / 7 example only with the values C3 measured for it, say that the run number reaches the published dll as reading (d) shows, call what is absent from the publish folder the package manifest (never just \"manifest\", since the exe and dll embed the Win32 application manifest), claim nothing about what MAUI's `AppInfo` returns at run time, and keep the rest of what they say today (release.yml: what Build-Release.ps1 computes, the zip path, the three GITHUB_ENV variables, and that ApplicationVersion is the run number; Build-Release.ps1: that this is Step 4 and that ApplicationVersion is the build number)."
+    }
+  ],
+  "pushed": true
+}
