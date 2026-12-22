@@ -1,0 +1,101 @@
+{
+  "session": "20261222-0221-per-merge-release",
+  "updatedAt": "2026-12-22T18:43:37Z",
+  "worktree": "C:/dm-wt/20261222-0221-per-merge-release",
+  "branch": "ci/per-merge-release",
+  "verification": [
+    {
+      "command": "dotnet build src/DungeonMaster.sln",
+      "runnable": true,
+      "probe": "Build succeeded. 0 Warning(s) 0 Error(s) Time Elapsed 00:00:21.51, exit=0"
+    },
+    {
+      "command": "dotnet test src/DungeonMaster.sln --no-build",
+      "runnable": true,
+      "probe": "Passed! DungeonMaster.Tests 1085/1085, DungeonMaster.App.UnitTests 281/281, DungeonMaster.App.Tests 157/157, exit=0"
+    },
+    {
+      "command": "dotnet publish src/DungeonMaster.App/DungeonMaster.App.csproj -f net10.0-windows10.0.19041.0 -c Release -p:WindowsPackageType=None -p:SelfContained=true -p:WindowsAppSDKSelfContained=true -p:RestoreLockedMode=true -p:ApplicationDisplayVersion=0.1.0 -p:ApplicationVersion=1 -o <scratch>/probe-publish",
+      "runnable": true,
+      "probe": "DungeonMaster.App -> <scratch>\\probe-publish\\, exit=0; DungeonMaster.App.exe FileVersion 0.1.0.0; git status --short in the worktree printed nothing afterwards"
+    },
+    {
+      "command": "pwsh -NoProfile -Command '$PSVersionTable.PSVersion.ToString()'",
+      "runnable": true,
+      "probe": "7.6.3"
+    },
+    {
+      "command": "actionlint",
+      "runnable": false,
+      "probe": "re-probed at Gate 3 at the session tip 85cbf24: which: no actionlint in (PATH), exit=1"
+    }
+  ],
+  "tasks": [
+    { "id": "T1", "status": "done", "model": "opus", "startRef": "ea1f3bc71b877a1142dbfc0104f19ce41e452f48", "revisionRounds": 0, "commit": "03cd80459f9ea66b5652cbf166726785acf66885" },
+    { "id": "T2", "status": "done", "model": "opus", "startRef": "03cd80459f9ea66b5652cbf166726785acf66885", "revisionRounds": 0, "commit": "bf6fba0feaf7b833fb7807ef786bf1410d12b459" },
+    { "id": "T3", "status": "done", "model": "opus", "startRef": "ea1f3bc71b877a1142dbfc0104f19ce41e452f48", "revisionRounds": 1, "commit": "d67aa4353ec0ea854cff0d23c2c82679d7ae98b7" },
+    { "id": "T4", "status": "done", "model": "opus", "startRef": "bf6fba0feaf7b833fb7807ef786bf1410d12b459", "revisionRounds": 1, "commit": "f06adeea89c055351eca0519a741b7ecd8e23ac5" }
+  ],
+  "escalations": [
+    {
+      "id": "E1",
+      "question": "Which version scheme does a per-merge release use: built-in (MAJOR.MINOR from ApplicationDisplayVersion, patch one above the highest existing vMAJOR.MINOR.* tag), PR labels through Release Drafter, or conventional commits through release-please or GitVersion?",
+      "reason": "ambiguous",
+      "resolved": true,
+      "answer": "Built-in: no third-party actions; MAJOR.MINOR from ApplicationDisplayVersion in src/DungeonMaster.App/DungeonMaster.App.csproj, patch one more than the highest existing vMAJOR.MINOR.* tag or 0 when none exists, so the first release is v0.1.0; a minor or major bump is a PR editing that csproj value (discussion.md D2, Gate 1).",
+      "options": [
+        {
+          "summary": "Built-in: csproj MAJOR.MINOR plus next patch from existing tags",
+          "rationale": "No third-party action and no label or commit-message discipline; one release per merge with a rising patch.",
+          "evidence": { "kind": "repo", "sources": [".github/workflows/release.yml", "src/DungeonMaster.App/DungeonMaster.App.csproj"] }
+        },
+        {
+          "summary": "Release Drafter: PR labels pick the bump",
+          "rationale": "Bump size chosen per PR, at the cost of a third-party action and label discipline on every PR.",
+          "evidence": { "kind": "judgment" }
+        },
+        {
+          "summary": "Conventional commits: release-please or GitVersion",
+          "rationale": "Version derived from commit messages; release-please batches several PRs per release and GitVersion decides numbers from a config file.",
+          "evidence": { "kind": "judgment" }
+        }
+      ]
+    },
+    {
+      "id": "E2",
+      "taskId": "T3",
+      "question": "T3 criterion 9 asks ADR-003 to state the local proof (scripts and workflow steps run on exports and fixture repositories) as measured, but T3 has dependsOn [] and runs before T1, T2 and T4 run those proofs, so the letter cannot hold truthfully; the ADR states the method and C1 section 6.1's ea1f3bc figures as measured and says the new scripts' runs are not part of the record. Which way is it settled?",
+      "reason": "expensive-to-reverse",
+      "resolved": true,
+      "answer": "Re-run T3 after T4: amend T3's dependsOn to add T4, and once T4's proofs have run, T3 rewrites the Measured bullet of ADR-003 to state the results of T1, T2 and T4's local runs as measured, each with its command (amendment A1; asked 2026-12-22, answered with the recommended option).",
+      "options": [
+        {
+          "summary": "Re-dispatch T3 after T4: amend T3's dependsOn to add T4 and have the bullet state T1, T2 and T4's proof results as measured, each with its command",
+          "rationale": "The ADR then records the change's actual local proof, as ADR-002 records its own measurements; T3 is a doc edit and T4 is the last task anyway, so the cost is one short re-dispatch at the end, not charged as a revision round.",
+          "evidence": { "kind": "repo", "sources": [".sir/sessions/20261222-0221-per-merge-release/manifest.json", ".sir/sessions/20261222-0221-per-merge-release/contracts/C1-per-merge-release.md"] }
+        },
+        {
+          "summary": "Accept the bullet as written and amend criterion 9 to match (method and the ea1f3bc baseline as measured; the new scripts' runs not part of the record)",
+          "rationale": "No re-dispatch; the bullet is truthful as it stands, though advisory A1 (method prose under a Measured label) stays open for Gate 3.",
+          "evidence": { "kind": "repo", "sources": [".sir/sessions/20261222-0221-per-merge-release/manifest.json", ".sir/sessions/20261222-0221-per-merge-release/reviews/T3.md"] }
+        },
+        {
+          "summary": "Amend criterion 9 so the new scripts' local runs are listed as not observed beside the GitHub items, and move the method prose out of the Measured bullet",
+          "rationale": "Also resolves advisory A1, but still a T3 rewrite, and it records as unobserved runs that the session will in fact have made before it merges.",
+          "evidence": { "kind": "judgment" }
+        }
+      ]
+    }
+  ],
+  "amendments": [
+    {
+      "id": "A1",
+      "escalation": "E2",
+      "artifact": "manifest.json",
+      "before": "T3 \"dependsOn\": []",
+      "after": "T3 \"dependsOn\": [\"T4\"], so T3 is re-dispatched after T4's proofs and states their results as measured under criterion 9 (criterion text unchanged)",
+      "inFlight": ["T2"]
+    }
+  ],
+  "metrics": { "userInteractions": 4, "escalationsRaised": 2, "reviewRounds": 2 }
+}

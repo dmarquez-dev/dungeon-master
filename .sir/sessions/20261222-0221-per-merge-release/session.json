@@ -1,0 +1,49 @@
+{
+  "id": "20261222-0221-per-merge-release",
+  "name": "per-merge-release",
+  "scope": "standard",
+  "status": "WRAPPED",
+  "integration": "pr",
+  "branchType": "ci",
+  "started": "2026-12-22T02:21:33Z",
+  "ended": "2026-12-22T19:02:22Z",
+  "parent": null,
+  "children": [],
+  "runs": [
+    {
+      "phase": "discuss",
+      "cc": "661f8853-670c-4960-a488-d2fe76deeedc",
+      "sir": "1.0.62",
+      "started": "2026-12-22T02:21:33Z",
+      "ended": "2026-12-22T02:26:54Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "spec",
+      "cc": "fe3cfa9a-f339-4a79-8a98-15ed06318a4b",
+      "sir": "1.0.62",
+      "started": "2026-12-22T02:27:37Z",
+      "ended": "2026-12-22T08:05:22Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "implement",
+      "cc": "b648013f-e68f-4a91-b374-6cb2a684b917",
+      "sir": "1.0.62",
+      "started": "2026-12-22T16:50:11Z",
+      "ended": "2026-12-22T18:16:25Z",
+      "outcome": "complete"
+    },
+    {
+      "phase": "review",
+      "cc": "3e8ef913-8bae-47bc-9bff-199d9e826d58",
+      "sir": "1.0.62",
+      "started": "2026-12-22T18:26:57Z",
+      "ended": "2026-12-22T19:02:07Z",
+      "outcome": "complete"
+    }
+  ],
+  "brief": "Make every pull request merged into main publish a new, versioned, downloadable self-contained Windows x64 build of Dungeon Master as a GitHub Release, with no manual tagging. .github/workflows/release.yml changes from a v* tag trigger to push-to-main plus workflow_dispatch; one job computes the version (MAJOR.MINOR from ApplicationDisplayVersion in DungeonMaster.App.csproj, patch one above the highest existing vMAJOR.MINOR.* tag, or 0), publishes and zips as today, then creates the tag and the release with generated notes on the pushed commit, serialised by a non-cancelling concurrency group. Pull requests to main get a build-only dry run that computes the version, publishes, zips and uploads the zip as an artifact, with no tag and no release. The versioning rule is recorded in the workflow header and as an ADR. Proof is local: the run steps on a git archive export with no obj or bin, and the version computation against fixture tag sets with must-fail controls; the first real release is a human check after merge, carried to the backlog in place of the row this session supersedes.",
+  "metrics": { "userInteractions": 4, "escalationsRaised": 2, "reviewRounds": 2 },
+  "pushed": true
+}
