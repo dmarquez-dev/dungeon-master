@@ -13,12 +13,16 @@
 		     workload update moves the default again. See ADR-002 in docs/architecture-decisions.md. -->
 		<TargetFrameworks>net10.0-windows10.0.19041.0;net10.0;net10.0-maccatalyst27.3</TargetFrameworks>
 
-		<!-- Note for MacCatalyst:
-		The default runtime is maccatalyst-x64, except in Release config, in which case the default is maccatalyst-x64;maccatalyst-arm64.
-		When specifying both architectures, use the plural <RuntimeIdentifiers> instead of the singular <RuntimeIdentifier>.
-		The Mac App Store will NOT accept apps with ONLY maccatalyst-arm64 indicated;
-		either BOTH runtimes must be indicated or ONLY macatalyst-x64. -->
-		<!-- For example: <RuntimeIdentifiers>maccatalyst-x64;maccatalyst-arm64</RuntimeIdentifiers> -->
+		<!-- Mac Catalyst restores and builds both Mac architectures in every configuration.
+		     Left to its defaults, the Mac Catalyst SDK picks one RuntimeIdentifier in Debug
+		     (maccatalyst-x64, or maccatalyst-arm64 on an arm64 machine) and RuntimeIdentifiers
+		     maccatalyst-x64;maccatalyst-arm64 in Release. NuGet restores one runtime set for
+		     the whole project, so a Release restore added maccatalyst-arm64 sections under
+		     every target framework in packages.lock.json, and a locked restore failed with
+		     NU1004. Naming the set here gives every configuration and machine the same lock
+		     file. The Mac App Store accepts both architectures, or maccatalyst-x64 alone,
+		     never maccatalyst-arm64 alone. -->
+		<RuntimeIdentifiers Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">maccatalyst-x64;maccatalyst-arm64</RuntimeIdentifiers>
 
 		<!-- The two platform TFMs still emit DungeonMaster.App.exe. The plain net10.0 TFM emits a
 		     library only: it has no platform entry point to be an executable for, and asking for

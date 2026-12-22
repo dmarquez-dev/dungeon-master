@@ -1414,7 +1414,7 @@ public partial class DungeonDetailPage : ContentPage
 		{
 			palette.HorizontalOptions = LayoutOptions.Start;
 			palette.VerticalOptions = LayoutOptions.End;
-			// Main palette: 8px left margin + 216px wide = 224px right edge; 8px gap before secondary.
+			// Main palette: 8px left margin + 220px wide (DmWidthPalette) = 228px right edge; 4px gap before secondary.
 			palette.Margin = new Thickness(
 				232,
 				0,

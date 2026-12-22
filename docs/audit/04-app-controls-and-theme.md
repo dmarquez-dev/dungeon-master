@@ -1727,6 +1727,26 @@ MVVM: these two would have to be reshaped first.
 binding, revisit `NotebookView` first -- `Open`'s ordering could be preserved behind a single
 `Target` bindable property whose `propertyChanged` runs the same sequence.
 
+**[AMENDED 20261222-0005-final-backlog-rows, 2026-12-22 -- 2026-08-17-code-quality-audit, the
+permanent deferral of `MASTER-158`: closed as DELIBERATELY UNCHANGED, with no code change.
+Classification: CONFIRMED.** This session's Gate 1 closed the entry (escalation E2), adopting its own
+Suggested direction above: "No action recommended today". The finding was re-measured at `62adb4a`,
+this session's base. Neither control declares a bindable property:
+`git grep -c BindableProperty 62adb4a -- src/DungeonMaster.App/Controls/DmConfirmPopup src/DungeonMaster.App/Controls/NotebookView`
+prints nothing, while the same command over `src/DungeonMaster.App/Controls` lists 9 files, so it
+can match. The "ten types under `Controls/`" are the 10 directories that
+`git ls-tree -d --name-only 62adb4a src/DungeonMaster.App/Controls/` lists, and
+`git grep -c 'BindableProperty[.]Create' 62adb4a -- src/DungeonMaster.App/Controls` lists 8 files,
+one in each of the other eight, so "eight declare bindable properties" still holds. `DmConfirmPopup`'s
+five inputs are still constructor parameters (`DmConfirmPopup.xaml.cs:30-35`), and `NotebookView`'s
+surface is still `SaveRequested` (`NotebookView.xaml.cs:120`), `CurrentId` (`:137`), `Open` (`:172`),
+`Close` (`:218`) and `SyncName` (`:239`); its constructor is at `:143`, and the `locations:` above
+are as the audit numbered them. Closing the entry changes no code, so no other entry's claim about
+either control moves. The entry is revisited if the host page moves to declarative binding,
+`NotebookView` first, as the Suggested direction says. The register row is `MASTER-158` in
+`00-master-index.md`. Every line number in this note is as numbered at `62adb4a`.
+**Nothing above is changed.**]
+
 ### UIKIT-028 -- DmConfirmButton restates the full visual-state group its base already defines
 
 ```yaml

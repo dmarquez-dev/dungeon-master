@@ -1,0 +1,99 @@
+{
+  "session": "20261222-0005-final-backlog-rows",
+  "updatedAt": "2026-12-22T01:42:52Z",
+  "worktree": "C:/dm-wt/20261222-0005-final-backlog-rows",
+  "branch": "chore/final-backlog-rows",
+  "verification": [
+    {
+      "command": "dotnet build src/DungeonMaster.sln",
+      "runnable": true,
+      "probe": "Build succeeded. 0 Warning(s) 0 Error(s) Time Elapsed 00:00:23.98, exit=0"
+    },
+    {
+      "command": "dotnet test src/DungeonMaster.sln --no-build",
+      "runnable": true,
+      "probe": "Passed! - Failed: 0, Passed: 1085 (DungeonMaster.Tests); Passed: 281 (DungeonMaster.App.UnitTests); Passed: 157 (DungeonMaster.App.Tests), exit=0"
+    }
+  ],
+  "tasks": [
+    { "id": "T1", "status": "done", "revisionRounds": 0, "startRef": "62adb4abc97b3256247606c390c1caccfcb8e1fa", "model": "opus", "commit": "23a469c35836f63127eac6bf2c797f9567a4e8a1" },
+    { "id": "T2", "status": "done", "revisionRounds": 0, "startRef": "62adb4abc97b3256247606c390c1caccfcb8e1fa", "model": "opus", "commit": "2f07fed39c1afb5e026e278126803bebccb48788" },
+    { "id": "T3", "status": "done", "revisionRounds": 0, "startRef": "2f07fed39c1afb5e026e278126803bebccb48788", "model": "opus", "commit": "e5e136eb83aac5662015ea95f4be91e70e4b6ab9" },
+    { "id": "T4", "status": "done", "revisionRounds": 0, "startRef": "e5e136eb83aac5662015ea95f4be91e70e4b6ab9", "model": "opus" }
+  ],
+  "escalations": [
+    {
+      "id": "E1",
+      "question": "Lines 11 and 12 can only close on measurements you take at Gate 3, and line 32 only after merge. Which rows does this session take?",
+      "reason": "ambiguous",
+      "resolved": true,
+      "answer": "All of them: lines 34, 33, 28 and 10 here, lines 11 and 12 as Gate 3 measurements, line 32 after merge (option 1).",
+      "options": [
+        {
+          "summary": "All of them: lines 34, 33, 28 and 10 here, lines 11 and 12 as Gate 3 measurements, line 32 after merge",
+          "rationale": "Every row gets a route in one session; the two measurement rows close on readings the user takes at Gate 3.",
+          "evidence": { "kind": "judgment" }
+        },
+        {
+          "summary": "Everything except line 12, which gets a profiling session of its own",
+          "rationale": "Profiling three Release-build actions is the largest single item and could stand alone.",
+          "evidence": { "kind": "judgment" }
+        },
+        {
+          "summary": "Changes and record closures only (lines 34, 33, 28, 10), with lines 11 and 12 staying",
+          "rationale": "Keeps the session free of Gate 3 human measurements.",
+          "evidence": { "kind": "judgment" }
+        }
+      ]
+    },
+    {
+      "id": "E2",
+      "question": "Line 28, MASTER-158 (DmConfirmPopup and NotebookView expose no bindable surface): close it permanently?",
+      "reason": "ambiguous",
+      "resolved": true,
+      "answer": "Close it: DELIBERATELY UNCHANGED in the register, an AMENDED note on UIKIT-027, and the backlog row deleted (option 1).",
+      "options": [
+        {
+          "summary": "Close it: DELIBERATELY UNCHANGED in the register, an AMENDED note on UIKIT-027, and the backlog row deleted",
+          "rationale": "UIKIT-027's own Suggested direction reads 'No action recommended today', and neither control carries a BindableProperty at the base.",
+          "evidence": { "kind": "repo", "sources": ["docs/audit/04-app-controls-and-theme.md", "docs/audit/00-master-index.md"] }
+        },
+        {
+          "summary": "Keep it under Permanently deferred",
+          "rationale": "Leaves the row open for a future bindable-surface need.",
+          "evidence": { "kind": "judgment" }
+        },
+        {
+          "summary": "Do the work: a Target bindable property on NotebookView",
+          "rationale": "Gives NotebookView a bindable surface the entry discusses.",
+          "evidence": { "kind": "repo", "sources": ["docs/audit/04-app-controls-and-theme.md"] }
+        }
+      ]
+    },
+    {
+      "id": "E3",
+      "question": "Line 10, making the floor drag handle its own tab stop: close it as MASTER-176's accepted cost?",
+      "reason": "ambiguous",
+      "resolved": true,
+      "answer": "Close it: an AMENDED note on MASTER-176 recording the follow-up closed, and the backlog row deleted (option 1).",
+      "options": [
+        {
+          "summary": "Close it: an AMENDED note on MASTER-176 recording the follow-up closed, and the backlog row deleted",
+          "rationale": "MASTER-176 already records the handle not being a tab stop as a disclosed, accepted cost, and .NET MAUI 10 exposes no IsTabStop/TabIndex API (FloorSidebarItem.xaml:109).",
+          "evidence": { "kind": "repo", "sources": ["docs/audit/00-master-index.md", "src/DungeonMaster.App/Controls/FloorSidebarItem/FloorSidebarItem.xaml"] }
+        },
+        {
+          "summary": "Spike it first: an implementer tries a Windows-only route, with Tab and drag checks at Gate 3",
+          "rationale": "A platform-specific route might make the handle focusable without consuming the pointer press.",
+          "evidence": { "kind": "judgment" }
+        },
+        {
+          "summary": "Keep it in the backlog",
+          "rationale": "Waits for a MAUI API that makes the handle focusable.",
+          "evidence": { "kind": "judgment" }
+        }
+      ]
+    }
+  ],
+  "metrics": { "userInteractions": 3,"escalationsRaised": 3, "reviewRounds": 0 }
+}
