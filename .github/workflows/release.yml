@@ -122,9 +122,10 @@ jobs:
       # publish folder into release/DungeonMaster-<version>-win-x64-Setup.exe, an installer that
       # installs for the user's account with no administrator prompt, and appends RELEASE_SETUP to
       # GITHUB_ENV. It finds the Inno Setup 6 the runner image preinstalls by trying the search
-      # order Build-Installer.ps1 documents and taking the first ISCC.exe that exists. GitHub's
-      # runner image documentation lists Inno Setup 6 but no install path, so which route the
-      # runner takes is not known; the step log's "ISCC <path>" line names the one used.
+      # order Build-Installer.ps1 documents and taking the first ISCC.exe that exists. In dry run
+      # 51186363351 and release run 51187608722 the runner found ISCC.exe on PATH, the first route
+      # of that order, at C:\ProgramData\Chocolatey\bin\ISCC.exe: the step log's "ISCC <path>"
+      # line, which names the ISCC.exe used, printed that path in both runs.
       - name: Build the installer
         run: |
           pwsh -NoProfile -File .github/scripts/Build-Installer.ps1 -PublishDirectory $env:RELEASE_PUBLISH -Version $env:RELEASE_VERSION -OutputDirectory release -EnvironmentFile $env:GITHUB_ENV
