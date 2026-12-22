@@ -1,0 +1,65 @@
+{
+  "id": "20261222-2314-release-workflow-checks",
+  "name": "release-workflow-checks",
+  "scope": "small",
+  "branchType": "ci",
+  "status": "WRAPPED",
+  "started": "2026-12-22T23:14:39Z",
+  "ended": "2026-12-22T23:35:34Z",
+  "integration": "pr",
+  "parent": null,
+  "children": [],
+  "runs": [
+    {
+      "cc": "7f9db244-e5e3-48d1-8cb4-e490c3210741",
+      "phase": "small",
+      "sir": "1.0.62",
+      "started": "2026-12-22T23:14:39Z",
+      "ended": "2026-12-22T23:35:34Z",
+      "outcome": "complete"
+    }
+  ],
+  "metrics": {
+    "userInteractions": 2,
+    "escalationsRaised": 1,
+    "reviewRounds": 0
+  },
+  "escalations": [
+    {
+      "id": "E1",
+      "question": "Backlog row 28 check H7 needs a branch other than main that holds the current release.yml, and none is on origin (only main, chore/sir-frontend-discipline and poc/dungeon-texturing). Settle H7 now by pushing a throwaway branch and dispatching the release workflow on it, or leave H7 open?",
+      "reason": "ambiguous",
+      "resolved": true,
+      "options": [
+        {
+          "summary": "Run H7 on a throwaway branch",
+          "rationale": "Push ci/h7-dispatch-probe at main, run gh workflow run release.yml --ref ci/h7-dispatch-probe, confirm the run fails at Check the branch with an ::error:: line naming the ref and that git ls-remote --tags origin shows no new tag, then delete the remote branch. It settles H7 for good, and the only side effect is one skipped run number.",
+          "evidence": {
+            "kind": "repo",
+            "sources": [
+              ".github/workflows/release.yml"
+            ]
+          }
+        },
+        {
+          "summary": "Leave H7 open",
+          "rationale": "Nothing is pushed or dispatched outside the PR; H7 stays in the row for a later session.",
+          "evidence": {
+            "kind": "judgment"
+          }
+        }
+      ],
+      "answer": "Run H7 on a throwaway branch: push ci/h7-dispatch-probe at main, dispatch release.yml on it, confirm the Check the branch failure and no new tag, then delete the branch."
+    }
+  ],
+  "criteria": [
+    "C1: The comment above `- name: Build the installer` in the windows-release job (`.github/workflows/release.yml:121-127` at 386fbd9) no longer says which route the runner takes is not known. It says the runner found ISCC.exe on PATH, the first route of the search order `.github/scripts/Build-Installer.ps1:14-18` documents (implemented at `:119-122`), at `C:\\ProgramData\\Chocolatey\\bin\\ISCC.exe`, and names dry run 51186363351 and release run 51187608722 as the runs whose step log line `ISCC <path>` printed that path. It claims nothing about later runs or runner images beyond that the step log line names the ISCC.exe used. It keeps what the comment says today: Build-Installer.ps1 compiles .github/installer/DungeonMaster.iss with Inno Setup 6 over the publish folder into release/DungeonMaster-<version>-win-x64-Setup.exe, an installer that installs for the user account with no administrator prompt; it appends RELEASE_SETUP to GITHUB_ENV; and it tries the search order Build-Installer.ps1 documents and takes the first ISCC.exe that exists.",
+    "C2: The change is comment-only, run by the orchestrator before the review: `git diff --minimal --numstat 386fbd9` in the repository root lists exactly `.github/workflows/release.yml` outside `.sir/`; every `-` and `+` content line of `git diff --minimal -U0 386fbd9 -- .github/workflows/release.yml` is, after leading whitespace, a line starting `#`; and no changed line lies inside a `run: |` block scalar. The checker proving this prints a failure on two must-fail controls: the same diff with one added non-comment line, and a copy of release.yml with a `# injected` line added inside a `run: |` block.",
+    "C3: release.yml stays all-CRLF in the working tree: CR count equals LF count by `tr -cd '\\r' < <file> | wc -c` and `tr -cd '\\n' < <file> | wc -c` (CR=213 LF=213 at 386fbd9), and its LF count changes only by the net number of comment lines the diff adds or removes.",
+    "C4: Every comment line the diff adds is at most 100 characters, CR excluded, keeps the six-space indentation and `# ` prefix of the block it replaces, and is wrapped as the surrounding comments are (the longest comment line at 386fbd9 is 99 characters, by a Python count over the CRLF-split bytes of lines starting `#` after whitespace).",
+    "C5: H7, run by the orchestrator: branch `ci/h7-dispatch-probe` is pushed to origin at the main tip, `gh workflow run release.yml --ref ci/h7-dispatch-probe` starts a run whose job `Windows x64 release` fails at step `Check the branch` with the line `::error::Ref 'refs/heads/ci/h7-dispatch-probe' is not refs/heads/main: only main is released.` (as the annotation or log prints it), no later build step runs, the release tags `git ls-remote --tags origin` lists are the same set before the dispatch and after the run ends, and afterwards `git ls-remote --heads origin ci/h7-dispatch-probe` prints nothing.",
+    "C6: Before the review, the orchestrator runs `git status --porcelain` in the repository root, which shows no modified tracked file other than `.github/workflows/release.yml`.",
+    "C7: At Gate 3 the orchestrator rewrites backlog row 28 (`.sir/backlog.md:28`, 20261222-0221-per-merge-release), keyed on its own date-and-id opening, with its neighbours read back and CR and LF counted before and after. It drops the installer dry run, the installer release and H4, and H7 and H3 where their outcome settles them, and keeps H5, H6 and whatever is not settled; the `.sir/log.md` line names the evidence for each part dropped."
+  ],
+  "pushed": true
+}
