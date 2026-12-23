@@ -1,0 +1,62 @@
+{
+  "id": "20261223-0034-h6-release-queue-check",
+  "name": "h6-release-queue-check",
+  "scope": "small",
+  "branchType": "chore",
+  "status": "WRAPPED",
+  "started": "2026-12-23T00:34:57Z",
+  "ended": "2026-12-23T00:59:05Z",
+  "integration": "pr",
+  "pushed": true,
+  "parent": null,
+  "children": [],
+  "runs": [
+    {
+      "cc": "d37138a2-7fe8-4c03-b717-39d07d36b947",
+      "phase": "small",
+      "sir": "1.0.62",
+      "started": "2026-12-23T00:34:57Z",
+      "ended": "2026-12-23T00:59:05Z",
+      "outcome": "complete"
+    }
+  ],
+  "criteria": [
+    "C1: Before any dispatch the orchestrator saves the baseline to the session scratch root: `gh run list --workflow release.yml --branch main --json databaseId,event,status,conclusion,createdAt,updatedAt,headSha` (with no release run in progress or waiting) and `git ls-remote --tags origin`. It then queues three runs with `gh workflow run release.yml --ref main`, one command each, back to back.",
+    "C2: A snapshot of the same `gh run list` command, saved after the third dispatch and before the first of the three completes, shows the three `workflow_dispatch` runs with one `in_progress` and two waiting (`pending` or `queued`), none `cancelled`: the state in which the default `queue: single` cancels the older waiting run (`docs/architecture-decisions.md:267-269`).",
+    "C3: Once all three complete, the saved final `gh run list` shows each with conclusion `success` and none `cancelled`; the saved final `git ls-remote --tags origin` lists exactly three new release tags beyond the baseline's highest, consecutive patch versions; and `gh release view` for each, saved, shows the tag on its run's `headSha` with titles whose build numbers rise in the order the runs were created, so the patch versions follow queue order.",
+    "C4: At Gate 3 the orchestrator rewrites backlog row 28 (`.sir/backlog.md:28`, 20261222-0221-per-merge-release) so that H6 is no longer among the checks left: the opening reads that H3 is left, the H6 recipe sentence is removed, and the 'Already observed' part gains that this session (20261223-0034-h6-release-queue-check) observed H6 with `gh` by three `workflow_dispatch` runs on main, which take the same `release` concurrency group as a push (`.github/workflows/release.yml:59`), naming the three run ids, their tags and build numbers, and that one ran while two waited. The H3 recipe keeps its words, the H5 sentence and the closing 'Replaces ...' sentence stay, and row 29 is unchanged.",
+    "C5: The row edit is keyed on the row's own date-and-id opening, its neighbour lines 27 and 29 are read back after it, the file's CR and LF counts (`tr -cd '\\r' < .sir/backlog.md | wc -c`, `tr -cd '\\n' < .sir/backlog.md | wc -c`) are equal to each other before and after the edit, and `git diff --numstat -- .sir/backlog.md` reports 1 line added and 1 line deleted.",
+    "C6: Every run id, status, tag, sha and build number in the new row text is re-measured by sir-reviewer from the saved outputs the orchestrator hands over, and the `.sir/log.md` line for this session names the three run ids as the evidence for removing H6 from row 28."
+  ],
+  "escalations": [
+    {
+      "id": "E1",
+      "question": "H6 on backlog row 28 can only be observed by queuing release runs on main, and each one publishes a GitHub release and tag of main's tip. Publish three releases back to back to observe it, two as H6 is written, or none?",
+      "reason": "expensive-to-reverse",
+      "resolved": true,
+      "answer": "Three runs, back to back (the recommended option), answered at Gate 1 with the track confirmed Small.",
+      "options": [
+        {
+          "summary": "Queue three release runs on main with gh workflow run, back to back",
+          "rationale": "One runs while two wait, the case ADR-003 says loses the middle release under the default queue: single, so it is the one case that tells queue: max working from absent; costs three releases of main's tip with no code change.",
+          "evidence": { "kind": "repo", "sources": ["docs/architecture-decisions.md:267-269", ".github/workflows/release.yml:58-61"] }
+        },
+        {
+          "summary": "Queue two release runs, as H6 is written",
+          "rationale": "Two releases instead of three, but only one run ever waits, and one waiting run is kept under either queue setting, so it shows no run cancelled and nothing about queue: max.",
+          "evidence": { "kind": "repo", "sources": ["docs/architecture-decisions.md:267-269"] }
+        },
+        {
+          "summary": "Publish nothing and leave H6 for real merges",
+          "rationale": "No extra releases; this session then has no work and is abandoned.",
+          "evidence": { "kind": "judgment" }
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "userInteractions": 2,
+    "escalationsRaised": 1,
+    "reviewRounds": 0
+  }
+}
