@@ -1,0 +1,34 @@
+{
+  "id": "20261223-0016-h8-sdk-pin-check",
+  "name": "h8-sdk-pin-check",
+  "scope": "small",
+  "branchType": "chore",
+  "status": "WRAPPED",
+  "started": "2026-12-23T00:16:09Z",
+  "ended": "2026-12-23T00:26:23Z",
+  "integration": "pr",
+  "pushed": true,
+  "parent": null,
+  "children": [],
+  "runs": [
+    {
+      "cc": "4f4257d7-118e-4fbd-8520-6b3017f73557",
+      "phase": "small",
+      "sir": "1.0.62",
+      "started": "2026-12-23T00:16:09Z",
+      "ended": "2026-12-23T00:26:23Z",
+      "outcome": "complete"
+    }
+  ],
+  "criteria": [
+    "C1: At Gate 3 the orchestrator rewrites backlog row 28 (`.sir/backlog.md:28`, 20261222-0221-per-merge-release) so that H8 is no longer among the checks left: the opening reads that H3 and H6 are left, the H8 recipe sentence is removed, and the row's 'Already observed' part gains that this session (20261223-0016-h8-sdk-pin-check) observed H8 with `gh`: pull request dry run `51204917926` (branch `build/exact-sdk-pin`) and merge release run `51205778709` (main) each ran `install-dotnet.ps1` with `-Version 10.0.405` and no `-Channel 10.0.4xx`, neither log holds `NU1004`, and the merge run released `v0.1.4` as `Dungeon Master 0.1.4 (build 11)`. H3 and H6 keep their recipes word for word, the sentence on H5 and the closing 'Replaces ...' sentence stay, and row 29 is unchanged.",
+    "C2: The row edit is keyed on the row's own date-and-id opening, its neighbour lines 27 and 29 are read back after it, the file's CR and LF counts (`tr -cd '\\r' < .sir/backlog.md | wc -c`, `tr -cd '\\n' < .sir/backlog.md | wc -c`) are equal before and after the edit, and `git diff --numstat -- .sir/backlog.md` reports 1 line added and 1 line deleted for that file alone.",
+    "C3: Every run id, version, build number and log claim in the new row text is re-measured by the reviewer from the saved logs and `gh` output the orchestrator hands over, and the must-fail control holds: the same search over the pre-pin release run `51200078461` log finds `-Channel 10.0.4xx` on its `install-dotnet.ps1` SDK line.",
+    "C4: The `.sir/log.md` line for this session names runs `51204917926` and `51205778709` as the evidence for removing H8 from row 28."
+  ],
+  "metrics": {
+    "userInteractions": 2,
+    "escalationsRaised": 0,
+    "reviewRounds": 0
+  }
+}
