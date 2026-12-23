@@ -1,0 +1,76 @@
+{
+  "id": "20261222-2348-exact-sdk-pin",
+  "name": "exact-sdk-pin",
+  "scope": "small",
+  "branchType": "build",
+  "status": "WRAPPED",
+  "started": "2026-12-22T23:48:05Z",
+  "ended": "2026-12-23T00:06:55Z",
+  "integration": "pr",
+  "pushed": true,
+  "parent": null,
+  "children": [],
+  "runs": [
+    {
+      "cc": "5cef43e3-1f62-400b-80e4-48b887b734af",
+      "phase": "small",
+      "sir": "1.0.62",
+      "started": "2026-12-22T23:48:05Z",
+      "ended": "2026-12-23T00:06:55Z",
+      "outcome": "complete"
+    }
+  ],
+  "criteria": [
+    "C1: `global.json` at the repository root sets `sdk.version` to `10.0.405` and `sdk.rollForward` to `disable`. It has no other key and the same tab-indented layout it has at 1c1ffa0. It parses as JSON (`python -c \"import json,sys; print(json.load(open(sys.argv[1])))\" global.json`), and it stays all-CRLF with CR=6 and LF=6, counted by `tr -cd '\\r' < global.json | wc -c` and `tr -cd '\\n' < global.json | wc -c`.",
+    "C2: In the repository root, `dotnet --version` prints `10.0.405`. Must-fail control: with `sdk.version` temporarily set to `10.0.406`, an SDK not installed here (`dotnet --list-sdks` prints 10.0.405 and 11.0.101), `dotnet --version` exits non-zero and its output names the requested SDK version. After the revert, the sha256 of `global.json` equals its sha256 before the control. All of this is saved to `sdk-check.log` in the task scratch directory, each command line written into the log before it runs.",
+    "C3: `dotnet restore src/DungeonMaster.sln --locked-mode` exits 0. Afterwards `git status --porcelain -- '*packages.lock.json'` prints nothing. The command line and the output are saved to `restore.log` in the task scratch directory.",
+    "C4: Before building, `MSYS_NO_PATHCONV=1 tasklist /FI \"IMAGENAME eq DungeonMaster.App.exe\"` shows that no `DungeonMaster.App.exe` is running. `dotnet build src/DungeonMaster.sln --no-incremental` then exits 0 and prints `0 Warning(s)` and `0 Error(s)`, quoted with the `Build succeeded.` line. The command line is written into `build.log` in the task scratch directory before it runs, and the output is saved there. The task never runs `DungeonMaster.App.exe`.",
+    "C5: In `Directory.Build.props` only the XML comment at lines 10-12 (at 1c1ffa0) changes. It no longer says global.json 'pins the SDK band'. It says global.json pins the SDK exactly, and it keeps the `MASTER-009 / XCUT-003` reference and the point that `AnalysisLevel` pins what the analyzers may demand. Its lines keep the two-tab indentation and the comment's continuation alignment, and none is longer than 100 columns. The file stays all-CRLF: CR equals LF, measured as in C1 (23 each at 1c1ffa0), and the LF count changes only by the net number of comment lines added or removed.",
+    "C6: In `docs/architecture-decisions.md`, ADR-003's paragraph ending 'a release restores exactly what the committed lock files name or fails.' (:292-293 at 1c1ffa0) gains text right after that sentence, wrapped at 100 columns as the paragraph is, with nothing else in the file changed. The text says: global.json pins the SDK to exactly 10.0.405 with rollForward disable, so setup-dotnet installs that version on the runner and every build, local or on the runner, uses it; the lock files, whose `Microsoft.NET.ILLink.Tasks` entry follows the SDK's runtime patch, therefore stay in step with the SDK; moving to a newer SDK is one pull request that changes global.json and settles the lock files together; and a machine without that SDK fails with an SDK-not-found error instead of rewriting a lock file. It claims nothing that C2, C3 or the setup-dotnet v6 source (`src/setup-dotnet.ts`, `getVersionFromGlobalJson`) does not support. The file stays all-CRLF, CR equal to LF (433 each at 1c1ffa0).",
+    "C7: Before the review, the orchestrator runs `git status --porcelain` in the repository root. Outside `.sir/` and the three untracked `__pycache__` directories that were already present, it shows exactly `global.json`, `Directory.Build.props` and `docs/architecture-decisions.md` as modified, and no `packages.lock.json`.",
+    "C8: At Gate 3 the orchestrator rewrites backlog row 28 (`.sir/backlog.md:28`, 20261222-0221-per-merge-release) without H5, because the exact pin prevents that failure. The row is keyed on its own date-and-id opening, its neighbours are read back, and CR and LF are counted before and after. H3 and H6 are kept, and the `.sir/log.md` line names this session's commit as the evidence for dropping H5."
+  ],
+  "metrics": {
+    "userInteractions": 2,
+    "escalationsRaised": 1,
+    "reviewRounds": 0
+  },
+  "escalations": [
+    {
+      "id": "E1",
+      "question": "How should the .NET SDK be pinned so a new SDK patch on the GitHub runner cannot break the per-merge release with NU1004 (backlog row 28, H5)? An exact pin also binds every local build to SDK 10.0.405.",
+      "reason": "ambiguous",
+      "resolved": true,
+      "answer": "Pin exactly in global.json: version 10.0.405 with rollForward disable.",
+      "options": [
+        {
+          "summary": "Pin the SDK exactly in global.json",
+          "rationale": "Set global.json to version 10.0.405 with rollForward disable. setup-dotnet then installs exactly 10.0.405 on every runner, and every local build uses it too, so the SDK and the committed App lock file (ILLink 10.0.16) always match. Moving to a newer SDK becomes one pull request that bumps global.json and settles the lock file together. A machine without 10.0.405 fails at once with an SDK-not-found error instead of rewriting the lock file. This is the audit's own suggested direction.",
+          "evidence": {
+            "kind": "repo",
+            "sources": [
+              "global.json",
+              "docs/audit/06-cross-cutting.md",
+              "src/DungeonMaster.App/packages.lock.json",
+              ".github/scripts/Build-Release.ps1"
+            ]
+          }
+        },
+        {
+          "summary": "Pin only in CI",
+          "rationale": "Have the workflows pin 10.0.405 before they build and leave global.json at latestPatch. Local builds keep rolling forward, so a local SDK patch can still rewrite the App lock file, and a pull request that commits that rewrite breaks the next release the other way round.",
+          "evidence": {
+            "kind": "judgment"
+          }
+        },
+        {
+          "summary": "Change nothing and keep H5 as a recovery note",
+          "rationale": "The next runner SDK patch breaks a release with NU1004, and the row's recipe fixes it after the fact.",
+          "evidence": {
+            "kind": "judgment"
+          }
+        }
+      ]
+    }
+  ]
+}
