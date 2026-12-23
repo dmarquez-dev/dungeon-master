@@ -290,7 +290,13 @@ of successive releases rise from run to run and are not consecutive, except that
 earlier number: re-running an older failed release run after a later run has released gives a
 release a lower build number than the one before it, and re-running a release run that succeeded
 makes a second release with the same build number. The publish keeps `-p:RestoreLockedMode=true`, so
-a release restores exactly what the committed lock files name or fails.
+a release restores exactly what the committed lock files name or fails. `global.json` pins the SDK
+to exactly 10.0.405 with `rollForward` set to `disable`, so `actions/setup-dotnet` installs that
+version on the runner and every build, local or on the runner, uses it. The lock files, whose
+`Microsoft.NET.ILLink.Tasks` entry follows the SDK's runtime patch, therefore stay in step with the
+SDK. Moving to a newer SDK is one pull request that changes `global.json` and settles the lock files
+together, and a machine without that SDK fails with an SDK-not-found error instead of rewriting a
+lock file.
 
 **Consequences:**
 - Every merge to `main` produces a tag, a GitHub Release and a zip, including a merge that changes only documentation. The release list grows by one per merge; that is the cost of having no manual step.

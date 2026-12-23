@@ -8,8 +8,8 @@
 
 	<PropertyGroup>
 		<!-- MASTER-009 / XCUT-003. Pinned numerically so the analyzer rule set moves when this
-		     line moves, not when the installed SDK moves. global.json pins the SDK band; this
-		     pins what that band's analyzers are allowed to demand. -->
+		     line moves, not when the installed SDK moves. global.json pins the SDK exactly; this
+		     pins what that SDK's analyzers are allowed to demand. -->
 		<AnalysisLevel>10.0</AnalysisLevel>
 		<!-- MASTER-078 / XCUT-010. -->
 		<AnalysisMode>Recommended</AnalysisMode>
